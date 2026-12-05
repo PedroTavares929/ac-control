@@ -68,3 +68,12 @@ Conclusão: leitura de teclas do LC75854 funciona; C2 = DO confirmado.
 | STR (B7) | 0 mV | ~1 mV (impulso demasiado curto para o multímetro) |
 
 Conclusão: bus calado em repouso; fala quando há teclas/mudanças. Próximo: analisador lógico (CH0 DATA, CH1 CLOCK, CH2 CE, CH3 DO, CH4 STR, CH5 5 V C6).
+
+## Outras medições do utilizador (registo, 5 de dezembro)
+
+- **LC75854, resistência de cada pino ao pad do flat** (numeração assumida a partir da marca errada, por isso os números dos pinos não são fiáveis):
+  64 → C3: 1,6 MΩ · 63 → B3: 71 kΩ · 62 → B2: 71,8 kΩ · 61 → C2: 67 kΩ · 59 → B8: 130 kΩ · 56 → C6: 23 kΩ · 55: sem pista ligada.
+- **Díodo Vishay SD 78A** (placa principal, entrada da alimentação): 6,28 kΩ num sentido e OL no outro (modo Ω); 0,522 V num sentido e OL no outro (modo díodo) → díodo bom.
+- **Chip "M60"** da placa principal: marcação 42712G / BH734 → Infineon TLE4271-2G.
+- **Pistas seguidas na placa frontal:** B1 e B4 sem ligação, B5 = banco direito, C5 = banco esquerdo, C7 = LEDs dos visores, C8 = LEDs dos bancos (~10 kΩ ao GND).
+- **Módulo avariado (só registo):** DO a 0,41 V e B4 com 1,95 V vindos da placa principal.

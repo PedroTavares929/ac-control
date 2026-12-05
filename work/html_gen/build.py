@@ -926,9 +926,96 @@ def svg_pinouts():
     return (f'<svg viewBox="0 0 1000 {H}" role="img" aria-labelledby="t-pin"><title id="t-pin">Pinagem vista de cima: CD4050BE, MCP4261, LBA110L e PC817</title>' + "".join(o) + "</svg>")
 
 
+# ---------------------------------------------------------------- blocos de texto da página
+def key_table():
+    keys = [("Recirculação", 11, 3, 1), ("ECON", 12, 3, 2), ("Recirculação automática", "13?", 3, 3), ("Desembaciador frente", 14, 3, 4),
+            ("Ar ↑ (para-brisas)", 16, 4, 1), ("Ar → (face)", 17, 4, 2), ("Ar ↓ (pés)", 18, 4, 3), ("Desembaciador trás", 19, 4, 4),
+            ("Temp. esq. +", 21, 5, 1), ("Temp. esq. −", 22, 5, 2), ("Ventilação −", 23, 5, 3), ("AUTO esq.", 24, 5, 4),
+            ("Temp. dir. +", 26, 6, 1), ("Temp. dir. −", 27, 6, 2), ("Ventilação +", 28, 6, 3), ("AUTO dir.", 29, 6, 4)]
+    rows = "".join(f'<tr><td>{n}</td><td class="num">{kd}</td><td>KS{ks}</td><td>KI{ki}</td></tr>' for n, kd, ks, ki in keys)
+    return ('<h3>Código de cada botão (lido no bus)</h3>'
+            '<div class="tbl"><table><thead><tr><th>Botão</th><th>KD</th><th>Linha</th><th>Coluna</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+            '<p class="hint">KD = 5 × (KS − 1) + KI. Na leitura (endereço 0x43) as teclas soltas saem a 0 e a carregada a 1; o pedido repete-se a cada ~20 ms enquanto o botão está carregado. '
+            'A recirculação automática (13) ainda está por confirmar numa gravação.</p>')
+
+
+def leds_visor():
+    leds = [("1 e 4", "AUTO (acendem os dois com AUTO esq.)"), ("5", "Desembaciador trás"), ("6", "Ar ↓ (pés)"), ("7", "Ar → (face)"),
+            ("8", "Ar ↑ (para-brisas)"), ("9", "Desembaciador frente"), ("10", "Recirculação automática"), ("11", "ECON"),
+            ("12", "Recirculação"), ("2 e 3", "sem uso")]
+    rows = "".join(f'<tr><td class="num">{p}</td><td>{n}</td></tr>' for p, n in leds)
+    return ('<h2>LEDs de estado e visor</h2>'
+            '<div class="cols"><div><h3>LEDs (HEF4894BT)</h3><p class="hint">Posição 1–12 pela ordem em que os bits chegam. Confirmado no carro a 5 de dezembro.</p>'
+            '<div class="tbl"><table><thead><tr><th>Posição</th><th>LED</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>'
+            '<div><h3>Visor (LC75854, endereço 0x42)</h3><ul>'
+            '<li><b>Temperatura esquerda:</b> pinos S19–S36. Valores LO, 16,0 a 28,0 (passos de 0,5) e HI. Os algarismos leem-se por tabela de padrões (<a href="analysis/visor_tabela.json">visor_tabela.json</a>), testada com 27 de 27 registos.</li>'
+            '<li><b>Temperatura direita:</b> o mesmo desenho, 72 bits antes (S1–S18). Confirmada em 6 valores.</li>'
+            '<li><b>Ventilação:</b> 12 barras. A 1.ª (D157) acende sempre com a ventilação ligada; as outras pela ordem D158, D159, D160, D156, D155, D154, D153, D149, D150, D151, D152. O D148 é o ícone da ventoinha.</li>'
+            '<li><b>Por descodificar:</b> os ícones (setas da distribuição do ar, AUTO no visor).</li></ul>'
+            '<h3>Bus</h3><ul><li>Relógio CCB a ~75 kHz (cada bit ~13 µs). Endereço enviado LSB primeiro.</li>'
+            '<li>O visor é reescrito a cada ~5 s e sempre que algo muda; os LEDs a cada ~1 s.</li>'
+            '<li>Com o carro trancado o painel fica sem 5 V e arranca do zero quando o carro acorda.</li></ul>'
+            '<p class="hint">Dicionário completo: <a href="analysis/dicionario.md">analysis/dicionario.md</a>.</p></div></div>')
+
+
+def outras_medicoes():
+    rows = [
+        ("LC75854: resistência de cada pino ao pad do flat",
+         "64 → C3: 1,6 MΩ · 63 → B3: 71 kΩ · 62 → B2: 71,8 kΩ · 61 → C2: 67 kΩ · 59 → B8: 130 kΩ · 56 → C6: 23 kΩ · 55: sem pista",
+         "A numeração partiu da marca errada do chip, por isso os números dos pinos não são fiáveis. Não é precisa para o ESP32."),
+        ("CE ao 5 V (C6)", "10,01 kΩ", "O CE também tem pull-up de 10 kΩ, como o DO."),
+        ("Díodo SD 78A (placa principal)", "6,28 kΩ / OL em Ω · 0,522 V / OL em modo díodo", "Díodo bom."),
+        ("Chip “M60” (placa principal)", "marcação 42712G / BH734", "Infineon TLE4271-2G, regulador de 5 V."),
+        ("Pistas seguidas na placa frontal", "B1 e B4 sem ligação · B5 banco direito · C5 banco esquerdo · C7 LEDs dos visores · C8 LEDs dos bancos (~10 kΩ ao GND)", "—"),
+        ("Módulo avariado (só registo)", "DO a 0,41 V · B4 com 1,95 V", "No módulo bom o DO está a 5 V e o B4 não tem ligação."),
+    ]
+    body = "".join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in rows)
+    return ('<h2>Outras medições</h2><div class="tbl"><table><thead><tr><th>O quê</th><th>Medido</th><th>Notas</th></tr></thead><tbody>' + body +
+            '</tbody></table></div><p class="hint">Medições em bruto: <a href="analysis/flat_raw_measurements.md">flat_raw_measurements.md</a> e '
+            '<a href="analysis/validacao_2026-12-05.md">validacao_2026-12-05.md</a>.</p>')
+
+
+GALLERY = [("Photos", "P", "Fotos originais: as duas placas, dos dois lados"),
+           ("Photos_extra", "E", "Placa frontal sem a ventoinha e a frente do painel"),
+           ("Photos_extra2", "F", "Pormenores da placa frontal (zona da ventoinha e transístor 6B)"),
+           ("Photos_extra3", "G", "Chips da placa principal ao pormenor"),
+           ("Photos_extra4", "H", "Os fios soldados na ficha do flat"),
+           ("Photos_extra5", "I", "O kit de resistências"),
+           ("Photos_bancos", "K", "Comandos dos bancos aquecidos")]
+
+
+def gallery():
+    from PIL import Image, ImageOps
+    out = []
+    tdir = os.path.join(ROOT, "analysis", "thumbs")
+    os.makedirs(tdir, exist_ok=True)
+    for folder, pre, title in GALLERY:
+        d = os.path.join(ROOT, folder)
+        if not os.path.isdir(d):
+            continue
+        files = sorted(f for f in os.listdir(d) if f.lower().endswith((".jpg", ".jpeg", ".png")))
+        cells = []
+        for i, f in enumerate(files, 1):
+            code = f"{pre}{i:02d}"
+            thumb = os.path.join(tdir, code + ".jpg")
+            if not os.path.exists(thumb):
+                im = ImageOps.exif_transpose(Image.open(os.path.join(d, f))).convert("RGB")
+                im.thumbnail((480, 480)); im.save(thumb, quality=72, optimize=True)
+            cells.append(f'<a href="{folder}/{f}" target="_blank"><img src="analysis/thumbs/{code}.jpg" alt="{title}, foto {code}" loading="lazy"><span>{code}</span></a>')
+        out.append(f'<h3>{title} <span class="hint">({len(files)})</span></h3><div class="gal">' + "".join(cells) + "</div>")
+    return "".join(out) + '<p class="hint">Clica numa foto para a abrir em tamanho original.</p>'
+
+
+def datasheets_list():
+    d = os.path.join(ROOT, "datasheets")
+    files = sorted(f for f in os.listdir(d) if f.lower().endswith(".pdf"))
+    items = "".join(f'<li><a href="datasheets/{f}">{f[:-4].replace("_", " ")}</a></li>' for f in files)
+    return f'<h3>Datasheets ({len(files)})</h3><ul class="dsl">{items}</ul>'
+
+
 def main():
     tpl = open(os.path.join(os.path.dirname(__file__), "template.html"), encoding="utf-8").read()
-    html = tpl.replace("{{SVG_BUS}}", svg_bus()).replace("{{SVG_CCB}}", svg_ccb()).replace("{{SVG_ESP}}", svg_esp()).replace("{{SVG_TEST}}", svg_test()).replace("{{SVG_MATRIX}}", svg_matrix()).replace("{{SVG_OPTOS}}", svg_optos()).replace("{{SVG_PC817}}", svg_pc817()).replace("{{SVG_INSIDE}}", svg_pc817_inside()).replace("{{SVG_CUT}}", svg_cut()).replace("{{SVG_RIBBON}}", svg_ribbon()).replace("{{SVG_FULL}}", svg_full()).replace("{{SVG_BC817}}", svg_bc817()).replace("{{RES_KIT}}", res_kit_table()).replace("{{SVG_FINAL_MAIN}}", svg_final_main()).replace("{{SVG_FINAL_SEATS}}", svg_final_seats()).replace("{{SVG_PINOUTS}}", svg_pinouts())
+    html = tpl.replace("{{SVG_BUS}}", svg_bus()).replace("{{SVG_CCB}}", svg_ccb()).replace("{{SVG_ESP}}", svg_esp()).replace("{{SVG_TEST}}", svg_test()).replace("{{SVG_MATRIX}}", svg_matrix()).replace("{{SVG_OPTOS}}", svg_optos()).replace("{{SVG_PC817}}", svg_pc817()).replace("{{SVG_INSIDE}}", svg_pc817_inside()).replace("{{SVG_CUT}}", svg_cut()).replace("{{SVG_RIBBON}}", svg_ribbon()).replace("{{SVG_FULL}}", svg_full()).replace("{{SVG_BC817}}", svg_bc817()).replace("{{RES_KIT}}", res_kit_table()).replace("{{SVG_FINAL_MAIN}}", svg_final_main()).replace("{{SVG_FINAL_SEATS}}", svg_final_seats()).replace("{{SVG_PINOUTS}}", svg_pinouts()).replace("{{KEY_TABLE}}", key_table()).replace("{{LEDS_VISOR}}", leds_visor()).replace("{{OUTRAS_MEDICOES}}", outras_medicoes()).replace("{{GALLERY}}", gallery()).replace("{{DATASHEETS}}", datasheets_list())
     codex = os.path.join(os.path.dirname(__file__), "codex_section.html")
     html = html.replace("{{CODEX}}", open(codex, encoding="utf-8").read() if os.path.exists(codex) else
                         "<p>A revisão independente com o Codex (gpt-astra@xhigh) ainda está a correr. Esta secção é preenchida quando terminar.</p>")

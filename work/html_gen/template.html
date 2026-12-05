@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Climatronic A4 B7: sinais do flat e ligação ao ESP32</title>
+<title>Climatronic A4 B7 ligado ao ESP32</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -25,14 +25,14 @@ p,li{max-width:72ch}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#E2E6E3;padding:.05em .3em;border-radius:3px}
 
 /* painel: o cabeçalho imita a frente do Climatronic */
-.panel{background:linear-gradient(180deg,var(--graphite-2),var(--graphite));color:#E9ECEA;padding:2.4rem 1.2rem 2.2rem;border-bottom:6px solid #1F2226}
+.panel{background:linear-gradient(180deg,var(--graphite-2),var(--graphite));color:#E9ECEA;padding:1.4rem 1.2rem 1.3rem}
 .panel-in{max-width:1080px;margin:0 auto}
-.panel h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:600;letter-spacing:.005em;max-width:24ch}
-.panel .sub{color:#B9C0BC;margin:.7rem 0 1.8rem;max-width:62ch}
+.panel h1{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:600;letter-spacing:.005em;max-width:24ch}
+.panel .sub{color:#B9C0BC;margin:.4rem 0 1rem;max-width:72ch}
 .lcds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:860px}
 .lcd{background:#1A1C1F;border-radius:10px;padding:.65rem;box-shadow:inset 0 2px 0 rgba(255,255,255,.05),0 1px 0 #444}
 .lcd-win{background:radial-gradient(120% 90% at 50% 30%,#1d0b0a,var(--lcd));border-radius:5px;padding:.55rem .9rem .5rem;display:flex;align-items:baseline;gap:.7rem;border:1px solid #000}
-.lcd-num{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(2.4rem,6vw,3.6rem);color:var(--red);text-shadow:0 0 10px rgba(224,55,44,.55);line-height:1}
+.lcd-num{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(1.9rem,4.4vw,2.7rem);color:var(--red);text-shadow:0 0 10px rgba(224,55,44,.55);line-height:1}
 .lcd-lab{color:#E7857E;font-size:.95rem;line-height:1.2}
 .lcd-key{display:flex;justify-content:center;gap:.5rem;margin-top:.55rem}
 .lcd-key span{display:block;width:46%;height:22px;border-radius:4px;background:#2E3237;border:1px solid #1A1C1F;color:#9AA29E;font-size:.8rem;text-align:center;line-height:20px}
@@ -119,52 +119,77 @@ footer{max-width:1080px;margin:0 auto;padding:0 1.2rem 3rem;color:var(--muted);f
   h2{font-size:1.7rem}
 }
 @media print{nav.toc{display:none}.panel{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* separadores: botões como os do painel, com o LED aceso no ativo */
+.tabbar{position:sticky;top:0;z-index:6;background:#24282C;border-bottom:4px solid #1F2226}
+.tabbar .in{max-width:1080px;margin:0 auto;display:flex;gap:.45rem;overflow-x:auto;padding:.55rem 1.2rem;scrollbar-width:thin}
+.tab{flex:0 0 auto;display:flex;align-items:center;gap:.5rem;background:#3A4046;color:#DDE2DF;border:1px solid #16181B;border-radius:6px;padding:.42rem .85rem;font:600 .95rem Barlow,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.tab .led{width:8px;height:8px;border-radius:50%;background:#5A5F63;flex:0 0 auto}
+.tab:hover{background:#434950}
+.tab[aria-selected=true]{background:#4B535A;color:#fff}
+.tab[aria-selected=true] .led{background:#FFB02E;box-shadow:0 0 7px #FFB02E}
+.subbar{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.subtab{background:#fff;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:.3rem .9rem;font:500 .93rem Barlow,sans-serif;cursor:pointer}
+.subtab:hover{border-color:var(--pcb)}
+.subtab[aria-selected=true]{background:var(--pcb);border-color:var(--pcb);color:#fff}
+.tab:focus-visible,.subtab:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.js .tp{display:none}
+.js .tp.on{display:block}
+main > .tabs > .tp{padding-top:1.4rem}
+.tp section,.tp{border-bottom:0}
+.tp > h2:first-child,.tp > .lede:first-child{margin-top:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin:.6rem 0 1.6rem}
+.gal a{display:block;position:relative}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid var(--rule);display:block}
+.dsl{columns:3 14rem;padding-left:1.1rem}
+.dsl li{break-inside:avoid}
+.gal span{position:absolute;left:.35rem;bottom:.35rem;background:rgba(0,0,0,.68);color:#fff;font:600 .75rem Barlow,sans-serif;padding:.05rem .4rem;border-radius:4px}
+@media print{.js .tp{display:block}.tabbar,.subbar{display:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <header class="panel">
   <div class="panel-in">
-    <h1>Climatronic do A4 B7: sinais do flat e ligação ao ESP32</h1>
-    <p class="sub">Mapa dos sinais entre as duas placas, validado com o multímetro, e o plano para ligar o ESP32. 5 de dezembro de 2026.</p>
+    <h1>Climatronic do A4 B7 ligado ao ESP32</h1>
+    <p class="sub">Sinais do flat, descodificação do bus, montagem de teste e montagem final. Atualizado a 5 de dezembro de 2026.</p>
     <div class="lcds" aria-label="Resumo">
-      <div class="lcd"><div class="lcd-win"><span class="lcd-num">7</span><span class="lcd-lab">fios para o ESP32</span></div><div class="lcd-key"><span>confirmados</span><span>5/12</span></div></div>
+      <div class="lcd"><div class="lcd-win"><span class="lcd-num">16</span><span class="lcd-lab">botões descodificados</span></div><div class="lcd-key"><span>15 confirmados</span><span>1 por confirmar</span></div></div>
       <div class="lcd"><div class="lcd-win"><span class="lcd-num">18</span><span class="lcd-lab">contactos do flat mapeados</span></div><div class="lcd-key"><span>fila B</span><span>fila C</span></div></div>
       <div class="lcd"><div class="lcd-win"><span class="lcd-num">30</span><span class="lcd-lab">datasheets guardados</span></div><div class="lcd-key"><span>chips</span><span>todos lidos</span></div></div>
     </div>
   </div>
 </header>
 
-<nav class="toc" aria-label="Secções">
-  <ul>
-    <li><a href="#final">Diagrama final</a></li>
-    <li><a href="#falta">Ficha do flat</a></li>
-    <li><a href="#validar">Validação e testes no carro</a></li>
-    <li><a href="#bus">Esquema do bus</a></li>
-    <li><a href="#flat">Mapa do flat</a></li>
-    <li><a href="#ccb">Protocolo CCB</a></li>
-    <li><a href="#anomalias">Módulo avariado</a></li>
-    <li><a href="#teste">Teste ESP32</a></li>
-    <li><a href="#matriz">Matriz de botões</a></li>
-    <li><a href="#ligacao">Montagem de teste</a></li>
-    <li><a href="#escrita">Escrever: 2 opções</a></li>
-    <li><a href="#esp32">Proposta ESP32</a></li>
-    <li><a href="#chips">Chips</a></li>
-    <li><a href="#carro">Carro e protocolo</a></li>
-    <li><a href="#ficheiros">Ficheiros</a></li>
-  </ul>
-</nav>
-
 <main>
-
-<section id="final">
-  <h2>Diagrama final: tudo ligado</h2>
+<div class="tabs">
+<div class="tp" id="final" data-title="Montagem final">
+<h2>Diagrama final: tudo ligado</h2>
   <p class="lede">A montagem completa com as peças da encomenda: o CD4050 para ler o painel, 8 PC817 para carregar nos botões, e 2 LBA110L com um MCP4261 para os bancos. O ESP32 é alimentado pelos 5 V do painel.</p>
-  <figure>{{SVG_FINAL_MAIN}}<figcaption>1. ESP32, leitura, alimentação e botões. Desenhado para o ESP32 DevKit de 30 pinos; confirma pelos nomes impressos na tua placa. Pontos laranja = pinos usados.</figcaption></figure>
-  <figure>{{SVG_FINAL_SEATS}}<figcaption>2. Bancos aquecidos. Com o ESP32 desligado ou parado, o contacto NF liga o comando à centralina como de fábrica e o contacto NA deixa o potenciómetro digital de fora.</figcaption></figure>
-  <figure>{{SVG_PINOUTS}}<figcaption>3. Onde fica cada pino de cada chip, para soldar.</figcaption></figure>
-  <div class="cols">
-    <div><h3>Todos os pinos do ESP32</h3>
+  <div class="tabs">
+<div class="tp" id="m-geral" data-title="Ligação geral">
+<figure>{{SVG_FINAL_MAIN}}<figcaption>1. ESP32, leitura, alimentação e botões. Desenhado para o ESP32 DevKit de 30 pinos; confirma pelos nomes impressos na tua placa. Pontos laranja = pinos usados.</figcaption></figure>
+  
+</div>
+<div class="tp" id="m-bancos" data-title="Bancos">
+<figure>{{SVG_FINAL_SEATS}}<figcaption>2. Bancos aquecidos. Com o ESP32 desligado ou parado, o contacto NF liga o comando à centralina como de fábrica e o contacto NA deixa o potenciómetro digital de fora.</figcaption></figure>
+  <h3>Como funcionam os bancos</h3>
+      <ul>
+        <li><b>ESP32 parado ou desligado:</b> os LEDs do LBA110L ficam apagados. O NF fica fechado e o comando manda; o NA fica aberto e o MCP4261 fica de fora.</li>
+        <li><b>Pedido pela app:</b> o ESP32 põe o MCP4261 na tensão que o comando tem nesse momento e só depois acende os LEDs. Assim, a centralina não vê saltos. Depois passa para o nível pedido.</li>
+        <li><b>Mexes no comando:</b> o ESP32 vê a mudança no D34 ou no D35, apaga os LEDs e o comando volta a mandar.</li>
+        <li>Cada banco tem o seu relé e o seu canal no MCP4261, por isso funcionam cada um por si.</li>
+        <li>O divisor de 47,5 kΩ + 47,5 kΩ fica sempre ligado ao comando. Muda a tensão que a centralina vê em menos de 0,07 V, e cada degrau do comando tem 0,67 V.</li>
+      </ul>
+      
+</div>
+<div class="tp" id="m-pinos" data-title="Pinagem dos chips">
+<figure>{{SVG_PINOUTS}}<figcaption>3. Onde fica cada pino de cada chip, para soldar.</figcaption></figure>
+  
+</div>
+<div class="tp" id="m-lista" data-title="Pinos, peças e cuidados">
+<div class="cols"><div><h3>Todos os pinos do ESP32</h3>
       <div class="tbl"><table><thead><tr><th>ESP32</th><th>Liga a</th></tr></thead><tbody>
         <tr><td>VIN</td><td>5 V do painel (C6), através do díodo 1N5819</td></tr>
         <tr><td>GND</td><td>GND do painel (B8)</td></tr>
@@ -198,14 +223,6 @@ footer{max-width:1080px;margin:0 auto;padding:0 1.2rem 3rem;color:var(--muted);f
         <li>8 × 470 Ω (MF0207FTE52-470R), uma por PC817</li><li>4 × 47,5 kΩ (MF0207FTE52-47K5), duas por comando. A de 47 kΩ estava esgotada; como as duas são iguais, divide da mesma maneira.</li></ul>
       <h4>Já tens</h4>
       <ul><li>ESP32 e 8 × PC817</li></ul>
-      <h3>Como funcionam os bancos</h3>
-      <ul>
-        <li><b>ESP32 parado ou desligado:</b> os LEDs do LBA110L ficam apagados. O NF fica fechado e o comando manda; o NA fica aberto e o MCP4261 fica de fora.</li>
-        <li><b>Pedido pela app:</b> o ESP32 põe o MCP4261 na tensão que o comando tem nesse momento e só depois acende os LEDs. Assim, a centralina não vê saltos. Depois passa para o nível pedido.</li>
-        <li><b>Mexes no comando:</b> o ESP32 vê a mudança no D34 ou no D35, apaga os LEDs e o comando volta a mandar.</li>
-        <li>Cada banco tem o seu relé e o seu canal no MCP4261, por isso funcionam cada um por si.</li>
-        <li>O divisor de 47,5 kΩ + 47,5 kΩ fica sempre ligado ao comando. Muda a tensão que a centralina vê em menos de 0,07 V, e cada degrau do comando tem 0,67 V.</li>
-      </ul>
       <h3>Cuidados</h3>
       <ul>
         <li>O CD4050 é alimentado pelos 3,3 V do ESP32, nunca pelos 5 V; senão devolve 5 V ao ESP32.</li>
@@ -218,404 +235,55 @@ footer{max-width:1080px;margin:0 auto;padding:0 1.2rem 3rem;color:var(--muted);f
         <li>Antes de cortar, confirma com o apito: o ponto A apita para o pino central do potenciómetro e o ponto B para o pad C5 (ou B5). Depois do corte, A e B não podem apitar entre si.</li>
         <li>Se a tua placa tiver o LED azul no D2, ele acende quando o banco direito está a ser comandado pela app.</li>
       </ul>
+    </div></div>
+</div>
+</div>
+
+</div>
+<div class="tp" id="bancada" data-title="Montagem de teste">
+<p class="lede">É a montagem que está ligada agora: leitura pelos 5 divisores e o ESP32 pelo USB. Ficam aqui também os testes e as opções estudadas antes da montagem final.</p>
+<div class="tabs">
+<div class="tp" id="ligacao" data-title="Ligação (divisores + PC817)">
+  <h2>Montagem de teste (divisores + 8 PC817)</h2>
+  <p class="lede">A versão de bancada, com os 5 divisores na leitura e o ESP32 alimentado pelo USB. A montagem final, com o CD4050, os bancos e a alimentação pelo C6, está no <a href="#final">Diagrama final</a>.</p>
+  <figure>{{SVG_FULL}}<figcaption>Desenhado para o ESP32 DevKit de 30 pinos (o mais comum com o chip CP2102). Confirma pelos nomes impressos na tua placa (D25, D26, TX2, RX2…). Pontos laranja = pinos usados.</figcaption></figure>
+  <div class="cols">
+    <div><h3>Lista de ligações</h3>
+      <div class="tbl"><table><thead><tr><th>ESP32</th><th>Liga a</th></tr></thead><tbody>
+        <tr><td>D25</td><td>divisor 1k/2k ← DATA (C3)</td></tr>
+        <tr><td>D26</td><td>divisor 1k/2k ← CLOCK (B3)</td></tr>
+        <tr><td>D27</td><td>divisor 22k/47k ← CE (B2)</td></tr>
+        <tr><td>D32</td><td>divisor 22k/47k ← DO (C2)</td></tr>
+        <tr><td>D33</td><td>divisor 1k/2k ← STR (B7)</td></tr>
+        <tr><td>GND (esq.)</td><td>fio preto (B8)</td></tr>
+        <tr><td>RX2 (16)</td><td>470 Ω → PC817 L3 → pata KS3 (Recirculação)</td></tr>
+        <tr><td>TX2 (17)</td><td>470 Ω → PC817 L4 → pata KS4 (Ar ↑)</td></tr>
+        <tr><td>D18</td><td>470 Ω → PC817 L5 → pata KS5 (Temp. esq. +)</td></tr>
+        <tr><td>D19</td><td>470 Ω → PC817 L6 → pata KS6 (Temp. dir. +)</td></tr>
+        <tr><td>D21</td><td>470 Ω → PC817 C1 → pata KI1 (Recirculação)</td></tr>
+        <tr><td>D22</td><td>470 Ω → PC817 C2 → pata KI2 (ECON)</td></tr>
+        <tr><td>D23</td><td>470 Ω → PC817 C3 → pata KI3 (Ventilação −)</td></tr>
+        <tr><td>D4</td><td>470 Ω → PC817 C4 → pata KI4 (Desemb. frente)</td></tr>
+        <tr><td>GND (dir.)</td><td>pino 2 dos 8 PC817</td></tr>
+      </tbody></table></div></div>
+    <div><h3>Lado do painel dos PC817</h3>
+      <ul>
+        <li><b>L3–L6</b>: pino 4 → pata KS do grupo; pino 3 → ponto comum.</li>
+        <li><b>C1–C4</b>: pino 4 → ponto comum; pino 3 → pata KI da coluna.</li>
+        <li>O <b>ponto comum</b> é um só nó que junta os 8.</li>
+      </ul>
+      <h3>Antes de soldar nos botões</h3>
+      <ul>
+        <li>Com o carro em ACC: pata KS ≈ 5 V, pata KI ≈ 0 V (contra o fio preto).</li>
+        <li>Com o apito, sem carregar: as patas KS do mesmo grupo ligam entre si; as KI da mesma coluna também.</li>
+      </ul>
+      <h3>Peças</h3>
+      <ul><li>8 × PC817</li><li>8 × 470 Ω</li><li>leitura: 3 × 1 kΩ, 3 × 2 kΩ, 2 × 22 kΩ, 2 × 47 kΩ (já montados)</li></ul>
     </div>
   </div>
-</section>
 
-<section id="falta">
-  <h2>Onde fica cada sinal na ficha</h2>
-  <p class="lede">Teste feito a 5 de dezembro: GND em B8, VDD em C6 e DATA em C3 (1,016 kΩ). Contaste a fila de baixo primeiro (1–9) e depois a de cima (10–18), as duas da direita para a esquerda, a partir do lado do HEF4894BT. O teu N fica mesmo em frente ao N+9.</p>
-  <figure>
-    <img src="analysis/crops/to_read/ficha_flat_sinais.jpg" alt="Ficha do flat com cada sinal escrito no pad físico: GND, STR, OE, CLOCK e CE na fila de baixo; DATA, DO e 5 V na fila de cima">
-    <figcaption>É esta a imagem a usar quando soldares os fios. Os números são os teus; atenção que não coincidem com a numeração oficial da Micro-MaTch, por isso, se comprares um adaptador, guia-te pela posição e não pelo número.</figcaption>
-  </figure>
-  <details><summary>Como fizemos o teste (para repetir no outro módulo)</summary>
-
-  <div class="cols">
-    <figure>
-      <img src="analysis/crops/to_read/hef_pinos_teste.jpg" alt="Chip HEF4894BT com o pino 2, o pino 10, o pino 20 e o entalhe assinalados">
-      <figcaption>Onde pôr a ponta preta: os três pinos do HEF4894BT que usamos no teste. Este chip tem os pinos maiores da placa.</figcaption>
-    </figure>
-    <figure>
-      <img src="analysis/crops/to_read/ficha_flat_numeracao.jpg" alt="Ficha do flat com os pads dourados marcados C1 a C9 em cima e B1 a B9 em baixo">
-      <figcaption>Onde tocar com a ponta vermelha: os pads dourados ao lado de cada pino da ficha (C1–C9 em cima, B1–B9 em baixo).</figcaption>
-    </figure>
-  </div>
-
-  <ol class="asks">
-    <li><strong>Prepara</strong>Desliga a alimentação e tira o flat das duas placas. Trabalhas só na placa frontal.</li>
-    <li><strong>GND: modo de continuidade (apito)</strong>Ponta preta no <b>pino 10</b> do HEF (em baixo, à esquerda). Com a vermelha, toca em cada pad C1…C9 e B1…B9 até apitar.
-      <label class="pick">Apitou em <select id="in-gnd"></select></label></li>
-    <li><strong>VDD: modo de continuidade (apito)</strong>Ponta preta no <b>pino 20</b> do HEF (em cima, à direita). Repete.
-      <label class="pick">Apitou em <select id="in-vdd"></select></label></li>
-    <li><strong>DATA: modo de resistência (Ω, escala 2k)</strong>Ponta no <b>pino 2</b> do HEF (o segundo a contar do entalhe, à esquerda). Aqui não apita, porque há uma resistência de 1 kΩ pelo meio: procura o pad que dá cerca de <b>1,0 kΩ</b>.
-      <label class="pick">Deu ~1 kΩ em <select id="in-data"></select></label></li>
-  </ol>
-
-  <div id="calc" class="calc" aria-live="polite">
-    <p class="calc-empty">Escolhe os três resultados acima para ver onde fica cada sinal.</p>
-  </div>
-
-  </details>
-  <p class="hint">Próximo passo: a <a href="#validar">validação final</a>, no módulo onde vai ficar o ESP32.</p>
-</section>
-
-
-<section id="validar">
-  <h2>Validação final antes do ESP32</h2>
-  <p class="lede">Faz isto no módulo onde vai ficar o ESP32. Escreve o que mediste em cada linha: a página guarda os valores neste computador e, no fim, gera um texto para me mandares.</p>
-
-  <h3>1. Sem alimentação, com o flat desligado</h3>
-  <p class="good">Feito a 5 de dezembro: tudo bate certo. Os teus valores já estão preenchidos.</p>
-  <p class="hint">Os pinos do HEF4894BT estão numerados nas fotos: 1 a 10 descem pela esquerda (o 1 junto ao entalhe), 11 a 20 sobem pela direita. Os pads da ficha são C1–C9 em cima e B1–B9 em baixo.</p>
-  <div class="tbl"><table class="chk">
-    <thead><tr><th></th><th>Onde (clica para ampliar)</th><th>Ponta preta</th><th>Ponta vermelha</th><th>Modo</th><th>Esperado</th><th>Medi</th></tr></thead>
-    <tbody>
-      <tr data-k="pcb" data-label="Número da placa frontal"><td><input type="checkbox" aria-label="feito"></td><td><a href="analysis/crops/front_chipside/e1_pcb_partnumber.jpg" target="_blank"><img class="thumb" src="analysis/crops/front_chipside/e1_pcb_partnumber.jpg" alt="Número da placa frontal"></a></td><td colspan="3">Número da placa frontal (serigrafia ou etiqueta)</td><td><code>A2C53100693</code>: se for igual, o mapa é o mesmo</td><td><input type="text"></td></tr>
-      <tr data-k="gnd" data-label="HEF pino 10 (preta) → B8 (vermelha), apito"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_gnd.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_gnd.jpg" alt="Onde pôr as pontas: preta em HEF pino 10, vermelha em B8"></a></td><td><b>HEF pino 10</b></td><td><b class="r">B8</b></td><td>apito</td><td>apita</td><td><input type="text" value="0,001 Ω"></td></tr>
-      <tr data-k="vdd" data-label="HEF pino 20 (preta) → C6 (vermelha), apito"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_vdd.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_vdd.jpg" alt="Onde pôr as pontas: preta em HEF pino 20, vermelha em C6"></a></td><td><b>HEF pino 20</b></td><td><b class="r">C6</b></td><td>apito</td><td>apita</td><td><input type="text" value="0,0001 Ω"></td></tr>
-      <tr data-k="data" data-label="HEF pino 2 (preta) → C3 (vermelha), Ω (2k)"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_data.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_data.jpg" alt="Onde pôr as pontas: preta em HEF pino 2, vermelha em C3"></a></td><td><b>HEF pino 2</b></td><td><b class="r">C3</b></td><td>Ω (2k)</td><td>≈ 1,0 kΩ</td><td><input type="text" value="1,019 kΩ"></td></tr>
-      <tr data-k="clk" data-label="HEF pino 3 (preta) → B3 (vermelha), Ω (2k)"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_clk.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_clk.jpg" alt="Onde pôr as pontas: preta em HEF pino 3, vermelha em B3"></a></td><td><b>HEF pino 3</b></td><td><b class="r">B3</b></td><td>Ω (2k)</td><td>≈ 1,0 kΩ</td><td><input type="text" value="1,009 kΩ"></td></tr>
-      <tr data-k="str" data-label="HEF pino 1 (preta) → B7 (vermelha), Ω (2k)"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_str.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_str.jpg" alt="Onde pôr as pontas: preta em HEF pino 1, vermelha em B7"></a></td><td><b>HEF pino 1</b></td><td><b class="r">B7</b></td><td>Ω (2k)</td><td>≈ 1,0 kΩ</td><td><input type="text" value="1,015 kΩ"></td></tr>
-      <tr data-k="oe" data-label="HEF pino 19 (preta) → B6 (vermelha), Ω (2k)"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_oe.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_oe.jpg" alt="Onde pôr as pontas: preta em HEF pino 19, vermelha em B6"></a></td><td><b>HEF pino 19</b></td><td><b class="r">B6</b></td><td>Ω (2k)</td><td>≈ 1,0 kΩ</td><td><input type="text" value="1,013 kΩ"></td></tr>
-      <tr data-k="do" data-label="pad C6 (preta) → C2 (vermelha), Ω (20k)"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_do.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_do.jpg" alt="Onde pôr as pontas: preta em pad C6, vermelha em C2"></a></td><td><b>pad C6</b></td><td><b class="r">C2</b></td><td>Ω (20k)</td><td>≈ 10 kΩ (pull-up do DO)</td><td><input type="text" value="10,01 kΩ"></td></tr>
-      <tr data-k="ce" data-label="pad C6 (preta) → B2 (vermelha), Ω (20k ou mais)"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_ce.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_ce.jpg" alt="Onde pôr as pontas: preta em pad C6, vermelha em B2"></a></td><td><b>pad C6</b></td><td><b class="r">B2</b></td><td>Ω (20k ou mais)</td><td>deu 10,01 kΩ: o CE também tem pull-up de 10 kΩ (esperava OL; não afeta o ESP32)</td><td><input type="text" value="10,01 kΩ"></td></tr>
-      <tr data-k="short" data-label="pad B8 (preta) → C6 (vermelha), Ω"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_short.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_short.jpg" alt="Onde pôr as pontas: preta em pad B8, vermelha em C6"></a></td><td><b>pad B8</b></td><td><b class="r">C6</b></td><td>Ω</td><td>não pode dar ~0 Ω (seria um curto)</td><td><input type="text" value="11,38 MΩ"></td></tr>
-    </tbody>
-  </table></div>
-
-  <details class="opt"><summary>Opcional, não é preciso para o ESP32: pinos do LC75854 e matriz de teclas</summary>
-  <p class="hint">Só serve para uma alternativa de enviar comandos com menos fios (11 fios à matriz em vez de 2 por botão). Para ler o painel e para o plano normal de comandos (um PhotoMOS em paralelo com cada botão) não é preciso.</p>
-  <h3>1b. LC75854: encontrar o pino 64 (DI)</h3>
-  <div class="alert"><strong>Correção:</strong> a primeira numeração que te dei para o LC75854 não estava confirmada e as tuas medições mostraram que estava errada (nenhum pino deu ~100 Ω, e o “55” não tem pista). O chip tem duas marcas redondas em cantos opostos e escolhi a errada. Agora deixamos o multímetro decidir.</div>
-  <p>O DI (pino 64) é o único pino do chip com <b>~100 Ω até ao pad C3</b>, e fica sempre junto a uma das duas marcas. Assinalei os 4 primeiros pinos de cada lado junto ao <b>ponto</b> (W, X) e junto ao <b>anel</b> (Y, Z); o 1 é o mais perto do canto.</p>
-  <ol class="steps"><li>Sem alimentação. Multímetro em Ω.</li><li>Ponta <b>vermelha</b> fixa no pad <b>C3</b> (pode ser o fio, se já soldaste).</li><li>Com a <b>preta</b> (agulha), toca num candidato de cada vez: W1, W2, W3, W4, X1…X4, Y1…Y4, Z1…Z4.</li><li>Para no que der <b>~100 Ω</b> e escolhe-o abaixo. Os outros devem dar dezenas de kΩ ou mais.</li></ol>
-  <figure><a href="analysis/crops/checklist/lc75854_candidatos.jpg" target="_blank"><img src="analysis/crops/checklist/lc75854_candidatos.jpg" alt="LC75854 na orientação da placa, com 16 pinos candidatos W1 a Z4 junto às duas marcas redondas"></a><figcaption>LC75854 tal como o vês na placa (lado dos chips, ficha do flat em cima). Clica para ampliar.</figcaption></figure>
-  <div class="tbl"><table class="chk">
-    <thead><tr><th></th><th>Pergunta</th><th>Resposta</th></tr></thead>
-    <tbody>
-      <tr data-k="lcdi" data-label="Pino com ~100 Ω ao C3 (DI)"><td><input type="checkbox" aria-label="feito"></td><td>Que candidato deu ~100 Ω ao C3?</td><td><select class="lcpick"><option value="">escolhe…</option><option>W1</option><option>W2</option><option>W3</option><option>W4</option><option>X1</option><option>X2</option><option>X3</option><option>X4</option><option>Y1</option><option>Y2</option><option>Y3</option><option>Y4</option><option>Z1</option><option>Z2</option><option>Z3</option><option>Z4</option><option value="nenhum">nenhum deu ~100 Ω</option></select><input type="text" placeholder="valor medido" style="margin-top:.4rem"></td></tr>
-    </tbody>
-  </table></div>
-  <p class="hint">Quando me disseres qual foi, numero o chip todo numa imagem nova e confirmamos com mais duas medições: o VSS (59) com ~0 Ω ao B8 e o VDD (56) com ~0 Ω ao C6. Só depois vale a pena fazer a matriz de teclas (1c), que também depende desta numeração.</p>
-
-  <h3>1c. Matriz de teclas (para enviar comandos)</h3>
-  <p><b>Faz isto só depois de confirmarmos a numeração do LC75854 (1b).</b> Cada tecla liga um pino KS (44–49) a um pino KI (50–54) do LC75854. Saber qual é qual permite, mais tarde, ligar só 11 fios à matriz em vez de 2 por botão, e reconhecer cada botão nos dados que o chip envia (bit KD).</p>
-  <ol class="steps"><li>Multímetro em Ω (ou apito). Ponta preta no <b>pino 50 (KI1)</b> do LC75854.</li><li>Com a vermelha, toca nas patas de cada tecla S1…S16 (imagem abaixo). Cada tecla tem 4 patas: basta tocar nas duas de cada lado. Onde der ~0 Ω, escolhe KI1 nessa linha.</li><li>Repete com a preta nos pinos 51–54 (KI2–KI5) e depois 44–49 (KS1–KS6). No fim, cada tecla deve ter um KS e um KI.</li><li>Se algum KS não der nada em nenhuma tecla, experimenta o modo díodo (▶|) nos dois sentidos: pode haver díodos em série com as teclas.</li></ol>
-  <figure><a href="analysis/crops/checklist/botoes_funcoes.jpg" target="_blank"><img src="analysis/crops/checklist/botoes_funcoes.jpg" alt="Placa frontal do lado dos botões com as 16 teclas S1 a S16 e a função de cada uma"></a><figcaption>As 16 teclas, vistas do lado dos botões (como no painel). A função de cada uma vem da comparação com a foto do painel.</figcaption></figure>
-  <div class="tbl"><table class="chk mtx">
-    <thead><tr><th></th><th>Tecla</th><th>Função</th><th>KS</th><th>KI</th><th>Bit KD</th></tr></thead>
-    <tbody>
-      <tr data-k="mS1" data-label="S1 AUTO esq."><td><input type="checkbox" aria-label="feito"></td><td><b>S1</b></td><td>AUTO esq.</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS2" data-label="S2 Recirculação"><td><input type="checkbox" aria-label="feito"></td><td><b>S2</b></td><td>Recirculação</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS3" data-label="S3 ECON"><td><input type="checkbox" aria-label="feito"></td><td><b>S3</b></td><td>ECON</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS6" data-label="S6 OFF"><td><input type="checkbox" aria-label="feito"></td><td><b>S6</b></td><td>OFF</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS4" data-label="S4 Temp. esq. −"><td><input type="checkbox" aria-label="feito"></td><td><b>S4</b></td><td>Temp. esq. −</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS5" data-label="S5 Temp. esq. +"><td><input type="checkbox" aria-label="feito"></td><td><b>S5</b></td><td>Temp. esq. +</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS8" data-label="S8 Ventilação −"><td><input type="checkbox" aria-label="feito"></td><td><b>S8</b></td><td>Ventilação −</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS16" data-label="S16 Ventilação +"><td><input type="checkbox" aria-label="feito"></td><td><b>S16</b></td><td>Ventilação +</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS9" data-label="S9 Ar ↑ (para-brisas)"><td><input type="checkbox" aria-label="feito"></td><td><b>S9</b></td><td>Ar ↑ (para-brisas)</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS10" data-label="S10 Ar → (face)"><td><input type="checkbox" aria-label="feito"></td><td><b>S10</b></td><td>Ar → (face)</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS11" data-label="S11 Ar ↓ (pés)"><td><input type="checkbox" aria-label="feito"></td><td><b>S11</b></td><td>Ar ↓ (pés)</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS13" data-label="S13 AUTO dir."><td><input type="checkbox" aria-label="feito"></td><td><b>S13</b></td><td>AUTO dir.</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS14" data-label="S14 Temp. dir. −"><td><input type="checkbox" aria-label="feito"></td><td><b>S14</b></td><td>Temp. dir. −</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS15" data-label="S15 Temp. dir. +"><td><input type="checkbox" aria-label="feito"></td><td><b>S15</b></td><td>Temp. dir. +</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS7" data-label="S7 Desemb. frente"><td><input type="checkbox" aria-label="feito"></td><td><b>S7</b></td><td>Desemb. frente</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-      <tr data-k="mS12" data-label="S12 Desemb. trás"><td><input type="checkbox" aria-label="feito"></td><td><b>S12</b></td><td>Desemb. trás</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
-    </tbody>
-  </table></div>
-
-  </details>
-
-  <h3>Próximo passo: soldar os fios (módulo desligado)</h3>
-  <p class="good">O que é preciso para o ESP32 já está confirmado neste módulo (secção 1). Podes soldar.</p>
-  <p>Para medir as tensões com segurança e, mais tarde, ligar o analisador lógico e o ESP32, solda fios finos (wire-wrap 30 AWG ou fio de flat) nos pads dourados. Assim não andas com as pontas do multímetro entre pads com o módulo ligado.</p>
-  <figure><a href="analysis/crops/checklist/soldar.jpg" target="_blank"><img src="analysis/crops/checklist/soldar.jpg" alt="Pads da ficha onde soldar os fios: B8 GND, C3 DATA, B3 CLOCK, B2 CE, C2 DO, B7 STR, B6 OE e C6 5 V"></a><figcaption>Cores sugeridas. O B9 tem 12 V: não soldes nada lá.</figcaption></figure>
-  <div class="tbl"><table>
-    <thead><tr><th>Pad</th><th>Sinal</th><th>Cor sugerida</th><th>Para quê</th></tr></thead>
-    <tbody>
-      <tr><td class="num"><b>B8</b></td><td>GND</td><td>preto</td><td>referência de todas as medições; massa comum com o ESP32</td></tr>
-      <tr><td class="num"><b>C3</b></td><td>DATA</td><td>verde</td><td>ESP32 (via SN74LVC245A)</td></tr>
-      <tr><td class="num"><b>B3</b></td><td>CLOCK</td><td>azul</td><td>ESP32</td></tr>
-      <tr><td class="num"><b>B2</b></td><td>CE</td><td>laranja</td><td>ESP32</td></tr>
-      <tr><td class="num"><b>C2</b></td><td>DO</td><td>branco</td><td>ESP32</td></tr>
-      <tr><td class="num"><b>B7</b></td><td>STR</td><td>amarelo</td><td>ESP32</td></tr>
-      <tr><td class="num"><b>B6</b></td><td>OE</td><td>roxo</td><td>não é preciso para o ESP32: medido no carro, é só o brilho dos LEDs (segue a roda de iluminação, 0,175–0,349 V)</td></tr>
-      <tr><td class="num"><b>C6</b></td><td>5 V</td><td>vermelho</td><td>só para medir; <b>nunca</b> ligar ao ESP32</td></tr>
-      <tr><td class="num"><b>B5</b></td><td>Banco direito</td><td>cinzento</td><td>opcional, para medir o comando do banco</td></tr>
-      <tr><td class="num"><b>C5</b></td><td>Banco esquerdo</td><td>cinzento</td><td>opcional, para medir o comando do banco (fica ao lado do 5 V: cuidado com pontes)</td></tr>
-      <tr><td class="num"><b>C8</b></td><td>LEDs dos bancos</td><td>cinzento</td><td>opcional, para medir</td></tr>
-    </tbody>
-  </table></div>
-  <h4>Os teus fios (soldados a 5 de dezembro)</h4>
-  <figure><a href="analysis/crops/checklist/os_teus_fios.jpg" target="_blank"><img src="analysis/crops/checklist/os_teus_fios.jpg" alt="Foto dos fios soldados na ficha, com o sinal de cada um"></a><figcaption>Soldaduras verificadas na foto: cada uma no seu pad, sem pontes visíveis, e o B9 (12 V) livre. Há cores repetidas nos dois lados; <b>etiqueta os fios</b> (fita e caneta), sobretudo os dois vermelhos: CE (B2) e 5 V (C6).</figcaption></figure>
-  <div class="tbl"><table>
-    <thead><tr><th>Cor</th><th>Pad</th><th>Sinal</th><th>Vai para</th></tr></thead>
-    <tbody>
-      <tr><td>preto</td><td class="num"><b>B8</b></td><td>GND</td><td>ESP32 e buffer (massa comum)</td></tr>
-      <tr><td>verde (lado 4 fios)</td><td class="num"><b>C3</b></td><td>DATA</td><td>ESP32 via buffer</td></tr>
-      <tr><td>verde (lado 5 fios)</td><td class="num"><b>B3</b></td><td>CLOCK</td><td>ESP32 via buffer</td></tr>
-      <tr><td>vermelho (lado 5 fios)</td><td class="num"><b>B2</b></td><td>CE</td><td>ESP32 via buffer</td></tr>
-      <tr><td>amarelo (lado 4 fios)</td><td class="num"><b>C2</b></td><td>DO</td><td>ESP32 via buffer</td></tr>
-      <tr><td>azul</td><td class="num"><b>B7</b></td><td>STR</td><td>ESP32 via buffer</td></tr>
-      <tr><td>amarelo (lado 5 fios)</td><td class="num"><b>B6</b></td><td>OE</td><td>ESP32 via buffer (opcional)</td></tr>
-      <tr><td>vermelho (lado 4 fios)</td><td class="num"><b>C6</b></td><td>5 V</td><td><b>só para medir, nunca ao ESP32</b></td></tr>
-      <tr><td>branco (lado 5 fios)</td><td class="num"><b>B5</b></td><td>banco direito</td><td>só para medir</td></tr>
-      <tr><td>branco (lado 4 fios)</td><td class="num"><b>C5</b></td><td>banco esquerdo</td><td>só para medir</td></tr>
-    </tbody>
-  </table></div>
-
-  <h4>Depois de soldar, ainda sem alimentação</h4>
-  <p class="hint">Confirma que cada fio está bem soldado e no sítio certo, e que não ficou nenhuma ponte de solda.</p>
-  <div class="tbl"><table class="chk">
-    <thead><tr><th></th><th>Ponta preta</th><th>Ponta vermelha</th><th>Esperado</th><th>Medi</th></tr></thead>
-    <tbody>
-      <tr data-k="sgnd" data-label="ponta do fio GND → HEF pino 10, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio GND</b></td><td><b class="r">HEF pino 10</b></td><td>≈ 0 Ω</td><td><input type="text"></td></tr>
-      <tr data-k="sdata" data-label="ponta do fio DATA → HEF pino 2, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio DATA</b></td><td><b class="r">HEF pino 2</b></td><td>≈ 1 kΩ</td><td><input type="text"></td></tr>
-      <tr data-k="sclk" data-label="ponta do fio CLOCK → HEF pino 3, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio CLOCK</b></td><td><b class="r">HEF pino 3</b></td><td>≈ 1 kΩ</td><td><input type="text"></td></tr>
-      <tr data-k="sstr" data-label="ponta do fio STR → HEF pino 1, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio STR</b></td><td><b class="r">HEF pino 1</b></td><td>≈ 1 kΩ</td><td><input type="text"></td></tr>
-      <tr data-k="soe" data-label="ponta do fio OE → HEF pino 19, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio OE</b></td><td><b class="r">HEF pino 19</b></td><td>≈ 1 kΩ</td><td><input type="text"></td></tr>
-      <tr data-k="sdo" data-label="ponta do fio DO → pad C6, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio DO</b></td><td><b class="r">pad C6</b></td><td>≈ 10 kΩ</td><td><input type="text"></td></tr>
-      <tr data-k="sce" data-label="ponta do fio CE → pad C6, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio CE</b></td><td><b class="r">pad C6</b></td><td>≈ 10 kΩ</td><td><input type="text"></td></tr>
-      <tr data-k="sshort" data-label="ponta do fio GND → pad C6 e pad B9, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio GND</b></td><td><b class="r">pad C6 e pad B9</b></td><td>nenhum pode dar ~0 Ω</td><td><input type="text"></td></tr>
-      <tr data-k="sbridge" data-label="cada fio → pads vizinhos (esquerda e direita), Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>cada fio</b></td><td><b class="r">pads vizinhos (esquerda e direita)</b></td><td>nenhum pode dar ~0 Ω (ponte de solda)</td><td><input type="text"></td></tr>
-    </tbody>
-  </table></div>
-
-
-  <h3>2. Com alimentação e o flat ligado (multímetro em V DC)</h3>
-  <div class="alert"><strong>Atenção:</strong> com o módulo ligado, <b>não</b> ponhas a ponta preta no B8: fica mesmo ao lado do B9, que tem 12 V. Prende a ponta preta (de preferência com uma garra) à ponta solta do fio de GND que soldaste no B8, longe da placa, ou ao negativo da fonte de bancada. Mede com a ponta vermelha nas pontas soltas dos outros fios.</div>
-  <div class="tbl"><table class="chk">
-    <thead><tr><th></th><th>Onde (clica para ampliar)</th><th>Ponta preta</th><th>Ponta vermelha</th><th>Modo</th><th>Esperado</th><th>Medi</th></tr></thead>
-    <tbody>
-      <tr data-k="boot" data-label="Os visores acendem?"><td><input type="checkbox" aria-label="feito"></td><td></td><td colspan="3">Os visores acendem e mostram valores?</td><td>sim (se não, diz-me a que pinos ligaste os 12 V)</td><td><input type="text"></td></tr>
-      <tr data-k="v5" data-label="negativo da fonte (preta) → C6 (vermelha), V DC"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_v5.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_v5.jpg" alt="Onde pôr as pontas: preta em negativo da fonte, vermelha em C6"></a></td><td><b>fio GND (B8)</b></td><td><b class="r">C6</b></td><td>V DC</td><td>4,75–5,25 V (regulador de 5 V)</td><td><input type="text" value="5 V (ACC on e off)"></td></tr>
-      <tr data-k="vdo" data-label="negativo da fonte (preta) → C2 (vermelha), V DC, sem tocar em botões"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_vdo.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_vdo.jpg" alt="Onde pôr as pontas: preta em negativo da fonte, vermelha em C2"></a></td><td><b>fio GND (B8)</b></td><td><b class="r">C2</b></td><td>V DC, sem tocar em botões</td><td><b>≈ 5 V</b> (o DO fica alto sem teclas; no módulo avariado deu 0,41 V)</td><td><input type="text" value="5 V (ACC on e off)"></td></tr>
-      <tr data-k="vdokey" data-label="fio GND (preta) → fio DO (vermelha), com um botão premido"><td><input type="checkbox" aria-label="feito"></td><td></td><td><b>fio GND (B8)</b></td><td><b class="r">C2</b></td><td>V DC, a carregar e manter um botão (ex.: recirculação)</td><td>anota se o valor desce em relação ao anterior: confirma que o C2 é mesmo o DO</td><td><input type="text"></td></tr>
-      <tr data-k="vce" data-label="negativo da fonte (preta) → B2 / B3 / C3 (vermelha), V DC"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_vce.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_vce.jpg" alt="Onde pôr as pontas: preta em negativo da fonte, vermelha em B2, depois B3 e C3"></a></td><td><b>fio GND (B8)</b></td><td><b class="r">B2, depois B3 e C3</b></td><td>V DC</td><td>anota os três valores (CE, CLOCK, DATA)</td><td><input type="text" value="CE ~0 V · CLOCK ~0 V · DATA 8 mV (ACC on); ACC off: CE 0,48 V, CLOCK ~0, DATA 4,63 V"></td></tr>
-      <tr data-k="vstr" data-label="negativo da fonte (preta) → B7 (vermelha), V DC"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_vstr.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_vstr.jpg" alt="Onde pôr as pontas: preta em negativo da fonte, vermelha em B7"></a></td><td><b>fio GND (B8)</b></td><td><b class="r">B7</b></td><td>V DC</td><td>anota o valor</td><td><input type="text" value="~0 V (ACC on)"></td></tr>
-      <tr data-k="voe" data-label="negativo da fonte (preta) → B6 (vermelha), V DC"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_voe.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_voe.jpg" alt="Onde pôr as pontas: preta em negativo da fonte, vermelha em B6"></a></td><td><b>fio GND (B8)</b></td><td><b class="r">B6</b></td><td>V DC</td><td>anota o valor e se muda com as luzes</td><td><input type="text" value="0,195 V (ACC on); ~0 V (ACC off)"></td></tr>
-    </tbody>
-  </table></div>
-
-  <h4>Resultado no carro (5 de dezembro, módulo montado)</h4>
-  <p class="good">Módulo saudável: 5 V presente e DO a 5 V, com o ACC ligado e desligado.</p>
-  <div class="tbl"><table>
-    <thead><tr><th>Fio</th><th>Sinal</th><th>ACC ligado</th><th>ACC desligado (carro aberto)</th><th>Carro trancado</th><th>Leitura</th></tr></thead>
-    <tbody>
-      <tr><td>vermelho, lado 4 fios (C6)</td><td>5 V</td><td>5 V</td><td>5 V</td><td>~0 V</td><td>presente enquanto o carro está acordado; desliga quando trancas</td></tr>
-      <tr><td>amarelo, lado 4 fios (C2)</td><td>DO</td><td>5 V</td><td>5 V</td><td>~0 V</td><td>saudável; confirma que o C2 é o DO</td></tr>
-      <tr><td>verde, lado 4 fios (C3)</td><td>DATA</td><td>8 mV</td><td>4,63 V</td><td>~0 V</td><td>parado com ACC</td></tr>
-      <tr><td>verde, lado 5 fios (B3)</td><td>CLOCK</td><td>~0 V</td><td>~0 V</td><td>~0 V</td><td>parado</td></tr>
-      <tr><td>vermelho, lado 5 fios (B2)</td><td>CE</td><td>~0 V</td><td>0,48 V</td><td>~0 V</td><td>parado com ACC</td></tr>
-      <tr><td>azul (B7)</td><td>STR</td><td>~0 V</td><td>—</td><td>~0 V</td><td>parado</td></tr>
-      <tr><td>amarelo, lado 5 fios (B6)</td><td>OE</td><td>0,195 V</td><td>~0 V</td><td>~0 V</td><td>LEDs quase sempre desligados ou PWM baixo</td></tr>
-      <tr><td>branco, lado 5 fios (B5)</td><td>banco D</td><td>0,77 V</td><td>0,77 V</td><td>~0 V</td><td>posição atual do comando</td></tr>
-      <tr><td>branco, lado 4 fios (C5)</td><td>banco E</td><td>0,52 V</td><td>0,52 V</td><td>~0 V</td><td>posição atual do comando</td></tr>
-    </tbody>
-  </table></div>
-  <div class="note"><strong>O que isto implica para o ESP32:</strong> com o carro trancado, a centralina desliga o 5 V do painel. Quando o carro acorda, o LC75854 arranca do zero, por isso o microcontrolador tem de lhe enviar o estado completo do visor. Se o ESP32 estiver a escutar nesse momento, fica a saber tudo de uma vez. Em repouso (ACC ligado, sem mexer), o bus parece parado: o microcontrolador provavelmente só envia quando algo muda (a confirmar com o analisador lógico). <b>Recomendação:</b> alimentar o ESP32 pelo 12 V permanente (D12), pô-lo a dormir com o carro trancado e acordá-lo quando o 5 V do painel (C6) aparece. Falta medir com o analisador quanto tempo passa entre o 5 V aparecer e o primeiro envio (liga também o C6 a um canal).</div>
-  <h4>Ainda a medir com o ACC ligado</h4>
-  <ul><li>Os visores mostram as temperaturas?</li><li>DO (amarelo, lado 4 fios) a manter um botão carregado: deve descer.</li><li>CLOCK (verde, lado 5 fios) enquanto carregas várias vezes no + da temperatura: se subir acima de 0 durante os toques, confirma que o bus só fala quando há mudanças.</li><li>OE (amarelo, lado 5 fios) com os médios ligados e com o AC ligado.</li><li>Bancos: B5 e C5 com o comando no mínimo, meio e máximo (abaixo).</li></ul>
-
-  <h3>2c. Sessão no carro com o multímetro</h3>
-  <p>Ponta preta sempre no fio preto (GND). ACC ligado, ar condicionado ligado (não em OFF). Se o multímetro tiver <b>MAX</b>, usa-o nos passos de atividade do bus; se tiver <b>Hz / %</b>, usa-o no OE.</p>
-  <h4>A. Iluminação: o OE regula o brilho dos LEDs?</h4>
-  <div class="tbl"><table class="chk">
-    <thead><tr><th></th><th>Fio (ponta vermelha)</th><th>O que fazer</th><th>O que procuro</th><th>Medi</th></tr></thead>
-    <tbody>
-      <tr data-k="ca1" data-label="amarelo, lado 5 fios (OE): médios desligados"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 5 fios (OE)</b></td><td>médios desligados</td><td>valor de referência</td><td><input type="text" value="0,195 V (AC desligado)"></td></tr>
-      <tr data-k="ca2" data-label="amarelo, lado 5 fios (OE): médios ligados"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 5 fios (OE)</b></td><td>médios ligados</td><td>se muda, o OE é o brilho (PWM)</td><td><input type="text" value="0,34 V (roda no máximo, AC desligado, bancos a 0)"></td></tr>
-      <tr data-k="ca3" data-label="amarelo, lado 5 fios (OE): médios ligados, roda da iluminação no mínimo e depois no máximo"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 5 fios (OE)</b></td><td>médios ligados, roda da iluminação no mínimo e depois no máximo</td><td>dois valores; se mudam, confirma o PWM</td><td><input type="text" value="máx 0,349 V · mín 0,175 V; luzes desligadas 0,175 V"></td></tr>
-      <tr data-k="ca4" data-label="amarelo, lado 5 fios (OE): em Hz e % (se o multímetro tiver)"><td><input type="checkbox" aria-label="feito"></td><td><b>amarelo, lado 5 fios (OE)</b></td><td>em Hz e % (se o multímetro tiver)</td><td>frequência e ciclo de trabalho</td><td><input type="text"></td></tr>
-    </tbody>
-  </table></div>
-  <p class="good">Conclusão (5/12): o OE é o brilho dos LEDs de estado (PWM que segue a roda de iluminação). Não muda quando um LED acende ou apaga, por isso não é preciso para o ESP32.</p>
-  <h4>B. Teclas: o DO avisa quando carregas num botão?</h4>
-  <div class="tbl"><table class="chk">
-    <thead><tr><th></th><th>Fio (ponta vermelha)</th><th>O que fazer</th><th>O que procuro</th><th>Medi</th></tr></thead>
-    <tbody>
-      <tr data-k="cb1" data-label="amarelo, lado 4 fios (DO): sem tocar em nada"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 4 fios (DO)</b></td><td>sem tocar em nada</td><td>≈ 5 V</td><td><input type="text" value="5 V"></td></tr>
-      <tr data-k="cb2" data-label="amarelo, lado 4 fios (DO): mantém a recirculação carregada 3 s"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 4 fios (DO)</b></td><td>mantém a recirculação carregada 3 s</td><td>desce? (valor mais baixo)</td><td><input type="text" value="3,70–3,80 V (volta a 5 V ao largar)"></td></tr>
-      <tr data-k="cb3" data-label="amarelo, lado 4 fios (DO): mantém o + da temperatura carregado 3 s"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 4 fios (DO)</b></td><td>mantém o + da temperatura carregado 3 s</td><td>desce? (valor mais baixo)</td><td><input type="text" value="3,70–3,80 V; igual em todos os botões testados"></td></tr>
-    </tbody>
-  </table></div>
-  <p class="good">Conclusão (5/12): o DO desce de 5 V para ~3,75 V de média com qualquer botão carregado e volta a 5 V ao largar. A leitura de teclas do LC75854 funciona e o C2 é mesmo o DO.</p>
-  <h4>C. Bus: só fala quando algo muda?</h4>
-  <div class="tbl"><table class="chk">
-    <thead><tr><th></th><th>Fio (ponta vermelha)</th><th>O que fazer</th><th>O que procuro</th><th>Medi</th></tr></thead>
-    <tbody>
-      <tr data-k="cc1" data-label="verde, lado 5 fios (CLOCK): sem tocar em nada, 10 s"><td><input type="checkbox" aria-label="feito" checked></td><td><b>verde, lado 5 fios (CLOCK)</b></td><td>sem tocar em nada, 10 s</td><td>≈ 0 V</td><td><input type="text" value="~0 V (−3 mV)"></td></tr>
-      <tr data-k="cc2" data-label="verde, lado 5 fios (CLOCK): mantém o + da temperatura carregado (repetição automática)"><td><input type="checkbox" aria-label="feito" checked></td><td><b>verde, lado 5 fios (CLOCK)</b></td><td>mantém o + da temperatura carregado (repetição automática)</td><td>sobe? (MAX)</td><td><input type="text" value="~170 mV (temp − e +); ~100 mV com ECON e ↓ (repouso 0,8 mV)"></td></tr>
-      <tr data-k="cc3" data-label="vermelho, lado 5 fios (CE): mantém o + da temperatura carregado"><td><input type="checkbox" aria-label="feito" checked></td><td><b>vermelho, lado 5 fios (CE)</b></td><td>mantém o + da temperatura carregado</td><td>sobe? (MAX)</td><td><input type="text" value="0,2–0,3 V (temp − e +); 135 mV com ↓ (repouso 0,1 mV)"></td></tr>
-      <tr data-k="cc4" data-label="verde, lado 4 fios (DATA): mantém o + da temperatura carregado"><td><input type="checkbox" aria-label="feito" checked></td><td><b>verde, lado 4 fios (DATA)</b></td><td>mantém o + da temperatura carregado</td><td>sobe? (MAX)</td><td><input type="text" value="~80 mV (temp +); 22 mV com ↓ (repouso 8–10 mV)"></td></tr>
-      <tr data-k="cc5" data-label="verde, lado 5 fios (CLOCK): põe em AUTO e espera 30 s sem tocar"><td><input type="checkbox" aria-label="feito"></td><td><b>verde, lado 5 fios (CLOCK)</b></td><td>põe em AUTO e espera 30 s sem tocar</td><td>a centralina muda o visor sozinha?</td><td><input type="text"></td></tr>
-    </tbody>
-  </table></div>
-  <p class="good">Conclusão (5/12): em repouso o bus está calado; ao carregar num botão, CE, CLOCK e DATA mostram atividade, e mais ainda quando a temperatura muda (o visor é reescrito).</p>
-  <h4>D. LEDs de estado: o STR mexe quando um LED muda?</h4>
-  <div class="tbl"><table class="chk">
-    <thead><tr><th></th><th>Fio (ponta vermelha)</th><th>O que fazer</th><th>O que procuro</th><th>Medi</th></tr></thead>
-    <tbody>
-      <tr data-k="cd1" data-label="azul (STR): liga e desliga o AC (ECON) várias vezes"><td><input type="checkbox" aria-label="feito" checked></td><td><b>azul (STR)</b></td><td>liga e desliga o AC (ECON) várias vezes</td><td>sobe durante os toques? (MAX)</td><td><input type="text" value="~1 mV: impulso demasiado curto para o multímetro"></td></tr>
-      <tr data-k="cd2" data-label="azul (STR): liga e desliga a recirculação várias vezes"><td><input type="checkbox" aria-label="feito"></td><td><b>azul (STR)</b></td><td>liga e desliga a recirculação várias vezes</td><td>sobe durante os toques? (MAX)</td><td><input type="text"></td></tr>
-      <tr data-k="cd3" data-label="amarelo, lado 5 fios (OE): AC ligado / desligado"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 5 fios (OE)</b></td><td>AC ligado / desligado</td><td>o OE muda? (não devia, se for só brilho)</td><td><input type="text" value="não muda (175 mV com AC, recirc, ECON, AUTO, ↑, face, ↓)"></td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="note"><strong>Resumo da sessão no carro (5 de dezembro):</strong> módulo saudável; os 5 sinais do ESP32 confirmados (DATA C3, CLOCK B3, CE B2, DO C2, STR B7, mais GND B8). O OE é só o brilho dos LEDs. O DO desce para ~3,75 V com qualquer botão. O bus só fala quando há atividade. Com o carro trancado a centralina desliga o painel. O STR é demasiado rápido para o multímetro: vê-se no analisador lógico. <b>Próximo passo:</b> analisador lógico USB de 8 canais (24 MHz, PulseView): CH0 DATA, CH1 CLOCK, CH2 CE, CH3 DO, CH4 STR, CH5 5 V (C6), GND no fio preto. Capturas: carro a acordar, temperatura a subir, AC liga/desliga, cada botão.</div>
-
-  <h3>2b. Bancos aquecidos: como funcionam os comandos</h3>
-  <p>Para cada medição, roda o comando do banco para o <b>mínimo</b>, o <b>meio</b> e o <b>máximo</b> e escreve os três valores separados por “/”. Se o comando tiver posições com estalido (0, 1, 2, 3), mede em cada uma.</p>
-  <p class="hint">Pista: nas medições antigas, sem alimentação, o contacto 5 dava OL para o GND e para o 5 V. Num potenciómetro clássico entre 5 V e GND isso não acontece. Ou o comando estava numa posição de “desligado” (contacto aberto), ou é uma resistência variável alimentada pela placa principal. Estas medições mostram qual das duas é.</p>
-  <p class="good">Medido no carro a 5 de dezembro: cada comando tem 7 posições (0–6), com degraus de ~0,67 V.</p>
-  <div class="tbl"><table>
-    <thead><tr><th>Posição</th><th>Banco esquerdo (condutor) · C5</th><th>Banco direito · B5</th></tr></thead>
-    <tbody>
-      <tr><td class="num">0</td><td class="num">0,543 V</td><td class="num">0,470 V</td></tr>
-      <tr><td class="num">1</td><td class="num">1,244 V</td><td class="num">1,119 V</td></tr>
-      <tr><td class="num">2</td><td class="num">1,914 V</td><td class="num">1,90 V</td></tr>
-      <tr><td class="num">3</td><td class="num">2,57 V</td><td class="num">2,55 V</td></tr>
-      <tr><td class="num">4</td><td class="num">3,20 V</td><td class="num">3,20 V</td></tr>
-      <tr><td class="num">5</td><td class="num">3,87 V</td><td class="num">3,84 V</td></tr>
-      <tr><td class="num">6</td><td class="num">4,57 V</td><td class="num">4,53 V</td></tr>
-    </tbody>
-  </table></div>
-  <p class="hint">Para o ESP32: posição ≈ (V − 0,5) ÷ 0,67. Lê-se com uma entrada analógica (ADC1, por exemplo o GPIO 34 ou 35) através de um divisor de 5 V para 3,3 V. Limites entre posições: ~0,85 / 1,55 / 2,2 / 2,9 / 3,55 / 4,2 V.</p>
-  <h4>Sem alimentação (Ω), flat desligado</h4>
-  <div class="tbl"><table class="chk">
-    <thead><tr><th></th><th>Ponta preta</th><th>Ponta vermelha</th><th>Modo</th><th>O que procuro</th><th>Medi (mín / meio / máx)</th></tr></thead>
-    <tbody>
-      <tr data-k="bd_gnd" data-label="B5 (banco direito) → B8 (GND), Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>B5 (banco direito)</b></td><td><b class="r">B8 (GND)</b></td><td>Ω</td><td>muda com a posição?</td><td><input type="text" placeholder="mín / meio / máx"></td></tr>
-      <tr data-k="bd_vdd" data-label="B5 (banco direito) → C6 (5 V), Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>B5 (banco direito)</b></td><td><b class="r">C6 (5 V)</b></td><td>Ω</td><td>muda com a posição?</td><td><input type="text" placeholder="mín / meio / máx"></td></tr>
-      <tr data-k="be_gnd" data-label="C5 (banco esquerdo) → B8 (GND), Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>C5 (banco esquerdo)</b></td><td><b class="r">B8 (GND)</b></td><td>Ω</td><td>muda com a posição?</td><td><input type="text" placeholder="mín / meio / máx"></td></tr>
-      <tr data-k="be_vdd" data-label="C5 (banco esquerdo) → C6 (5 V), Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>C5 (banco esquerdo)</b></td><td><b class="r">C6 (5 V)</b></td><td>Ω</td><td>muda com a posição?</td><td><input type="text" placeholder="mín / meio / máx"></td></tr>
-    </tbody>
-  </table></div>
-  <h4>Com o módulo ligado (V DC), ponta preta no fio GND</h4>
-  <div class="tbl"><table class="chk">
-    <thead><tr><th></th><th>Ponta preta</th><th>Ponta vermelha</th><th>Modo</th><th>O que procuro</th><th>Medi (mín / meio / máx)</th></tr></thead>
-    <tbody>
-      <tr data-k="bd_v" data-label="fio GND (B8) → B5 (banco direito), V DC"><td><input type="checkbox" aria-label="feito" checked></td><td><b>fio GND (B8)</b></td><td><b class="r">B5 (banco direito)</b></td><td>V DC</td><td>tensão em cada posição</td><td><input type="text" value="0,470 / 1,119 / 1,90 / 2,55 / 3,20 / 3,84 / 4,53 V (posições 0–6)"></td></tr>
-      <tr data-k="be_v" data-label="fio GND (B8) → C5 (banco esquerdo), V DC"><td><input type="checkbox" aria-label="feito" checked></td><td><b>fio GND (B8)</b></td><td><b class="r">C5 (banco esquerdo)</b></td><td>V DC</td><td>tensão em cada posição</td><td><input type="text" value="0,543 / 1,244 / 1,914 / 2,57 / 3,20 / 3,87 / 4,57 V (posições 0–6)"></td></tr>
-      <tr data-k="bl_v" data-label="fio GND (B8) → C8 (LEDs dos bancos), V DC"><td><input type="checkbox" aria-label="feito"></td><td><b>fio GND (B8)</b></td><td><b class="r">C8 (LEDs dos bancos)</b></td><td>V DC</td><td>muda quando ligas o banco?</td><td><input type="text" placeholder="mín / meio / máx"></td></tr>
-    </tbody>
-  </table></div>
-  <p class="hint">Com o módulo ligado mede nos fios soldados, se os puseste (B5, C5 e C8 são opcionais). O C5 fica ao lado do C6 (5 V): se medires direto no pad, cuidado para não tocar nos dois.</p>
-
-  <h3>3. Analisador lógico (a validação a sério)</h3>
-  <p>Liga CH0 a <b>C3</b> (DATA), CH1 a <b>B3</b> (CLOCK), CH2 a <b>B2</b> (CE), CH3 a <b>C2</b> (DO), CH4 a <b>B7</b> (STR), CH5 a <b>B6</b> (OE) e o GND ao negativo da fonte (solda ou prende os fios com o módulo desligado). No PulseView usa 8–24 MHz. Os analisadores baratos de 24 MHz aceitam 5 V nas entradas, mas confirma na descrição do teu.</p>
-  <div class="tbl"><table class="chk">
-    <thead><tr><th></th><th>O que deves ver</th><th>Medi</th></tr></thead>
-    <tbody>
-      <tr data-k="la1"><td><input type="checkbox" aria-label="feito"></td><td>Rajadas: CE em baixo com 8 impulsos de CLOCK (endereço 0x42), depois CE alto com 56 impulsos. Quatro destas seguidas.</td><td><input type="text"></td></tr>
-      <tr data-k="la2"><td><input type="checkbox" aria-label="feito"></td><td>Ao carregar num botão: o DO desce e aparece uma leitura com o endereço 0x43.</td><td><input type="text"></td></tr>
-      <tr data-k="la3"><td><input type="checkbox" aria-label="feito"></td><td>Ao ligar/desligar AC ou recirculação: um impulso em STR, e um bit diferente nos 12 bits enviados logo antes.</td><td><input type="text"></td></tr>
-    </tbody>
-  </table></div>
-  <p class="hint">Guarda as capturas (ficheiro .sr do PulseView) e manda-mas: descodifico os bits de cada função a partir delas.</p>
-
-  <h3>4. O pinout que ainda falta (só para enviar comandos e alimentar o ESP32)</h3>
-  <p>Para <b>ler</b> o estado do painel já temos tudo. Para <b>enviar</b> comandos e <b>alimentar</b> o ESP32 faltam três coisas:</p>
-  <ul>
-    <li><b>Os dois lados de cada botão a controlar.</b> Cada tecla tem 4 patas, ligadas aos pares. Em modo de apito, as patas que apitam <em>sem</em> carregar estão do mesmo lado; precisamos de uma pata de cada lado. Com PhotoMOS (por exemplo AQY212 ou TLP222A) a polaridade não importa, por isso não é preciso saber qual é KS e qual é KI.</li>
-    <li><b>Um 12 V que só aparece com a ignição, e o GND</b>, para alimentar o ESP32 com um conversor DC-DC. A documentação da Audi indica o <b>C13</b> (borne 75) e o <b>D13</b> (massa) na ficha exterior do J255. São etiquetas da ficha, por isso confirma-as: no carro, com um voltímetro (o C13 só tem 12 V com a ignição ligada), e comparando com os pinos onde soldaste os fios na bancada. Não uses o 5 V do flat (C6): vem de um regulador do módulo que não foi pensado para alimentar também o ESP32 com Bluetooth.</li>
-    <li><b>Confirmar que a ficha do flat só entra numa posição</b> e marcá-la com caneta antes de desmontar: o outro módulo pode ter avariado quando o flat entrou ao contrário.</li>
-  </ul>
-  <div class="tbl"><table class="chk">
-    <thead><tr><th></th><th>Pergunta</th><th>Resposta</th></tr></thead>
-    <tbody>
-      <tr data-k="mod"><td><input type="checkbox" aria-label="feito"></td><td>Em que módulo vai o ESP32 (com ou sem bancos aquecidos)? As medições antigas foram nesse?</td><td><input type="text"></td></tr>
-      <tr data-k="btn"><td><input type="checkbox" aria-label="feito"></td><td>Que botões queres controlar pelo telemóvel (todos os 16 ou só alguns)?</td><td><input type="text"></td></tr>
-      <tr data-k="pwr"><td><input type="checkbox" aria-label="feito"></td><td>A que pinos das fichas ligaste os 12 V e o GND na bancada?</td><td><input type="text"></td></tr>
-      <tr data-k="tool"><td><input type="checkbox" aria-label="feito"></td><td>Tens analisador lógico ou osciloscópio?</td><td><input type="text"></td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>Resultados para me mandares</h3>
-  <textarea id="chk-out" readonly rows="8" aria-label="Resumo dos resultados para copiar"></textarea>
-  <p><button type="button" id="chk-copy">Copiar resultados</button> <button type="button" id="chk-reset" class="ghost">Limpar tudo</button></p>
-</section>
-
-
-
-<section id="bus">
-  <h2>Como as duas placas falam</h2>
-  <p class="lede">O microcontrolador da placa principal manda DATA e CLOCK para os dois chips da frente ao mesmo tempo. O CE escolhe o LC75854 (display e teclas) e o STR atualiza os LEDs do HEF4894BT.</p>
-  <figure>
-    {{SVG_BUS}}
-    <div class="legend"><span><i style="background:#1C2226"></i>partilhado (DATA, CLOCK)</span><span><i style="background:#1E6A4C"></i>só LC75854</span><span><i style="background:#9A6B12"></i>só HEF4894BT</span><span><i style="background:#5D666B"></i>alimentação</span></div>
-    <figcaption>Os números nos círculos são os contactos do flat na tua numeração. Resistências e pull-up deduzidos das medições; pinagens do LC75854 (p.5–6) e do HEF4894B (p.3).</figcaption>
-  </figure>
-</section>
-
-<section id="flat">
-  <h2>Mapa do flat</h2>
-  <p class="lede">18 contactos, ficha Micro-MaTch de 2 filas × 9. “Teu nº” é a numeração que usaste com o multímetro; “Pad” é a posição física (C = fila de cima, B = fila de baixo, a contar da esquerda, vista do lado dos chips).</p>
-  <div class="tbl"><table>
-    <thead><tr><th>Teu nº</th><th>Pad</th><th>Sinal</th><th>Detalhe</th><th>Confiança</th></tr></thead>
-    <tbody>
-      <tr><td class="num">2</td><td class="num"><b>B8</b></td><td>GND</td><td>0,001 Ω para HEF 10 e LC 59</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">3</td><td class="num"><b>B7</b></td><td>STR (HEF pino 1)</td><td>1,01 kΩ em série</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">4</td><td class="num"><b>B6</b></td><td>OE (HEF pino 19)</td><td>1,001 kΩ em série; 2,85 V de média, provavelmente PWM para o brilho dos LEDs</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">7</td><td class="num"><b>B3</b></td><td>CLOCK (LC 63, HEF 3)</td><td>99,7 Ω para o LC, 1,009 kΩ para o HEF</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">8</td><td class="num"><b>B2</b></td><td>CE (LC 62)</td><td>100 Ω; pull-up de ~10 kΩ para VDD na placa frontal (medido a 5/12)</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">13</td><td class="num"><b>C6</b></td><td>VDD 5 V</td><td>0,001 Ω para HEF 20 e LC 56; vem de um dos dois reguladores de 5 V</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">16</td><td class="num"><b>C3</b></td><td>DATA (LC 64, HEF 2)</td><td>100 Ω para o LC, 1,01 kΩ para o HEF</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">17</td><td class="num"><b>C2</b></td><td>DO (LC 61)</td><td>100 Ω; pull-up de ~10 kΩ para VDD na placa frontal</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">1</td><td class="num"><b>B9</b></td><td>12 V</td><td>Retroiluminação, segundo o que seguiste</td><td class="conf-m">Média</td></tr>
-      <tr><td class="num">10</td><td class="num"><b>C9</b></td><td>Circuito da ventoinha V42</td><td>Não se sabe se comanda a ventoinha ou lê a rotação</td><td class="conf-m">Média</td></tr>
-      <tr><td class="num">15</td><td class="num"><b>C4</b></td><td>Retorno à massa do sensor G56</td><td>Não é o sinal da temperatura</td><td class="conf-m">Média</td></tr>
-      <tr><td class="num">9</td><td class="num"><b>B1</b></td><td>Sem ligação</td><td>Seguido na placa a 5/12</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">11</td><td class="num"><b>C8</b></td><td>LEDs dos bancos aquecidos</td><td>Seguido na placa a 5/12; ~10 kΩ para GND</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">12</td><td class="num"><b>C7</b></td><td>LEDs dos visores (retroiluminação dos LCD)</td><td>Seguido na placa a 5/12; ~10 kΩ para GND</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">5</td><td class="num"><b>B5</b></td><td>Banco aquecido direito</td><td>Seguido na placa a 5/12; não é preciso para o ESP32</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">14</td><td class="num"><b>C5</b></td><td>Banco aquecido esquerdo</td><td>5 V da placa principal; fora de âmbito neste módulo</td><td class="conf-b">Baixa</td></tr>
-      <tr><td class="num">6</td><td class="num"><b>B4</b></td><td>Sem ligação</td><td>Seguido na placa a 5/12 (no módulo avariado tinha 1,95 V vindos da placa principal)</td><td class="conf-a">Alta</td></tr>
-      <tr><td class="num">18</td><td class="num"><b>C1</b></td><td>Desligado</td><td>—</td><td class="conf-m">Média</td></tr>
-    </tbody>
-  </table></div>
-  <figure>
-    <img src="analysis/crops/to_read/ficha_flat_numeracao.jpg" alt="Ficha do flat na placa frontal com os contactos marcados C1 a C9 na fila de cima e B1 a B9 na fila de baixo">
-    <figcaption>Ficha do flat na placa frontal, vista do lado dos chips. Usa estas marcas para o teste de 3 apitos.</figcaption>
-  </figure>
-  <div class="cols">
-    <figure>
-      <img src="Photos_extra/screenshot_2026-12-05_13-01-00.png" alt="Frente do painel Climatronic com 16 botões e 3 visores">
-      <figcaption>16 botões no painel correspondem às 16 teclas da placa. 10 têm LED de estado (AUTO esquerdo e direito, recirculação, ECON, OFF, ↑, face, ↓ e os dois desembaciadores), tantos quantas as resistências 122/112 nas saídas do HEF4894BT.</figcaption>
-    </figure>
-    <div class="note"><strong>Ainda por mapear:</strong> que par KS/KI do LC75854 corresponde a cada botão e que saída do HEF acende cada LED. Faz-se com continuidade ou capturando o bus enquanto carregas em cada botão.</div>
-  </div>
-</section>
-
-<section id="ccb">
-  <h2>Protocolo CCB do LC75854</h2>
-  <p class="lede">O microcontrolador envia primeiro um byte de endereço com o CE em baixo e depois sobe o CE para os dados. O 0x42 escreve no display e o 0x43 lê as teclas.</p>
-  <figure>
-    {{SVG_CCB}}
-    <figcaption>Os dados entram no flanco ascendente do CL; o mínimo de cada tempo é 160 ns, o que dá um relógio até ~3 MHz (LC p.2). O DO só tem significado com o CE em baixo (LC p.12). O HEF4894BT recebe os mesmos bits mas só atualiza os LEDs quando o STR sobe.</figcaption>
-  </figure>
-</section>
-
-<section id="anomalias">
-  <h2>Notas sobre o módulo avariado</h2>
-  <div class="cols">
-    <div>
-      <h3>DO a 0,41 V</h3>
-      <p>Num módulo saudável o DO fica em ~5 V por causa do pull-up de 10 kΩ. Há duas explicações igualmente possíveis: o microcontrolador comunica em rajadas e há um pedido de tecla por atender (por exemplo uma tecla presa), ou há uma falha do lado do MC9S12. Um analisador lógico distingue-as. O teste mais rápido é ligar o módulo bom à mesma bancada e comparar.</p>
-      <h3>Funciona na bancada?</h3>
-      <p>Não sabemos se o J255 acorda sem o CAN do carro e sem o sinal de ignição (borne 15/75). Isto decide se dá para escutar o bus na bancada ou só no carro.</p>
-      <h3>Sensor de temperatura interior</h3>
-      <p>O sinal do G56 não chega ao flat como tensão legível. Para o projeto do ESP32 não faz falta.</p>
-    </div>
-    <figure>
-      <img src="analysis/crops/main_closeups/G16_SD78A.jpg" alt="Díodo Vishay marcado SD 78A com um depósito castanho granulado num terminal">
-      <figcaption><strong>Depósito no díodo “SD 78A”</strong> (entrada de alimentação, ao lado do BSP452). O díodo foi medido a 5/12: em modo díodo dá 0,522 V num sentido e OL no outro: é um díodo de silício em bom estado. Como o módulo tinha 12 V e 5 V no flat, este depósito provavelmente <em>não</em> é a causa da avaria. Falta: limpar com álcool isopropílico, confirmar ~0 Ω entre o terminal e a pista, e OL entre o depósito e o cobre ao lado.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="teste">
+</div>
+<div class="tp" id="teste" data-title="Primeiro teste e BC817">
   <h2>Primeiro teste com o ESP32 (só com o que tens)</h2>
   <p class="lede">Ler o painel com 5 divisores de resistências e preparar a escrita pelo DO com o BC817 que tiraste do módulo avariado. Tudo com o teu kit de resistências; o ESP32 vai pelo USB do portátil.</p>
   <p class="note">Esta é a montagem de teste. Na montagem final o BC817 sai e o D13 passa a comandar o relé do banco esquerdo: ver o <a href="#final">Diagrama final</a>.</p>
@@ -690,93 +358,9 @@ footer{max-width:1080px;margin:0 auto;padding:0 1.2rem 3rem;color:var(--muted);f
     <li><code>Ctrl+C</code> para terminar. Diz-me o nome do ficheiro e eu descodifico.</li>
   </ol>
   <div class="alert"><strong>Não</strong> ligues os fios do painel diretamente aos pinos do ESP32: o ESP32 aguenta no máximo 3,6 V e o painel trabalha a 5 V. Nem o 5 V (C6) a nada.</div>
-</section>
 
-<section id="matriz">
-  <h2>Botões: como estão ligados (matriz de teclas)</h2>
-  <p class="lede">Os 16 botões estão agrupados de 4 em 4. Cada grupo partilha uma linha (KS); dentro do grupo, cada botão vai a uma coluna (KI). Com isto dá para carregar em qualquer botão a partir do ESP32 sem cortar nada.</p>
-  <figure>
-    <a href="analysis/crops/checklist/matriz_botoes.jpg" target="_blank"><img src="analysis/crops/checklist/matriz_botoes.jpg" alt="Placa frontal com os 16 botões pintados pela linha KS e marcados com a coluna KI"></a>
-    <figcaption>A cor é o grupo (linha KS), o texto diz a coluna (KI). Descodificado das tuas gravações (código de cada tecla KD = 5 × (KS − 1) + KI); a recirculação automática (KS3 · KI3) ainda está por confirmar.</figcaption>
-  </figure>
-  <figure>
-    {{SVG_MATRIX}}
-    <figcaption>Esquema da matriz. O LC75854 tem 6 linhas KS e 5 colunas KI, mas este painel só usa as linhas KS3–KS6 e as colunas KI1–KI4 (KS1 e KS2 servem de segmentos do visor).</figcaption>
-  </figure>
-  <h3>Escrever sem cortar: 8 PC817</h3>
-  <figure>
-    {{SVG_OPTOS}}
-    <figcaption>4 PC817 escolhem a linha (grupo) e 4 escolhem a coluna (posição). 8 fios no painel, todos nas patas dos botões, e 8 GPIO do ESP32. Chegam ~4,1 V à coluna KI (o chip precisa de ≥ 3,0 V).</figcaption>
-  </figure>
-  <h3>Como se liga cada PC817</h3>
-  <figure>
-    {{SVG_PC817}}
-    <figcaption>Exemplo com o par para “Temp. esq. +” (linha L5 e coluna C1). PC817 visto de cima: o ponto marca o pino 1. A resistência de 470 Ω é amarelo · violeta · preto · preto · castanho.</figcaption>
-  </figure>
-  <div class="tbl"><table>
-    <thead><tr><th>PC817</th><th>Pino 1 (ânodo)</th><th>Pino 2 (cátodo)</th><th>Pino 4 (coletor)</th><th>Pino 3 (emissor)</th></tr></thead>
-    <tbody>
-      <tr><td>L3 (KS3)</td><td>470 Ω → GPIO 16</td><td>GND</td><td>pata KS do grupo azul</td><td>ponto comum</td></tr>
-      <tr><td>L4 (KS4)</td><td>470 Ω → GPIO 17</td><td>GND</td><td>pata KS do grupo verde</td><td>ponto comum</td></tr>
-      <tr><td>L5 (KS5)</td><td>470 Ω → GPIO 18</td><td>GND</td><td>pata KS do grupo laranja</td><td>ponto comum</td></tr>
-      <tr><td>L6 (KS6)</td><td>470 Ω → GPIO 19</td><td>GND</td><td>pata KS do grupo roxo</td><td>ponto comum</td></tr>
-      <tr><td>C1 (KI1)</td><td>470 Ω → GPIO 21</td><td>GND</td><td>ponto comum</td><td>pata KI da coluna 1</td></tr>
-      <tr><td>C2 (KI2)</td><td>470 Ω → GPIO 22</td><td>GND</td><td>ponto comum</td><td>pata KI da coluna 2</td></tr>
-      <tr><td>C3 (KI3)</td><td>470 Ω → GPIO 23</td><td>GND</td><td>ponto comum</td><td>pata KI da coluna 3</td></tr>
-      <tr><td>C4 (KI4)</td><td>470 Ω → GPIO 4</td><td>GND</td><td>ponto comum</td><td>pata KI da coluna 4</td></tr>
-    </tbody>
-  </table></div>
-  <p class="hint">GPIO escolhidos para não chocar com os da leitura (25, 26, 27, 32, 33) nem com os pinos de arranque do ESP32 (0, 2, 5, 12, 15). Cada LED gasta ~4,5 mA; nunca há mais de 2 acesos.</p>
-
-  <h3>O que medir antes de soldar</h3>
-  <ul>
-    <li><b>Que pata é KS e que pata é KI</b>, com o carro em ACC e o multímetro em V DC contra o fio preto: a pata KS está a ~5 V, a pata KI a ~0 V.</li>
-    <li>Uma pata KS por grupo (ex.: Recirculação, Ar ↑, Temp. esq. +, Temp. dir. +) e uma pata KI por coluna (ex.: Recirculação KI1, ECON KI2, Ventilação − KI3, Desemb. frente KI4).</li>
-    <li><b>Confirmação com o apito</b> (sem carregar): as patas KS de dois botões do mesmo grupo apitam entre si; as patas KI de botões na mesma posição em grupos diferentes também.</li>
-  </ul>
-</section>
-
-<section id="ligacao">
-  <h2>Montagem de teste (divisores + 8 PC817)</h2>
-  <p class="lede">A versão de bancada, com os 5 divisores na leitura e o ESP32 alimentado pelo USB. A montagem final, com o CD4050, os bancos e a alimentação pelo C6, está no <a href="#final">Diagrama final</a>.</p>
-  <figure>{{SVG_FULL}}<figcaption>Desenhado para o ESP32 DevKit de 30 pinos (o mais comum com o chip CP2102). Confirma pelos nomes impressos na tua placa (D25, D26, TX2, RX2…). Pontos laranja = pinos usados.</figcaption></figure>
-  <div class="cols">
-    <div><h3>Lista de ligações</h3>
-      <div class="tbl"><table><thead><tr><th>ESP32</th><th>Liga a</th></tr></thead><tbody>
-        <tr><td>D25</td><td>divisor 1k/2k ← DATA (C3)</td></tr>
-        <tr><td>D26</td><td>divisor 1k/2k ← CLOCK (B3)</td></tr>
-        <tr><td>D27</td><td>divisor 22k/47k ← CE (B2)</td></tr>
-        <tr><td>D32</td><td>divisor 22k/47k ← DO (C2)</td></tr>
-        <tr><td>D33</td><td>divisor 1k/2k ← STR (B7)</td></tr>
-        <tr><td>GND (esq.)</td><td>fio preto (B8)</td></tr>
-        <tr><td>RX2 (16)</td><td>470 Ω → PC817 L3 → pata KS3 (Recirculação)</td></tr>
-        <tr><td>TX2 (17)</td><td>470 Ω → PC817 L4 → pata KS4 (Ar ↑)</td></tr>
-        <tr><td>D18</td><td>470 Ω → PC817 L5 → pata KS5 (Temp. esq. +)</td></tr>
-        <tr><td>D19</td><td>470 Ω → PC817 L6 → pata KS6 (Temp. dir. +)</td></tr>
-        <tr><td>D21</td><td>470 Ω → PC817 C1 → pata KI1 (Recirculação)</td></tr>
-        <tr><td>D22</td><td>470 Ω → PC817 C2 → pata KI2 (ECON)</td></tr>
-        <tr><td>D23</td><td>470 Ω → PC817 C3 → pata KI3 (Ventilação −)</td></tr>
-        <tr><td>D4</td><td>470 Ω → PC817 C4 → pata KI4 (Desemb. frente)</td></tr>
-        <tr><td>GND (dir.)</td><td>pino 2 dos 8 PC817</td></tr>
-      </tbody></table></div></div>
-    <div><h3>Lado do painel dos PC817</h3>
-      <ul>
-        <li><b>L3–L6</b>: pino 4 → pata KS do grupo; pino 3 → ponto comum.</li>
-        <li><b>C1–C4</b>: pino 4 → ponto comum; pino 3 → pata KI da coluna.</li>
-        <li>O <b>ponto comum</b> é um só nó que junta os 8.</li>
-      </ul>
-      <h3>Antes de soldar nos botões</h3>
-      <ul>
-        <li>Com o carro em ACC: pata KS ≈ 5 V, pata KI ≈ 0 V (contra o fio preto).</li>
-        <li>Com o apito, sem carregar: as patas KS do mesmo grupo ligam entre si; as KI da mesma coluna também.</li>
-      </ul>
-      <h3>Peças</h3>
-      <ul><li>8 × PC817</li><li>8 × 470 Ω</li><li>leitura: 3 × 1 kΩ, 3 × 2 kΩ, 2 × 22 kΩ, 2 × 47 kΩ (já montados)</li></ul>
-    </div>
-  </div>
-</section>
-
-<section id="escrita">
+</div>
+<div class="tp" id="escrita" data-title="Formas de carregar nos botões">
   <h2>As duas formas de carregar nos botões</h2>
   <p class="lede">Ambas deixam a centralina a pensar que alguém carregou num botão. A diferença é onde o ESP32 “mexe”: nos botões (PC817) ou na linha de dados DO (corte).</p>
   <div class="tbl"><table>
@@ -807,9 +391,9 @@ footer{max-width:1080px;margin:0 auto;padding:0 1.2rem 3rem;color:var(--muted);f
     <li>Ponta do lado da placa frontal → divisor do ESP32 (GPIO 32) e COM do relé. Ponta do lado da placa principal → coletor do BC817, 10 kΩ ao 5 V e NC do relé.</li>
     <li>Para voltar ao original: une as duas pontas (ou troca o flat).</li>
   </ol>
-</section>
 
-<section id="esp32">
+</div>
+<div class="tp" id="esp32" data-title="Proposta inicial">
   <h2>Proposta para o ESP32</h2>
   <p class="lede">Ler o estado pelo bus sem lhe tocar e enviar comandos como se fosse um dedo a carregar nos botões. Se o ESP32 falhar, o painel continua a funcionar como de fábrica.</p>
   <p class="note">Proposta inicial. A escolha final, com o CD4050BE no lugar do SN74LVC245A e o ESP32 alimentado pelo C6, está no <a href="#final">Diagrama final</a>.</p>
@@ -818,9 +402,472 @@ footer{max-width:1080px;margin:0 auto;padding:0 1.2rem 3rem;color:var(--muted);f
     <figcaption>O SN74LVC245A a 3,3 V aceita os 5 V do bus, comuta em menos de 6,3 ns e não alimenta o ESP32 quando este está desligado (LVC p.4–6). Os optoacopladores ficam em paralelo com as teclas; o KI do LC75854 tem um pull-down de 50–250 kΩ (LC p.3).</figcaption>
   </figure>
   <div class="note">Antes de montar isto, compensa um analisador lógico USB de 8 canais (~10 €) com o PulseView para ver o bus a funcionar no módulo bom.</div>
-</section>
 
-<section id="chips">
+</div>
+</div>
+
+</div>
+<div class="tp" id="botoes" data-title="Botões, LEDs e visor">
+<div class="tabs">
+<div class="tp" id="matriz" data-title="Botões">
+  <h2>Botões: como estão ligados (matriz de teclas)</h2>
+  <p class="lede">Os 16 botões estão agrupados de 4 em 4. Cada grupo partilha uma linha (KS); dentro do grupo, cada botão vai a uma coluna (KI). Com isto dá para carregar em qualquer botão a partir do ESP32 sem cortar nada.</p>
+  <figure>
+    <a href="analysis/crops/checklist/matriz_botoes.jpg" target="_blank"><img src="analysis/crops/checklist/matriz_botoes.jpg" alt="Placa frontal com os 16 botões pintados pela linha KS e marcados com a coluna KI"></a>
+    <figcaption>A cor é o grupo (linha KS), o texto diz a coluna (KI). Descodificado das tuas gravações (código de cada tecla KD = 5 × (KS − 1) + KI); a recirculação automática (KS3 · KI3) ainda está por confirmar.</figcaption>
+  </figure>
+  <figure>
+    {{SVG_MATRIX}}
+    <figcaption>Esquema da matriz. O LC75854 tem 6 linhas KS e 5 colunas KI, mas este painel só usa as linhas KS3–KS6 e as colunas KI1–KI4 (KS1 e KS2 servem de segmentos do visor).</figcaption>
+  </figure>
+  {{KEY_TABLE}}
+</div>
+<div class="tp" id="pc817" data-title="Como carregar (PC817)">
+<h2>Carregar nos botões com 8 PC817</h2>
+  <figure>
+    {{SVG_OPTOS}}
+    <figcaption>4 PC817 escolhem a linha (grupo) e 4 escolhem a coluna (posição). 8 fios no painel, todos nas patas dos botões, e 8 GPIO do ESP32. Chegam ~4,1 V à coluna KI (o chip precisa de ≥ 3,0 V).</figcaption>
+  </figure>
+  <h3>Como se liga cada PC817</h3>
+  <figure>
+    {{SVG_PC817}}
+    <figcaption>Exemplo com o par para “Temp. esq. +” (linha L5 e coluna C1). PC817 visto de cima: o ponto marca o pino 1. A resistência de 470 Ω é amarelo · violeta · preto · preto · castanho.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>PC817</th><th>Pino 1 (ânodo)</th><th>Pino 2 (cátodo)</th><th>Pino 4 (coletor)</th><th>Pino 3 (emissor)</th></tr></thead>
+    <tbody>
+      <tr><td>L3 (KS3)</td><td>470 Ω → GPIO 16</td><td>GND</td><td>pata KS do grupo azul</td><td>ponto comum</td></tr>
+      <tr><td>L4 (KS4)</td><td>470 Ω → GPIO 17</td><td>GND</td><td>pata KS do grupo verde</td><td>ponto comum</td></tr>
+      <tr><td>L5 (KS5)</td><td>470 Ω → GPIO 18</td><td>GND</td><td>pata KS do grupo laranja</td><td>ponto comum</td></tr>
+      <tr><td>L6 (KS6)</td><td>470 Ω → GPIO 19</td><td>GND</td><td>pata KS do grupo roxo</td><td>ponto comum</td></tr>
+      <tr><td>C1 (KI1)</td><td>470 Ω → GPIO 21</td><td>GND</td><td>ponto comum</td><td>pata KI da coluna 1</td></tr>
+      <tr><td>C2 (KI2)</td><td>470 Ω → GPIO 22</td><td>GND</td><td>ponto comum</td><td>pata KI da coluna 2</td></tr>
+      <tr><td>C3 (KI3)</td><td>470 Ω → GPIO 23</td><td>GND</td><td>ponto comum</td><td>pata KI da coluna 3</td></tr>
+      <tr><td>C4 (KI4)</td><td>470 Ω → GPIO 4</td><td>GND</td><td>ponto comum</td><td>pata KI da coluna 4</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">GPIO escolhidos para não chocar com os da leitura (25, 26, 27, 32, 33) nem com os pinos de arranque do ESP32 (0, 2, 5, 12, 15). Cada LED gasta ~4,5 mA; nunca há mais de 2 acesos.</p>
+
+  <h3>O que medir antes de soldar</h3>
+  <ul>
+    <li><b>Que pata é KS e que pata é KI</b>, com o carro em ACC e o multímetro em V DC contra o fio preto: a pata KS está a ~5 V, a pata KI a ~0 V.</li>
+    <li>Uma pata KS por grupo (ex.: Recirculação, Ar ↑, Temp. esq. +, Temp. dir. +) e uma pata KI por coluna (ex.: Recirculação KI1, ECON KI2, Ventilação − KI3, Desemb. frente KI4).</li>
+    <li><b>Confirmação com o apito</b> (sem carregar): as patas KS de dois botões do mesmo grupo apitam entre si; as patas KI de botões na mesma posição em grupos diferentes também.</li>
+  </ul>
+
+</div>
+<div class="tp" id="leds" data-title="LEDs e visor">
+{{LEDS_VISOR}}
+</div>
+</div>
+
+</div>
+<div class="tp" id="sinais" data-title="Flat e protocolo">
+<div class="tabs">
+<div class="tp" id="falta" data-title="Ficha do flat">
+  <h2>Onde fica cada sinal na ficha</h2>
+  <p class="lede">Teste feito a 5 de dezembro: GND em B8, VDD em C6 e DATA em C3 (1,016 kΩ). Contaste a fila de baixo primeiro (1–9) e depois a de cima (10–18), as duas da direita para a esquerda, a partir do lado do HEF4894BT. O teu N fica mesmo em frente ao N+9.</p>
+  <figure>
+    <img src="analysis/crops/to_read/ficha_flat_sinais.jpg" alt="Ficha do flat com cada sinal escrito no pad físico: GND, STR, OE, CLOCK e CE na fila de baixo; DATA, DO e 5 V na fila de cima">
+    <figcaption>É esta a imagem a usar quando soldares os fios. Os números são os teus; atenção que não coincidem com a numeração oficial da Micro-MaTch, por isso, se comprares um adaptador, guia-te pela posição e não pelo número.</figcaption>
+  </figure>
+  <details><summary>Como fizemos o teste (para repetir no outro módulo)</summary>
+
+  <div class="cols">
+    <figure>
+      <img src="analysis/crops/to_read/hef_pinos_teste.jpg" alt="Chip HEF4894BT com o pino 2, o pino 10, o pino 20 e o entalhe assinalados">
+      <figcaption>Onde pôr a ponta preta: os três pinos do HEF4894BT que usamos no teste. Este chip tem os pinos maiores da placa.</figcaption>
+    </figure>
+    <figure>
+      <img src="analysis/crops/to_read/ficha_flat_numeracao.jpg" alt="Ficha do flat com os pads dourados marcados C1 a C9 em cima e B1 a B9 em baixo">
+      <figcaption>Onde tocar com a ponta vermelha: os pads dourados ao lado de cada pino da ficha (C1–C9 em cima, B1–B9 em baixo).</figcaption>
+    </figure>
+  </div>
+
+  <ol class="asks">
+    <li><strong>Prepara</strong>Desliga a alimentação e tira o flat das duas placas. Trabalhas só na placa frontal.</li>
+    <li><strong>GND: modo de continuidade (apito)</strong>Ponta preta no <b>pino 10</b> do HEF (em baixo, à esquerda). Com a vermelha, toca em cada pad C1…C9 e B1…B9 até apitar.
+      <label class="pick">Apitou em <select id="in-gnd"></select></label></li>
+    <li><strong>VDD: modo de continuidade (apito)</strong>Ponta preta no <b>pino 20</b> do HEF (em cima, à direita). Repete.
+      <label class="pick">Apitou em <select id="in-vdd"></select></label></li>
+    <li><strong>DATA: modo de resistência (Ω, escala 2k)</strong>Ponta no <b>pino 2</b> do HEF (o segundo a contar do entalhe, à esquerda). Aqui não apita, porque há uma resistência de 1 kΩ pelo meio: procura o pad que dá cerca de <b>1,0 kΩ</b>.
+      <label class="pick">Deu ~1 kΩ em <select id="in-data"></select></label></li>
+  </ol>
+
+  <div id="calc" class="calc" aria-live="polite">
+    <p class="calc-empty">Escolhe os três resultados acima para ver onde fica cada sinal.</p>
+  </div>
+
+  </details>
+  <p class="hint">Próximo passo: a <a href="#validar">validação final</a>, no módulo onde vai ficar o ESP32.</p>
+
+</div>
+<div class="tp" id="flat" data-title="Mapa do flat">
+  <h2>Mapa do flat</h2>
+  <p class="lede">18 contactos, ficha Micro-MaTch de 2 filas × 9. “Teu nº” é a numeração que usaste com o multímetro; “Pad” é a posição física (C = fila de cima, B = fila de baixo, a contar da esquerda, vista do lado dos chips).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Teu nº</th><th>Pad</th><th>Sinal</th><th>Detalhe</th><th>Confiança</th></tr></thead>
+    <tbody>
+      <tr><td class="num">2</td><td class="num"><b>B8</b></td><td>GND</td><td>0,001 Ω para HEF 10 e LC 59</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">3</td><td class="num"><b>B7</b></td><td>STR (HEF pino 1)</td><td>1,01 kΩ em série</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">4</td><td class="num"><b>B6</b></td><td>OE (HEF pino 19)</td><td>1,001 kΩ em série; brilho dos LEDs de estado (PWM): 0,175–0,349 V no carro, segue a roda da iluminação</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">7</td><td class="num"><b>B3</b></td><td>CLOCK (LC 63, HEF 3)</td><td>99,7 Ω para o LC, 1,009 kΩ para o HEF</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">8</td><td class="num"><b>B2</b></td><td>CE (LC 62)</td><td>100 Ω; pull-up de ~10 kΩ para VDD na placa frontal (medido a 5/12)</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">13</td><td class="num"><b>C6</b></td><td>VDD 5 V</td><td>0,001 Ω para HEF 20 e LC 56; vem de um dos dois reguladores de 5 V</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">16</td><td class="num"><b>C3</b></td><td>DATA (LC 64, HEF 2)</td><td>100 Ω para o LC, 1,01 kΩ para o HEF</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">17</td><td class="num"><b>C2</b></td><td>DO (LC 61)</td><td>100 Ω; pull-up de ~10 kΩ para VDD na placa frontal</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">1</td><td class="num"><b>B9</b></td><td>12 V</td><td>Retroiluminação, segundo o que seguiste</td><td class="conf-m">Média</td></tr>
+      <tr><td class="num">10</td><td class="num"><b>C9</b></td><td>Circuito da ventoinha V42</td><td>Não se sabe se comanda a ventoinha ou lê a rotação</td><td class="conf-m">Média</td></tr>
+      <tr><td class="num">15</td><td class="num"><b>C4</b></td><td>Retorno à massa do sensor G56</td><td>Não é o sinal da temperatura</td><td class="conf-m">Média</td></tr>
+      <tr><td class="num">9</td><td class="num"><b>B1</b></td><td>Sem ligação</td><td>Seguido na placa a 5/12</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">11</td><td class="num"><b>C8</b></td><td>LEDs dos bancos aquecidos</td><td>Seguido na placa a 5/12; ~10 kΩ para GND</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">12</td><td class="num"><b>C7</b></td><td>LEDs dos visores (retroiluminação dos LCD)</td><td>Seguido na placa a 5/12; ~10 kΩ para GND</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">5</td><td class="num"><b>B5</b></td><td>Banco aquecido direito</td><td>Pino central do comando; 0,47–4,53 V nas 7 posições</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">14</td><td class="num"><b>C5</b></td><td>Banco aquecido esquerdo</td><td>Pino central do comando; 0,54–4,57 V nas 7 posições</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">6</td><td class="num"><b>B4</b></td><td>Sem ligação</td><td>Seguido na placa a 5/12</td><td class="conf-a">Alta</td></tr>
+      <tr><td class="num">18</td><td class="num"><b>C1</b></td><td>Desligado</td><td>—</td><td class="conf-m">Média</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <img src="analysis/crops/to_read/ficha_flat_numeracao.jpg" alt="Ficha do flat na placa frontal com os contactos marcados C1 a C9 na fila de cima e B1 a B9 na fila de baixo">
+    <figcaption>Ficha do flat na placa frontal, vista do lado dos chips. Usa estas marcas para o teste de 3 apitos.</figcaption>
+  </figure>
+  <div class="cols">
+    <figure>
+      <img src="Photos_extra/screenshot_2026-12-05_13-01-00.png" alt="Frente do painel Climatronic com 16 botões e 3 visores">
+      <figcaption>16 botões no painel correspondem às 16 teclas da placa. 10 têm LED de estado (AUTO esquerdo e direito, recirculação, recirculação automática, ECON, ↑, face, ↓ e os dois desembaciadores), tantos quantas as resistências 122/112 nas saídas do HEF4894BT.</figcaption>
+    </figure>
+    <div class="note"><strong>Já mapeado:</strong> o código de cada botão e o LED de cada saída do HEF estão em <a href="#botoes">Botões, LEDs e visor</a>.</div>
+  </div>
+
+</div>
+<div class="tp" id="bus" data-title="Esquema do bus">
+  <h2>Como as duas placas falam</h2>
+  <p class="lede">O microcontrolador da placa principal manda DATA e CLOCK para os dois chips da frente ao mesmo tempo. O CE escolhe o LC75854 (display e teclas) e o STR atualiza os LEDs do HEF4894BT.</p>
+  <figure>
+    {{SVG_BUS}}
+    <div class="legend"><span><i style="background:#1C2226"></i>partilhado (DATA, CLOCK)</span><span><i style="background:#1E6A4C"></i>só LC75854</span><span><i style="background:#9A6B12"></i>só HEF4894BT</span><span><i style="background:#5D666B"></i>alimentação</span></div>
+    <figcaption>Os números nos círculos são os contactos do flat na tua numeração. Resistências e pull-up deduzidos das medições; pinagens do LC75854 (p.5–6) e do HEF4894B (p.3).</figcaption>
+  </figure>
+
+</div>
+<div class="tp" id="ccb" data-title="Protocolo CCB">
+  <h2>Protocolo CCB do LC75854</h2>
+  <p class="lede">O microcontrolador envia primeiro um byte de endereço com o CE em baixo e depois sobe o CE para os dados. O 0x42 escreve no display e o 0x43 lê as teclas.</p>
+  <figure>
+    {{SVG_CCB}}
+    <figcaption>Os dados entram no flanco ascendente do CL; o mínimo de cada tempo é 160 ns, o que dá um relógio até ~3 MHz (LC p.2). O DO só tem significado com o CE em baixo (LC p.12). O HEF4894BT recebe os mesmos bits mas só atualiza os LEDs quando o STR sobe.</figcaption>
+  </figure>
+
+</div>
+<div class="tp" id="carro" data-title="Carro e diagnóstico">
+  <h2>Informação do carro e do protocolo</h2>
+  {{CODEX}}
+
+</div>
+</div>
+
+</div>
+<div class="tp" id="validar" data-title="Medições">
+  <h2>Medições e testes</h2>
+  <p class="lede">Tudo o que mediste, na bancada e no carro. Os valores ficam guardados neste computador; em “Por fazer e exportar” podes copiá-los todos de uma vez.</p>
+
+  <div class="tabs">
+<div class="tp" id="med-bancada" data-title="Bancada">
+<h3>1. Sem alimentação, com o flat desligado</h3>
+  <p class="good">Feito a 5 de dezembro: tudo bate certo. Os teus valores já estão preenchidos.</p>
+  <p class="hint">Os pinos do HEF4894BT estão numerados nas fotos: 1 a 10 descem pela esquerda (o 1 junto ao entalhe), 11 a 20 sobem pela direita. Os pads da ficha são C1–C9 em cima e B1–B9 em baixo.</p>
+  <div class="tbl"><table class="chk">
+    <thead><tr><th></th><th>Onde (clica para ampliar)</th><th>Ponta preta</th><th>Ponta vermelha</th><th>Modo</th><th>Esperado</th><th>Medi</th></tr></thead>
+    <tbody>
+      <tr data-k="pcb" data-label="Número da placa frontal"><td><input type="checkbox" aria-label="feito"></td><td><a href="analysis/crops/front_chipside/e1_pcb_partnumber.jpg" target="_blank"><img class="thumb" src="analysis/crops/front_chipside/e1_pcb_partnumber.jpg" alt="Número da placa frontal"></a></td><td colspan="3">Número da placa frontal (serigrafia ou etiqueta)</td><td><code>A2C53100693</code>: se for igual, o mapa é o mesmo</td><td><input type="text"></td></tr>
+      <tr data-k="gnd" data-label="HEF pino 10 (preta) → B8 (vermelha), apito"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_gnd.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_gnd.jpg" alt="Onde pôr as pontas: preta em HEF pino 10, vermelha em B8"></a></td><td><b>HEF pino 10</b></td><td><b class="r">B8</b></td><td>apito</td><td>apita</td><td><input type="text" value="0,001 Ω"></td></tr>
+      <tr data-k="vdd" data-label="HEF pino 20 (preta) → C6 (vermelha), apito"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_vdd.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_vdd.jpg" alt="Onde pôr as pontas: preta em HEF pino 20, vermelha em C6"></a></td><td><b>HEF pino 20</b></td><td><b class="r">C6</b></td><td>apito</td><td>apita</td><td><input type="text" value="0,0001 Ω"></td></tr>
+      <tr data-k="data" data-label="HEF pino 2 (preta) → C3 (vermelha), Ω (2k)"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_data.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_data.jpg" alt="Onde pôr as pontas: preta em HEF pino 2, vermelha em C3"></a></td><td><b>HEF pino 2</b></td><td><b class="r">C3</b></td><td>Ω (2k)</td><td>≈ 1,0 kΩ</td><td><input type="text" value="1,019 kΩ"></td></tr>
+      <tr data-k="clk" data-label="HEF pino 3 (preta) → B3 (vermelha), Ω (2k)"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_clk.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_clk.jpg" alt="Onde pôr as pontas: preta em HEF pino 3, vermelha em B3"></a></td><td><b>HEF pino 3</b></td><td><b class="r">B3</b></td><td>Ω (2k)</td><td>≈ 1,0 kΩ</td><td><input type="text" value="1,009 kΩ"></td></tr>
+      <tr data-k="str" data-label="HEF pino 1 (preta) → B7 (vermelha), Ω (2k)"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_str.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_str.jpg" alt="Onde pôr as pontas: preta em HEF pino 1, vermelha em B7"></a></td><td><b>HEF pino 1</b></td><td><b class="r">B7</b></td><td>Ω (2k)</td><td>≈ 1,0 kΩ</td><td><input type="text" value="1,015 kΩ"></td></tr>
+      <tr data-k="oe" data-label="HEF pino 19 (preta) → B6 (vermelha), Ω (2k)"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_oe.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_oe.jpg" alt="Onde pôr as pontas: preta em HEF pino 19, vermelha em B6"></a></td><td><b>HEF pino 19</b></td><td><b class="r">B6</b></td><td>Ω (2k)</td><td>≈ 1,0 kΩ</td><td><input type="text" value="1,013 kΩ"></td></tr>
+      <tr data-k="do" data-label="pad C6 (preta) → C2 (vermelha), Ω (20k)"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_do.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_do.jpg" alt="Onde pôr as pontas: preta em pad C6, vermelha em C2"></a></td><td><b>pad C6</b></td><td><b class="r">C2</b></td><td>Ω (20k)</td><td>≈ 10 kΩ (pull-up do DO)</td><td><input type="text" value="10,01 kΩ"></td></tr>
+      <tr data-k="ce" data-label="pad C6 (preta) → B2 (vermelha), Ω (20k ou mais)"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_ce.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_ce.jpg" alt="Onde pôr as pontas: preta em pad C6, vermelha em B2"></a></td><td><b>pad C6</b></td><td><b class="r">B2</b></td><td>Ω (20k ou mais)</td><td>deu 10,01 kΩ: o CE também tem pull-up de 10 kΩ (esperava OL; não afeta o ESP32)</td><td><input type="text" value="10,01 kΩ"></td></tr>
+      <tr data-k="short" data-label="pad B8 (preta) → C6 (vermelha), Ω"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_short.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_short.jpg" alt="Onde pôr as pontas: preta em pad B8, vermelha em C6"></a></td><td><b>pad B8</b></td><td><b class="r">C6</b></td><td>Ω</td><td>não pode dar ~0 Ω (seria um curto)</td><td><input type="text" value="11,38 MΩ"></td></tr>
+    </tbody>
+  </table></div>
+
+  
+</div>
+<div class="tp" id="med-fios" data-title="Fios soldados">
+<h3>Próximo passo: soldar os fios (módulo desligado)</h3>
+  <p class="good">O que é preciso para o ESP32 já está confirmado neste módulo (secção 1). Podes soldar.</p>
+  <p>Para medir as tensões com segurança e, mais tarde, ligar o analisador lógico e o ESP32, solda fios finos (wire-wrap 30 AWG ou fio de flat) nos pads dourados. Assim não andas com as pontas do multímetro entre pads com o módulo ligado.</p>
+  <figure><a href="analysis/crops/checklist/soldar.jpg" target="_blank"><img src="analysis/crops/checklist/soldar.jpg" alt="Pads da ficha onde soldar os fios: B8 GND, C3 DATA, B3 CLOCK, B2 CE, C2 DO, B7 STR, B6 OE e C6 5 V"></a><figcaption>Cores sugeridas. O B9 tem 12 V: não soldes nada lá.</figcaption></figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Pad</th><th>Sinal</th><th>Cor sugerida</th><th>Para quê</th></tr></thead>
+    <tbody>
+      <tr><td class="num"><b>B8</b></td><td>GND</td><td>preto</td><td>referência de todas as medições; massa comum com o ESP32</td></tr>
+      <tr><td class="num"><b>C3</b></td><td>DATA</td><td>verde</td><td>ESP32 (via SN74LVC245A)</td></tr>
+      <tr><td class="num"><b>B3</b></td><td>CLOCK</td><td>azul</td><td>ESP32</td></tr>
+      <tr><td class="num"><b>B2</b></td><td>CE</td><td>laranja</td><td>ESP32</td></tr>
+      <tr><td class="num"><b>C2</b></td><td>DO</td><td>branco</td><td>ESP32</td></tr>
+      <tr><td class="num"><b>B7</b></td><td>STR</td><td>amarelo</td><td>ESP32</td></tr>
+      <tr><td class="num"><b>B6</b></td><td>OE</td><td>roxo</td><td>não é preciso para o ESP32: medido no carro, é só o brilho dos LEDs (segue a roda de iluminação, 0,175–0,349 V)</td></tr>
+      <tr><td class="num"><b>C6</b></td><td>5 V</td><td>vermelho</td><td>só para medir; <b>nunca</b> ligar ao ESP32</td></tr>
+      <tr><td class="num"><b>B5</b></td><td>Banco direito</td><td>cinzento</td><td>opcional, para medir o comando do banco</td></tr>
+      <tr><td class="num"><b>C5</b></td><td>Banco esquerdo</td><td>cinzento</td><td>opcional, para medir o comando do banco (fica ao lado do 5 V: cuidado com pontes)</td></tr>
+      <tr><td class="num"><b>C8</b></td><td>LEDs dos bancos</td><td>cinzento</td><td>opcional, para medir</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Os teus fios (soldados a 5 de dezembro)</h4>
+  <figure><a href="analysis/crops/checklist/os_teus_fios.jpg" target="_blank"><img src="analysis/crops/checklist/os_teus_fios.jpg" alt="Foto dos fios soldados na ficha, com o sinal de cada um"></a><figcaption>Soldaduras verificadas na foto: cada uma no seu pad, sem pontes visíveis, e o B9 (12 V) livre. Há cores repetidas nos dois lados; <b>etiqueta os fios</b> (fita e caneta), sobretudo os dois vermelhos: CE (B2) e 5 V (C6).</figcaption></figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Cor</th><th>Pad</th><th>Sinal</th><th>Vai para</th></tr></thead>
+    <tbody>
+      <tr><td>preto</td><td class="num"><b>B8</b></td><td>GND</td><td>ESP32 e buffer (massa comum)</td></tr>
+      <tr><td>verde (lado 4 fios)</td><td class="num"><b>C3</b></td><td>DATA</td><td>ESP32 via buffer</td></tr>
+      <tr><td>verde (lado 5 fios)</td><td class="num"><b>B3</b></td><td>CLOCK</td><td>ESP32 via buffer</td></tr>
+      <tr><td>vermelho (lado 5 fios)</td><td class="num"><b>B2</b></td><td>CE</td><td>ESP32 via buffer</td></tr>
+      <tr><td>amarelo (lado 4 fios)</td><td class="num"><b>C2</b></td><td>DO</td><td>ESP32 via buffer</td></tr>
+      <tr><td>azul</td><td class="num"><b>B7</b></td><td>STR</td><td>ESP32 via buffer</td></tr>
+      <tr><td>amarelo (lado 5 fios)</td><td class="num"><b>B6</b></td><td>OE</td><td>ESP32 via buffer (opcional)</td></tr>
+      <tr><td>vermelho (lado 4 fios)</td><td class="num"><b>C6</b></td><td>5 V</td><td><b>só para medir, nunca ao ESP32</b></td></tr>
+      <tr><td>branco (lado 5 fios)</td><td class="num"><b>B5</b></td><td>banco direito</td><td>só para medir</td></tr>
+      <tr><td>branco (lado 4 fios)</td><td class="num"><b>C5</b></td><td>banco esquerdo</td><td>só para medir</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Depois de soldar, ainda sem alimentação</h4>
+  <p class="hint">Confirma que cada fio está bem soldado e no sítio certo, e que não ficou nenhuma ponte de solda.</p>
+  <div class="tbl"><table class="chk">
+    <thead><tr><th></th><th>Ponta preta</th><th>Ponta vermelha</th><th>Esperado</th><th>Medi</th></tr></thead>
+    <tbody>
+      <tr data-k="sgnd" data-label="ponta do fio GND → HEF pino 10, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio GND</b></td><td><b class="r">HEF pino 10</b></td><td>≈ 0 Ω</td><td><input type="text"></td></tr>
+      <tr data-k="sdata" data-label="ponta do fio DATA → HEF pino 2, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio DATA</b></td><td><b class="r">HEF pino 2</b></td><td>≈ 1 kΩ</td><td><input type="text"></td></tr>
+      <tr data-k="sclk" data-label="ponta do fio CLOCK → HEF pino 3, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio CLOCK</b></td><td><b class="r">HEF pino 3</b></td><td>≈ 1 kΩ</td><td><input type="text"></td></tr>
+      <tr data-k="sstr" data-label="ponta do fio STR → HEF pino 1, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio STR</b></td><td><b class="r">HEF pino 1</b></td><td>≈ 1 kΩ</td><td><input type="text"></td></tr>
+      <tr data-k="soe" data-label="ponta do fio OE → HEF pino 19, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio OE</b></td><td><b class="r">HEF pino 19</b></td><td>≈ 1 kΩ</td><td><input type="text"></td></tr>
+      <tr data-k="sdo" data-label="ponta do fio DO → pad C6, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio DO</b></td><td><b class="r">pad C6</b></td><td>≈ 10 kΩ</td><td><input type="text"></td></tr>
+      <tr data-k="sce" data-label="ponta do fio CE → pad C6, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio CE</b></td><td><b class="r">pad C6</b></td><td>≈ 10 kΩ</td><td><input type="text"></td></tr>
+      <tr data-k="sshort" data-label="ponta do fio GND → pad C6 e pad B9, Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>ponta do fio GND</b></td><td><b class="r">pad C6 e pad B9</b></td><td>nenhum pode dar ~0 Ω</td><td><input type="text"></td></tr>
+      <tr data-k="sbridge" data-label="cada fio → pads vizinhos (esquerda e direita), Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>cada fio</b></td><td><b class="r">pads vizinhos (esquerda e direita)</b></td><td>nenhum pode dar ~0 Ω (ponte de solda)</td><td><input type="text"></td></tr>
+    </tbody>
+  </table></div>
+
+
+  
+</div>
+<div class="tp" id="med-carro" data-title="No carro">
+<h3>2. Com alimentação e o flat ligado (multímetro em V DC)</h3>
+  <div class="alert"><strong>Atenção:</strong> com o módulo ligado, <b>não</b> ponhas a ponta preta no B8: fica mesmo ao lado do B9, que tem 12 V. Prende a ponta preta (de preferência com uma garra) à ponta solta do fio de GND que soldaste no B8, longe da placa, ou ao negativo da fonte de bancada. Mede com a ponta vermelha nas pontas soltas dos outros fios.</div>
+  <div class="tbl"><table class="chk">
+    <thead><tr><th></th><th>Onde (clica para ampliar)</th><th>Ponta preta</th><th>Ponta vermelha</th><th>Modo</th><th>Esperado</th><th>Medi</th></tr></thead>
+    <tbody>
+      <tr data-k="boot" data-label="Os visores acendem?"><td><input type="checkbox" aria-label="feito"></td><td></td><td colspan="3">Os visores acendem e mostram valores?</td><td>sim (se não, diz-me a que pinos ligaste os 12 V)</td><td><input type="text"></td></tr>
+      <tr data-k="v5" data-label="negativo da fonte (preta) → C6 (vermelha), V DC"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_v5.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_v5.jpg" alt="Onde pôr as pontas: preta em negativo da fonte, vermelha em C6"></a></td><td><b>fio GND (B8)</b></td><td><b class="r">C6</b></td><td>V DC</td><td>4,75–5,25 V (regulador de 5 V)</td><td><input type="text" value="5 V (ACC on e off)"></td></tr>
+      <tr data-k="vdo" data-label="negativo da fonte (preta) → C2 (vermelha), V DC, sem tocar em botões"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_vdo.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_vdo.jpg" alt="Onde pôr as pontas: preta em negativo da fonte, vermelha em C2"></a></td><td><b>fio GND (B8)</b></td><td><b class="r">C2</b></td><td>V DC, sem tocar em botões</td><td><b>≈ 5 V</b> (o DO fica alto sem teclas; no módulo avariado deu 0,41 V)</td><td><input type="text" value="5 V (ACC on e off)"></td></tr>
+      <tr data-k="vdokey" data-label="fio GND (preta) → fio DO (vermelha), com um botão premido"><td><input type="checkbox" aria-label="feito"></td><td></td><td><b>fio GND (B8)</b></td><td><b class="r">C2</b></td><td>V DC, a carregar e manter um botão (ex.: recirculação)</td><td>anota se o valor desce em relação ao anterior: confirma que o C2 é mesmo o DO</td><td><input type="text"></td></tr>
+      <tr data-k="vce" data-label="negativo da fonte (preta) → B2 / B3 / C3 (vermelha), V DC"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_vce.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_vce.jpg" alt="Onde pôr as pontas: preta em negativo da fonte, vermelha em B2, depois B3 e C3"></a></td><td><b>fio GND (B8)</b></td><td><b class="r">B2, depois B3 e C3</b></td><td>V DC</td><td>anota os três valores (CE, CLOCK, DATA)</td><td><input type="text" value="CE ~0 V · CLOCK ~0 V · DATA 8 mV (ACC on); ACC off: CE 0,48 V, CLOCK ~0, DATA 4,63 V"></td></tr>
+      <tr data-k="vstr" data-label="negativo da fonte (preta) → B7 (vermelha), V DC"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_vstr.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_vstr.jpg" alt="Onde pôr as pontas: preta em negativo da fonte, vermelha em B7"></a></td><td><b>fio GND (B8)</b></td><td><b class="r">B7</b></td><td>V DC</td><td>anota o valor</td><td><input type="text" value="~0 V (ACC on)"></td></tr>
+      <tr data-k="voe" data-label="negativo da fonte (preta) → B6 (vermelha), V DC"><td><input type="checkbox" aria-label="feito" checked></td><td><a href="analysis/crops/checklist/m_voe.jpg" target="_blank"><img class="thumb" src="analysis/crops/checklist/m_voe.jpg" alt="Onde pôr as pontas: preta em negativo da fonte, vermelha em B6"></a></td><td><b>fio GND (B8)</b></td><td><b class="r">B6</b></td><td>V DC</td><td>anota o valor e se muda com as luzes</td><td><input type="text" value="0,195 V (ACC on); ~0 V (ACC off)"></td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Resultado no carro (5 de dezembro, módulo montado)</h4>
+  <p class="good">Módulo saudável: 5 V presente e DO a 5 V, com o ACC ligado e desligado.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Fio</th><th>Sinal</th><th>ACC ligado</th><th>ACC desligado (carro aberto)</th><th>Carro trancado</th><th>Leitura</th></tr></thead>
+    <tbody>
+      <tr><td>vermelho, lado 4 fios (C6)</td><td>5 V</td><td>5 V</td><td>5 V</td><td>~0 V</td><td>presente enquanto o carro está acordado; desliga quando trancas</td></tr>
+      <tr><td>amarelo, lado 4 fios (C2)</td><td>DO</td><td>5 V</td><td>5 V</td><td>~0 V</td><td>saudável; confirma que o C2 é o DO</td></tr>
+      <tr><td>verde, lado 4 fios (C3)</td><td>DATA</td><td>8 mV</td><td>4,63 V</td><td>~0 V</td><td>parado com ACC</td></tr>
+      <tr><td>verde, lado 5 fios (B3)</td><td>CLOCK</td><td>~0 V</td><td>~0 V</td><td>~0 V</td><td>parado</td></tr>
+      <tr><td>vermelho, lado 5 fios (B2)</td><td>CE</td><td>~0 V</td><td>0,48 V</td><td>~0 V</td><td>parado com ACC</td></tr>
+      <tr><td>azul (B7)</td><td>STR</td><td>~0 V</td><td>—</td><td>~0 V</td><td>parado</td></tr>
+      <tr><td>amarelo, lado 5 fios (B6)</td><td>OE</td><td>0,195 V</td><td>~0 V</td><td>~0 V</td><td>LEDs quase sempre desligados ou PWM baixo</td></tr>
+      <tr><td>branco, lado 5 fios (B5)</td><td>banco D</td><td>0,77 V</td><td>0,77 V</td><td>~0 V</td><td>posição atual do comando</td></tr>
+      <tr><td>branco, lado 4 fios (C5)</td><td>banco E</td><td>0,52 V</td><td>0,52 V</td><td>~0 V</td><td>posição atual do comando</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><strong>O que isto implica para o ESP32:</strong> com o carro trancado, a centralina desliga o 5 V do painel. Quando o carro acorda, o LC75854 arranca do zero, por isso o microcontrolador tem de lhe enviar o estado completo do visor. Se o ESP32 estiver a escutar nesse momento, fica a saber tudo de uma vez. Em repouso (ACC ligado, sem mexer), o bus parece parado: o microcontrolador provavelmente só envia quando algo muda (a confirmar com o analisador lógico). <b>Recomendação:</b> alimentar o ESP32 pelo 12 V permanente (D12), pô-lo a dormir com o carro trancado e acordá-lo quando o 5 V do painel (C6) aparece. Falta medir com o analisador quanto tempo passa entre o 5 V aparecer e o primeiro envio (liga também o C6 a um canal).</div>
+  <h4>Ainda a medir com o ACC ligado</h4>
+  <ul><li>Os visores mostram as temperaturas?</li><li>DO (amarelo, lado 4 fios) a manter um botão carregado: deve descer.</li><li>CLOCK (verde, lado 5 fios) enquanto carregas várias vezes no + da temperatura: se subir acima de 0 durante os toques, confirma que o bus só fala quando há mudanças.</li><li>OE (amarelo, lado 5 fios) com os médios ligados e com o AC ligado.</li><li>Bancos: B5 e C5 com o comando no mínimo, meio e máximo (abaixo).</li></ul>
+
+  
+</div>
+<div class="tp" id="med-testes" data-title="Testes no carro">
+<h3>2c. Sessão no carro com o multímetro</h3>
+  <p>Ponta preta sempre no fio preto (GND). ACC ligado, ar condicionado ligado (não em OFF). Se o multímetro tiver <b>MAX</b>, usa-o nos passos de atividade do bus; se tiver <b>Hz / %</b>, usa-o no OE.</p>
+  <h4>A. Iluminação: o OE regula o brilho dos LEDs?</h4>
+  <div class="tbl"><table class="chk">
+    <thead><tr><th></th><th>Fio (ponta vermelha)</th><th>O que fazer</th><th>O que procuro</th><th>Medi</th></tr></thead>
+    <tbody>
+      <tr data-k="ca1" data-label="amarelo, lado 5 fios (OE): médios desligados"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 5 fios (OE)</b></td><td>médios desligados</td><td>valor de referência</td><td><input type="text" value="0,195 V (AC desligado)"></td></tr>
+      <tr data-k="ca2" data-label="amarelo, lado 5 fios (OE): médios ligados"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 5 fios (OE)</b></td><td>médios ligados</td><td>se muda, o OE é o brilho (PWM)</td><td><input type="text" value="0,34 V (roda no máximo, AC desligado, bancos a 0)"></td></tr>
+      <tr data-k="ca3" data-label="amarelo, lado 5 fios (OE): médios ligados, roda da iluminação no mínimo e depois no máximo"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 5 fios (OE)</b></td><td>médios ligados, roda da iluminação no mínimo e depois no máximo</td><td>dois valores; se mudam, confirma o PWM</td><td><input type="text" value="máx 0,349 V · mín 0,175 V; luzes desligadas 0,175 V"></td></tr>
+      <tr data-k="ca4" data-label="amarelo, lado 5 fios (OE): em Hz e % (se o multímetro tiver)"><td><input type="checkbox" aria-label="feito"></td><td><b>amarelo, lado 5 fios (OE)</b></td><td>em Hz e % (se o multímetro tiver)</td><td>frequência e ciclo de trabalho</td><td><input type="text"></td></tr>
+    </tbody>
+  </table></div>
+  <p class="good">Conclusão (5/12): o OE é o brilho dos LEDs de estado (PWM que segue a roda de iluminação). Não muda quando um LED acende ou apaga, por isso não é preciso para o ESP32.</p>
+  <h4>B. Teclas: o DO avisa quando carregas num botão?</h4>
+  <div class="tbl"><table class="chk">
+    <thead><tr><th></th><th>Fio (ponta vermelha)</th><th>O que fazer</th><th>O que procuro</th><th>Medi</th></tr></thead>
+    <tbody>
+      <tr data-k="cb1" data-label="amarelo, lado 4 fios (DO): sem tocar em nada"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 4 fios (DO)</b></td><td>sem tocar em nada</td><td>≈ 5 V</td><td><input type="text" value="5 V"></td></tr>
+      <tr data-k="cb2" data-label="amarelo, lado 4 fios (DO): mantém a recirculação carregada 3 s"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 4 fios (DO)</b></td><td>mantém a recirculação carregada 3 s</td><td>desce? (valor mais baixo)</td><td><input type="text" value="3,70–3,80 V (volta a 5 V ao largar)"></td></tr>
+      <tr data-k="cb3" data-label="amarelo, lado 4 fios (DO): mantém o + da temperatura carregado 3 s"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 4 fios (DO)</b></td><td>mantém o + da temperatura carregado 3 s</td><td>desce? (valor mais baixo)</td><td><input type="text" value="3,70–3,80 V; igual em todos os botões testados"></td></tr>
+    </tbody>
+  </table></div>
+  <p class="good">Conclusão (5/12): o DO desce de 5 V para ~3,75 V de média com qualquer botão carregado e volta a 5 V ao largar. A leitura de teclas do LC75854 funciona e o C2 é mesmo o DO.</p>
+  <h4>C. Bus: só fala quando algo muda?</h4>
+  <div class="tbl"><table class="chk">
+    <thead><tr><th></th><th>Fio (ponta vermelha)</th><th>O que fazer</th><th>O que procuro</th><th>Medi</th></tr></thead>
+    <tbody>
+      <tr data-k="cc1" data-label="verde, lado 5 fios (CLOCK): sem tocar em nada, 10 s"><td><input type="checkbox" aria-label="feito" checked></td><td><b>verde, lado 5 fios (CLOCK)</b></td><td>sem tocar em nada, 10 s</td><td>≈ 0 V</td><td><input type="text" value="~0 V (−3 mV)"></td></tr>
+      <tr data-k="cc2" data-label="verde, lado 5 fios (CLOCK): mantém o + da temperatura carregado (repetição automática)"><td><input type="checkbox" aria-label="feito" checked></td><td><b>verde, lado 5 fios (CLOCK)</b></td><td>mantém o + da temperatura carregado (repetição automática)</td><td>sobe? (MAX)</td><td><input type="text" value="~170 mV (temp − e +); ~100 mV com ECON e ↓ (repouso 0,8 mV)"></td></tr>
+      <tr data-k="cc3" data-label="vermelho, lado 5 fios (CE): mantém o + da temperatura carregado"><td><input type="checkbox" aria-label="feito" checked></td><td><b>vermelho, lado 5 fios (CE)</b></td><td>mantém o + da temperatura carregado</td><td>sobe? (MAX)</td><td><input type="text" value="0,2–0,3 V (temp − e +); 135 mV com ↓ (repouso 0,1 mV)"></td></tr>
+      <tr data-k="cc4" data-label="verde, lado 4 fios (DATA): mantém o + da temperatura carregado"><td><input type="checkbox" aria-label="feito" checked></td><td><b>verde, lado 4 fios (DATA)</b></td><td>mantém o + da temperatura carregado</td><td>sobe? (MAX)</td><td><input type="text" value="~80 mV (temp +); 22 mV com ↓ (repouso 8–10 mV)"></td></tr>
+      <tr data-k="cc5" data-label="verde, lado 5 fios (CLOCK): põe em AUTO e espera 30 s sem tocar"><td><input type="checkbox" aria-label="feito"></td><td><b>verde, lado 5 fios (CLOCK)</b></td><td>põe em AUTO e espera 30 s sem tocar</td><td>a centralina muda o visor sozinha?</td><td><input type="text"></td></tr>
+    </tbody>
+  </table></div>
+  <p class="good">Conclusão (5/12): em repouso o bus está calado; ao carregar num botão, CE, CLOCK e DATA mostram atividade, e mais ainda quando a temperatura muda (o visor é reescrito).</p>
+  <h4>D. LEDs de estado: o STR mexe quando um LED muda?</h4>
+  <div class="tbl"><table class="chk">
+    <thead><tr><th></th><th>Fio (ponta vermelha)</th><th>O que fazer</th><th>O que procuro</th><th>Medi</th></tr></thead>
+    <tbody>
+      <tr data-k="cd1" data-label="azul (STR): liga e desliga o AC (ECON) várias vezes"><td><input type="checkbox" aria-label="feito" checked></td><td><b>azul (STR)</b></td><td>liga e desliga o AC (ECON) várias vezes</td><td>sobe durante os toques? (MAX)</td><td><input type="text" value="~1 mV: impulso demasiado curto para o multímetro"></td></tr>
+      <tr data-k="cd2" data-label="azul (STR): liga e desliga a recirculação várias vezes"><td><input type="checkbox" aria-label="feito"></td><td><b>azul (STR)</b></td><td>liga e desliga a recirculação várias vezes</td><td>sobe durante os toques? (MAX)</td><td><input type="text"></td></tr>
+      <tr data-k="cd3" data-label="amarelo, lado 5 fios (OE): AC ligado / desligado"><td><input type="checkbox" aria-label="feito" checked></td><td><b>amarelo, lado 5 fios (OE)</b></td><td>AC ligado / desligado</td><td>o OE muda? (não devia, se for só brilho)</td><td><input type="text" value="não muda (175 mV com AC, recirc, ECON, AUTO, ↑, face, ↓)"></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note"><strong>Resumo da sessão no carro (5 de dezembro):</strong> módulo saudável; os 5 sinais do ESP32 confirmados (DATA C3, CLOCK B3, CE B2, DO C2, STR B7, mais GND B8). O OE é só o brilho dos LEDs. O DO desce para ~3,75 V com qualquer botão. O bus só fala quando há atividade. Com o carro trancado a centralina desliga o painel. O STR é demasiado rápido para o multímetro: vê-se no analisador lógico. <b>Próximo passo:</b> analisador lógico USB de 8 canais (24 MHz, PulseView): CH0 DATA, CH1 CLOCK, CH2 CE, CH3 DO, CH4 STR, CH5 5 V (C6), GND no fio preto. Capturas: carro a acordar, temperatura a subir, AC liga/desliga, cada botão.</div>
+
+  
+</div>
+<div class="tp" id="med-bancos" data-title="Bancos">
+<h3>2b. Bancos aquecidos: como funcionam os comandos</h3>
+  <p>Para cada medição, roda o comando do banco para o <b>mínimo</b>, o <b>meio</b> e o <b>máximo</b> e escreve os três valores separados por “/”. Se o comando tiver posições com estalido (0, 1, 2, 3), mede em cada uma.</p>
+  <p class="hint">Pista: nas medições antigas, sem alimentação, o contacto 5 dava OL para o GND e para o 5 V. Num potenciómetro clássico entre 5 V e GND isso não acontece. Ou o comando estava numa posição de “desligado” (contacto aberto), ou é uma resistência variável alimentada pela placa principal. Estas medições mostram qual das duas é.</p>
+  <p class="good">Medido no carro a 5 de dezembro: cada comando tem 7 posições (0–6), com degraus de ~0,67 V.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Posição</th><th>Banco esquerdo (condutor) · C5</th><th>Banco direito · B5</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0</td><td class="num">0,543 V</td><td class="num">0,470 V</td></tr>
+      <tr><td class="num">1</td><td class="num">1,244 V</td><td class="num">1,119 V</td></tr>
+      <tr><td class="num">2</td><td class="num">1,914 V</td><td class="num">1,90 V</td></tr>
+      <tr><td class="num">3</td><td class="num">2,57 V</td><td class="num">2,55 V</td></tr>
+      <tr><td class="num">4</td><td class="num">3,20 V</td><td class="num">3,20 V</td></tr>
+      <tr><td class="num">5</td><td class="num">3,87 V</td><td class="num">3,84 V</td></tr>
+      <tr><td class="num">6</td><td class="num">4,57 V</td><td class="num">4,53 V</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Para o ESP32: posição ≈ (V − 0,5) ÷ 0,67. Lê-se com uma entrada analógica (ADC1, por exemplo o GPIO 34 ou 35) através de um divisor de 5 V para 3,3 V. Limites entre posições: ~0,85 / 1,55 / 2,2 / 2,9 / 3,55 / 4,2 V.</p>
+  <h4>Sem alimentação (Ω), flat desligado</h4>
+  <div class="tbl"><table class="chk">
+    <thead><tr><th></th><th>Ponta preta</th><th>Ponta vermelha</th><th>Modo</th><th>O que procuro</th><th>Medi (mín / meio / máx)</th></tr></thead>
+    <tbody>
+      <tr data-k="bd_gnd" data-label="B5 (banco direito) → B8 (GND), Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>B5 (banco direito)</b></td><td><b class="r">B8 (GND)</b></td><td>Ω</td><td>muda com a posição?</td><td><input type="text" placeholder="mín / meio / máx"></td></tr>
+      <tr data-k="bd_vdd" data-label="B5 (banco direito) → C6 (5 V), Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>B5 (banco direito)</b></td><td><b class="r">C6 (5 V)</b></td><td>Ω</td><td>muda com a posição?</td><td><input type="text" placeholder="mín / meio / máx"></td></tr>
+      <tr data-k="be_gnd" data-label="C5 (banco esquerdo) → B8 (GND), Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>C5 (banco esquerdo)</b></td><td><b class="r">B8 (GND)</b></td><td>Ω</td><td>muda com a posição?</td><td><input type="text" placeholder="mín / meio / máx"></td></tr>
+      <tr data-k="be_vdd" data-label="C5 (banco esquerdo) → C6 (5 V), Ω"><td><input type="checkbox" aria-label="feito"></td><td><b>C5 (banco esquerdo)</b></td><td><b class="r">C6 (5 V)</b></td><td>Ω</td><td>muda com a posição?</td><td><input type="text" placeholder="mín / meio / máx"></td></tr>
+    </tbody>
+  </table></div>
+  <h4>Com o módulo ligado (V DC), ponta preta no fio GND</h4>
+  <div class="tbl"><table class="chk">
+    <thead><tr><th></th><th>Ponta preta</th><th>Ponta vermelha</th><th>Modo</th><th>O que procuro</th><th>Medi (mín / meio / máx)</th></tr></thead>
+    <tbody>
+      <tr data-k="bd_v" data-label="fio GND (B8) → B5 (banco direito), V DC"><td><input type="checkbox" aria-label="feito" checked></td><td><b>fio GND (B8)</b></td><td><b class="r">B5 (banco direito)</b></td><td>V DC</td><td>tensão em cada posição</td><td><input type="text" value="0,470 / 1,119 / 1,90 / 2,55 / 3,20 / 3,84 / 4,53 V (posições 0–6)"></td></tr>
+      <tr data-k="be_v" data-label="fio GND (B8) → C5 (banco esquerdo), V DC"><td><input type="checkbox" aria-label="feito" checked></td><td><b>fio GND (B8)</b></td><td><b class="r">C5 (banco esquerdo)</b></td><td>V DC</td><td>tensão em cada posição</td><td><input type="text" value="0,543 / 1,244 / 1,914 / 2,57 / 3,20 / 3,87 / 4,57 V (posições 0–6)"></td></tr>
+      <tr data-k="bl_v" data-label="fio GND (B8) → C8 (LEDs dos bancos), V DC"><td><input type="checkbox" aria-label="feito"></td><td><b>fio GND (B8)</b></td><td><b class="r">C8 (LEDs dos bancos)</b></td><td>V DC</td><td>muda quando ligas o banco?</td><td><input type="text" placeholder="mín / meio / máx"></td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Com o módulo ligado mede nos fios soldados, se os puseste (B5, C5 e C8 são opcionais). O C5 fica ao lado do C6 (5 V): se medires direto no pad, cuidado para não tocar nos dois.</p>
+
+  
+</div>
+<div class="tp" id="med-outras" data-title="Outras medições">
+{{OUTRAS_MEDICOES}}
+</div>
+<div class="tp" id="med-porfazer" data-title="Por fazer e exportar">
+<h3>Opcional: pinos do LC75854 e matriz de teclas</h3>
+  <p class="hint">Só serve para uma alternativa de enviar comandos com menos fios (11 fios à matriz em vez de 2 por botão). Para ler o painel e para o plano normal de comandos (um PhotoMOS em paralelo com cada botão) não é preciso.</p>
+  <h3>1b. LC75854: encontrar o pino 64 (DI)</h3>
+  <div class="alert"><strong>Correção:</strong> a primeira numeração que te dei para o LC75854 não estava confirmada e as tuas medições mostraram que estava errada (nenhum pino deu ~100 Ω, e o “55” não tem pista). O chip tem duas marcas redondas em cantos opostos e escolhi a errada. Agora deixamos o multímetro decidir.</div>
+  <p>O DI (pino 64) é o único pino do chip com <b>~100 Ω até ao pad C3</b>, e fica sempre junto a uma das duas marcas. Assinalei os 4 primeiros pinos de cada lado junto ao <b>ponto</b> (W, X) e junto ao <b>anel</b> (Y, Z); o 1 é o mais perto do canto.</p>
+  <ol class="steps"><li>Sem alimentação. Multímetro em Ω.</li><li>Ponta <b>vermelha</b> fixa no pad <b>C3</b> (pode ser o fio, se já soldaste).</li><li>Com a <b>preta</b> (agulha), toca num candidato de cada vez: W1, W2, W3, W4, X1…X4, Y1…Y4, Z1…Z4.</li><li>Para no que der <b>~100 Ω</b> e escolhe-o abaixo. Os outros devem dar dezenas de kΩ ou mais.</li></ol>
+  <figure><a href="analysis/crops/checklist/lc75854_candidatos.jpg" target="_blank"><img src="analysis/crops/checklist/lc75854_candidatos.jpg" alt="LC75854 na orientação da placa, com 16 pinos candidatos W1 a Z4 junto às duas marcas redondas"></a><figcaption>LC75854 tal como o vês na placa (lado dos chips, ficha do flat em cima). Clica para ampliar.</figcaption></figure>
+  <div class="tbl"><table class="chk">
+    <thead><tr><th></th><th>Pergunta</th><th>Resposta</th></tr></thead>
+    <tbody>
+      <tr data-k="lcdi" data-label="Pino com ~100 Ω ao C3 (DI)"><td><input type="checkbox" aria-label="feito"></td><td>Que candidato deu ~100 Ω ao C3?</td><td><select class="lcpick"><option value="">escolhe…</option><option>W1</option><option>W2</option><option>W3</option><option>W4</option><option>X1</option><option>X2</option><option>X3</option><option>X4</option><option>Y1</option><option>Y2</option><option>Y3</option><option>Y4</option><option>Z1</option><option>Z2</option><option>Z3</option><option>Z4</option><option value="nenhum">nenhum deu ~100 Ω</option></select><input type="text" placeholder="valor medido" style="margin-top:.4rem"></td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Quando me disseres qual foi, numero o chip todo numa imagem nova e confirmamos com mais duas medições: o VSS (59) com ~0 Ω ao B8 e o VDD (56) com ~0 Ω ao C6. Só depois vale a pena fazer a matriz de teclas (1c), que também depende desta numeração.</p>
+
+  <h3>1c. Matriz de teclas (para enviar comandos)</h3>
+  <p><b>Faz isto só depois de confirmarmos a numeração do LC75854 (1b).</b> Cada tecla liga um pino KS (44–49) a um pino KI (50–54) do LC75854. Saber qual é qual permite, mais tarde, ligar só 11 fios à matriz em vez de 2 por botão, e reconhecer cada botão nos dados que o chip envia (bit KD).</p>
+  <ol class="steps"><li>Multímetro em Ω (ou apito). Ponta preta no <b>pino 50 (KI1)</b> do LC75854.</li><li>Com a vermelha, toca nas patas de cada tecla S1…S16 (imagem abaixo). Cada tecla tem 4 patas: basta tocar nas duas de cada lado. Onde der ~0 Ω, escolhe KI1 nessa linha.</li><li>Repete com a preta nos pinos 51–54 (KI2–KI5) e depois 44–49 (KS1–KS6). No fim, cada tecla deve ter um KS e um KI.</li><li>Se algum KS não der nada em nenhuma tecla, experimenta o modo díodo (▶|) nos dois sentidos: pode haver díodos em série com as teclas.</li></ol>
+  <figure><a href="analysis/crops/checklist/botoes_funcoes.jpg" target="_blank"><img src="analysis/crops/checklist/botoes_funcoes.jpg" alt="Placa frontal do lado dos botões com as 16 teclas S1 a S16 e a função de cada uma"></a><figcaption>As 16 teclas, vistas do lado dos botões (como no painel). A função de cada uma vem da comparação com a foto do painel.</figcaption></figure>
+  <div class="tbl"><table class="chk mtx">
+    <thead><tr><th></th><th>Tecla</th><th>Função</th><th>KS</th><th>KI</th><th>Bit KD</th></tr></thead>
+    <tbody>
+      <tr data-k="mS1" data-label="S1 AUTO esq."><td><input type="checkbox" aria-label="feito"></td><td><b>S1</b></td><td>AUTO esq.</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS2" data-label="S2 Recirculação"><td><input type="checkbox" aria-label="feito"></td><td><b>S2</b></td><td>Recirculação</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS3" data-label="S3 ECON"><td><input type="checkbox" aria-label="feito"></td><td><b>S3</b></td><td>ECON</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS6" data-label="S6 Recirc. auto"><td><input type="checkbox" aria-label="feito"></td><td><b>S6</b></td><td>Recirc. auto</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS4" data-label="S4 Temp. esq. −"><td><input type="checkbox" aria-label="feito"></td><td><b>S4</b></td><td>Temp. esq. −</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS5" data-label="S5 Temp. esq. +"><td><input type="checkbox" aria-label="feito"></td><td><b>S5</b></td><td>Temp. esq. +</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS8" data-label="S8 Ventilação −"><td><input type="checkbox" aria-label="feito"></td><td><b>S8</b></td><td>Ventilação −</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS16" data-label="S16 Ventilação +"><td><input type="checkbox" aria-label="feito"></td><td><b>S16</b></td><td>Ventilação +</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS9" data-label="S9 Ar ↑ (para-brisas)"><td><input type="checkbox" aria-label="feito"></td><td><b>S9</b></td><td>Ar ↑ (para-brisas)</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS10" data-label="S10 Ar → (face)"><td><input type="checkbox" aria-label="feito"></td><td><b>S10</b></td><td>Ar → (face)</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS11" data-label="S11 Ar ↓ (pés)"><td><input type="checkbox" aria-label="feito"></td><td><b>S11</b></td><td>Ar ↓ (pés)</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS13" data-label="S13 AUTO dir."><td><input type="checkbox" aria-label="feito"></td><td><b>S13</b></td><td>AUTO dir.</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS14" data-label="S14 Temp. dir. −"><td><input type="checkbox" aria-label="feito"></td><td><b>S14</b></td><td>Temp. dir. −</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS15" data-label="S15 Temp. dir. +"><td><input type="checkbox" aria-label="feito"></td><td><b>S15</b></td><td>Temp. dir. +</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS7" data-label="S7 Desemb. frente"><td><input type="checkbox" aria-label="feito"></td><td><b>S7</b></td><td>Desemb. frente</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+      <tr data-k="mS12" data-label="S12 Desemb. trás"><td><input type="checkbox" aria-label="feito"></td><td><b>S12</b></td><td>Desemb. trás</td><td><select class="ks" aria-label="KS"><option value="">KS?</option><option value="1">KS1 (pino 44)</option><option value="2">KS2 (pino 45)</option><option value="3">KS3 (pino 46)</option><option value="4">KS4 (pino 47)</option><option value="5">KS5 (pino 48)</option><option value="6">KS6 (pino 49)</option><option value="x">nenhum</option></select></td><td><select class="ki" aria-label="KI"><option value="">KI?</option><option value="1">KI1 (pino 50)</option><option value="2">KI2 (pino 51)</option><option value="3">KI3 (pino 52)</option><option value="4">KI4 (pino 53)</option><option value="5">KI5 (pino 54)</option><option value="x">nenhum</option></select></td><td class="kd">—</td><td hidden><input type="text"></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3. Analisador lógico (a validação a sério)</h3>
+  <p>Liga CH0 a <b>C3</b> (DATA), CH1 a <b>B3</b> (CLOCK), CH2 a <b>B2</b> (CE), CH3 a <b>C2</b> (DO), CH4 a <b>B7</b> (STR), CH5 a <b>B6</b> (OE) e o GND ao negativo da fonte (solda ou prende os fios com o módulo desligado). No PulseView usa 8–24 MHz. Os analisadores baratos de 24 MHz aceitam 5 V nas entradas, mas confirma na descrição do teu.</p>
+  <div class="tbl"><table class="chk">
+    <thead><tr><th></th><th>O que deves ver</th><th>Medi</th></tr></thead>
+    <tbody>
+      <tr data-k="la1"><td><input type="checkbox" aria-label="feito"></td><td>Rajadas: CE em baixo com 8 impulsos de CLOCK (endereço 0x42), depois CE alto com 56 impulsos. Quatro destas seguidas.</td><td><input type="text"></td></tr>
+      <tr data-k="la2"><td><input type="checkbox" aria-label="feito"></td><td>Ao carregar num botão: o DO desce e aparece uma leitura com o endereço 0x43.</td><td><input type="text"></td></tr>
+      <tr data-k="la3"><td><input type="checkbox" aria-label="feito"></td><td>Ao ligar/desligar AC ou recirculação: um impulso em STR, e um bit diferente nos 12 bits enviados logo antes.</td><td><input type="text"></td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Guarda as capturas (ficheiro .sr do PulseView) e manda-mas: descodifico os bits de cada função a partir delas.</p>
+
+  <h3>4. O pinout que ainda falta (só para enviar comandos e alimentar o ESP32)</h3>
+  <p>Para <b>ler</b> o estado do painel já temos tudo. Para <b>enviar</b> comandos e <b>alimentar</b> o ESP32 faltam três coisas:</p>
+  <ul>
+    <li><b>Os dois lados de cada botão a controlar.</b> Cada tecla tem 4 patas, ligadas aos pares. Em modo de apito, as patas que apitam <em>sem</em> carregar estão do mesmo lado; precisamos de uma pata de cada lado. Com PhotoMOS (por exemplo AQY212 ou TLP222A) a polaridade não importa, por isso não é preciso saber qual é KS e qual é KI.</li>
+    <li><b>Um 12 V que só aparece com a ignição, e o GND</b>, para alimentar o ESP32 com um conversor DC-DC. A documentação da Audi indica o <b>C13</b> (borne 75) e o <b>D13</b> (massa) na ficha exterior do J255. São etiquetas da ficha, por isso confirma-as: no carro, com um voltímetro (o C13 só tem 12 V com a ignição ligada), e comparando com os pinos onde soldaste os fios na bancada. Não uses o 5 V do flat (C6): vem de um regulador do módulo que não foi pensado para alimentar também o ESP32 com Bluetooth.</li>
+    <li><b>Confirmar que a ficha do flat só entra numa posição</b> e marcá-la com caneta antes de desmontar: o outro módulo pode ter avariado quando o flat entrou ao contrário.</li>
+  </ul>
+  <div class="tbl"><table class="chk">
+    <thead><tr><th></th><th>Pergunta</th><th>Resposta</th></tr></thead>
+    <tbody>
+      <tr data-k="mod"><td><input type="checkbox" aria-label="feito"></td><td>Em que módulo vai o ESP32 (com ou sem bancos aquecidos)? As medições antigas foram nesse?</td><td><input type="text"></td></tr>
+      <tr data-k="btn"><td><input type="checkbox" aria-label="feito"></td><td>Que botões queres controlar pelo telemóvel (todos os 16 ou só alguns)?</td><td><input type="text"></td></tr>
+      <tr data-k="pwr"><td><input type="checkbox" aria-label="feito"></td><td>A que pinos das fichas ligaste os 12 V e o GND na bancada?</td><td><input type="text"></td></tr>
+      <tr data-k="tool"><td><input type="checkbox" aria-label="feito"></td><td>Tens analisador lógico ou osciloscópio?</td><td><input type="text"></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Resultados para me mandares</h3>
+  <textarea id="chk-out" readonly rows="8" aria-label="Resumo dos resultados para copiar"></textarea>
+  <p><button type="button" id="chk-copy">Copiar resultados</button> <button type="button" id="chk-reset" class="ghost">Limpar tudo</button></p>
+
+</div>
+</div>
+
+</div>
+<div class="tp" id="fotos" data-title="Chips e fotos">
+<div class="tabs">
+<div class="tp" id="chips" data-title="Chips">
   <h2>Chips identificados</h2>
   <figure>
     <img src="analysis/crops/to_read/placa_principal_mapa.jpg" alt="Placa principal com os chips circulados e identificados">
@@ -844,14 +891,16 @@ footer{max-width:1080px;margin:0 auto;padding:0 1.2rem 3rem;color:var(--muted);f
     </tbody>
   </table></div>
   <p>Inventário completo, com marcações e a foto de onde saiu cada leitura: <a href="analysis/chips.md">analysis/chips.md</a>.</p>
-</section>
 
-<section id="carro">
-  <h2>Informação do carro e do protocolo</h2>
-  {{CODEX}}
-</section>
+</div>
+<div class="tp" id="galeria" data-title="Fotos">
+<h2>Fotos</h2>
+{{GALLERY}}
+</div>
+</div>
 
-<section id="ficheiros">
+</div>
+<div class="tp" id="ficheiros" data-title="Ficheiros">
   <h2>Ficheiros</h2>
   <div class="tbl"><table>
     <thead><tr><th>Ficheiro</th><th>Conteúdo</th></tr></thead>
@@ -860,16 +909,49 @@ footer{max-width:1080px;margin:0 auto;padding:0 1.2rem 3rem;color:var(--muted);f
       <tr><td><a href="analysis/flat_signal_analysis.md">analysis/flat_signal_analysis.md</a></td><td>Análise independente das medições</td></tr>
       <tr><td><a href="analysis/datasheet_facts.md">analysis/datasheet_facts.md</a></td><td>Factos dos datasheets com número de página</td></tr>
       <tr><td><a href="analysis/chips.md">analysis/chips.md</a></td><td>Inventário de chips</td></tr>
-      <tr><td><a href="datasheets/SOURCES.md">datasheets/SOURCES.md</a></td><td>23 datasheets e a origem de cada um</td></tr>
+      <tr><td><a href="datasheets/SOURCES.md">datasheets/SOURCES.md</a></td><td>Os datasheets e a origem de cada um</td></tr>
       <tr><td><a href="analysis/photo_index.txt">analysis/photo_index.txt</a></td><td>Índice das fotos (#01–#50, E1–E3, G01–G27)</td></tr>
       <tr><td><a href="analysis/chatgpt_conversation_clean.md">analysis/chatgpt_conversation_clean.md</a></td><td>A conversa original, só para referência</td></tr>
       <tr><td><a href="work/README.md">work/</a></td><td>Material intermédio: recortes, páginas de datasheets em imagem, scripts</td></tr>
     </tbody>
   </table></div>
-</section>
-
+{{DATASHEETS}}
+</div>
+</div>
 </main>
 <footer>Gerado por <code>work/html_gen/build.py</code>. Para atualizar, corre <code>python3 work/html_gen/build.py</code>.</footer>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  const top=document.querySelector('main > .tabs');
+  const isTp=e=>e&&e.classList&&e.classList.contains('tp');
+  function select(p,user){
+    for(let cur=p;cur;cur=cur.parentElement){
+      if(!isTp(cur))continue;
+      [...cur.parentElement.children].filter(isTp).forEach(x=>{const on=x===cur;x.classList.toggle('on',on);
+        const b=document.getElementById('tab-'+x.id); if(b){b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;}});
+    }
+    p.querySelectorAll('.tabs').forEach(t=>{const ps=[...t.children].filter(isTp); if(ps.length&&!ps.some(x=>x.classList.contains('on'))){ps[0].classList.add('on');const b=document.getElementById('tab-'+ps[0].id);if(b){b.setAttribute('aria-selected',true);b.tabIndex=0;}}});
+    if(user)history.replaceState(null,'','#'+p.id);
+  }
+  document.querySelectorAll('.tabs').forEach(t=>{
+    const level=t===top?1:2, ps=[...t.children].filter(isTp);
+    const bar=document.createElement('div'); bar.setAttribute('role','tablist'); bar.className=level===1?'tabbar':'subbar';
+    let box=bar; if(level===1){box=document.createElement('div');box.className='in';bar.appendChild(box);bar.setAttribute('aria-label','Secções');}
+    ps.forEach(p=>{const b=document.createElement('button');b.type='button';b.className=level===1?'tab':'subtab';b.id='tab-'+p.id;
+      b.setAttribute('role','tab');b.setAttribute('aria-controls',p.id);b.setAttribute('aria-selected','false');b.tabIndex=-1;
+      p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);
+      b.innerHTML=(level===1?'<span class="led" aria-hidden="true"></span>':'')+p.dataset.title;
+      b.addEventListener('click',()=>{select(p,true); if(level===1)window.scrollTo({top:document.querySelector('main').offsetTop-bar.offsetHeight-8});});
+      b.addEventListener('keydown',e=>{const i=ps.indexOf(p);let n=null;if(e.key==='ArrowRight')n=ps[(i+1)%ps.length];if(e.key==='ArrowLeft')n=ps[(i-1+ps.length)%ps.length];if(n){e.preventDefault();select(n,true);document.getElementById('tab-'+n.id).focus();}});
+      box.appendChild(b);});
+    if(level===1)document.querySelector('main').before(bar); else t.before(bar);
+  });
+  function go(id,user){const el=id&&document.getElementById(id); if(!el)return false; const p=isTp(el)?el:el.closest('.tp'); if(!p)return false; select(p,user); if(!isTp(el))el.scrollIntoView({block:'start'}); return true;}
+  if(!go(decodeURIComponent(location.hash.slice(1)),false))select([...top.children].filter(isTp)[0],false);
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(!a)return; if(go(a.getAttribute('href').slice(1),true)){e.preventDefault();}});
+})();
+</script>
 <script>
 (function(){
   const PADS=[]; for(let i=1;i<=9;i++)PADS.push('C'+i); for(let i=1;i<=9;i++)PADS.push('B'+i);

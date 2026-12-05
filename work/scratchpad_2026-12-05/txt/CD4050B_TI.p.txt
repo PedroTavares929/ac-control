@@ -1,0 +1,1243 @@
+p1:  CD4049UB, CD4050B
+p1:  SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026
+p1:  CD4049UB and CD4050B CMOS Hex Inverting Buffer and Converter
+p1: 1 Features  3 Description
+p1: •  CD4049UB inverting  The CD4049UB and CD4050B devices are inverting
+p1: •  CD4050B noninverting  and noninverting hex buffers, and feature logic-level
+p1: •  High sink current for driving 2 TTL loads  conversion using only one supply voltage (VCC). The
+p1: •  High-to-low level logic conversion  input-signal high level (VIH) can exceed the VCC
+p1: •  100% tested for quiescent current at 20V  supply voltage when these devices are used for logic-
+p1: •  Maximum input current of 1µA at 18V over full  level conversions. These devices are intended for use
+p1:  package temperature range; 100nA at 18V and  as CMOS to DTL or TTL converters and can drive
+p1:  25°C  directly two DTL or TTL loads. VCC = 5V, VOL ≤ 0.4V,
+p1: •  5V, 10V, and 15V parametric ratings  and IOL ≥ 3.3mA.
+p1: 2 Applications  Package Information
+p1:  PART NUMBER  PACKAGE(1)  PACKAGE SIZE(2)
+p1: •  CMOS to DTL or TTL hex converters
+p1:  CD4049UBE,
+p1: •  CMOS current sink or source drivers  CD4050BE
+p1:  N (PDIP, 16)  6.35mm × 19.30mm
+p1: •  CMOS high-to-low logic level converters
+p1:  CD4049UBD,
+p1:  D (SOIC, 16)  9.90mm × 3.91mm
+p1:  CD4050BD
+p1:  CD4049UBDW,
+p1:  DW (SOIC, 16)  10.30mm × 7.50mm
+p1:  CD4050BDW
+p1:  CD4049UBNS,
+p1:  SO (16)  10.30mm × 5.30mm
+p1:  CD4050BNS
+p1:  CD4049UBPW,
+p1:  PW (TSSOP, 16)  5.00mm × 4.40mm
+p1:  CD4050BPW
+p1:  (1)  For all available packages, see the orderable addendum at
+p1:  the end of the data sheet.
+p1:  (2)  The package size (length × width) is a nominal value and
+p1:  includes pins, where applicable.
+p1:  VCC  VCC
+p1:  P
+p1:  P  P
+p1:  R  OUT
+p1:  R
+p1:  IN
+p1:  IN  OUT
+p1:  N
+p1:  N  N
+p1:  VSS
+p1:  VSS
+p1:  Copyright © 2016,
+p1:  Texas Instruments Incorporated  Copyright © 2016, Texas Instruments Incorporated
+p1:  1 of 6 Identical Units  1 of 6 Identical Units
+p1:  Schematic Diagram of CD4049UB  Schematic Diagram of CD4050B
+p1:  An IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,
+p1:  intellectual property matters and other important disclaimers. PRODUCTION DATA.
+p2: CD4049UB, CD4050B
+p2: SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026  www.ti.com
+p2:  Table of Contents
+p2: 1 Features............................................................................1  7.3 Feature Description...................................................15
+p2: 2 Applications..................................................................... 1  7.4 Device Functional Modes..........................................16
+p2: 3 Description.......................................................................1  8 Application and Implementation.................................. 17
+p2: 4 Pin Configuration and Functions...................................3  8.1 Application Information............................................. 17
+p2: 5 Specifications.................................................................. 5  8.2 Typical Application.................................................... 17
+p2:  5.1 Absolute Maximum Ratings........................................ 5  8.3 Power Supply Recommendations.............................18
+p2:  5.2 ESD Ratings............................................................... 5  8.4 Layout....................................................................... 18
+p2:  5.3 Recommended Operating Conditions.........................6  9 Device and Documentation Support............................19
+p2:  5.4 Thermal Information....................................................8  9.1 Documentation Support............................................ 19
+p2:  5.5 Electrical Characteristics: DC..................................... 8  9.2 Receiving Notification of Documentation Updates....19
+p2:  5.6 Electrical Characteristics: AC....................................11  9.3 Support Resources................................................... 19
+p2:  5.7 Typical Characteristics.............................................. 12  9.4 Trademarks............................................................... 19
+p2: 6 Parameter Measurement Information.......................... 14  9.5 Electrostatic Discharge Caution................................19
+p2:  6.1 Test Circuits.............................................................. 14  9.6 Glossary....................................................................19
+p2: 7 Detailed Description......................................................15  10 Revision History.......................................................... 19
+p2:  7.1 Overview................................................................... 15  11 Mechanical, Packaging, and Orderable
+p2:  7.2 Functional Block Diagram......................................... 15  Information.................................................................... 19
+p2: 2  Submit Document Feedback  Copyright © 2026 Texas Instruments Incorporated
+p2:  Product Folder Links: CD4049UB CD4050B
+p3:   CD4049UB, CD4050B
+p3: www.ti.com  SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026
+p3: 4 Pin Configuration and Functions
+p3:  VCC  1  16  NC  VCC  1  16  NC
+p3:  G  2  15  L  G  2  15  L
+p3:  A  3  14  F  A  3  14  F
+p3:  H  4  13  NC  H  4  13  NC
+p3:  B  5  12  K  B  5  12  K
+p3:  I  6  11  E  I  6  11  E
+p3:  C  7  10  J  C  7  10  J
+p3:  VSS  8  9  D  VSS  8  9  D
+p3:  Not to scale  Not to scale
+p3:  Figure 4-1. CD4049UB D, DW, N, NS, and PW  Figure 4-2. CD4050B D, DW, N, NS, and PW
+p3:  Packages 16-Pin SOIC, PDIP, SO, and TSSOP Top  Packages 1G6-Pin SOIC, PDIP, SO, and TSSOP Top
+p3:  View  View
+p3:  Pin Functions: CD4049UB
+p3:  PIN
+p3:  TYPE(1)  DESCRIPTION
+p3:  NAME  NO.
+p3:  A  3  I  Input 1
+p3:  B  5  I  Input 2
+p3:  C  7  I  Input 3
+p3:  D  9  I  Input 4
+p3:  E  11  I  Input 5
+p3:  F  14  I  Input 6
+p3:  G  2  O  Inverting output 1. G = A
+p3:  H  4  O  Inverting output 2. H = B
+p3:  I  6  O  Inverting output 3. I = C
+p3:  J  10  O  Inverting output 4. J = D
+p3:  K  12  O  Inverting output 5. K = E
+p3:  L  15  O  Inverting output 6. L = F
+p3:  NC  13, 16  —  No connection
+p3:  VCC  1  —  Power pin
+p3:  VSS  8  —  Negative supply
+p3: (1)  I = input, O = output
+p3: Copyright © 2026 Texas Instruments Incorporated  Submit Document Feedback  3
+p3:  Product Folder Links: CD4049UB CD4050B
+p4: CD4049UB, CD4050B
+p4: SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026  www.ti.com
+p4:  Pin Functions: CD4050B
+p4:  PIN
+p4:  TYPE(1)  DESCRIPTION
+p4:  NAME  NO.
+p4:  A  3  I  Input 1
+p4:  B  5  I  Input 2
+p4:  C  7  I  Input 3
+p4:  D  9  I  Input 4
+p4:  E  11  I  Input 5
+p4:  F  14  I  Input 6
+p4:  G  2  O  Inverting output 1. G = A
+p4:  H  4  O  Inverting output 2. H = B
+p4:  I  6  O  Inverting output 3. I = C
+p4:  J  10  O  Inverting output 4. J = D
+p4:  K  12  O  Inverting output 5. K = E
+p4:  L  15  O  Inverting output 6. L = F
+p4:  NC  13, 16  —  No connection
+p4:  VCC  1  —  Power pin
+p4:  VSS  8  —  Negative supply
+p4: (1)  I = input, O = output
+p4: 4  Submit Document Feedback  Copyright © 2026 Texas Instruments Incorporated
+p4:  Product Folder Links: CD4049UB CD4050B
+p5:   CD4049UB, CD4050B
+p5: www.ti.com  SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026
+p5: 5 Specifications
+p5: 5.1 Absolute Maximum Ratings
+p5: over operating free-air temperature range (unless otherwise noted) (1)
+p5:  MIN  MAX  UNIT
+p5:  Supply voltage  VCC to VSS  –0.5  20  V
+p5:  DC input current, IIK  Any one input  ±10  mA
+p5:  Lead temperature (soldering, 10s)  SOIC, lead tips only  265  °C
+p5:  Junction temperature  TJ  150  °C
+p5:  Storage temperature  Tstg  –65  150  °C
+p5: (1)  Operation outside the Absolute Maximum Ratings may cause permanent device damage. Absolute Maximum Ratings do not imply
+p5:  functional operation of the device at these or any other conditions beyond those listed under Recommended Operating Conditions.
+p5:  If used outside the Recommended Operating Conditions but within the Absolute Maximum Ratings, the device may not be fully
+p5:  functional, and this may affect device reliability, functionality, performance, and shorten the device lifetime.
+p5: 5.2 ESD Ratings
+p5:  VALUE  UNIT
+p5:  Human-body model (HBM), per ANSI/ESDA/JEDEC JS-001(1)  ±1500
+p5:  V(ESD)  Electrostatic discharge  V
+p5:  Charged-device model (CDM), per JEDEC specification JESD22C101(2)  ±1000
+p5: (1)  JEDEC document JEP155 states that 500V HBM allows safe manufacturing with a standard ESD control process.
+p5: (2)  JEDEC document JEP157 states that 250V CDM allows safe manufacturing with a standard ESD control process.
+p5: Copyright © 2026 Texas Instruments Incorporated  Submit Document Feedback  5
+p5:  Product Folder Links: CD4049UB CD4050B
+p6: CD4049UB, CD4050B
+p6: SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026  www.ti.com
+p6: 5.3 Recommended Operating Conditions
+p6:  PARAMETER  MIN  TYP  MAX  UNIT
+p6:  VCC  3  18  V
+p6:  TA  -55  125  °C
+p6:  TA = –55°C  3.3
+p6:  TA = –40°C  3.1
+p6:  VOUT = 0.4V, VIN = 0 or 5V, VCC = 4.5V  TA = 25°C  2.6  5.2
+p6:  TA = 85°C  2.1
+p6:  TA = 125°C  1.8
+p6:  TA = –55°C  4
+p6:  TA = –40°C  3.8
+p6:  VOUT = 0.4V, VIN = 0 or 5V, VCC = 5V  TA = 25°C  3.2  6.4
+p6:  TA = 85°C  2.9
+p6:  TA = 125°C  2.4
+p6:  IOL(Min)  Output low (sink) current  mA
+p6:  TA = –55°C  10
+p6:  TA = –40°C  9.6
+p6:  VOUT = 0.5V, VIN = 0 or 10V, VCC = 10V  TA = 25°C  8  16
+p6:  TA = 85°C  6.6
+p6:  TA = 125°C  5.6
+p6:  TA = –55°C  26
+p6:  TA = –40°C  25
+p6:  VOUT = 1.5V, VIN = 0 or 15V, VCC = 15V  TA = 25°C  24  48
+p6:  TA = 85°C  20
+p6:  TA = 125°C  18
+p6:  TA = –55°C  –0.81
+p6:  TA = –40°C  –0.73
+p6:  VOUT = 4.6V, VIN = 0 or 5V, VCC = 5V  TA = 25°C  –0.65  –1.2
+p6:  TA = 85°C  –0.58
+p6:  TA = 125°C  –0.48
+p6:  TA = –55°C  –2.6
+p6:  TA = –40°C  –2.4
+p6:  VOUT = 2.5V, VIN = 0 or 5V, VCC = 5V  TA = 25°C  –2.1  –3.9
+p6:  TA = 85°C  –1.9
+p6:  TA = 125°C  –1.55
+p6:  IOH(Min)  Output high (source) current  mA
+p6:  TA = –55°C  –2
+p6:  TA = –40°C  –1.8
+p6:  VOUT = 9.5V, VIN = 0 or 10V, VCC = 10V  TA = 25°C  –1.65  –3
+p6:  TA = 85°C  –1.35
+p6:  TA = 125°C  –1.18
+p6:  TA = –55°C  –5.2
+p6:  TA = –40°C  –4.8
+p6:  VOUT = 1.3V, VIN = 0 or 15V, VCC = 15V  TA = 25°C  –4.3  –8
+p6:  TA = 85°C  –3.5
+p6:  TA = 125°C  –3.1
+p6: 6  Submit Document Feedback  Copyright © 2026 Texas Instruments Incorporated
+p6:  Product Folder Links: CD4049UB CD4050B
+p7:   CD4049UB, CD4050B
+p7: www.ti.com  SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026
+p7:  PARAMETER  MIN  TYP  MAX  UNIT
+p7:  VOUT = 4.5V, VCC = 5V, Full temperature range  1
+p7:  Input low voltage
+p7:  VOUT = 9V, VCC = 10V, Full temperature range  2
+p7:  (CD4049UB)
+p7:  VOUT = 13.5V, VCC = 15V, Full temperature range  2.5
+p7:  VIL(Max)  V
+p7:  VOUT = 0.5V, VCC = 5V, Full temperature range  1.5
+p7:  Input low voltage
+p7:  VOUT = 1V, VCC = 10V, Full temperature range  3
+p7:  (CD4050B)
+p7:  VOUT = 1.5V, VCC = 15V, Full temperature range  4
+p7:  TA = –55°C  4
+p7:  TA = –40°C  4
+p7:  VOUT = 0.5V, VCC = 5V  TA = 25°C  4
+p7:  TA = 85°C  4
+p7:  TA = 125°C  4
+p7:  TA = –55°C  8
+p7:  TA = –40°C  8
+p7:  Input high voltage
+p7:  VIH(Min)  VOUT = 1V, VCC = 10V  TA = 25°C  8  V
+p7:  (CD4049UB)
+p7:  TA = 85°C  8
+p7:  TA = 125°C  8
+p7:  TA = –55°C  12.5
+p7:  TA = –40°C  12.5
+p7:  VOUT = 1.5V, VCC = 15V  TA = 25°C  12.5
+p7:  TA = 85°C  12.5
+p7:  TA = 125°C  12.5
+p7:  TA = –55°C  3.5
+p7:  TA = –40°C  3.5
+p7:  VOUT = 4.5V, VCC = 5V  TA = 25°C  3.5
+p7:  TA = 85°C  3.5
+p7:  TA = 125°C  3.5
+p7:  TA = –55°C  7
+p7:  TA = –40°C  7
+p7:  Input high voltage
+p7:  VIH  VOUT = 9V, VCC = 10V  TA = 25°C  7  V
+p7:  (CD4050B)
+p7:  TA = 85°C  7
+p7:  TA = 125°C  7
+p7:  TA = –55°C  11
+p7:  TA = –40°C  11
+p7:  VOUT = 13.5V, VCC = 15V  TA = 25°C  11
+p7:  TA = 85°C  11
+p7:  TA = 125°C  11
+p7: Copyright © 2026 Texas Instruments Incorporated  Submit Document Feedback  7
+p7:  Product Folder Links: CD4049UB CD4050B
+p8: CD4049UB, CD4050B
+p8: SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026  www.ti.com
+p8: 5.4 Thermal Information
+p8:  CD4049UB  CD4050B
+p8:  PW  PW
+p8:  D  DW  E  NS  D  DW  E  NS
+p8:  THERMAL METRIC(1)  (TSSOP  (TSSOP UNIT
+p8:  (SOIC)  (SOIC)  (PDIP)  (SO)  (SOIC)  (SOIC)  (PDIP)  (SO)
+p8:  )  )
+p8:  16 PINS 16 PINS 16 PINS 16 PINS 16 PINS 16 PINS 16 PINS 16 PINS 16 PINS 16 PINS
+p8:  Junction-to-
+p8:  RθJA  ambient thermal  81.6  81.6  49.5  84.3  108.9  81.6  81.2  49.7  83.8  108.4  °C/W
+p8:  resistance(2)
+p8:  Junction-to-case
+p8:  RθJC(top) (top) thermal  41.5  44.5  36.8  43  43.7  41.5  44.1  37  42.5  43.2  °C/W
+p8:  resistance
+p8:  Junction-to-board
+p8:  RθJB  39  46.3  29.4  44.6  54  39  45.9  29.6  44.1  53.5  °C/W
+p8:  thermal resistance
+p8:  Junction-to-top
+p8:  ψJT  characterization  10.7  16.5  21.7  12.8  4.6  10.7  16.1  21.9  12.5  4.5  °C/W
+p8:  parameter
+p8:  Junction-to-board
+p8:  ψJB  characterization  38.7  45.8  29.3  44.3  53.4  38.7  45.4  29.5  43.8  52.9  °C/W
+p8:  parameter
+p8: (1)  For more information about traditional and new thermal metrics, see the Semiconductor and IC Package Thermal Metrics application
+p8:  note.
+p8: (2)  The package thermal impedance is calculated in accordance with JESD 51-7.
+p8: 5.5 Electrical Characteristics: DC
+p8:  PARAMETER  TEST CONDITIONS  MIN  TYP  MAX  UNIT
+p8:  TA = –55°C  1
+p8:  TA = –40°C  1
+p8:  VIN = 0 or 5V, VCC = 5V  TA = 25°C  0.02  1
+p8:  TA = 85°C  30
+p8:  TA = 125°C  30
+p8:  TA = –55°C  2
+p8:  TA = –40°C  2
+p8:  VIN = 0 or 10V, VCC = 10V  TA = 25°C  0.02  2
+p8:  TA = 85°C  60
+p8:  TA = 125°C  60
+p8:  IDD(Max)  Quiescent device current  µA
+p8:  TA = –55°C  4
+p8:  TA = –40°C  4
+p8:  VIN = 0 or 15V, VCC = 4V  TA = 25°C  0.02  4
+p8:  TA = 85°C  120
+p8:  TA = 125°C  120
+p8:  TA = –55°C  20
+p8:  TA = –40°C  20
+p8:  VIN = 0 or 20V, VCC = 20V  TA = 25°C  0.04  20
+p8:  TA = 85°C  600
+p8:  TA = 125°C  600
+p8: 8  Submit Document Feedback  Copyright © 2026 Texas Instruments Incorporated
+p8:  Product Folder Links: CD4049UB CD4050B
+p9:   CD4049UB, CD4050B
+p9: www.ti.com  SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026
+p9:  PARAMETER  TEST CONDITIONS  MIN  TYP  MAX  UNIT
+p9:  TA = –55°C  3.3
+p9:  TA = –40°C  3.1
+p9:  VOUT = 0.4V, VIN = 0 or 5V, VCC = 4.5V  TA = 25°C  2.6  5.2
+p9:  TA = 85°C  2.1
+p9:  TA = 125°C  1.8
+p9:  TA = –55°C  4
+p9:  TA = –40°C  3.8
+p9:  VOUT = 0.4V, VIN = 0 or 5V, VCC = 5V  TA = 25°C  3.2  6.4
+p9:  TA = 85°C  2.9
+p9:  TA = 125°C  2.4
+p9:  IOL(Min)  Output low (sink) current  mA
+p9:  TA = –55°C  10
+p9:  TA = –40°C  9.6
+p9:  VOUT = 0.5V, VIN = 0 or 10V, VCC = 10V  TA = 25°C  8  16
+p9:  TA = 85°C  6.6
+p9:  TA = 125°C  5.6
+p9:  TA = –55°C  26
+p9:  TA = –40°C  25
+p9:  VOUT = 1.5V, VIN = 0 or 15V, VCC = 15V  TA = 25°C  24  48
+p9:  TA = 85°C  20
+p9:  TA = 125°C  18
+p9:  TA = –55°C  0.05
+p9:  TA = –40°C  0.05
+p9:  VIN = 0 or 5V, VCC = 5V  TA = 25°C  0  0.05
+p9:  TA = 85°C  0.05
+p9:  TA = 125°C  0.05
+p9:  TA = –55°C  0.05
+p9:  TA = –40°C  0.05
+p9:  VOL(Max) Out voltage low level  VIN = 0 or 10V, VCC = 10V  TA = 25°C  0  0.05  V
+p9:  TA = 85°C  0.05
+p9:  TA = 125°C  0.05
+p9:  TA = –55°C  0.05
+p9:  TA = –40°C  0.05
+p9:  VIN = 0 or 15V, VCC = 15V  TA = 25°C  0  0.05
+p9:  TA = 85°C  0.05
+p9:  TA = 125°C  0.05
+p9: Copyright © 2026 Texas Instruments Incorporated  Submit Document Feedback  9
+p9:  Product Folder Links: CD4049UB CD4050B
+p10: CD4049UB, CD4050B
+p10: SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026  www.ti.com
+p10:  PARAMETER  TEST CONDITIONS  MIN  TYP  MAX  UNIT
+p10:  TA = –55°C  4.95
+p10:  TA = –40°C  4.95
+p10:  VIN = 0 or 5V, VCC = 5V  TA = 25°C  4.95  5
+p10:  TA = 85°C  4.95
+p10:  TA = 125°C  4.95
+p10:  TA = –55°C  9.95
+p10:  TA = –40°C  9.95
+p10:  VOH(Min)  Output voltage high level  VIN = 0 or 10V, VCC = 10V  TA = 25°C  9.95  10  V
+p10:  TA = 85°C  9.95
+p10:  TA = 125°C  9.95
+p10:  TA = –55°C  14.95
+p10:  TA = –40°C  14.95
+p10:  VIN = 0 or 15V, VCC = 15V  TA = 25°C  14.95  15
+p10:  TA = 85°C  14.95
+p10:  TA = 125°C  14.95
+p10:  TA = –55°C  ±0.1
+p10:  TA = –40°C  ±0.1
+p10:  IIN(Max)  Input current  VIN = 0 or 18V, VCC = 18V  TA = 25°C  ±10–5  ±0.1  µA
+p10:  TA = 85°C  ±1
+p10:  TA = 125°C  ±1
+p10: 10  Submit Document Feedback  Copyright © 2026 Texas Instruments Incorporated
+p10:  Product Folder Links: CD4049UB CD4050B
+p11:   CD4049UB, CD4050B
+p11: www.ti.com  SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026
+p11: 5.6 Electrical Characteristics: AC
+p11: TA = 25°C, Input tr and tf = 20ns, CL = 50pF, RL = 200kΩ (unless otherwise noted)
+p11:  PARAMETER  TEST CONDITIONS  MIN  TYP  MAX  UNIT
+p11:  VIN = 5V, VCC = 5V  60  120
+p11:  VIN = 10V, VCC = 10 V  32  65
+p11:  Propagation delay time
+p11:  VIN = 10V, VCC = 5 V  45  90  ns
+p11:  Low to high (CD4049UB)
+p11:  VIN = 15V, VCC = 15 V  25  50
+p11:  VIN = 15V, VCC = 5 V  45  90
+p11:  tPLH
+p11:  VIN = 5V, VCC = 5V  70  140
+p11:  VIN = 10V, VCC = 10 V  40  80
+p11:  Propagation delay time
+p11:  VIN = 10V, VCC = 5 V  45  90  ns
+p11:  Low to high (CD4050B)
+p11:  VIN = 15V, VCC = 15 V  30  60
+p11:  VIN = 15V, VCC = 5 V  40  80
+p11:  VIN = 5V, VCC = 5V  32  65
+p11:  VIN = 10V, VCC = 10 V  20  40
+p11:  Propagation delay time
+p11:  VIN = 10V, VCC = 5 V  15  30  ns
+p11:  High to low (CD4049UB)
+p11:  VIN = 15V, VCC = 15 V  15  30
+p11:  VIN = 15V, VCC = 5 V  10  20
+p11:  tPHL
+p11:  VIN = 5V, VCC = 5V  55  110
+p11:  VIN = 10V, VCC = 10 V  22  55
+p11:  Propagation delay time
+p11:  VIN = 10V, VCC = 5 V  50  100  ns
+p11:  High to low (CD4050B)
+p11:  VIN = 15V, VCC = 15 V  15  30
+p11:  VIN = 15V, VCC = 5 V  50  100
+p11:  VIN = 5V, VCC = 5V  80  160
+p11:  Transition time
+p11:  tTLH  VIN = 10V, VCC = 10 V  40  80  ns
+p11:  Low to high
+p11:  VIN = 15V, VCC = 15 V  30  60
+p11:  VIN = 5V, VCC = 5V  30  60
+p11:  Transition time
+p11:  tTHL  VIN = 10V, VCC = 10 V  20  40  ns
+p11:  High to low
+p11:  VIN = 15V, VCC = 15 V  15  30
+p11:  Input capacitance (CD4049UB)  15  22.5  pF
+p11:  CIN
+p11:  Input capacitance (CD4050B)  5  7.5  pF
+p11: Copyright © 2026 Texas Instruments Incorporated  Submit Document Feedback  11
+p11:  Product Folder Links: CD4049UB CD4050B
+p12: CD4049UB, CD4050B
+p12: SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026  www.ti.com
+p12: 5.7 Typical Characteristics
+p12:  TA = 25oC  TA = 25oC
+p12:  SUPPLY VOLTAGE (VCC) = 5V  SUPPLY VOLTAGE (VCC) = 5V
+p12:  VO , OUTPUT VOLTAGE (V)  VO , OUTPUT VOLTAGE (V)
+p12:  5  5
+p12:  MINIMUM  MAXIMUM
+p12:  4  4
+p12:  MINIMUM  MAXIMUM
+p12:  3  3
+p12:  2  2
+p12:  1  1
+p12:  0  1  2  3  4  0  1  2  3  4
+p12:  VI , INPUT VOLTAGE (V)  VI , INPUT VOLTAGE (V)
+p12:  Figure 5-1. Minimum and Maximum Voltage  Figure 5-2. Minimum and Maximum Voltage
+p12:  Transfer Characteristics for CD4049UB  Transfer Characteristics for CD4050B
+p12:  IOL, OUTPUT LOW (SINK) CURRENT (mA)  IOL, OUTPUT LOW (SINK) CURRENT (mA)
+p12:  TA = 25oC  TA = 25oC
+p12:  70  70  15V  10V
+p12:  60  15V  60
+p12:  10V
+p12:  50  50
+p12:  40  40
+p12:  30  30
+p12:  GATE TO SOURCE VOLTAGE (VGS) = 5V
+p12:  20  20
+p12:  GATE TO SOURCE VOLTAGE (VGS) = 5V
+p12:  10  10
+p12:  0  1  2  3  4  5  6  7  8  0  1  2  3  4  5  6  7  8
+p12:  VDS , DRAIN TO SOURCE VOLTAGE (V)  VDS , DRAIN TO SOURCE VOLTAGE (V)
+p12:  Figure 5-3. Typical Output Low (Sink) Current  Figure 5-4. Minimum Output Low (Sink) Current
+p12:  Characteristics  Drain Characteristics
+p12:  VDS, DRAIN TO SOURCE VOLTAGE (V)  VDS, DRAIN TO SOURCE VOLTAGE (V)
+p12:  -8  -7  -6  -5  -4  -3  -2  -1  0  -8  -7  -6  -5 -4  -3  -2  -1  0
+p12:  TA = 25oC  TA = 25oC
+p12:  -5  -5
+p12:  CURRENT CHARACTERISTICS
+p12:  OUTPUT HIGH (SOURCE)
+p12:  GATE TO SOURCE VOLTAGE
+p12:  OUTPUT HIGH (SOURCE)
+p12:  GATE TO SOURCE VOLTAGE  -10  VGS = -5V  -10
+p12:  VGS = -5V
+p12:  -15  -15
+p12:  -10V
+p12:  -20  -20
+p12:  -15V
+p12:  CURRENT CHARACTERISTICS
+p12:  -25  -25
+p12:  -10V
+p12:  -30  -30
+p12:  -15V  -35  -35
+p12:  Figure 5-5. Typical Output High (Source) Current  Figure 5-6. Minimum Output High (Source) Current
+p12:  Characteristics  Characteristics
+p12: 12  Submit Document Feedback  Copyright © 2026 Texas Instruments Incorporated
+p12:  Product Folder Links: CD4049UB CD4050B
+p13:   CD4049UB, CD4050B
+p13: www.ti.com  SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026
+p13:  10  10
+p13:  VO, OUTPUT VOLTAGE (V)
+p13:  9
+p13:  VO, OUTPUT VOLTAGE (V)
+p13:  9  SUPPLY VOLTAGE  SUPPLY VOLTAGE
+p13:  8  VCC = 10V  8  125oC  VCC = 10V
+p13:  125oC
+p13:  7  7
+p13:  6  TA = -55oC  6  TA = -55oC
+p13:  VCC = 5V  VCC = 5V
+p13:  5  5
+p13:  4  4
+p13:  -55oC
+p13:  3  3  -55oC
+p13:  125oC  125oC
+p13:  2  2
+p13:  1  1
+p13:  0  0
+p13:  0  1  2  3  4  5  6 7 8 9 10  0  1  2  3  4  5  6 7 8 9 10
+p13:  VI , INPUT VOLTAGE (V)  VI , INPUT VOLTAGE (V)
+p13:  Figure 5-7. Typical Voltage Transfer Characteristics Figure 5-8. Typical Voltage Transfer Characteristics
+p13:  as a Function of Temperature for CD4049UB  as a Function of Temperature for CD4050B
+p13:  105
+p13:  TA = 25oC
+p13:  POWER DISSIPATION PER INVERTER (µW)
+p13:  5V
+p13:  =1  V
+p13:  10
+p13:  V  CC  V
+p13:  104  GE  10
+p13:  LTA
+p13:  VO  5V
+p13:  LY
+p13:  PP
+p13:  SU
+p13:  103
+p13:  102  LOAD CAPACITANCE
+p13:  CL = 50pF
+p13:  (11pF FIXTURE + 39pF EXT)
+p13:  CL = 15pF
+p13:  10  (11pF FIXTURE + 4pF EXT)
+p13:  10  102  103  104  105
+p13:  f, INPUT FREQUENCY (kHz)
+p13:  Figure 5-9. Typical Power Dissipation versus Frequency Characteristics
+p13: Copyright © 2026 Texas Instruments Incorporated  Submit Document Feedback  13
+p13:  Product Folder Links: CD4049UB CD4050B
+p14: CD4049UB, CD4050B
+p14: SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026  www.ti.com
+p14: 6 Parameter Measurement Information
+p14: 6.1 Test Circuits
+p14:  VCC  VCC
+p14:  VCC
+p14:  INPUTS  OUTPUTS
+p14:  INPUTS  VIH
+p14:  +
+p14:  VSS  DVM
+p14:  -
+p14:  VIL
+p14:  VSS
+p14:  I DD
+p14:  Test any one input with other inputs at VCC or VSS.
+p14:  VSS  Figure 6-2. Input Voltage Test Circuit
+p14:  Figure 6-1. Quiescent Device Current Test Circuit
+p14:  VCC  CMOS 10V LEVEL TO DTL/TTL 5V LEVEL
+p14:  VCC = 5V
+p14:  INPUTS  OUTPUTS
+p14:  VCC
+p14:  COS/MOS  OUTPUT
+p14:  IN  TO DTL/TTL
+p14:  I
+p14:  INPUTS
+p14:  VSS  10V = VIH
+p14:  VSS  0 = VIL  VSS
+p14:  Measure inputs sequentially, to both VCC and VSS connect all  IN Pin: A, B, C, D, E, or F
+p14:  unused inputs to either VCC or VSS.  OUT Pin: G, H, I, J, K, or L
+p14:  VCC Pin
+p14:  Figure 6-3. Input Current Test Circuit  VSS Pin
+p14:  Figure 6-4. Logic Level Conversion Application
+p14:  VDD  µF
+p14:  0.1µF
+p14:  500  I
+p14:  1  16
+p14:  2  15
+p14:  CL
+p14:  3  14
+p14:  CD4049UB
+p14:  4  13
+p14:  10kHz,  5  12
+p14:  100kHz, 1MHz  6  11
+p14:  7  10
+p14:  8  9
+p14:  CL includes fixture capacitance.
+p14:  Figure 6-5. Dynamic Power Dissipation Test Circuits
+p14: 14  Submit Document Feedback  Copyright © 2026 Texas Instruments Incorporated
+p14:  Product Folder Links: CD4049UB CD4050B
+p15:   CD4049UB, CD4050B
+p15: www.ti.com  SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026
+p15: 7 Detailed Description
+p15: 7.1 Overview
+p15: The CD4049UB device is an inverting hex buffer; the CD4050B device is a noninverting hex buffer. These
+p15: devices do logic-level conversions and have a high sink current that can drive two TTL loads. These devices
+p15: also have low input current of 1µA across the full temperature range at 18V.
+p15: The CD4049UB and CD4050B devices are designated as replacements for CD4009UB and CD4010B devices,
+p15: respectively. Because the CD4049UB and CD4050B require only one power supply, they are preferred over
+p15: the CD4009UB and CD4010B and should be used in place of the CD4009UB and CD4010B in all inverter,
+p15: current driver, or logic-level conversion applications. In these applications the CD4049UB and CD4050B are pin
+p15: compatible with the CD4009UB and CD4010B respectively, and can be substituted for these devices in existing
+p15: as well as in new designs. Pin 16 (NC) is not connected internally on the CD4049UB or CD4050B, therefore,
+p15: connection to this terminal is of no consequence to circuit operation. TI recommends the CD4069UB hex inverter
+p15: is recommended for applications not requiring high sink-current or voltage conversion.
+p15: 7.2 Functional Block Diagram
+p15:  CD4050B
+p15:  3  2  3  2
+p15:  A  G= A  A  G=A
+p15:  5  4  5  4
+p15:  B  H=B  B  H=B
+p15:  7  6  7  6
+p15:  C  I=C  C  I=C
+p15:  9  10  9  10
+p15:  D  J=D  D  J=D
+p15:  11  12  11  12
+p15:  E  K= E  E  K=E
+p15:  14  15  14  15
+p15:  F  L= F  F  L=F
+p15:  1  1
+p15:  VCC  VCC
+p15:  8  8
+p15:  VSS  VSS
+p15:  NC = 13  NC = 13
+p15:  NC = 16  NC = 16
+p15:  Copyright © 2016, Texas Instruments Incorporated
+p15: 7.3 Feature Description
+p15: CD4049UB and CD4050B have standardized symmetrical output characteristics and a wide operating voltage
+p15: from 3V to 18V with quiescent current tested at 20V. These devices have transition times of tTLH = 40ns and tTHL
+p15: = 20ns (typical) at 10V. The operating temperature is from –55°C to 125°C.
+p15: Copyright © 2026 Texas Instruments Incorporated  Submit Document Feedback  15
+p15:  Product Folder Links: CD4049UB CD4050B
+p16: CD4049UB, CD4050B
+p16: SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026  www.ti.com
+p16: 7.4 Device Functional Modes
+p16: Table 7-1 shows the functional modes for CD4049UB. Table 7-2 shows the functional modes for CD4050B.
+p16:  Table 7-1. Function Table for CD4049UB
+p16:  INPUT  OUTPUT
+p16:  A, B, C, D, E, F  G, H, I, J, K, L
+p16:  H  L
+p16:  L  H
+p16:  Table 7-2. Function Table for CD4050B
+p16:  INPUT  OUTPUT
+p16:  A, B, C, D, E, F  G, H, I, J, K, L
+p16:  H  H
+p16:  L  L
+p16: 16  Submit Document Feedback  Copyright © 2026 Texas Instruments Incorporated
+p16:  Product Folder Links: CD4049UB CD4050B
+p17:   CD4049UB, CD4050B
+p17: www.ti.com  SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026
+p17: 8 Application and Implementation
+p17:  Note
+p17:  Information in the following applications sections is not part of the TI component specification, and
+p17:  TI does not warrant its accuracy or completeness. TI’s customers are responsible for determining
+p17:  suitability of components for their purposes. Customers should validate and test their design
+p17:  implementation to confirm system functionality.
+p17: 8.1 Application Information
+p17: The CD4049UB and CD4050B devices have low input currents of 1µA at 18V over full package-temperature
+p17: range and 100nA at 18V, 25°C. These devices have a wide operating voltage from 3V to 18V and used in
+p17: high-voltage applications.
+p17: 8.2 Typical Application
+p17:  VCC
+p17:  C
+p17:  Logic signal  LED
+p17:  R
+p17:  Copyright © 2016,
+p17:  Texas Instruments Incorporated
+p17:  Figure 8-1. CD4049UB Application
+p17: 8.2.1 Design Requirements
+p17: The CD4049UB device is the industry's highest logic inverter operating at 18V under recommended conditions.
+p17: These devices have high sink current capabilities.
+p17: 8.2.2 Detailed Design Procedure
+p17: The recommended input conditions for Figure 8-1 includes rise time and fall time specifications (see Δt/ΔV in
+p17: Recommended Operating Conditions) and specified high and low levels (see VIH and VIL in Recommended
+p17: Operating Conditions). Inputs are not overvoltage tolerant and must be below VCC level because of the presence
+p17: of input clamp diodes to VCC.
+p17: The recommended output condition for the CD4049UB application includes specific load currents. Load currents
+p17: must be limited so as to not exceed the total power (continuous current through VCC or GND) for the device.
+p17: These limits are in the Absolute Maximum Ratings. Outputs must not be pulled above VCC.
+p17: Copyright © 2026 Texas Instruments Incorporated  Submit Document Feedback  17
+p17:  Product Folder Links: CD4049UB CD4050B
+p18: CD4049UB, CD4050B
+p18: SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026  www.ti.com
+p18: 8.2.3 Application Curves
+p18:  106
+p18:  POWER DISSIPATION PER INVERTER (µW)
+p18:  TA = 25oC
+p18:  POWER DISSIPATION PER INVERTER (µW)
+p18:  TA = 25oC
+p18:  105
+p18:  105
+p18:  104  15V; 1MHz
+p18:  15V; 100kHz  104  15V; 1MHz
+p18:  10V; 100kHz  15V; 100kHz
+p18:  15V; 10kHz  10V; 100kHz
+p18:  103  10V; 10kHz  103
+p18:  15V; 10kHz
+p18:  15V; 1kHz  10V; 10kHz
+p18:  102
+p18:  102
+p18:  10  10
+p18:  SUPPLY VOLTAGE VCC = 5V FREQUENCY (f) = 10kHz  SUPPLY VOLTAGE VCC = 5V FREQUENCY (f) = 10kHz
+p18:  1
+p18:  10  102  103  104  105  10  102  103  104  105  106  107  108
+p18:  tr, tf , INPUT RISE AND FALL TIME (ns)  tr, tf , INPUT RISE AND FALL TIME (ns)
+p18:  Figure 8-2. Typical Power Dissipation vs Input Rise Figure 8-3. Typical Power Dissipation vs Input Rise
+p18:  and Fall Times Per Inverter for CD4049UB  and Fall Times Per Buffer for CD4050B
+p18: 8.3 Power Supply Recommendations
+p18: The power supply can be any voltage between the minimum and maximum supply voltage rating in
+p18: Recommended Operating Conditions.
+p18: Each VCC pin must have a good bypass capacitor to prevent power disturbance. For devices with a single
+p18: supply, TI recommends a 0.1µF capacitor. If there are multiple VCC pins, then TI recommends a 0.01µF or
+p18: 0.022µF capacitor for each power pin. It is acceptable to parallel multiple bypass capacitors to reject different
+p18: frequencies of noise. 0.1µF and 1µF capacitors are commonly used in parallel. The bypass capacitor must be
+p18: installed as close to the power pin as possible for best results.
+p18: 8.4 Layout
+p18: 8.4.1 Layout Guidelines
+p18: When using multiple bit logic devices, inputs must never float.
+p18: In many cases, digital logic device functions or parts of these functions are unused (for example, when only two
+p18: inputs of a triple-input and gate are used, or only 3 of the 4 buffer gates are used). Such input pins must not
+p18: be left unconnected because the undefined voltages at the outside connections result in undefined operational
+p18: states. This rule must be observed under all circumstances specified in the next paragraph.
+p18: All unused inputs of digital logic devices must be connected to a high or low bias to prevent them from floating.
+p18: See Implications of Slow or Floating CMOS Inputs for more information on the effects of floating inputs. The logic
+p18: level must apply to any particular unused input depending on the function of the device. Generally, they are tied
+p18: to GND or VCC (whichever is convenient).
+p18: 8.4.2 Layout Example
+p18:  VCC  Input
+p18:  Unused Input  Output  Unused Input  Output
+p18:  Input
+p18:  Figure 8-4. Layout Diagram
+p18: 18  Submit Document Feedback  Copyright © 2026 Texas Instruments Incorporated
+p18:  Product Folder Links: CD4049UB CD4050B
+p19:   CD4049UB, CD4050B
+p19: www.ti.com  SCHS046L – AUGUST 1998 – REVISED FEBRUARY 2026
+p19: 9 Device and Documentation Support
+p19: 9.1 Documentation Support
+p19: 9.1.1 Related Documentation
+p19: For related documentation see the following:
+p19: •  Texas Instruments, Implications of Slow or Floating CMOS Inputs application note
+p19: 9.2 Receiving Notification of Documentation Updates
+p19: To receive notification of documentation updates, navigate to the device product folder on ti.com. In the upper
+p19: right corner, click on Alert me to register and receive a weekly digest of any product information that has
+p19: changed. For change details, review the revision history included in any revised document.
+p19: 9.3 Support Resources
+p19: TI E2E™ support forums are an engineer's go-to source for fast, verified answers and design help — straight
+p19: from the experts. Search existing answers or ask your own question to get the quick design help you need.
+p19: Linked content is provided "AS IS" by the respective contributors. They do not constitute TI specifications and do
+p19: not necessarily reflect TI's views; see TI's Terms of Use.
+p19: 9.4 Trademarks
+p19: TI E2E™ is a trademark of Texas Instruments.
+p19: All trademarks are the property of their respective owners.
+p19: 9.5 Electrostatic Discharge Caution
+p19:  This integrated circuit can be damaged by ESD. Texas Instruments recommends that all integrated circuits be handled
+p19:  with appropriate precautions. Failure to observe proper handling and installation procedures can cause damage.
+p19:  ESD damage can range from subtle performance degradation to complete device failure. Precision integrated circuits may
+p19:  be more susceptible to damage because very small parametric changes could cause the device not to meet its published
+p19:  specifications.
+p19: 9.6 Glossary
+p19:  TI Glossary  This glossary lists and explains terms, acronyms, and definitions.
+p19: 10 Revision History
+p19: NOTE: Page numbers for previous revisions may differ from page numbers in the current version.
+p19: Changes from Revision K (June 2020) to Revision L (February 2026)  Page
+p19: • Updated formatting in Recommended Operating Conditions section.................................................................6
+p19: • Updated formatting in DC Electrical Characteristics to identify maximum and minimum................................... 8
+p19: • Moved VIH, VIL, IOH, and IOL to Recommended Operating Conditions section...................................................8
+p19: Changes from Revision J (September 2016) to Revision K (June 2020)  Page
+p19: • Updated the numbering format for tables, figures, and cross-references throughout the document................. 1
+p19: • Updated Device Information Table with correct package dimensions................................................................ 1
+p19: 11 Mechanical, Packaging, and Orderable Information
+p19: The following pages include mechanical, packaging, and orderable information. This information is the most
+p19: current data available for the designated devices. This data is subject to change without notice and revision of
+p19: this document. For browser-based versions of this data sheet, refer to the left-hand navigation.
+p19: Copyright © 2026 Texas Instruments Incorporated  Submit Document Feedback  19
+p19:  Product Folder Links: CD4049UB CD4050B
+p20:   PACKAGE OPTION ADDENDUM
+p20:  www.ti.com  18-Sep-2026
+p20: PACKAGING INFORMATION
+p20:  Orderable part number  Status  Material type  Package | Pins  Package qty | Carrier  RoHS  Lead finish/  MSL rating/  Op temp (°C)  Part marking
+p20:  (1)  (2)  (3)  Ball material  Peak reflow  (6)
+p20:  (4)  (5)
+p20:  CD4049UBD  Obsolete  Production  SOIC (D) | 16  -  -  Call TI  Call TI  -55 to 125  CD4049UBM
+p20:  CD4049UBDR  Active  Production  SOIC (D) | 16  2500 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4049UBM
+p20:  CD4049UBDR.A  Active  Production  SOIC (D) | 16  2500 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4049UBM
+p20:  CD4049UBDRE4  Active  Production  SOIC (D) | 16  2500 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4049UBM
+p20:  CD4049UBDRG4  Active  Production  SOIC (D) | 16  2500 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4049UBM
+p20:  CD4049UBDT  Obsolete  Production  SOIC (D) | 16  -  -  Call TI  Call TI  -55 to 125  CD4049UBM
+p20:  CD4049UBDW  Active  Production  SOIC (DW) | 16  40 | TUBE  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4049UBM
+p20:  CD4049UBDW.A  Active  Production  SOIC (DW) | 16  40 | TUBE  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4049UBM
+p20:  CD4049UBDWG4  Active  Production  SOIC (DW) | 16  40 | TUBE  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4049UBM
+p20:  CD4049UBE  Active  Production  PDIP (N) | 16  25 | TUBE  Yes  NIPDAU  N/A for Pkg Type  -55 to 125  CD4049UBE
+p20:  CD4049UBE.A  Active  Production  PDIP (N) | 16  25 | TUBE  Yes  NIPDAU  N/A for Pkg Type  -55 to 125  CD4049UBE
+p20:  CD4049UBEE4  Active  Production  PDIP (N) | 16  25 | TUBE  Yes  NIPDAU  N/A for Pkg Type  -55 to 125  CD4049UBE
+p20:  CD4049UBF  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  CD4049UBF
+p20:  CD4049UBF.A  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  CD4049UBF
+p20:  CD4049UBF3A  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  CD4049UBF3A
+p20:  CD4049UBF3A.A  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  CD4049UBF3A
+p20:  CD4049UBNSR  Active  Production  SOP (NS) | 16  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4049UB
+p20:  CD4049UBNSR.A  Active  Production  SOP (NS) | 16  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4049UB
+p20:  CD4049UBPW  Obsolete  Production  TSSOP (PW) | 16  -  -  Call TI  Call TI  -55 to 125  CM049UB
+p20:  CD4049UBPWR  Active  Production  TSSOP (PW) | 16  2000 | LARGE T&R  Yes  NIPDAU | SN  Level-1-260C-UNLIM  -55 to 125  CM049UB
+p20:  CD4049UBPWR.A  Active  Production  TSSOP (PW) | 16  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CM049UB
+p20:  CD4050BD  Obsolete  Production  SOIC (D) | 16  -  -  Call TI  Call TI  -55 to 125  CD4050BM
+p20:  CD4050BDR  Active  Production  SOIC (D) | 16  2500 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4050BM
+p20:  CD4050BDR.A  Active  Production  SOIC (D) | 16  2500 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4050BM
+p20:  CD4050BDT  Obsolete  Production  SOIC (D) | 16  -  -  Call TI  Call TI  -55 to 125  CD4050BM
+p20:  CD4050BDW  Obsolete  Production  SOIC (DW) | 16  -  -  Call TI  Call TI  -55 to 125  CD4050BM
+p20:  CD4050BDWR  NRND  Production  SOIC (DW) | 16  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4050BM
+p20:  CD4050BDWR.A  NRND  Production  SOIC (DW) | 16  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4050BM
+p20:  CD4050BE  Active  Production  PDIP (N) | 16  25 | TUBE  Yes  NIPDAU  N/A for Pkg Type  -55 to 125  CD4050BE
+p20:  Addendum-Page 1
+p21:   PACKAGE OPTION ADDENDUM
+p21:  www.ti.com  18-Sep-2026
+p21:  Orderable part number  Status  Material type  Package | Pins  Package qty | Carrier  RoHS  Lead finish/  MSL rating/  Op temp (°C)  Part marking
+p21:  (1)  (2)  (3)  Ball material  Peak reflow  (6)
+p21:  (4)  (5)
+p21:  CD4050BE.A  Active  Production  PDIP (N) | 16  25 | TUBE  Yes  NIPDAU  N/A for Pkg Type  -55 to 125  CD4050BE
+p21:  CD4050BEE4  Active  Production  PDIP (N) | 16  25 | TUBE  Yes  NIPDAU  N/A for Pkg Type  -55 to 125  CD4050BE
+p21:  CD4050BF  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  CD4050BF
+p21:  CD4050BF.A  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  CD4050BF
+p21:  CD4050BF3A  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  CD4050BF3A
+p21:  CD4050BF3A.A  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  CD4050BF3A
+p21:  CD4050BNSR  Active  Production  SOP (NS) | 16  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4050B
+p21:  CD4050BNSR.A  Active  Production  SOP (NS) | 16  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CD4050B
+p21:  CD4050BPW  Obsolete  Production  TSSOP (PW) | 16  -  -  Call TI  Call TI  -55 to 125  CM050B
+p21:  CD4050BPWR  Active  Production  TSSOP (PW) | 16  2000 | LARGE T&R  Yes  NIPDAU | SN  Level-1-260C-UNLIM  -55 to 125  CM050B
+p21:  CD4050BPWR.A  Active  Production  TSSOP (PW) | 16  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CM050B
+p21:  CD4050BPWRG4  Active  Production  TSSOP (PW) | 16  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -55 to 125  CM050B
+p21:  JM38510/05553BEA  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  JM38510/
+p21:  05553BEA
+p21:  JM38510/05553BEA.A  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  JM38510/
+p21:  05553BEA
+p21:  JM38510/05554BEA  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  JM38510/
+p21:  05554BEA
+p21:  JM38510/05554BEA.A  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  JM38510/
+p21:  05554BEA
+p21:  M38510/05553BEA  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  JM38510/
+p21:  05553BEA
+p21:  M38510/05554BEA  Active  Production  CDIP (J) | 16  25 | TUBE  No  SNPB  N/A for Pkg Type  -55 to 125  JM38510/
+p21:  05554BEA
+p21: (1)
+p21:  Status: For more details on status, see our product life cycle.
+p21: (2)
+p21:  Material type: When designated, preproduction parts are prototypes/experimental devices, and are not yet approved or released for full production. Testing and final process, including without limitation quality assurance,
+p21: reliability performance testing, and/or process qualification, may not yet be complete, and this item is subject to further changes or possible discontinuation. If available for ordering, purchases will be subject to an additional
+p21: waiver at checkout, and are intended for early internal evaluation purposes only. These items are sold without warranties of any kind.
+p21: (3)
+p21:  RoHS values: Yes, No, RoHS Exempt. See the TI RoHS Statement for additional information and value definition.
+p21:  Addendum-Page 2
+p22:   PACKAGE OPTION ADDENDUM
+p22:  www.ti.com  18-Sep-2026
+p22: (4)
+p22:  Lead finish/Ball material: Parts may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead finish/Ball material values may wrap to two lines if the finish value exceeds the maximum
+p22: column width.
+p22: (5)
+p22:  MSL rating/Peak reflow: The moisture sensitivity level ratings and peak solder (reflow) temperatures. In the event that a part has multiple moisture sensitivity ratings, only the lowest level per JEDEC standards is shown.
+p22: Refer to the shipping label for the actual reflow temperature that will be used to mount the part to the printed circuit board.
+p22: (6)
+p22:  Part marking: There may be an additional marking, which relates to the logo, the lot trace code information, or the environmental category of the part.
+p22: Multiple part markings will be inside parentheses. Only one part marking contained in parentheses and separated by a "~" will appear on a part. If a line is indented then it is a continuation of the previous line and the two
+p22: combined represent the entire part marking for that device.
+p22: Important Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information provided by third parties, and
+p22: makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and continues to take reasonable steps to provide representative
+p22: and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals. TI and TI suppliers consider certain information to be proprietary, and thus CAS numbers
+p22: and other limited information may not be available for release.
+p22: In no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.
+p22: OTHER QUALIFIED VERSIONS OF CD4049UB, CD4049UB-MIL, CD4050B, CD4050B-MIL :
+p22: • Catalog : CD4049UB, CD4050B
+p22: • Military : CD4049UB-MIL, CD4050B-MIL
+p22: NOTE: Qualified Version Definitions:
+p22:  • Catalog - TI's standard catalog product
+p22:  • Military - QML certified for Military and Defense Applications
+p22:  Addendum-Page 3
+p23:   PACKAGE MATERIALS INFORMATION
+p23: www.ti.com  4-Oct-2026
+p23: TAPE AND REEL INFORMATION
+p23:  REEL DIMENSIONS  TAPE DIMENSIONS
+p23:  K0  P1
+p23:  B0 W
+p23:  Reel
+p23:  Diameter
+p23:  Cavity  A0
+p23:  A0  Dimension designed to accommodate the component width
+p23:  B0  Dimension designed to accommodate the component length
+p23:  K0  Dimension designed to accommodate the component thickness
+p23:  W  Overall width of the carrier tape
+p23:  P1  Pitch between successive cavity centers
+p23:  Reel Width (W1)
+p23:  QUADRANT ASSIGNMENTS FOR PIN 1 ORIENTATION IN TAPE
+p23:  Sprocket Holes
+p23:  Q1  Q2  Q1  Q2
+p23:  Q3  Q4  Q3  Q4  User Direction of Feed
+p23:  Pocket Quadrants
+p23: *All dimensions are nominal
+p23:  Device  Package Package Pins  SPQ  Reel  Reel  A0  B0  K0  P1  W  Pin1
+p23:  Type Drawing  Diameter Width (mm)  (mm)  (mm)  (mm)  (mm) Quadrant
+p23:  (mm) W1 (mm)
+p23:  CD4049UBDR  SOIC  D  16  2500  330.0  16.4  6.5  10.3  2.1  8.0  16.0  Q1
+p23:  CD4049UBNSR  SOP  NS  16  2000  330.0  16.4  8.45  10.55  2.5  12.0  16.2  Q1
+p23:  CD4049UBPWR  TSSOP  PW  16  2000  330.0  12.4  6.9  5.6  1.6  8.0  12.0  Q1
+p23:  CD4050BDR  SOIC  D  16  2500  330.0  16.4  6.5  10.3  2.1  8.0  16.0  Q1
+p23:  CD4050BDWR  SOIC  DW  16  2000  330.0  16.4  10.75  10.7  2.7  12.0  16.0  Q1
+p23:  CD4050BNSR  SOP  NS  16  2000  330.0  16.4  8.45  10.55  2.5  12.0  16.2  Q1
+p23:  CD4050BPWR  TSSOP  PW  16  2000  330.0  12.4  6.9  5.6  1.6  8.0  12.0  Q1
+p23:  CD4050BPWR  TSSOP  PW  16  2000  330.0  12.4  6.9  5.6  1.6  8.0  12.0  Q1
+p23:  CD4050BPWRG4  TSSOP  PW  16  2000  330.0  12.4  6.9  5.6  1.6  8.0  12.0  Q1
+p23:  Pack Materials-Page 1
+p24:   PACKAGE MATERIALS INFORMATION
+p24: www.ti.com  4-Oct-2026
+p24:  TAPE AND REEL BOX DIMENSIONS
+p24:  Width (mm)
+p24:  H
+p24:  W  L
+p24: *All dimensions are nominal
+p24:  Device  Package Type  Package Drawing  Pins  SPQ  Length (mm)  Width (mm)  Height (mm)
+p24:  CD4049UBDR  SOIC  D  16  2500  353.0  353.0  32.0
+p24:  CD4049UBNSR  SOP  NS  16  2000  353.0  353.0  32.0
+p24:  CD4049UBPWR  TSSOP  PW  16  2000  356.0  356.0  35.0
+p24:  CD4050BDR  SOIC  D  16  2500  353.0  353.0  32.0
+p24:  CD4050BDWR  SOIC  DW  16  2000  350.0  350.0  43.0
+p24:  CD4050BNSR  SOP  NS  16  2000  353.0  353.0  32.0
+p24:  CD4050BPWR  TSSOP  PW  16  2000  356.0  356.0  35.0
+p24:  CD4050BPWR  TSSOP  PW  16  2000  353.0  353.0  32.0
+p24:  CD4050BPWRG4  TSSOP  PW  16  2000  356.0  356.0  35.0
+p24:  Pack Materials-Page 2
+p25:   PACKAGE MATERIALS INFORMATION
+p25: www.ti.com  4-Oct-2026
+p25: TUBE
+p25:  T - Tube
+p25:  height  L - Tube length
+p25:  W - Tube
+p25:  width
+p25:  B - Alignment groove width
+p25: *All dimensions are nominal
+p25:  Device  Package Name  Package Type  Pins  SPQ  L (mm)  W (mm)  T (µm)  B (mm)
+p25:  CD4049UBDW  DW  SOIC  16  40  506.98  12.7  4826  6.6
+p25:  CD4049UBDW.A  DW  SOIC  16  40  506.98  12.7  4826  6.6
+p25:  CD4049UBDWG4  DW  SOIC  16  40  506.98  12.7  4826  6.6
+p25:  CD4049UBE  N  PDIP  16  25  506  13.97  11230  4.32
+p25:  CD4049UBE.A  N  PDIP  16  25  506  13.97  11230  4.32
+p25:  CD4049UBEE4  N  PDIP  16  25  506  13.97  11230  4.32
+p25:  CD4050BE  N  PDIP  16  25  506  13.97  11230  4.32
+p25:  CD4050BE.A  N  PDIP  16  25  506  13.97  11230  4.32
+p25:  CD4050BEE4  N  PDIP  16  25  506  13.97  11230  4.32
+p25:  Pack Materials-Page 3
+p26:   GENERIC PACKAGE VIEW
+p26: DW 16  SOIC - 2.65 mm max height
+p26: 7.5 x 10.3, 1.27 mm pitch  SMALL OUTLINE INTEGRATED CIRCUIT
+p26:  This image is a representation of the package family, actual package may vary.
+p26:  Refer to the product data sheet for package details.
+p26:  4224780/A
+p26:  www.ti.com
+p27:   PACKAGE OUTLINE
+p27: DW0016A  SCALE 1.500
+p27:  SOIC - 2.65 mm max height
+p27:  SOIC
+p27:  C
+p27:  10.63  SEATING PLANE
+p27:  TYP
+p27:  9.97
+p27:  PIN 1 ID  0.1 C
+p27:  A
+p27:  AREA
+p27:  14X 1.27
+p27:  16
+p27:  1
+p27:  10.5  2X
+p27:  10.1  8.89
+p27:  NOTE 3
+p27:  8
+p27:  9
+p27:  0.51
+p27:  16X
+p27:  0.31
+p27:  7.6
+p27:  B  0.25  C A B  2.65 MAX
+p27:  7.4
+p27:  NOTE 4
+p27:  0.33
+p27:  TYP
+p27:  0.10
+p27:  SEE DETAIL A
+p27:  0.25
+p27:  GAGE PLANE
+p27:  0.3
+p27:  0 -8  0.1
+p27:  1.27
+p27:  0.40  DETAIL A
+p27:  (1.4)  TYPICAL
+p27:  4220721/A 07/2016
+p27: NOTES:
+p27: 1. All linear dimensions are in millimeters. Dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+p27:  per ASME Y14.5M.
+p27: 2. This drawing is subject to change without notice.
+p27: 3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+p27:  exceed 0.15 mm, per side.
+p27: 4. This dimension does not include interlead flash. Interlead flash shall not exceed 0.25 mm, per side.
+p27: 5. Reference JEDEC registration MS-013.
+p27:  www.ti.com
+p28:   EXAMPLE BOARD LAYOUT
+p28: DW0016A  SOIC - 2.65 mm max height
+p28:  SOIC
+p28:  16X (2)  SEE
+p28:  SYMM  DETAILS
+p28:  1  16
+p28:  16X (0.6)
+p28:  SYMM
+p28:  14X (1.27)
+p28:  8  9
+p28:  R0.05 TYP
+p28:  (9.3)
+p28:  LAND PATTERN EXAMPLE
+p28:  SCALE:7X
+p28:  SOLDER MASK  SOLDER MASK  METAL
+p28:  METAL  OPENING  OPENING
+p28:  0.07 MAX  0.07 MIN
+p28:  ALL AROUND  ALL AROUND
+p28:  NON SOLDER MASK  SOLDER MASK
+p28:  DEFINED  DEFINED
+p28:  SOLDER MASK DETAILS
+p28:  4220721/A 07/2016
+p28: NOTES: (continued)
+p28: 6. Publication IPC-7351 may have alternate designs.
+p28: 7. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+p28:  www.ti.com
+p29:   EXAMPLE STENCIL DESIGN
+p29: DW0016A  SOIC - 2.65 mm max height
+p29:  SOIC
+p29:  16X (2)  SYMM
+p29:  1  16
+p29:  16X (0.6)
+p29:  SYMM
+p29:  14X (1.27)
+p29:  8  9
+p29:  R0.05 TYP
+p29:  (9.3)
+p29:  SOLDER PASTE EXAMPLE
+p29:  BASED ON 0.125 mm THICK STENCIL
+p29:  SCALE:7X
+p29:  4220721/A 07/2016
+p29: NOTES: (continued)
+p29: 8. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+p29:  design recommendations.
+p29: 9. Board assembly site may have different recommendations for stencil design.
+p29:  www.ti.com
+p30:   PACKAGE OUTLINE
+p30: PW0016A  SCALE 2.500
+p30:  TSSOP - 1.2 mm max height
+p30:  SMALL OUTLINE PACKAGE
+p30:  SEATING
+p30:  PLANE
+p30:  6.6  C
+p30:  TYP
+p30:  A  6.2
+p30:  0.1 C
+p30:  PIN 1 INDEX AREA
+p30:  14X 0.65
+p30:  16
+p30:  1
+p30:  2X
+p30:  5.1  4.55
+p30:  4.9
+p30:  NOTE 3
+p30:  4X (0 -12 )
+p30:  8
+p30:  9
+p30:  0.30
+p30:  4.5  16X  1.2 MAX
+p30:  B  0.17
+p30:  4.3
+p30:  NOTE 4  0.1  C A B
+p30:  (0.15) TYP
+p30:  SEE DETAIL A
+p30:  0.25
+p30:  GAGE PLANE
+p30:  0.15
+p30:  0.05
+p30:  0.75
+p30:  0.50
+p30:  0 -8
+p30:  DETAIL A
+p30:  A 20
+p30:  TYPICAL
+p30:  4220204/B 12/2023
+p30: NOTES:
+p30: 1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+p30:  per ASME Y14.5M.
+p30: 2. This drawing is subject to change without notice.
+p30: 3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+p30:  exceed 0.15 mm per side.
+p30: 4. This dimension does not include interlead flash. Interlead flash shall not exceed 0.25 mm per side.
+p30: 5. Reference JEDEC registration MO-153.
+p30:  www.ti.com
+p31:   EXAMPLE BOARD LAYOUT
+p31: PW0016A  TSSOP - 1.2 mm max height
+p31:  SMALL OUTLINE PACKAGE
+p31:  16X (1.5)  SYMM
+p31:  (R0.05) TYP
+p31:  1
+p31:  16X (0.45)  16
+p31:  SYMM
+p31:  14X (0.65)
+p31:  8  9
+p31:  (5.8)
+p31:  LAND PATTERN EXAMPLE
+p31:  EXPOSED METAL SHOWN
+p31:  SCALE: 10X
+p31:  SOLDER MASK  METAL UNDER  SOLDER MASK
+p31:  METAL  SOLDER MASK  OPENING
+p31:  OPENING
+p31:  EXPOSED METAL  EXPOSED METAL
+p31:  0.05 MAX  0.05 MIN
+p31:  ALL AROUND  ALL AROUND
+p31:  NON-SOLDER MASK  SOLDER MASK
+p31:  DEFINED  DEFINED
+p31:  (PREFERRED)  SOLDER MASK DETAILS
+p31:  15.000
+p31:  4220204/B 12/2023
+p31: NOTES: (continued)
+p31: 6. Publication IPC-7351 may have alternate designs.
+p31: 7. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+p31:  www.ti.com
+p32:   EXAMPLE STENCIL DESIGN
+p32: PW0016A  TSSOP - 1.2 mm max height
+p32:  SMALL OUTLINE PACKAGE
+p32:  16X (1.5)  SYMM
+p32:  (R0.05) TYP
+p32:  1
+p32:  16X (0.45)  16
+p32:  SYMM
+p32:  14X (0.65)
+p32:  8  9
+p32:  (5.8)
+p32:  SOLDER PASTE EXAMPLE
+p32:  BASED ON 0.125 mm THICK STENCIL
+p32:  SCALE: 10X
+p32:  4220204/B 12/2023
+p32: NOTES: (continued)
+p32: 8. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+p32:  design recommendations.
+p32: 9. Board assembly site may have different recommendations for stencil design.
+p32:  www.ti.com
+p33:   PACKAGE OUTLINE
+p33: NS0016A  SCALE 1.500
+p33:  SOP - 2.00 mm max height
+p33:  SOP
+p33:  C
+p33:  8.2  SEATING PLANE
+p33:  TYP
+p33:  7.4
+p33:  A  PIN 1 ID  0.1 C
+p33:  AREA
+p33:  14X 1.27
+p33:  16
+p33:  1
+p33:  10.4  2X
+p33:  10.0  8.89
+p33:  NOTE 3
+p33:  8
+p33:  9
+p33:  0.51
+p33:  16X
+p33:  5.4  0.35
+p33:  B  0.25  C A B  2.00 MAX
+p33:  5.2
+p33:  NOTE 4
+p33:  0.15 TYP
+p33:  SEE DETAIL A
+p33:  0.25  0.3
+p33:  GAGE PLANE  0.1
+p33:  0 - 10
+p33:  1.05
+p33:  0.55  DETAIL A
+p33:  TYPICAL
+p33:  (1.25)
+p33:  4220735/A 12/2021
+p33: NOTES:
+p33: 1. All linear dimensions are in millimeters. Dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+p33:  per ASME Y14.5M.
+p33: 2. This drawing is subject to change without notice.
+p33: 3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+p33:  exceed 0.15 mm, per side.
+p33: 4. This dimension does not include interlead flash. Interlead flash shall not exceed 0.25 mm, per side.
+p33:  www.ti.com
+p34:   EXAMPLE BOARD LAYOUT
+p34: NS0016A  SOP - 2.00 mm max height
+p34:  SOP
+p34:  16X (1.85)  SEE
+p34:  SYMM  DETAILS
+p34:  1  16
+p34:  16X (0.6)
+p34:  SYMM
+p34:  14X (1.27)
+p34:  8  9
+p34:  (R0.05) TYP
+p34:  (7)
+p34:  LAND PATTERN EXAMPLE
+p34:  SCALE:7X
+p34:  SOLDER MASK  SOLDER MASK  METAL
+p34:  METAL  OPENING  OPENING
+p34:  0.07 MAX  0.07 MIN
+p34:  ALL AROUND  ALL AROUND
+p34:  NON SOLDER MASK  SOLDER MASK
+p34:  DEFINED  DEFINED
+p34:  SOLDER MASK DETAILS
+p34:  4220735/A 12/2021
+p34: NOTES: (continued)
+p34: 5. Publication IPC-7351 may have alternate designs.
+p34: 6. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+p34:  www.ti.com
+p35:   EXAMPLE STENCIL DESIGN
+p35: NS0016A  SOP - 2.00 mm max height
+p35:  SOP
+p35:  16X (1.85)  SYMM
+p35:  1  16
+p35:  16X (0.6)
+p35:  SYMM
+p35:  14X (1.27)
+p35:  8  9
+p35:  (R0.05) TYP  (7)
+p35:  SOLDER PASTE EXAMPLE
+p35:  BASED ON 0.125 mm THICK STENCIL
+p35:  SCALE:7X
+p35:  4220735/A 12/2021
+p35: NOTES: (continued)
+p35: 7. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+p35:  design recommendations.
+p35: 8. Board assembly site may have different recommendations for stencil design.
+p35:  www.ti.com
+p36:   IMPORTANT NOTICE AND DISCLAIMER
+p36: TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES (INCLUDING REFERENCE
+p36: DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES “AS IS”
+p36: AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+p36: IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD
+p36: PARTY INTELLECTUAL PROPERTY RIGHTS.
+p36: These resources are intended for skilled developers designing with TI products. You are solely responsible for (1) selecting the appropriate
+p36: TI products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable
+p36: standards, and any other safety, security, regulatory or other requirements.
+p36: These resources are subject to change without notice. TI grants you permission to use these resources only for development of an
+p36: application that uses the TI products described in the resource. Other reproduction and display of these resources is prohibited. No license
+p36: is granted to any other TI intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and you fully
+p36: indemnify TI and its representatives against any claims, damages, costs, losses, and liabilities arising out of your use of these resources.
+p36: TI’s products are provided subject to TI’s Terms of Sale, TI’s General Quality Guidelines, or other applicable terms available either on
+p36: ti.com or provided in conjunction with such TI products. TI’s provision of these resources does not expand or otherwise alter TI’s applicable
+p36: warranties or warranty disclaimers for TI products. Unless TI explicitly designates a product as custom or customer-specified, TI products
+p36: are standard, catalog, general purpose devices.
+p36: TI objects to and rejects any additional or different terms you may propose.
+p36: IMPORTANT NOTICE
+p36:  Copyright © 2026, Texas Instruments Incorporated
+p36:  Last updated 10/2025
+p37: 

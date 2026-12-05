@@ -1,0 +1,809 @@
+p1: Ordering number : ENN5066B
+p1:  CMOS IC
+p1:  LC75854E, 75854W
+p1:  1/4 Duty LCD Display Drivers
+p1:  with Key Input Function
+p1:  Overview  Package Dimensions
+p1:  The LC75854E and LC75854W are 1/4 duty LCD display  unit: mm
+p1:  drivers that can directly drive up to 164 segments and can  3159-QFP64E
+p1:  control up to four general-purpose output ports. These
+p1:  [LC75854E]
+p1:  products also incorporate a key scan circuit that accepts  17.2
+p1:  14.0  1.6
+p1:  input from up to 30 keys to reduce printed circuit board  1.0  0.8  0.35  1.0  0.15
+p1:  33
+p1:  wiring.  1.6
+p1:  1.0  48
+p1:  32
+p1:  49
+p1:  Features
+p1:  17.2
+p1:  • Key input function for up to 30 keys (A key scan is  14.0
+p1:  performed only when a key is pressed.)
+p1:  • 1/4 duty - 1/2 bias and 1/4 duty - 1/3 bias drive schemes  0.8
+p1:  17
+p1:  can be controlled from serial data (up to 164 segments).
+p1:  1.0
+p1:  3.0max
+p1:  64
+p1:  • Sleep mode and all segments off functions that are  1  16  0.1
+p1:  2.7
+p1:  controlled from serial data
+p1:  • Segment output port/general-purpose output port  15.6  0.8
+p1:  function switching that is controlled from serial data  SANYO: QFP64E
+p1:  • Serial data I/O supports CCB format communication  unit: mm
+p1:  with the system controller.
+p1:  3190-SQFP64
+p1:  • Direct display of display data without the use of a
+p1:  decoder provides high generality.  [LC75854W]
+p1:  • Provision of an on-chip voltage-detection type reset  12.0
+p1:  10.0
+p1:  circuit prevents incorrect displays.  1.25  0.5  0.18  1.25  0.15
+p1:  • RC oscillator circuit  48  33
+p1:  49
+p1:  32
+p1:  1.25
+p1:  12.0
+p1:  10.0
+p1:  0.5
+p1:  17
+p1:  64
+p1:  1.25  1.7max
+p1:  1  16
+p1:  0.1
+p1:  • CCB is a trademark of SANYO ELECTRIC CO., LTD.  0.5  0.5
+p1:  • CCB is SANYO’s original bus format and all the bus  SANYO: SQFP64
+p1:  addresses are controlled by SANYO.
+p1:  Any and all SANYO products described or contained herein do not have specifications that can handle
+p1:  applications that require extremely high levels of reliability, such as life-support systems, aircraft’s
+p1:  control systems, or other applications whose failure can be reasonably expected to result in serious
+p1:  physical and/or material damage. Consult with your SANYO representative nearest you before using
+p1:  any SANYO products described or contained herein in such applications.
+p1:  SANYO assumes no responsibility for equipment failures that result from using products at values that
+p1:  exceed, even momentarily, rated values (such as maximum ratings, operating condition ranges, or other
+p1:  parameters) listed in products specifications of any and all SANYO products described or contained
+p1:  herein.
+p1:  SANYO Electric Co.,Ltd. Semiconductor Company
+p1:  TOKYO OFFICE Tokyo Bldg., 1-10, 1 Chome, Ueno, Taito-ku, TOKYO, 110-8534 JAPAN
+p1:  O3099TH (OT)/N3095HA (OT)/52295TH (OT) No. 5066-1/25
+p2:   LC75854E, 75854W
+p2: Specifications
+p2: Absolute Maximum Ratings at Ta = 25°C, VSS = 0 V
+p2:  Parameter  Symbol  Conditions  Ratings  Unit
+p2: Maximum supply voltage  VDD max  VDD  –0.3 to +7.0  V
+p2:  VIN1  CE, CL, DI  –0.3 to +7.0  V
+p2: Input voltage
+p2:  VIN2  OSC, KI1 to KI5, TEST, VDD1, VDD2  –0.3 to VDD + 0.3  V
+p2:  VOUT1  DO  –0.3 to +7.0  V
+p2: Output voltage
+p2:  VOUT2  OSC, S1 to S41, COM1 to COM4, KS1 to KS6, P1 to P4  –0.3 to VDD + 0.3  V
+p2:  IOUT1  S1 to S41  300  µA
+p2:  IOUT2  COM1 to COM4  3  mA
+p2: Output current
+p2:  IOUT3  KS1 to KS6  1  mA
+p2:  IOUT4  P1 to P4  5  mA
+p2: Allowable power dissipation  Pd max  Ta = 85°C  200  mW
+p2: Operating temperature  Topr  –40 to +85  °C
+p2: Storage temperature  Tstg  –55 to +125  °C
+p2: Allowable Operating Ranges at Ta = –40 to +85°C, VSS = 0 V
+p2:  Ratings
+p2:  Parameter  Symbol  Conditions  Unit
+p2:  min  typ  max
+p2: Supply voltage  VDD  VDD  4.5  6.0  V
+p2:  VDD1  VDD1  2/3 VDD  VDD  V
+p2: Input voltage
+p2:  VDD2  VDD2  1/3 VDD  VDD  V
+p2:  VIH1  CE, CL, DI  0.8 VDD  6.0  V
+p2: Input high level voltage
+p2:  VIH2  KI1 to KI5  0.6 VDD  VDD  V
+p2: Input low level voltage  VIL  CE, CL, DI, KI1 to KI5  0  0.2 VDD  V
+p2: Recommended external
+p2:  ROSC  OSC  62  kΩ
+p2: resistance
+p2: Recommended external
+p2:  COSC  OSC  680  pF
+p2: capacitance
+p2: Guaranteed oscillation range  fOSC  OSC  25  50  100  kHz
+p2: Data setup time  tds  CL, DI: Figure 2  160  ns
+p2: Data hold time  tdh  CL, DI: Figure 2  160  ns
+p2: CE wait time  tcp  CE, CL: Figure 2  160  ns
+p2: CE setup time  tcs  CE, CL: Figure 2  160  ns
+p2: CE hold time  tch  CE, CL: Figure 2  160  ns
+p2: High level clock pulse width  tøH  CL: Figure 2  160  ns
+p2: Low level clock pulse width  tøL  CL: Figure 2  160  ns
+p2: Rise time  tr  CE, CL, DI: Figure 2  160  ns
+p2: Fall time  tf  CE, CL, DI: Figure 2  160  ns
+p2: DO output delay time  tdc  DO, RPU = 4.7 kΩ, CL = 10 pF*1: Figure 2  1.5  µs
+p2: DO rise time  tdr  DO, RPU = 4.7 kΩ, CL = 10 pF*1: Figure 2  1.5  µs
+p2: Note: *1. Since DO is an open-drain output, these values depend on the resistance of the pull-up resistor RPU and the load capacitance CL.
+p2:  No. 5066-2/25
+p3:   LC75854E, 75854W
+p3: Electrical Characteristics for the Allowable Operating Ranges
+p3:  Ratings
+p3:  Parameter  Symbol  Conditions  Unit
+p3:  min  typ  max
+p3: Hysteresis  VH  CE, CL, DI  0.1 VDD  V
+p3: Power-down detection voltage  VDET  2.7  3.0  3.3  V
+p3: Input high level current  IIH  CE, CL, DI: VI = 6.0 V  5.0  µA
+p3: Input low level current  IIL  CE, CL, DI: VI = 0 V  –5.0  µA
+p3: Input floating voltage  VIF  KI1 to KI5  0.05 VDD  V
+p3: Pull-down resistance  RPD  KI1 to KI5: VDD = 5.0 V  50  100  250  kΩ
+p3: Output off leakage current  IOFFH  DO: VO = 6.0 V  6.0  µA
+p3:  VOH1  KS1 to KS6: IO = –500 µA  VDD – 1.2  VDD – 0.5  VDD – 0.2  V
+p3:  VOH2  P1 to P4: IO = –1 mA  VDD – 1.0  V
+p3: Output high level voltage
+p3:  VOH3  S1 to S41: IO = –20 µA  VDD – 1.0  V
+p3:  VOH4  COM1 to COM4: IO = –100 µA  VDD – 1.0  V
+p3:  VOL1  KS1 to KS6: IO = 25 µA  0.2  0.5  1.5  V
+p3:  VOL2  P1 to P4: IO = 1 mA  1.0  V
+p3: Output low level voltage  VOL3  S1 to S41: IO = 20 µA  1.0  V
+p3:  VOL4  COM1 to COM4: IO = 100 µA  1.0  V
+p3:  VOL5  DO: IO = 1 mA  0.1  0.5  V
+p3:  1/2 VDD –  1/2 VDD +
+p3:  VMID1  COM1 to COM4: 1/2 bias, IO = ±100 µA  V
+p3:  1.0  1.0
+p3:  2/3 VDD –  2/3 VDD +
+p3:  VMID2  S1 to S41: 1/3 bias, IO = ±20 µA  V
+p3:  1.0  1.0
+p3:  1/3 VDD –  1/3 VDD +
+p3: Output middle level voltage*2  VMID3  S1 to S41: 1/3 bias, IO = ±20 µA  V
+p3:  1.0  1.0
+p3:  2/3 VDD –  2/3 VDD +
+p3:  VMID4  COM1 to COM4: 1/3 bias, IO = ±100 µA  V
+p3:  1.0  1.0
+p3:  1/3 VDD –  1/3 VDD +
+p3:  VMID5  COM1 to COM4: 1/3 bias, IO = ±100 µA  V
+p3:  1.0  1.0
+p3: Oscillator frequency  fOSC  OSC: R = 62 kΩ, C = 680 pF  40  50  60  kHz
+p3:  IDD1  Sleep mode  100  µA
+p3: Current drain  IDD2  VDD = 6.0 V, output open, 1/2 bias, fOSC = 50 kHz  250  500  µA
+p3:  IDD3  VDD = 6.0 V, output open, 1/3 bias, fOSC = 50 kHz  200  400  µA
+p3: Note: *2. Excluding the bias voltage generation divider resistor built into VDD1 and VDD2. (See Figure 1.)
+p3:  To the common segment driver
+p3:  Excluding these resistors.
+p3:  Figure 1
+p3:  No. 5066-3/25
+p4:   LC75854E, 75854W
+p4: 1. When CL is stopped at the low level
+p4: 2. When CL is stopped at the high level
+p4:  Figure 2
+p4:  No. 5066-4/25
+p5:   LC75854E, 75854W
+p5: Block Diagram
+p5: Pin Assignment
+p5:  No. 5066-5/25
+p6:   LC75854E, 75854W
+p6: Pin Functions
+p6:  Handling
+p6:  Pin  Pin No.  Function  Active  I/O
+p6:  when unused
+p6:  Segment outputs for displaying the display data transferred by serial data
+p6: S1/P1 to S4/P4  1 to 4  input.
+p6:  —  O  Open
+p6:  S5 to S39  5 to 39  The S1/P1 to S4/P4 pins can be used as general-purpose output ports
+p6:  under serial data control.
+p6:  COM1  40
+p6:  COM2  41  Common driver outputs
+p6:  —  O  Open
+p6:  COM3  42  The frame frequency fO is given by: fO = (fOSC/512) Hz.
+p6:  COM4  43
+p6:  Key scan outputs
+p6:  KS1/S40,  44  Although normal key scan timing lines require diodes to be inserted in the
+p6:  timing lines to prevent shorts, since these outputs are unbalanced CMOS
+p6:  KS2/S41,  45  —  O  Open
+p6:  transistor outputs, these outputs will not be damaged by shorting when
+p6:  KS3 to KS6  46 to 49  these outputs are used to form a key matrix. The KS1/S40 and KS2/S41
+p6:  pins can be used as segment outputs when so specified by the control data.
+p6:  50 to 54  Key scan inputs
+p6:  KI1 to KI5  H  I  GND
+p6:  These pins have built-in pull-down resistors.
+p6:  Oscillator connection
+p6:  OSC  60  An oscillator circuit is formed by connecting an external resistor and  —  I/O  VDD
+p6:  capacitor at this pin.
+p6:  CE  62  Serial data interface connections to the controller. Note that DO, being an  H  I
+p6:  open-drain output, requires a pull-up resistor.
+p6:  CL  63  I  GND
+p6:  CE: Chip enable
+p6:  DI  64  CL: Synchronization clock  —  I
+p6:  DI: Transfer data
+p6:  DO  61  DO: Output data  —  O  Open
+p6:  TEST  55  This pin must be connected to ground.  —  I  —
+p6:  Used for applying the LCD drive 2/3 bias voltage externally. Must be
+p6:  VDD1  57  —  I  Open
+p6:  connected to VDD2 when a 1/2 bias drive scheme is used.
+p6:  Used for applying the LCD drive 1/3 bias voltage externally. Must be
+p6:  VDD2  58  —  I  Open
+p6:  connected to VDD1 when a 1/2 bias drive scheme is used.
+p6:  VDD  56  Power supply connection. Provide a voltage of between 4.5 and 6.0 V.  —  —  —
+p6:  VSS  59  Power supply connection. Connect to ground.  —  —  —
+p6:  No. 5066-6/25
+p7:   LC75854E, 75854W
+p7: Serial Data Input
+p7: 1. When CL is stopped at the low level
+p7:  Display data  Control data
+p7:  Display data  Fixed data
+p7:  Display data  Fixed data
+p7:  Display data  Fixed data
+p7:  Note: DD: Direction data
+p7:  No. 5066-7/25
+p8:   LC75854E, 75854W
+p8: 2. When CL is stopped at the high level
+p8:  Display data  Control data
+p8:  Display data  Fixed data
+p8:  Display data  Fixed data
+p8:  Display data  Fixed data
+p8:  Note: DD: Direction data
+p8:  • CCB address......42H
+p8:  • D1 to D164........Display data
+p8:  • S0, S1 ................Sleep control data
+p8:  • K0, K1...............Key scan output/segment output selection data
+p8:  • P0, P1 ................Segment output port/general-purpose output port selection data
+p8:  • SC......................Segment on/off control data
+p8:  • DR .....................1/2 bias or 1/3 bias drive selection data
+p8:  No. 5066-8/25
+p9:   LC75854E, 75854W
+p9: Control Data Functions
+p9: 1. S0, S1: Sleep control data
+p9:  These control data bits switch between normal mode and sleep mode and set the states of the KS1 to KS6 key scan
+p9:  outputs during key scan standby.
+p9:  Control data  Segment outputs  Output pin states during key scan standby
+p9:  Mode  OSC oscillator
+p9:  S0  S1  Common outputs  KS1  KS2  KS3  KS4  KS5  KS6
+p9:  0  0  Normal  Operating  Operating  H  H  H  H  H  H
+p9:  0  1  Sleep  Stopped  L  L  L  L  L  L  H
+p9:  1  0  Sleep  Stopped  L  L  L  L  L  H  H
+p9:  1  1  Sleep  Stopped  L  H  H  H  H  H  H
+p9:  Note: This assumes that the KS1/S40 and KS2/S41 output pins are selected for key scan output.
+p9: 2. K0, K1: Key scan output/segment output selection data
+p9:  These control data bits switch the functions of the KS1/S40 and KS2/S41 output pins between key scan output and
+p9:  segment output.
+p9:  Control data  Output pin state
+p9:  Maximum number of input keys
+p9:  K0  K1  KS1/S40  KS2/S41
+p9:  0  0  KS1  KS2  30
+p9:  0  1  S40  KS2  25
+p9:  1  ✕  S40  S41  20
+p9:  ✕: don’t care
+p9: 3. P0, P1: Segment output port/general-purpose output port selection data
+p9:  These control data bits switch the functions of the S1/P1 to S4/P4 output pins between the segment output port and
+p9:  the general-purpose output port.
+p9:  Control data  Output pin state
+p9:  P0  P1  S1/P1  S2/P2  S3/P3  S4/P4
+p9:  0  0  S1  S2  S3  S4
+p9:  0  1  P1  P2  S3  S4
+p9:  1  0  P1  P2  P3  S4
+p9:  1  1  P1  P2  P3  P4
+p9:  The table below lists the correspondence between the display data and the output pins when these pins are selected to
+p9:  be general-purpose output ports.
+p9:  Output pin  Corresponding display data
+p9:  S1/P1  D1
+p9:  S2/P2  D5
+p9:  S3/P3  D9
+p9:  S4/P4  D13
+p9:  For example, if the S4/P4 output pin is selected to be a general-purpose output port, the S4/P4 output pin will output
+p9:  a high level when the display data D13 is 1.
+p9: 4. SC: Segment on/off control data
+p9:  This control data bit controls the on/off state of the segments.
+p9:  SC  Display state
+p9:  0  On
+p9:  1  Off
+p9:  However, note that when the segments are turned off by setting SC to 1, the segments are turned off by outputting
+p9:  segment off waveforms from the segment output pins.
+p9:  No. 5066-9/25
+p10:   LC75854E, 75854W
+p10: 5. DR: 1/2 bias or 1/3 bias drive selection data
+p10:  This control data bit switches between LCD 1/2 bias or 1/3 bias drive.
+p10:  DR  Drive scheme
+p10:  0  1/3 bias drive
+p10:  1  1/2 bias drive
+p10: Display Data and Output Pin Correspondence
+p10:  Output pin  COM1  COM2  COM3  COM4  Output pin  COM1  COM2  COM3  COM4
+p10: S1/P1  D1  D2  D3  D4  S21  D81  D82  D83  D84
+p10: S2/P2  D5  D6  D7  D8  S22  D85  D86  D87  D88
+p10: S3/P3  D9  D10  D11  D12  S23  D89  D90  D91  D92
+p10: S4/P4  D13  D14  D15  D16  S24  D93  D94  D95  D96
+p10: S5  D17  D18  D19  D20  S25  D97  D98  D99  D100
+p10: S6  D21  D22  D23  D24  S26  D101  D102  D103  D104
+p10: S7  D25  D26  D27  D28  S27  D105  D106  D107  D108
+p10: S8  D29  D30  D31  D32  S28  D109  D110  D111  D112
+p10: S9  D33  D34  D35  D36  S29  D113  D114  D115  D116
+p10: S10  D37  D38  D39  D40  S30  D117  D118  D119  D120
+p10: S11  D41  D42  D43  D44  S31  D121  D122  D123  D124
+p10: S12  D45  D46  D47  D48  S32  D125  D126  D127  D128
+p10: S13  D49  D50  D51  D52  S33  D129  D130  D131  D132
+p10: S14  D53  D54  D55  D56  S34  D133  D134  D135  D136
+p10: S15  D57  D58  D59  D60  S35  D137  D138  D139  D140
+p10: S16  D61  D62  D63  D64  S36  D141  D142  D143  D144
+p10: S17  D65  D66  D67  D68  S37  D145  D146  D147  D148
+p10: S18  D69  D70  D71  D72  S38  D149  D150  D151  D152
+p10: S19  D73  D74  D75  D76  S39  D153  D154  D155  D156
+p10: S20  D77  D78  D79  D80  KS1/S40  D157  D158  D159  D160
+p10:  KS2/S41  D161  D162  D163  D164
+p10: For example, the table below lists the segment output states for the S11 output pin.
+p10:  Display data  Output pin state
+p10:  D41  D42  D43  D44  S11
+p10:  0  0  0  0  The LCD segments for COM1, COM2, COM3 and COM4 are off.
+p10:  0  0  0  1  The LCD segment for COM4 is on.
+p10:  0  0  1  0  The LCD segment for COM3 is on.
+p10:  0  0  1  1  The LCD segments for COM3 and COM4 are on.
+p10:  0  1  0  0  The LCD segment for COM2 is on.
+p10:  0  1  0  1  The LCD segments for COM2 and COM4 are on.
+p10:  0  1  1  0  The LCD segments for COM2 and COM3 are on.
+p10:  0  1  1  1  The LCD segments for COM2, COM3 and COM4 are on.
+p10:  1  0  0  0  The LCD segment for COM1 is on.
+p10:  1  0  0  1  The LCD segments for COM1 and COM4 are on.
+p10:  1  0  1  0  The LCD segments for COM1 and COM3 are on.
+p10:  1  0  1  1  The LCD segments for COM1, COM3 and COM4 are on.
+p10:  1  1  0  0  The LCD segments for COM1 and COM2 are on.
+p10:  1  1  0  1  The LCD segments for COM1, COM2 and COM4 are on.
+p10:  1  1  1  0  The LCD segments for COM1, COM2 and COM3 are on.
+p10:  1  1  1  1  The LCD segments for COM1, COM2, COM3 and COM4 are on.
+p10:  No. 5066-10/25
+p11:   LC75854E, 75854W
+p11: Serial Data Output
+p11: 1. When CL is stopped at the low level
+p11:  Output data
+p11: 2. When CL is stopped at the high level
+p11:  Output data
+p11:  • CCB address...............43H
+p11:  • KD1 to KD30 .............Key data
+p11:  • SA...............................Sleep acknowledge data
+p11:  Note: If a key data read operation is executed when DO is high, the read key data (KD1 to KD30) and sleep
+p11:  acknowledge data (SA) will be invalid.
+p11: Output Data
+p11: 1. KD1 to KD30: Key data
+p11:  When a key matrix of up to 30 keys is formed from the KS1 to KS6 output pins and the KI1 to KI5 input pins and
+p11:  one of those keys is pressed, the key output data corresponding to that key will be set to 1. The table shows the
+p11:  relationship between those pins and the key data bits.
+p11:  KI1  KI2  KI3  KI4  KI5
+p11:  KS1/S40  KD1  KD2  KD3  KD4  KD5
+p11:  KS2/S41  KD6  KD7  KD8  KD9  KD10
+p11:  KS3  KD11  KD12  KD13  KD14  KD15
+p11:  KS4  KD16  KD17  KD18  KD19  KD20
+p11:  KS5  KD21  KD22  KD23  KD24  KD25
+p11:  KS6  KD26  KD27  KD28  KD29  KD30
+p11:  When the KS1/S40 and KS2/S41 output pins are selected to be segment outputs by control data bits K0 and K1 and a
+p11:  key matrix of up to 20 keys is formed using the KS3 to KS6 output pins and the KI1 to KI5 input pins, the KD1 to
+p11:  KD10 key data bits will be set to 0.
+p11: 2. SA: Sleep acknowledge data
+p11:  This output data bit is set to the state when the key was pressed. Also, while DO will be low in this case, if serial data
+p11:  is input and the mode is set (to normal or sleep mode) during this period, that mode will be set. SA will be 1 in sleep
+p11:  mode and 0 in normal mode.
+p11:  No. 5066-11/25
+p12:   LC75854E, 75854W
+p12: Sleep Mode Functions
+p12: Sleep mode is set up by setting S0 or S1 in the control data to 1. The segment outputs will all go low and the common
+p12: outputs will also go low, and the oscillator on the OSC pin will stop (it will be started by a key press). This reduces
+p12: power dissipation. This mode is cleared by sending control data with both S0 and S1 set to 0. However, note that the
+p12: S1/P1 to S4/P4 outputs can be used as general-purpose output ports according to the state of the P0 and P1 control data
+p12: bits, even in sleep mode. (See the control data description for details.)
+p12: Key Scan Operation Functions
+p12: 1. Key scan timing
+p12:  The key scan period is 384 T (s). To reliably determine the on/off state of the keys, the LC75854E/W scans the keys
+p12:  twice and determines that a key has been pressed when the key data agrees. It outputs a key data read request (a low
+p12:  level on DO) 800 T (s) after starting a key scan. If the key data does not agree and a key was pressed at that point, it
+p12:  scans the keys again. Thus the LC75854E/W cannot detect a key press shorter than 800 T (s).
+p12:  Note: *3. In sleep mode the high/low state of these pins is determined by the S0 and S1 bits in the control data. Key scan output signals are not output
+p12:  from pins that are set low.
+p12: 2. In normal mode
+p12:  • The pins KS1 to KS6 are set high
+p12:  • When a key is pressed a key scan is started and the keys are scanned until all keys are released. Multiple key
+p12:  presses are recognized by determining whether multiple key data bits are set.
+p12:  1
+p12:  • If a key is pressed for longer than 800 T (s) (where T =  ) the LC75854E/W outputs a key data read request (a
+p12:  fOSC
+p12:  low level on DO) to the controller. The controller acknowledges this request and reads the key data. However, if
+p12:  CE is high during a serial data transfer, DO will be set high.
+p12:  • After the controller reads the key data, the key data read request is cleared (DO is set high) and the LC75854E/W
+p12:  performs another key scan. Also note that DO, being an open-drain output, requires a pull-up resistor (between 1
+p12:  and 10 kΩ).
+p12:  No. 5066-12/25
+p13:   LC75854E, 75854W
+p13:  Key input 1
+p13:  Key input 2
+p13:  Key scan
+p13:  Serial data transfer  Serial data transfer  Key address (43H) Serial data transfer  Key address  Key address
+p13:  Key data read  Key data read  Key data read
+p13:  Key data read request  Key data read request  Key data read request
+p13: 3. In sleep mode
+p13:  • The pins KS1 to KS6 are set to high or low by the S0 and S1 bits in the control data. (See the control data
+p13:  description for details.)
+p13:  • If a key on one of the lines corresponding to a KS1 to KS6 pin which is set high is pressed, the oscillator on the
+p13:  OSC pin is started and a key scan is performed. Keys are scanned until all keys are released. Multiple key presses
+p13:  are recognized by determining whether multiple key data bits are set.
+p13:  1
+p13:  • If a key is pressed for longer than 800 T (s) (where T =  ) the LC75854E/W outputs a key data read request (a
+p13:  fOSC
+p13:  low level on DO) to the controller. The controller acknowledges this request and reads the key data. However, if
+p13:  CE is high during a serial data transfer, DO will be set high.
+p13:  • After the controller reads the key data, the key data read request is cleared (DO is set high) and the LC75854E/W
+p13:  performs another key scan. However, this does not clear sleep mode. Also note that DO, being an open-drain
+p13:  output, requires a pull-up resistor (between 1 and 10 kΩ).
+p13:  • Sleep mode key scan example
+p13:  Example: S0 = 0, S1 = 1 (sleep with only KS6 high)
+p13:  When any one of these keys is pressed, the
+p13:  oscillator on the OSC pin is started and the keys
+p13:  are scanned.
+p13:  Note *4. These diodes are required to reliable recognize multiple key presses on the KS6 line when sleep mode state with only KS6 high, as in the
+p13:  above example. That is, these diodes prevent incorrect operations due to sneak currents in the KS6 key scan output signal when keys on
+p13:  the KS1 to KS5 lines are pressed at the same time.
+p13:  No. 5066-13/25
+p14:   LC75854E, 75854W
+p14:  Key input
+p14:  (KS6 line)
+p14:  Key scan
+p14:  Serial data transfer  Serial data transfer  Key address (43H)  Serial data transfer  Key address
+p14:  Key data read  Key data read
+p14:  Key data read request  Key data read request
+p14: Multiple Key Presses
+p14: Although the LC75854E/W is capable of key scanning without inserting diodes for dual key presses, triple key presses
+p14: on the KI1 to KI5 input pin lines, or multiple key presses on the KS1 to KS6 output pin lines, multiple presses other than
+p14: these cases may result in keys that were not pressed recognized as having been pressed. Therefore, a diode must be
+p14: inserted in series with each key. Applications that do not recognize multiple key presses of three or more keys should
+p14: check the key data for three or more 1 bits and ignore such data.
+p14:  No. 5066-14/25
+p15:   LC75854E, 75854W
+p15: 1/4 Duty, 1/2 Bias Drive Technique
+p15:  COM1
+p15:  COM2
+p15:  COM3
+p15:  COM4
+p15:  LCD driver output when all LCD segments
+p15:  corresponding to COM1, COM2, COM3 and COM4
+p15:  are turned off.
+p15:  LCD driver output when only LCD segments
+p15:  corresponding to COM1 are on
+p15:  LCD driver output when only LCD segments
+p15:  corresponding to COM2 are on.
+p15:  LCD driver output when LCD segments
+p15:  corresponding to COM1 and COM2 are on.
+p15:  LCD driver output when only LCD segments
+p15:  corresponding to COM3 are on.
+p15:  LCD driver output when LCD segments
+p15:  corresponding to COM1 and COM3 are on.
+p15:  LCD driver output when LCD segments
+p15:  corresponding to COM2 and COM3 are on.
+p15:  LCD driver output when LCD segments
+p15:  corresponding to COM1, COM2 and COM3 are on.
+p15:  LCD driver output when only LCD segments
+p15:  corresponding to COM4 are on.
+p15:  LCD driver output when LCD segments
+p15:  corresponding to COM2 and COM4 are on.
+p15:  LCD driver output when all LCD segments
+p15:  corresponding to COM1, COM2, COM3 and COM4
+p15:  are on.
+p15:  1/4 Duty, 1/2 Bias Waveforms
+p15:  No. 5066-15/25
+p16:   LC75854E, 75854W
+p16: 1/4 Duty, 1/3 Bias Drive Technique
+p16:  COM1
+p16:  COM2
+p16:  COM3
+p16:  COM4
+p16:  LCD driver output when all LCD segments
+p16:  corresponding to COM1, COM2, COM3 and COM4
+p16:  are turned off.
+p16:  LCD driver output when only LCD segments
+p16:  corresponding to COM1 are on
+p16:  LCD driver output when only LCD segments
+p16:  corresponding to COM2 are on.
+p16:  LCD driver output when LCD segments
+p16:  corresponding to COM1 and COM2 are on.
+p16:  LCD driver output when only LCD segments
+p16:  corresponding to COM3 are on.
+p16:  LCD driver output when LCD segments
+p16:  corresponding to COM1 and COM3 are on.
+p16:  LCD driver output when LCD segments
+p16:  corresponding to COM2 and COM3 are on.
+p16:  LCD driver output when LCD segments
+p16:  corresponding to COM1, COM2 and COM3 are on.
+p16:  LCD driver output when only LCD segments
+p16:  corresponding to COM4 are on.
+p16:  LCD driver output when LCD segments
+p16:  corresponding to COM2 and COM4 are on.
+p16:  LCD driver output when all LCD segments
+p16:  corresponding to COM1, COM2, COM3 and COM4
+p16:  are on.
+p16:  1/4 Duty, 1/3 Bias Waveforms
+p16:  No. 5066-16/25
+p17:   LC75854E, 75854W
+p17: Voltage Detection Type Reset Circuit (VDET)
+p17: This circuit generates an output signal and resets the system when power is first applied and when the voltage drops, i.e.,
+p17: when the power supply voltage is less than or equal to the power down detection voltage VDET, which is 3.0 V, typical.
+p17: To assure that this function operates reliably, a capacitor must be added to the power supply line so that the power
+p17: supply voltage VDD rise time when power is first applied and the power supply voltage VDD fall time when the voltage
+p17: drops are both at least 1 ms. (See Figure 3.)
+p17: System Reset
+p17: 1. Reset method
+p17:  If at least 1 ms is assured as the supply voltage VDD rise time when power is applied, a system reset will be applied
+p17:  by the VDET output signal when the supply voltage is brought up. If at least 1 ms is assured as the supply voltage
+p17:  VDD fall time when power drops, a system reset will be applied in the same manner by the VDET output signal when
+p17:  the supply voltage is lowered. Note that the reset is cleared at the point when all the serial data (the display data D1
+p17:  to D164 and the control data) has been transferred, i.e., on the fall of the CE signal on the transfer of the last
+p17:  direction data, after all the direction data has been transferred. (See Figure 3.)
+p17:  Display and control data transfer
+p17:  Internal data  Undefined  Defined
+p17:  System reset period
+p17:  Power supply voltage VDD rise time: t1 ≥ 1 ms
+p17:  Power supply voltage VDD fall time: t2 ≥ 1 ms
+p17:  Figure 3
+p17: 2. LC75854E/W internal block states during the reset period
+p17:  • CLOCK GENERATOR
+p17:  Reset is applied and the base clock is stopped. However the OSC pin state (normal or sleep mode) is determined
+p17:  after the S0 and S1 control data bits are transferred.
+p17:  • COMMON DRIVER, SEGMENT DRIVER & LATCH
+p17:  Reset is applied and the display is turned off. However, display data can be input to the latch circuit in this state.
+p17:  • KEY SCAN
+p17:  Reset is applied, the circuit is set to the initial state, and at the same time the key scan operation is disabled.
+p17:  • KEY BUFFER
+p17:  Reset is applied and all the key data is set to low.
+p17:  • CCB INTERFACE, CONTROL REGISTER, SHIFT REGISTER
+p17:  Since serial data transfer is possible, these circuits are not reset.
+p17:  No. 5066-17/25
+p18:   LC75854E, 75854W
+p18:  Blocks that are reset
+p18: 3. Output pin states during the reset period
+p18:  Output pin  State during reset
+p18:  S1/P1 to S4/P4  L*5
+p18:  S5 to S39  L
+p18:  COM1 to COM4  L
+p18:  KS1/S40, KS2/S41  L*5
+p18:  KS3 to KS5  ✕*6
+p18:  KS6  H
+p18:  DO  H*7
+p18:  ✕: Don’t care
+p18:  Note: * 5. These output pins are forcibly set to the segment output function and held low.
+p18:  * 6. When power is first applied, these output pins are undefined until the S0 and S1 control data bits have been transferred.
+p18:  * 7. Since this output pin is an open-drain output, a pull-up resistor of between 1 and 10 kΩ is required. This pin remains high during the reset
+p18:  period even if a key data read operation is performed.
+p18:  No. 5066-18/25
+p19:   LC75854E, 75854W
+p19: Sample Application Circuit 1
+p19:  (P1)
+p19:  1/2 bias (for use with normal panels)  (general-purpose
+p19:  (P2)  output ports)
+p19:  (P3)  Used with the
+p19:  (P4)  backlight controller
+p19:  or other circuit.
+p19:  OSC
+p19:  COM1
+p19:  +5V  VDD  COM2
+p19:  *8  COM3
+p19:  LCD panel (up to 164 segments)
+p19:  VSS  COM4
+p19:  TEST  P1/S1
+p19:  C ≥ 0.047 µF
+p19:  P2/S2
+p19:  VDD1  P3/S3
+p19:  VDD2  P4/S4
+p19:  C  S5
+p19:  S39
+p19:  SS
+p19:  CE  4 4
+p19: From the controller  CL  1 0  (S40)
+p19:  / /
+p19:  DI K K K K K  KKKKKK  (S41)
+p19: To the controller  DO I I I I I  SSSSSS
+p19: To the controller  5 4 3 2 1  6 5 4 3 2 1
+p19: power supply  *9
+p19:  Key matrix
+p19:  (up to 30 keys)
+p19: Note: *8.Add a capacitor to the power supply line so that the power supply voltage VDD rise time when power is applied and the power supply voltage VDD
+p19:  fall time when power drops are both at least 1 ms, as the LC75854E/W is reset by the VDET.
+p19:  *9.The DO pin, being an open-drain output, requires a pull-up resistor. Select a resistance (between 1 to 10 kΩ) appropriate for the capacitance of the
+p19:  external wiring so that signal waveforms are not degraded.
+p19:  No. 5066-19/25
+p20:   LC75854E, 75854W
+p20: Sample Application Circuit 2
+p20:  1/2 bias (for use with large panels)
+p20:  (P1)
+p20:  (general-purpose
+p20:  (P2)  output ports)
+p20:  (P3)  Used with the
+p20:  (P4)  backlight controller
+p20:  or other circuit.
+p20:  OSC
+p20:  COM1
+p20:  +5V  VDD  COM2
+p20:  *8  COM3
+p20:  LCD panel (up to 164 segments)
+p20:  VSS  COM4
+p20:  TEST  P1/S1
+p20:  C ≥ 0.047 µF
+p20:  R  P2/S2
+p20:  10kΩ ≥ R ≥ 1 kΩ
+p20:  VDD1  P3/S3
+p20:  VDD2  P4/S4
+p20:  C  R
+p20:  S5
+p20:  S39
+p20:  SS
+p20:  CE  4 4
+p20:  From the controller  CL  1 0  (S40)
+p20:  / /
+p20:  DI K K K K K  KKKKKK  (S41)
+p20:  To the controller  DO I I I I I  SSSSSS
+p20:  To the controller  5 4 3 2 1  6 5 4 3 2 1
+p20:  power supply  *9
+p20:  Key matrix
+p20:  (up to 30 keys)
+p20: Note: *8.Add a capacitor to the power supply line so that the power supply voltage VDD rise time when power is applied and the power supply voltage VDD
+p20:  fall time when power drops are both at least 1 ms, as the LC75854E/W is reset by the VDET.
+p20:  *9.The DO pin, being an open-drain output, requires a pull-up resistor. Select a resistance (between 1 to 10 kΩ) appropriate for the capacitance of the
+p20:  external wiring so that signal waveforms are not degraded.
+p20:  No. 5066-20/25
+p21:   LC75854E, 75854W
+p21: Sample Application Circuit 3
+p21:  1/3 bias (for use with normal panels)  (P1)
+p21:  (general-purpose
+p21:  (P2)  output ports)
+p21:  (P3)  Used with the
+p21:  (P4)  backlight controller
+p21:  or other circuit.
+p21:  OSC
+p21:  COM1
+p21:  +5V  VDD  COM2
+p21:  *8  COM3
+p21:  LCD panel (up to 164 segments)
+p21:  VSS  COM4
+p21:  TEST  P1/S1
+p21:  C ≥ 0.047 µF
+p21:  P2/S2
+p21:  VDD1  P3/S3
+p21:  VDD2  P4/S4
+p21:  C  C  S5
+p21:  S39
+p21:  SS
+p21:  CE  4 4
+p21:  From the controller  CL  1 0  (S40)
+p21:  / /
+p21:  DI K K K K K  KKKKKK  (S41)
+p21:  To the controller  DO I I I I I  SSSSSS
+p21:  To the controller  5 4 3 2 1  6 5 4 3 2 1
+p21:  power supply  *9
+p21:  Key matrix
+p21:  (up to 30 keys)
+p21: Note: *8.Add a capacitor to the power supply line so that the power supply voltage VDD rise time when power is applied and the power supply voltage VDD
+p21:  fall time when power drops are both at least 1 ms, as the LC75854E/W is reset by the VDET.
+p21:  *9.The DO pin, being an open-drain output, requires a pull-up resistor. Select a resistance (between 1 to 10 kΩ) appropriate for the capacitance of the
+p21:  external wiring so that signal waveforms are not degraded.
+p21:  No. 5066-21/25
+p22:   LC75854E, 75854W
+p22: Sample Application Circuit 4
+p22:  1/3 bias (for use with large panels)  (P1)
+p22:  (general-purpose
+p22:  (P2)  output ports)
+p22:  (P3)  Used with the
+p22:  (P4)  backlight controller
+p22:  or other circuit.
+p22:  OSC
+p22:  COM1
+p22:  +5V  VDD  COM2
+p22:  *8  COM3
+p22:  LCD panel (up to 164 segments)
+p22:  VSS  COM4
+p22:  TEST  P1/S1
+p22:  C ≥ 0.047 µF
+p22:  R  P2/S2
+p22:  10kΩ ≥ R ≥ 1 kΩ
+p22:  VDD1  P3/S3
+p22:  R
+p22:  VDD2  P4/S4
+p22:  C  C  R  S5
+p22:  S39
+p22:  SS
+p22:  CE  4 4
+p22:  From the controller  CL  1 0  (S40)
+p22:  / /
+p22:  DI K K K K K  KKKKKK  (S41)
+p22:  To the controller  DO I I I I I  SSSSSS
+p22:  To the controller  5 4 3 2 1  6 5 4 3 2 1
+p22:  power supply  *9
+p22:  Key matrix
+p22:  (up to 30 keys)
+p22: Note: *8.Add a capacitor to the power supply line so that the power supply voltage VDD rise time when power is applied and the power supply voltage VDD
+p22:  fall time when power drops are both at least 1 ms, as the LC75854E/W is reset by the VDET.
+p22:  *9.The DO pin, being an open-drain output, requires a pull-up resistor. Select a resistance (between 1 to 10 kΩ) appropriate for the capacitance of the
+p22:  external wiring so that signal waveforms are not degraded.
+p22: Notes on transferring display data from the controller
+p22: The display data (D1 to D164) is transferred to the LC75854E/W in four operations. All of the display data should be
+p22: transferred within 30 ms to maintain the quality of the displayed image.
+p22: Notes on the controller key data read techniques
+p22: 1. Timer based key data acquisition
+p22:  Key data read
+p22:  processing
+p22:  No. 5066-22/25
+p23:   LC75854E, 75854W
+p23:  • Timing chart
+p23:  Key input
+p23:  Key scan
+p23:  Key address
+p23:  Key data read
+p23:  Key data read request
+p23:  Controller determination  Controller determination Controller determination  Controller determination  Controller determination
+p23:  (key on)  (key on)  (key off)  (key on)  (key off)
+p23:  t3: Key scan execution time when the key data agreed for two key scans. (800 T (s))
+p23:  t4: Key scan execution time when the key data did not agree for two key scans and the key scan was executed again. (1600 T (s))
+p23:  1
+p23:  T=
+p23:  fOSC
+p23:  t5: Key address (43H) transfer time
+p23:  t6: Key data read time
+p23:  • Explanation
+p23:  In this technique, the controller uses a timer to determine key on/off states and read the key data. The controller
+p23:  must check the DO state when CE is low every t7 period without fail. If DO is low, the controller recognizes that a
+p23:  key has been pressed and executes the key data read operation.
+p23:  The period t7 in this technique must satisfy the following condition.
+p23:  t7 > (t5 + t6 + t4)
+p23:  If a key data read operation is executed when DO is high, the read key data (KD1 to KD30) and sleep acknowledge
+p23:  data (SA) will be invalid.
+p23: 2. Interrupt based key data acquisition
+p23:  • Flowchart
+p23:  Key data read
+p23:  processing
+p23:  Wait for at
+p23:  least t8
+p23:  No. 5066-23/25
+p24:   LC75854E, 75854W
+p24: • Timing chart
+p24:  Key input
+p24:  Key scan
+p24:  Key address
+p24:  Key data read
+p24:  Key data read request
+p24:  Controller  Controller  Controller  Controller  Controller  Controller
+p24:  determination  determination  determination  determination  determination  determination
+p24:  (key on)  (key off)  (key on)  (key on)  (key on)  (key off)
+p24:  t3: Key scan execution time when the key data agreed for two key scans. (800 T (s))
+p24:  t4: Key scan execution time when the key data did not agree for two key scans and the key scan was executed again. (1600 T (s))
+p24:  1
+p24:  T=
+p24:  fOSC
+p24:  t5: Key address (43H) transfer time
+p24:  t6: Key data read time
+p24: • Explanation
+p24:  In this technique, the controller uses interrupts to determine key on/off states and read the key data. The controller
+p24:  must check the DO state when CE is low. If DO is low, the controller recognizes that a key has been pressed and
+p24:  executes the key data read operation. After that the next key on/off determination is performed after the time t8 has
+p24:  elapsed by checking the DO state when CE is low and reading the key data. The period t8 in this technique must
+p24:  satisfy the following condition.
+p24:  t8 > t4
+p24:  If a key data read operation is executed when DO is high, the read key data (KD1 to KD30) and sleep acknowledge
+p24:  data (SA) will be invalid.
+p24:  No. 5066-24/25
+p25:   LC75854E, 75854W
+p25:  Specifications of any and all SANYO products described or contained herein stipulate the performance,
+p25:  characteristics, and functions of the described products in the independent state, and are not guarantees
+p25:  of the performance, characteristics, and functions of the described products as mounted in the customer’s
+p25:  products or equipment. To verify symptoms and states that cannot be evaluated in an independent device,
+p25:  the customer should always evaluate and test devices mounted in the customer’s products or equipment.
+p25:  SANYO Electric Co., Ltd. strives to supply high-quality high-reliability products. However, any and all
+p25:  semiconductor products fail with some probability. It is possible that these probabilistic failures could
+p25:  give rise to accidents or events that could endanger human lives, that could give rise to smoke or fire,
+p25:  or that could cause damage to other property. When designing equipment, adopt safety measures so
+p25:  that these kinds of accidents or events cannot occur. Such measures include but are not limited to protective
+p25:  circuits and error prevention circuits for safe design, redundant design, and structural design.
+p25:  In the event that any or all SANYO products (including technical data, services) described or contained
+p25:  herein are controlled under any of applicable local export control laws and regulations, such products must
+p25:  not be exported without obtaining the export license from the authorities concerned in accordance with the
+p25:  above law.
+p25:  No part of this publication may be reproduced or transmitted in any form or by any means, electronic or
+p25:  mechanical, including photocopying and recording, or any information storage or retrieval system,
+p25:  or otherwise, without the prior written permission of SANYO Electric Co., Ltd.
+p25:  Any and all information described or contained herein are subject to change without notice due to
+p25:  product/technology improvement, etc. When designing equipment, refer to the “Delivery Specification”
+p25:  for the SANYO product that you intend to use.
+p25:  Information (including circuit diagrams and circuit parameters) herein is for example only; it is not
+p25:  guaranteed for volume production. SANYO believes information herein is accurate and reliable, but
+p25:  no guarantees are made or implied regarding its use or any infringements of intellectual property rights
+p25:  or other rights of third parties.
+p25: This catalog provides information as of October, 1999. Specifications and information herein are subject
+p25: to change without notice.
+p25:  PS No. 5066-25/25
+p26: Find price and stock options from leading distributors for
+p26: LC75854E on Findchips.com:
+p26: https://findchips.com/search/LC75854E
+p26: Find CAD models and details for this part:
+p26: https://findchips.com/detail/lc75854e/SANYO-Semiconductor-Co
+p26: -Ltd
+p27: 

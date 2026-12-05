@@ -1,0 +1,999 @@
+20:33:14.872 [339153 ms] VISOR 0x42 bloco 0 (56 bits): 11100000 00000000 01110000 00011000 10001111 01100000 01000000
+20:33:14.872 [339153 ms] VISOR 0x42 bloco 1 (56 bits): 00000000 00001111 00011000 11100111 00010000 00000000 00000001
+20:33:14.872 [339153 ms] VISOR 0x42 bloco 2 (56 bits): 10011001 11101000 10011001 00101011 11011011 00000000 00000010
+20:33:14.872 [339153 ms] VISOR 0x42 bloco 3 (56 bits): 11011011 11011011 11110001 00000000 11000000 00000000 00000011
+20:33:14.872 [339153 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:14.872 [339153 ms] BLOCO 635 transicoes, 5902 us, mudaram: DATA CLOCK CE STR, fim D0 C0 E0 O1 S0, 327 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:15.173 RAW 339153 635 f3870396 08 0:0a 753:08 4a4:09 62a:0b 762:09 4f2:08 5dc:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 b0a:0a 762:08 4a4:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c eb2:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 765:0c af6:0e 737:0c abc:0e 762:0c abc:0e 762:0c 169e:0e c42:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d b58:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d b58:0f 714:0d b0a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c d7bb:0e 769:0c adf:0e 6ff:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e a6e:0c 62a:08 1a94:0a 762:08 4a4:09 62a:0b 762:09 4f2:08 5dc:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 b0a:0a 762:08 4a4:09 62a:0b 762:09 4f2:08 5dc:0a 8e8:08 4a4:0c 1518:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d b58:0f c42:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 714:0c b0a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c abc:0e 7b1:0c ac7:0e 732:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f a6e:0d 62a:09 84c:08 125a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 762:08 abc:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c eb2:0d 678:0f 714:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d b0a:0f 762:0d b0a:0f 714:0d b58:0f 714:0d 4f2:0c 62a:0e 714:0c 4a4:0d 678:0f 714:0d 1344:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e c42:0c 4a4:0d 678:0f 714:0d 507:0c 5eb:0e 747:0c b0a:0e 714:0c 4a4:0d 678:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c 4a4:0d 678:0f 714:0d b58:0f c42:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c 316e:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e a6e:0c 62a:08 1a94:0a 762:08 4a4:09 678:0b 714:09 4f2:08 62a:0a 714:08 b0a:0a 714:08 b0a:0a 762:08 abc:0a 762:08 4a4:09 678:0b 714:09 4f2:08 62a:0a 8a9:08 4e9:0c e91:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f c42:0d b0a:0f 714:0d b58:0f 714:0d 4f2:0c 62a:0e 714:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f c90:0d b0a:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c a6f8:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f a6e:0d 62a:09 169e:0b 58e:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 678:09 ae:0b 58e:09 678:08 fc:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 678:09 60:0b 5dc:09 5dc:08 fc:0a 5dc:08 58e:18 58e:08
+20:33:16.074 [340148 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:16.074 [340148 ms] BLOCO 33 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:16.074 RAW 340148 33 01d633b4 08 0:09 9f:0b 58e:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 678:09 60:0b 5dc:09 678:08 fc:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 735:0a 5aa:08 6e0:0a 58e:08 6c6:09 60:0b 58e:09 62a:08 fc:0a 5dc:08 58e:18 58e:08
+20:33:16.975 # visor=460 teclas=312 outros=0 leds=368 pedidos=321 blocos_perdidos=12
+20:33:16.976 [341149 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:16.976 [341149 ms] BLOCO 33 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 327 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:16.976 RAW 341149 33 1028f981 08 0:09 9f:0b 58e:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 678:09 60:0b 5dc:09 678:08 ae:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 6c6:09 60:0b 58e:09 62a:08 fc:0a 5dc:08 58e:18 58e:08
+20:33:17.877 [342149 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:17.877 [342149 ms] BLOCO 33 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7454 ns (~74 kHz), 12 blocos perdidos ate agora
+20:33:17.877 RAW 342149 33 1e764fc6 08 0:09 9f:0b 58e:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 693:09 6a:0b 5ca:09 648:08 116:0a 594:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 678:09 ae:0b 58e:09 62a:08 fc:0a 58e:08 5dc:18 58e:08
+20:33:19.079 [343151 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:19.079 [343151 ms] BLOCO 33 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:19.079 RAW 343151 33 2ccb10fc 08 0:09 51:0b 5dc:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 678:09 60:0b 5dc:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 678:09 ae:0b 58e:09 62a:08 fc:0a 58e:08 58e:18 58e:08
+20:33:19.877 [344158 ms] VISOR 0x42 bloco 0 (56 bits): 11100000 00000000 01110000 00011000 10001111 01100000 01000000
+20:33:19.877 [344158 ms] VISOR 0x42 bloco 1 (56 bits): 00000000 00001111 00011000 11100111 00010000 00000000 00000001
+20:33:19.877 [344158 ms] VISOR 0x42 bloco 2 (56 bits): 10011001 11101000 10011001 00101011 11011011 00000000 00000010
+20:33:19.877 [344158 ms] VISOR 0x42 bloco 3 (56 bits): 11011011 11011011 11110001 00000000 11000000 00000000 00000011
+20:33:19.877 [344158 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:19.877 [344158 ms] BLOCO 635 transicoes, 5833 us, mudaram: DATA CLOCK CE STR, fim D0 C0 E0 O1 S0, 327 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:20.178 RAW 344158 635 3b1f3218 08 0:0a 753:08 4a4:09 678:0b 714:09 4f2:08 62a:0a 714:08 b0a:0a 762:08 abc:0a 762:08 b0a:0a 714:08 4a4:09 678:0b 714:09 4f2:08 62a:0a 8e8:08 4a4:0c eb2:0d 62a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c b0a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b13:0e 747:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c 4a4:0d 678:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c d9ec:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e a6e:0c 62a:08 1a94:0a 762:08 4a4:09 678:0b 714:09 4f2:08 5ff:0a 730:08 aef:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c 14ca:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d b0a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e c42:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d b58:0f c42:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e c90:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 723:0c afb:0e 75d:0c ab8:0e 747:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f a20:0d 678:09 84c:08 125a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 762:08 abc:0a 762:08 abc:0a 762:08 b0a:0a 714:08 4a4:09 678:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c eb2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f c42:0d b0a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d 1344:0c 62a:0e 762:0c abc:0e 762:0c abc:0e c90:0c 4a4:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d b58:0f 714:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 72f:0d 511:0c 5f6:0e 738:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f c42:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4a4:0d 678:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4a4:0d 678:0f 714:0d b58:0f c42:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e a6e:0c 62a:08 1a94:0a 762:08 4a4:09 62a:0b 762:09 4f2:08 5dc:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 b0a:0a 762:08 4a4:09 62a:0b 762:09 4f2:08 5dc:0a 8e8:08 4a4:0c eb2:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f c42:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 718:0c 4e3:0d 67b:0f 72b:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4a4:0d 678:0f 762:0d b0a:0f c42:0d b0a:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d b58:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 9648:0e 714:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c aef:0e 732:0c 4d7:0d 62a:0f 762:0d b0a:0f a6e:0d 62a:09 169e:0b 58e:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 678:09 60:0b 5dc:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 678:09 ae:0b 58e:09 62a:08 fc:0a 5dc:08 58e:18 58e:08
+20:33:21.079 [345153 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:21.079 [345153 ms] BLOCO 33 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:21.080 RAW 345153 33 496e637a 08 0:09 9f:0b 58e:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 678:09 60:0b 5dc:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 678:09 ae:0b 58e:09 62a:08 fc:0a 58e:08 5dc:18 540:08
+20:33:21.980 [346116 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:21.981 [346116 ms] BLOCO 33 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:21.981 RAW 346116 33 5736b99f 08 0:09 9f:0b 58e:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 678:09 60:0b 5dc:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 678:09 ae:0b 58e:09 62a:08 fc:0a 5dc:08 58e:18 58e:08
+20:33:21.981 # visor=464 teclas=312 outros=0 leds=374 pedidos=321 blocos_perdidos=12
+20:33:22.882 [347154 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:22.882 [347154 ms] BLOCO 33 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:22.882 RAW 347154 33 6611988b 08 0:09 9f:0b 58e:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 678:09 ae:0b 58e:09 678:08 fc:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 678:09 60:0b 58e:09 62a:08 fc:0a 5dc:08 58e:18 58e:08
+20:33:24.084 [348155 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:24.084 [348155 ms] BLOCO 33 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:24.084 RAW 348155 33 74639e43 08 0:09 51:0b 5dc:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 678:09 60:0b 58e:09 678:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 678:09 60:0b 5dc:09 62a:08 fc:0a 58e:08 58e:18 58e:08
+20:33:24.882 [349163 ms] VISOR 0x42 bloco 0 (56 bits): 11100000 00000000 01110000 00011000 10001111 01100000 01000000
+20:33:24.882 [349163 ms] VISOR 0x42 bloco 1 (56 bits): 00000000 00001111 00011000 11100111 00010000 00000000 00000001
+20:33:24.882 [349163 ms] VISOR 0x42 bloco 2 (56 bits): 10011001 11101000 10011001 00101011 11011011 00000000 00000010
+20:33:24.882 [349163 ms] VISOR 0x42 bloco 3 (56 bits): 11011011 11011011 11110001 00000000 11000000 00000000 00000011
+20:33:24.882 [349163 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:24.882 [349163 ms] BLOCO 635 transicoes, 5918 us, mudaram: DATA CLOCK CE STR, fim D0 C0 E0 O1 S0, 327 ns/amostra, CLOCK min alto 5700 ns / baixo 7300 ns (~76 kHz), 12 blocos perdidos ate agora
+20:33:25.183 RAW 349163 635 82b74f8a 08 0:0a 753:08 4a4:09 62a:0b 762:09 4a4:08 62a:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 b0a:0a 762:08 4a4:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c eb2:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c 4a4:0d 678:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c ab7:0e c6e:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d b0a:0f c42:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e d902:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e a20:0c 678:08 1a94:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 762:08 abc:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c 14ca:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c af2:0e 6f9:0c b0a:0e 762:0c abc:0e 762:0c abc:0e c90:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d b0a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d b58:0f 714:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d b0a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e c42:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 734:0c af8:0e 762:0c 4b7:0d 631:0f aa0:0d 62a:09 84c:08 125a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 762:08 abc:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c eb2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d b58:0f 714:0d 4f2:0c 5dc:0e 762:0c b0a:0e 5820:0c 4f2:0d 62a:0f c42:0d b0a:0f 762:0d 195c:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e c42:0c 4a4:0d 62a:0f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c 4a4:0d 678:0f 762:0d b0a:0f c42:0d b0a:0f 75d:0d aeb:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e a6e:0c 62a:08 1a94:0a 762:08 4a4:09 678:0b 714:09 4f2:08 62a:0a 714:08 b0a:0a 714:08 b0a:0a 762:08 abc:0a 762:08 4a4:09 678:0b 714:09 4f2:08 62a:0a 89a:08 4a4:0c eb2:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f c42:0d b0a:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f c42:0d b0a:0f 74c:0d b05:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c 4a4:0d 678:0f 714:0d b58:0f 714:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c 95fa:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e c42:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f a6e:0d 62a:09 169e:0b 5dc:09 5dc:08 fc:0a 5dc:08 714:0a 58e:08 6fa:09 63:0b 558:09 64d:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 678:09 ae:0b 58e:09 62a:08 fc:0a 58e:08 5dc:18 58e:08
+20:33:26.084 [350157 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:26.084 [350157 ms] BLOCO 33 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:26.084 RAW 350157 33 91067927 08 0:09 9f:0b 58e:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 678:09 60:0b 5dc:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 678:09 ae:0b 58e:09 62a:08 fc:0a 5dc:08 58e:18 58e:08
+20:33:26.986 [351158 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:26.986 [351158 ms] BLOCO 33 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:26.986 RAW 351158 33 9f581acb 08 0:09 9f:0b 58e:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 678:09 60:0b 5dc:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 678:09 ae:0b 58e:09 62a:08 fc:0a 58e:08 5dc:18 540:08
+20:33:26.986 # visor=468 teclas=312 outros=0 leds=379 pedidos=321 blocos_perdidos=12
+20:33:27.881 [352122 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:27.881 [352122 ms] BLOCO 33 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:27.881 RAW 352122 33 ad2028d8 08 0:09 51:0b 5dc:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 678:09 60:0b 5dc:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 678:09 ae:0b 594:09 606:08 fc:0a 5ca:08 591:18 58e:08
+20:33:27.881 [352167 ms] VISOR 0x42 bloco 0 (56 bits): 11100000 00000000 01110000 00011000 10001111 01100000 01000000
+20:33:27.881 [352167 ms] VISOR 0x42 bloco 1 (56 bits): 00000000 00001111 00011000 11100111 00010000 00000000 00000001
+20:33:27.881 [352167 ms] VISOR 0x42 bloco 2 (56 bits): 10011001 11101000 10011001 00101011 11011011 00000000 00000010
+20:33:27.881 [352167 ms] VISOR 0x42 bloco 3 (56 bits): 11011011 11011011 11110001 00000000 11100000 00000000 00000011
+20:33:27.882 [352167 ms]   bits mudados no bloco 3: 35
+20:33:27.882 [352167 ms] BLOCO 605 transicoes, 6982 us, mudaram: DATA CLOCK CE, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7433 ns / baixo 11450 ns (~52 kHz), 12 blocos perdidos ate agora
+20:33:28.182 RAW 352167 605 adac534b 08 0:0a 753:08 4a4:09 678:0b 762:09 4a4:08 62a:0a 762:08 abc:0a 762:08 abc:0a 762:08 b0a:0a 714:08 4a4:09 678:0b 762:09 4a4:08 5736:0a 8e8:08 4a4:0c eb2:0d 62a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c 169e:0e 714:0c b0a:0e 762:0c abc:0e c42:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c aee:0e 771:0c aea:0e c42:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 762:0d b0a:0f 714:0d b0a:0f c42:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c dde2:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e a6e:0c 678:08 1a94:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 762:08 abc:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c 14ca:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b01:0e 74d:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c 4a4:0d 678:0f 714:0d b58:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f c42:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 71b:0c b04:0e 743:0c abc:0e 762:0c 4a4:0d 678:0f a6e:0d 62a:09 84c:08 125a:0a 762:08 4a4:09 62a:0b 762:09 4a4:08 62a:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 b0a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c eb2:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 1344:0d 678:0f c42:0d b0a:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e c42:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d 4f2:0c 5dc:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f c42:0d b0a:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c 4a4:0d 678:0f 714:0d b4c:0f 6ff:0d 4f5:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e a6e:0c 62a:08 1a94:0a 762:08 4a4:09 678:0b 714:09 4f2:08 62a:0a 714:08 b0a:0a 714:08 b0a:0a 762:08 abc:0a 762:08 4a4:09 678:0b 714:09 4f2:08 62a:0a 8e8:08 456:0c eb2:0d 678:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f c42:0d b58:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f c42:0d b0a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 673:0e 6f8:0c ac2:0e 762:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c 4a4:0d 678:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 9780:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 762:0d b0a:0f a6e:0d 62a:09 48cb7:08
+20:33:29.084 [353160 ms] LEDS (HEF, 12 bits enviados): 100100000010
+20:33:29.084 [353160 ms] BLOCO 33 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 12 blocos perdidos ate agora
+20:33:29.084 RAW 353160 33 bbfba553 08 0:09 51:0b 5dc:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 678:09 60:0b 5dc:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 678:09 60:0b 5dc:09 62a:08 fc:0a 58e:08 58e:18 58e:08
+20:33:29.487 [353739 ms] DO desceu: pedido de tecla
+20:33:29.487 [353739 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 12 blocos perdidos ate agora
+20:33:29.487 RAW 353739 2 c443a773 08 0:00
+20:33:29.487 [353749 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:29.487 [353749 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:29.487 [353749 ms] DO subiu
+20:33:29.487 [353749 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 12 blocos perdidos ate agora
+20:33:29.487 RAW 353749 91 c466820c 00 0:01 669:03 714:01 b0a:03 15b4:01 4f2:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b28:02 71d:00 4d4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:29.488 [353764 ms] DO desceu: pedido de tecla
+20:33:29.488 [353764 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 12 blocos perdidos ate agora
+20:33:29.488 RAW 353764 2 c4a02157 08 0:00
+20:33:29.488 [353769 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:29.488 [353769 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:29.488 [353769 ms] DO subiu
+20:33:29.488 [353769 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 12 blocos perdidos ate agora
+20:33:29.488 RAW 353769 91 c4aef253 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 62a:06 93a:04 605:06 91b:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5eb:00 18c:08
+20:33:29.488 [353784 ms] DO desceu: pedido de tecla
+20:33:29.488 [353784 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 12 blocos perdidos ate agora
+20:33:29.488 RAW 353784 2 c4e8a479 08 0:00
+20:33:29.488 [353789 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:29.488 [353789 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:29.488 [353789 ms] DO subiu
+20:33:29.488 [353789 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 12 blocos perdidos ate agora
+20:33:29.489 RAW 353789 91 c4f8363b 00 0:01 669:03 714:01 b0a:03 762:01 4f2:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 984:04 62a:06 921:04 60c:06 8eb:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 927:04 60f:06 94e:04 5ee:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:29.489 [353804 ms] DO desceu: pedido de tecla
+20:33:29.489 [353804 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 12 blocos perdidos ate agora
+20:33:29.489 RAW 353804 2 c531df8e 08 0:00
+20:33:29.489 [353809 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:29.489 [353809 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:29.489 [353809 ms] DO subiu
+20:33:29.489 [353809 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 12 blocos perdidos ate agora
+20:33:29.532 RAW 353809 91 c5418518 00 0:01 669:03 714:01 b0a:03 762:01 4f2:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 1788:04 5fa:06 99c:04 60f:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 61f:06 917:04 60a:06 8ff:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 198:0c 456:0e a6e:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 [353819 ms] VISOR 0x42 bloco 0 (56 bits): 11100000 00000000 01110000 00011000 10001111 01100000 01000000
+20:33:29.532 [353819 ms] VISOR 0x42 bloco 1 (56 bits): 00000000 00001111 00011000 11100111 00010000 00000000 00000001
+20:33:29.532 [353819 ms] VISOR 0x42 bloco 2 (56 bits): 10011001 11101000 10011001 00101011 11011011 00000000 00000010
+20:33:29.532 [353819 ms] VISOR 0x42 bloco 3 (56 bits): 11011011 11011011 11110001 00000000 11100000 00000000 00000011
+20:33:29.532 [353819 ms] LEDS (HEF, 12 bits enviados): 100100000000
+20:33:29.532 [353819 ms]   LEDs mudados (posicao 1-12): 11
+20:33:29.532 [353819 ms] BLOCO 633 transicoes, 5784 us, mudaram: DATA CLOCK CE STR, fim D0 C0 E0 O1 S0, 333 ns/amostra, CLOCK min alto 5925 ns / baixo 7550 ns (~74 kHz), 13 blocos perdidos ate agora
+20:33:29.532 62a:00 14a:08
+20:33:29.533 RAW 353819 633 c5534d83 08 0:0a 73b:08 4b0:09 65a:0b 750:09 4b0:08 606:0a 750:08 ae3:0a 750:08 aec:0a 750:08 ae6:0a 756:08 4b0:09 64e:0b 756:09 4b0:08 64e:0a 89a:08 4b0:0c edc:0d 654:0f 702:0d b40:0f 74a:0d af2:0f 750:0d 4aa:0c 64e:0e 6ff:0c aec:0e 74a:0c af2:0e 750:0c ae6:0e 74a:0c af2:0e c3c:0c ae6:0e 756:0c aec:0e 750:0c af8:0e 74d:0c ae6:0e 74a:0c af2:0e 6fc:0c ae[353824 ms] DO desceu: pedido de tecla
+20:33:29.533 [353824 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 350 ns/amostra, 13 blocos perdidos ate agora
+20:33:29.533 6:0e 756:0c aec:0e 772:0c aeb:0e c33:0c ae6:0e 750:0c 4b0:0d 64e:0f 750:0d aec:0f 750:0d b3a:0f 702:0d 504:0c 5fa:0e 756:0c aec:0e 750:0c af8:0e 6f9:0c ae6:0e c84:0c af5:0e 6fc:0c b3a:0e 702:0c aec:0e 74a:0c 4b0:0d 65a:0f 750:0d b3a:0f 6fc:0d 4c8:0c 65d:0e 755:0c ab7:0e 750:0c ada:0e c84:0c 4a1:0d 654:0f 750:0d 4aa:0c 600:0e 756:0c aec:0e 74a:0c af2:0e 750:0c 4b0:0d 65a:0f 750:0d ae6:0f 756:0d aec:0f 74a:0d b3a:0f c42:0d 4b0:0c 600:0e 756:0c 4b0:0d 64e:0f 756:0d b40:0f 6f6:0d 504:0c 606:0e 750:0c ae6:0e 756:0c aec:0e 74a:0c af2:0e 6fc:0c ae6:0e c8a:0c af2:0e 6fc:0c 504:0d 65a:0f 6fc:0d 504:0c 606:0e 750:0c ae6:0e 74d:0c af2:0e 6fc:0c b3a:0e 702:0c aec:0e 74a:0c 16c8:0e a44:0c 654:08 1a67:0a 75c:08 4b0:09 651:0b 753:09 4e0:08 60f:0a 72f:08 aec:0a 768:08 aef:0a 714:08 ada:0a 15e1:08 4a6:09 632:0b 765:09 4d6:08 639:0a 8ac:08 492:0c 150b:0e 70e:0c afe:0e 73d:0c afa:0e 768:0c ac8:0e 76e:0c aec:0e 714:0c af8:0e 765:0c aaa:0e 75f:0c afc:0e c1d:0c afe:0e 774:0c ae0:0e 753:0c aad:0e 74a:0c ae0:0e 76b:0c 49b:0d 669:0f [353844 ms] DO subiu
+20:33:29.533 [353844 ms] DO desceu: pedido de tecla
+20:33:29.533 [353844 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:29.533 760:0d ae2:0f 72c:0d b19:0f 76b:0d aef:0f c39:0d 4da:0c 61e:0e 771:0c ae0:0e 720:0c af5:0e 720:0c 4ce:0d 681:0f 726:0d ae3:0f 77d:0d 4b3:0c 645:0e 70a:0c b02:0e 723:0c b31:0e c2d:0c 4d7:0d 645:0f 717:0d b37:0f 729:0d b31:0f 717:0d 4d7:0c 624:0e 76b:0c aa5:0e 75e:0c 4e6:0d 618:0f 726:0d b2e:0f 729:0d b46:0f c17:0d 4df:0c 626:0e 71d:0c b0d:0e 72f:0c add:0e 762:0c 4a4:0d 678:0f 714:0d[353849 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:29.533 [353849 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:29.533 [353849 ms] DO subiu
+20:33:29.533 [353849 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:29.576  4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e c42:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b01:0e c27:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 678:0f a20:0d 678:09 84c:08 125a:0a 714:08 4a4:09 678:0b 762:09 4a4:08 62a:0a 762:08 ac5:0a 74f:08 af0:0a 726:08 b01:0a 762:08 4a4:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c eb2:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d b0a:0f 762:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4a4:0d 678:0f 762:0d 4a4:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d 4f2:0c 5dc:0e 762:0c 4a4:0d 5847:0f 762:0d[353864 ms] DO desceu: pedido de tecla
+20:33:29.576 [353864 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 13 blocos perdidos ate agora
+20:33:29.576  b0a:0f c42:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762[353869 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:29.576 [353869 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:29.576 [353869 ms] DO subiu
+20:33:29.577 [353869 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 330 ns/amostra, CLOCK min alto 7425 ns / baixo 6195 ns (~73 kHz), 13 blocos perdidos ate agora
+20:33:29.577 :0c abc:0e c42:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d 4f2:0c 5dc:0e a6e:0c 678:08 1a94:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 642:0a 768:08 acb:0a 732:08 b0a:0a 714:08 b0a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c eb2:0d 62a:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f cc0f:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f c42:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f c42:0d b0a:0f 714:0d b0a:0f 762:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714[353884 ms] DO desceu: pedido de tecla
+20:33:29.577 [353884 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 13 blocos perdidos ate agora
+20:33:29.577 :0c b0a:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c 194a:0e 723:0c af2:0e 762:0c b0a:0e 729:0c b0a:0e 702:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f a6e:0d 62a:09 169e:0b 58e:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 678:09 ae:0b 58e:09 678:08 fc:0a 5[353889 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:29.577 [353889 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:29.577 [353889 ms] DO subiu
+20:33:29.577 [353889 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:29.577 8e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 58e:18 58e:08
+20:33:29.577 RAW 353824 2 c57b1afa 08 0:00
+20:33:29.577 RAW 353844 2 c5c47b5c 08 0:00
+20:33:29.846 RAW 353849 91 c5d51a43 00 0:01 669:03 732:01 1956:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 5dc:00 198:08
+20:33:29.846 RAW 353864 2 c60eb72d 08 0:00
+20:33:29.846 RAW 353869 90 c61d8b14 00 0:01 63f:03 750:01 af2:03 750:01 4fe:00 600:02 750:00 ae6:02 74a:00 af2:02 6fc:00 b37:02 6fc:00 504:01 654:03 6f6:01 50a:00 600:02 8ee:00 65a:04 168:0c 4b0:0e 8fa:04 600:06 942:04 600:06 94e:04 600:06 942:04 5cf:06 91f:04 654:06 8ee:04 14d0:06 8f4:04 654:06 8fa:04[353904 ms] DO desceu: pedido de tecla
+20:33:29.846 [353904 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 13 blocos perdidos ate agora
+20:33:29.846  600:06 996:04 600:06 948:04 5fa:06 942:04 600:06 948:04 5fa:06 94e:04 600:06 942:04 600:06 954:04 600:06 93f:04 603:06 948:04 669:06 8f4:04 64b:06 937:04 602:06 920:04 5fc:06 934:04 610:06 92a:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8[353909 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:29.846 [353909 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:29.846 [353909 ms] DO subiu
+20:33:29.846 [353909 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 330 ns/amostra, CLOCK min alto 7450 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:29.846 :04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:29.846 RAW 353884 2 c6573a7f 08 0:00
+20:33:29.846 RAW 353889 91 c666c986 00 0:01 669:03 714:01 b0a:03 762:01 4f2:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 642:06 906:04 60f:06 936:04 62a:06 936:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:29.846 RAW 353904 2 c6a07582 08 0:00
+20:33:29.846 RAW 353909 90 c6b012a2 00 0:01 693:03 6fc:01 b46:03 6fc:01 4fe:00 603:02 756:00 aec:02 74a:00 af2:02 750:00 ae6:02 74d:00 4b0:01 654:03 74a:01 4b0:00 600:02 8ee:00 65a:04 168:0c 504:0e 89a:04 606:06 948:04 60[353924 ms] DO desceu: pedido de tecla
+20:33:29.846 [353924 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 13 blocos perdidos ate agora
+20:33:29.846 0:06 94e:04 600:06 90c:04 64e:06 8f4:04 64e:06 8fa:04 651:06 8ee:04 65a:06 1764:04 5fa:06 99c:04 651:06 8f4:04 5fa:06 948:04 600:06 948:04 5fa:06 948:04 600:06 942:04 5fa:06 948:04 600:06 948:04 60c:06 99f:04 5fc:06 934:04 5dc:06 945:04 642:06 8fb:04 652:0[353929 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:29.847 [353929 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:29.847 [353929 ms] DO subiu
+20:33:29.847 [353929 ms] BLOCO 91 transicoes, 717 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:29.847 6 90f:04 609:06 902:04 66d:06 8dd:04 609:06 936:04 198:0c 4a4:0e a20:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:29.847 RAW 353924 2 c6e9b0eb 08 0:00
+20:33:29.847 RAW 353929 91 c6f9674c 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 658:06 90e:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 1788:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 120c:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 198:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:29.847 [354168 ms] VISOR 0x42 bloco 0 (56 bits): 11100000 00000000 01110000 00011000 10001111 01100000 01000000
+20:33:29.847 [354168 ms] VISOR 0x42 bloco 1 (56 bits): 00000000 00001111 00011000 11100111 00010000 00000000 00000001
+20:33:29.847 [354168 ms] VISOR 0x42 bloco 2 (56 bits): 10011001 11101000 10011001 00101011 11011011 00000000 00000010
+20:33:29.890 [354168 ms] VISOR 0x42 bloco 3 (56 bits): 11011011 11011011 11110001 00000000 11100000 00000000 00000011
+20:33:29.890 [354168 ms] LEDS (HEF, 12 bits enviados): 100100000000
+20:33:29.890 [354168 ms] BLOCO 633 transicoes, 5830 us, mudaram: DATA CLOCK CE STR, fim D0 C0 E0 O1 S0, 327 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 13 blocos perdidos ate agora
+20:33:30.191 RAW 354168 633 ca4ff276 08 0:0a 753:08 4a4:09 62a:0b 762:09 4f2:08 5dc:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 b0a:0a 762:08 4a4:09 62a:0b 762:09 4f2:08 5dc:0a 8e8:08 4a4:0c eb2:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c abc:0e c90:0c 4a4:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c afb:0e 747:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d b0a:0f c42:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c dc0e:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e c90:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e a20:0c 678:08 1a94:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 b0a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c 14ca:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c afc:0e c41:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d b58:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f a6e:0d 678:09 84c:08 124b:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 762:08 abc:0a 762:08 abc:0a 762:08 b0a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c eb2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c 1344:0d 62a:0f c42:0d b0a:0f 762:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c abc:0e c90:0c 4a4:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d b58:0f 714:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c 4a4:0d 678:0f 714:0d b0a:0f c90:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f c42:0d 4e4:0c 632:0e 747:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e a6e:0c 62a:08 1a94:0a 762:08 4a4:09 62a:0b 762:09 4f2:08 5dc:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 b0a:0a 762:08 4a4:09 62a:0b 762:09 4f2:08 5dc:0a 8e8:08 4a4:0c eb2:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f c42:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f c42:0d b0a:0f 714:0d b0a:0f 762:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f c90:0d 4c8:0c 5f4:0e 744:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c 4a4:0d 678:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c 95fa:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 762:0d b0a:0f a6e:0d 62a:09 169e:0b 58e:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 678:09 60:0b 5dc:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 58e:18 58e:08
+20:33:30.925 [355162 ms] LEDS (HEF, 12 bits enviados): 100100000000
+20:33:30.925 [355162 ms] BLOCO 31 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 13 blocos perdidos ate agora
+20:33:30.925 RAW 355162 31 d89f1a15 08 0:09 9f:0b 58e:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 678:09 60:0b 5dc:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 5dc:18 540:08
+20:33:30.925 [355190 ms] DO desceu: pedido de tecla
+20:33:30.925 [355190 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:30.925 [355190 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:30.925 [355190 ms] DO subiu
+20:33:30.925 [355190 ms] BLOCO 92 transicoes, 3303 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:30.925 RAW 355190 92 d8fa9af6 08 0:00 9848d:01 678:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 147c:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:30.925 [355205 ms] DO desceu: pedido de tecla
+20:33:30.925 [355205 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:30.926 RAW 355205 2 d93dce76 08 0:00
+20:33:30.926 [355210 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:30.926 [355210 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:30.926 [355210 ms] DO subiu
+20:33:30.926 [355210 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:30.926 RAW 355210 91 d94d6df7 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 147c:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8f7:04 64b:06 915:04 61e:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:30.926 [355225 ms] DO desceu: pedido de tecla
+20:33:30.926 [355225 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:30.926 RAW 355225 2 d987098e 08 0:00
+20:33:30.926 [355230 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:30.927 [355230 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:30.927 [355230 ms] DO subiu
+20:33:30.927 [355230 ms] BLOCO 92 transicoes, 717 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:30.927 RAW 355230 92 d996bd7c 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 147c:06 936:04 5dc:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 939:04 600:06 906:04 62a:06 1518:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:30.927 [355245 ms] DO desceu: pedido de tecla
+20:33:30.927 [355245 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:30.928 RAW 355245 2 d9d06957 08 0:00
+20:33:30.979 [355251 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:30.979 [355251 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:30.979 [355251 ms] DO subiu
+20:33:30.979 [355251 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:30.979 RAW 355251 91 d9e0f947 00 0:01 669:03 762:01 b0a:03 15b4:01 4a4:00 62a:02 762:00 abc:02 762:00 abc:02 762:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 8e8:04 62a:06 936:04 620:06 935:04 614:06 90c:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 984:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 93c:04 63c:06 900:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 5f1:06 937:04 644:06 936:04 5dc:00 198:08
+20:33:30.980 [355270 ms] VISOR 0x42 bloco 0 (56 bits): 11100000 00000000 01110000 00011000 10001111 01100000 01000000
+20:33:30.980 [355270 ms] VISOR 0x42 bloco 1 (56 bits): 00000000 00001111 00011000 11100111 00010000 00000000 00000001
+20:33:30.980 [355270 ms] DO desceu: pedido de tecla
+20:33:30.980 [355270 ms] VISOR 0x42 bloco 2 (56 bits): 10011001 11101000 10011001 00101011 11011011 00000000 00000010
+20:33:30.980 [355270 ms] DO desceu: pedido de tecla
+20:33:30.980 [355270 ms] VISOR 0x42 bloco 3 (56 bits): 11011011 11011011 11110001 00000000 11100000 00000000 00000011
+20:33:30.980 [355270 ms] DO desceu: pedido de tecla
+20:33:30.980 [355270 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:30.980 [355270 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:30.980 [355270 ms] DO subiu
+20:33:30.980 [355270 ms] BLOCO 698 transicoes, 7719 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 327 ns/amostra, CLOCK min alto 7425 ns / baixo 6250 ns (~73 kHz), 13 blocos perdidos ate agora
+20:33:30.981 RAW 355270 698 da0fc36f 08 0:0a 753:08 4a4:09 62a:0b 762:09 4a4:08 62a:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 b0a:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c eb2:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 747:0c adf:0e 736:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:[355286 ms] DO desceu: pedido de tecla
+20:33:30.981 [355286 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 339 ns/amostra, 13 blocos perdidos ate agora
+20:33:30.981 0e 762:0c abc:0e c42:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 65d:0f 72d:0d af4:0f 762:0d b0a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c abc:0e 762[355290 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:30.981 [355290 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:30.981 [355290 ms] DO subiu
+20:33:30.981 [355290 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.023 :0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c 4a4:0d d692:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c 169e:0e 714:0c b0a:0e a6e:0c 62a:08 1a94:0a 762:08 4a4:09 62a:0b 762:09 4f2:08 5dc:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 b0a:0a 762:08 4a4:09 62a:0b 762:09 4f2:08 5dc:0a 8e8:08 4a4:0c 1518:0e 714:0c b34:0e 6f6:0c aec:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c b0a:0e 765:0c ab4:0e 776:0c abc:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d b58:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 7[355306 ms] DO desceu: pedido de tecla
+20:33:31.023 [355306 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.023 14:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f a6e:0d 678:09 84c:08 125a:0a 714:08 4a4:09 64d:0b 781:09 486:08 62a:0a 762:08 b0a:0a 714:08 b0a:0a 714:08 b0a:0a 198:02 58e:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 4a4:04 14a:0c d7a:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f c42:0d b0a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 15b4:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f c42:0d 4f2:0c 62a:[355315 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.023 [355315 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.024 [355315 ms] DO subiu
+20:33:31.024 [355315 ms] BLOCO 91 transicoes, 689 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.024 0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d 4f2:0c 5dc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f c42:0d b58:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 73e:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e c90:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e a6e:0c 62a:00 1a94:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 4a4:04 198:0c d2c:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f c42:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4a4:0d 678:0f 714:0d b58:0f 714:0d 4f2:0c 62a:0e 714:0c 4a4:0d 678:0f 714:0d b0a:0f c90:0d b0a:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d b0a:0[355330 ms] DO desceu: pedido de tecla
+20:33:31.024 [355330 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.024 f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 73f:0c ad0:0e 765:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 9252:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f a6e:0d 62a:01 4f494:00 b0a:01 678:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:31.024 RAW 355286 2 da6328c2 08 0:00
+20:33:31.071 RAW 355290 90 da72ad8b 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 14ca:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 6[355351 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.071 [355351 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.071 [355351 ms] DO subiu
+20:33:31.071 [355351 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.071 2a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.071 RAW 355306 2 daac633e 08 0:00
+20:33:31.071 RAW 355315 91 dace0cfa 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:31.071 RAW 355330 2 db079133 08 0:00
+20:33:31.071 RAW 355351 91 db4f8d0a 00 0:01 669:03 762:01 195c:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 [355366 ms] DO desceu: pedido de tecla
+20:33:31.071 [355366 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.071 abc:02 762:00 b0a:02 714:00 4a4:01 678:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06[355371 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.072 [355371 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.072 [355371 ms] DO subiu
+20:33:31.072 [355371 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.072  936:04 62a:06 8e8:04 62a:06 936:04 1aa:0c 465:0e a14:0c 63:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:31.072 RAW 355366 2 db893a5c 08 0:00
+20:33:31.072 RAW 355371 90 db97f547 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 1788:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.072 [355386 ms] DO desceu: pedido de tecla
+20:33:31.072 [355386 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.072 RAW 355386 2 dbd19810 08 0:00
+20:33:31.072 [355391 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.072 [355391 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.072 [355391 ms] DO subiu
+20:33:31.072 [355391 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.321 RAW 355391 91 dbe1325a 00 0:01 669:03 714:01 b58:03 714:01 4f2:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 89a:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 147c:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e5:04 65d:06 909:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 198:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:31.321 [355406 ms] DO desceu: pedido de tecla
+20:33:31.321 [355406 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.321 RAW 355406 2 dc1ad2aa 08 0:00
+20:33:31.321 [355411 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.321 [355411 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.322 [355411 ms] DO subiu
+20:33:31.322 [355411 ms] BLOCO 92 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6191 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.322 RAW 355411 92 dc2a8afa 00 0:01 669:03 714:01 b0a:03 762:01 4f2:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 634:06 956:04 5ce:06 920:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.322 [355601 ms] DO desceu: pedido de tecla
+20:33:31.322 [355601 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.322 RAW 355601 2 dee60753 08 0:00
+20:33:31.322 [355611 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.322 [355611 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.322 [355611 ms] DO subiu
+20:33:31.322 [355611 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.322 RAW 355611 90 df07ab12 00 0:01 669:03 714:01 b58:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 678:03 714:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 1788:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 198:0c 456:0e a4e:04 5f6:06 95d:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:31.322 [355626 ms] DO desceu: pedido de tecla
+20:33:31.323 [355626 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.323 RAW 355626 2 df415a0e 08 0:00
+20:33:31.323 [355631 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.323 [355631 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.323 [355631 ms] DO subiu
+20:33:31.324 [355631 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.324 RAW 355631 91 df512a34 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 935:04 657:06 93a:04 62d:06 936:04 62a:06 8e8:04 62a:06 936:04 643:06 8de:04 65d:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.324 [355646 ms] DO desceu: pedido de tecla
+20:33:31.378 [355646 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.378 RAW 355646 2 df8ade4f 08 0:00
+20:33:31.378 [355651 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.379 [355651 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.379 [355651 ms] DO subiu
+20:33:31.379 [355651 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.379 RAW 355651 91 df9b3734 00 0:01 669:03 762:01 b0a:03 15b4:01 4a4:00 62a:02 762:00 abc:02 762:00 abc:02 762:00 b0a:02 714:00 4a4:01 678:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 919:04 5fc:06 933:04 615:06 96f:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 5dc:06 954:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:00 198:08
+20:33:31.379 [355671 ms] VISOR 0x42 bloco 0 (56 bits): 11100000 00000000 01110000 00011000 10001111 01100000 01000000
+20:33:31.379 [355671 ms] VISOR 0x42 bloco 1 (56 bits): 00000000 00001111 00011000 11100111 00010000 00000000 00000001
+20:33:31.379 [355671 ms] DO desceu: pedido de tecla
+20:33:31.379 [355671 ms] VISOR 0x42 bloco 2 (56 bits): 10011001 11101000 10011001 00101011 11011011 00000000 00000010
+20:33:31.379 [355671 ms] VISOR 0x42 bloco 3 (56 bits): 11011011 11011011 11110001 00000000 11100000 00000000 00000011
+20:33:31.379 [355671 ms] DO desceu: pedido de tecla
+20:33:31.379 [355671 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.379 [355671 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.380 [355671 ms] DO subiu
+20:33:31.380 [355671 ms] BLOCO 698 transicoes, 7556 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 327 ns/amostra, CLOCK min alto 7545 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.380 RAW 355671 698 dfca91d1 08 0:0a 753:08 4a4:09 678:0b 714:09 4f2:08 62a:0a 714:08 b0a:0a 714:08 b0a:0a 714:08 b0a:0a 762:08 4a4:09 678:0b 714:09 4f2:08 62a:0a 89a:08 4a4:0c eb2:0d 678:0f 714:0d b0a:0f 762:0d b2e:0f 713:0d 4ae:0c 62a:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 75f:0c aec:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c 4a4:0d 678:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e[355686 ms] DO desceu: pedido de tecla
+20:33:31.380 [355686 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 337 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.380  762:0c abc:0e c42:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f dd46:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 76[355691 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.380 [355691 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.380 [355691 ms] DO subiu
+20:33:31.380 [355691 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 329 ns/amostra, CLOCK min alto 7450 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.422 2:0c b0a:0e 714:0c b0a:0e c48:0c aec:0e 747:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e a20:0c 678:08 1a94:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 738:08 b07:0a 762:08 abc:0a 762:08 abc:0a 762:08 4a4:09 678:0b 714:09 4f2:08 62a:0a 8e8:08 4a4:0c 14ca:0e 714:0c b0a:0e 772:0c ad9:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d b0a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 762:0d b0a:0f c42:0d 490:0c 638:0e 74d:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 71[355706 ms] DO desceu: pedido de tecla
+20:33:31.422 [355706 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.422 4:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 678:0f a20:0d 678:01 84c:00 125a:02 714:00 4a4:01 678:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 abc:02 762:00 b0a:02 714:00 4a4:01 678:03 762:01 4a4:00 62a:02 8e8:00 4a4:04 14a:0c d2c:0d 678:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c 4a4:0d [355711 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.423 [355711 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.423 [355711 ms] DO subiu
+20:33:31.423 [355711 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6575 ns (~70 kHz), 13 blocos perdidos ate agora
+20:33:31.423 678:0f 714:0d 195c:0f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d b0a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e c3f:0c 4da:0d 62a:0f 762:0d 4f2:0c 5dc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f 714:0d b58:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c 4a4:0d 678:0f 714:0d b58:0f c42:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4a4:0d 62a:0f 762:0d 4a4:0c 62a:0e a6e:0c 62a:04 60:00 1a46:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 714:00 b0a:02 762:00 abc:02 762:00 abc:02 762:00 4a4:01 6[355726 ms] DO desceu: pedido de tecla
+20:33:31.423 [355726 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.423 78:03 714:01 4f2:00 62a:02 8e8:00 4a4:04 17d:0c d29:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f c42:0d b0a:0f 714:0d b0a:0f 762:0d 4f2:0c 5dc:0e 762:0c 4a4:0d 678:0[355731 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.423 [355731 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.423 [355731 ms] DO subiu
+20:33:31.423 [355731 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 329 ns/amostra, CLOCK min alto 7450 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.423 f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f c42:0d b0a:0f 762:0d b0a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c 4a4:0d 678:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c 4a4:0d 678:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c 95fa:0e 762:0c abc:0e 762:0c b0a:0e c42:0c abc:0e 762:0c b0a:0e 73f:0c ad0:0e 717:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f a6e:0d 62a:01 460da:00 b0a:01 678:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 936:04 5dc:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:[355746 ms] DO desceu: pedido de tecla
+20:33:31.424 [355746 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.467 04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 606:06 924:04 636:06 936:04 5dc:06 936:04 62a:06 936:04 198:0c 456:0e a6e:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:00 14a:08
+20:33:31.467 RAW 355686 2 e01d5437 08 0:00
+20:33:31.467 RAW 355691 90 e02cec8c 00 0:01 699:03 6fc:01 b3a:0[355751 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.467 [355751 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.467 [355751 ms] DO subiu
+20:33:31.467 [355751 ms] BLOCO 91 transicoes, 717 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.467 3 74a:01 4b0:00 600:02 750:00 af2:02 750:00 ae6:02 756:00 aec:02 74a:00 4b0:01 65a:03 750:01 4b0:00 606:02 8f4:00 654:04 168:0c 504:0e 89a:04 600:06 94e:04 600:06 942:04 600:06 948:04 5fa:06 942:04 600:06 948:04 5fa:06 94e:04 600:06 17b2:04 600:06 94e:04 654:06 8ee:04 654:06 8f7:04 64e:06 900:04 60d:06 91a:04 65d:06 8fd:04 61b:06 910:04 64c:06 8e7:04 626:06 9a2:04 60a:06 950:04 5fa:06 936:04 62a:06 8fa:04 621:06 921:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 456:0e a6e:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 5dc:00 198:08
+20:33:31.467 RAW 355706 2 e0668f28 08 0:00
+20:33:31.467 RAW 355711 90 e0763386 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 147c:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 [355766 ms] DO desceu: pedido de tecla
+20:33:31.467 [355766 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.468 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 639:06 8e2:04 660:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.468 RAW [355771 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.468 [355771 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.468 [355771 ms] DO subiu
+20:33:31.468 [355771 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 329 ns/amostra, CLOCK min alto 7450 ns / baixo 6187 ns (~73 kHz), 13 blocos perdidos ate agora
+20:33:31.468 355726 2 e0afcaa0 08 0:00
+20:33:31.468 RAW 355731 91 e0bfacfc 00 0:01 63f:03 750:01 b3a:03 702:01 504:00 600:02 756:00 aec:02 74a:00 af2:02 6fc:00 b3a:02 6fc:00 4b6:01 654:03 74a:01 50a:00 5fd:02 8ee:00 65a:04 168:0c 4b0:0e 8ee:04 606:06 948:04 600:06 8fa:04 654:06 8ee:04 654:06 8f4:04 14c4:06 8ee:04 65a:06 8f4:04 600:06 94e:04 603:06 996:04 600:06 93b:04 63d:06 92a:04 5fa:06 8ef:04 66e:06 919:04 635:06 8d3:04 661:06 8dc:04 62d:06 905:04 63f:06 99f:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 198:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:31.468 RAW 355746 2 e0f94f8c 08 0:00
+20:33:31.468 RAW 355751 91 e109cd07 00 0:01 669:03 714:01 19aa:03 714:01 4f2:00 62a:02 714:00 b0a:02 762:00 abc:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8c1:0c 60:04 60d:06 8fc:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a[355786 ms] DO desceu: pedido de tecla
+20:33:31.468 [355786 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.468 :06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 14ca:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.468 RAW 355766 2 e1438c38 08 0:00
+20:33:31.521 RAW 355771 90[355791 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.521 [355791 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.521 [355791 ms] DO subiu
+20:33:31.521 [355791 ms] BLOCO 92 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.521  e15236e8 00 0:01 693:03 6fc:01 b34:03 753:01 4b0:00 600:02 756:00 aec:02 74a:00 ae6:02 756:00 aec:02 750:00 4b6:01 654:03 74d:01 4b6:00 600:02 8ee:00 65a:04 168:0c 4b0:0e 8ee:04 606:06 948:04 600:06 94e:04 600:06 942:04 600:06 948:04 600:06 942:04 600:06 1764:04 654:06 8fa:04 654:06 942:04 654:06 8fa:04 60c:06 916:04 66a:06 8e9:04 618:06 96c:04 5cd:06 927:04 630:06 935:04 608:06 938:04 62b:06 974:04 5f1:06 951:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 1e6:0c 456:0e a20:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.521 RAW 355786 2 e18bea8b 08 0:00
+20:33:31.521 RAW 355791 92 e19b7650 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 1788:04 5dc:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06[355806 ms] DO desceu: pedido de tecla
+20:33:31.521 [355806 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.521  936:04 62a:06 8e8:04 63f:06 933:04 60c:06 936:04 5dc:06 984:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:[355811 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.521 [355811 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.521 [355811 ms] DO subiu
+20:33:31.521 [355811 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 329 ns/amostra, CLOCK min alto 7450 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.521 04 62a:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:31.521 RAW 355806 2 e1d525d6 08 0:00
+20:33:31.521 RAW 355811 91 e1e4cbe1 00 0:01 699:03 6fc:01 b3a:03 750:01 4b0:00 600:02 750:00 af2:02 750:00 ae6:02 756:00 aec:02 74a:00 4b0:01 654:03 750:01 4aa:00 600:02 8f4:00 64e:04 168:0c 50a:0e 8a0:04 64e:06 8fa:04 600:06 948:04 606:06 948:04 5fa:06 948:04 606:06 942:04 5fa:06 948:04 600:06 17ac:04 5fa:06 9a2:04 600:06 948:04 606:06 900:04 64f:06 933:04 5ed:06 948:04 60c:06 90b:04 60a:06 90f:04 63f:06 936:04 605:06 970:04 62a:06 930:04 62d:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.521 [355826 ms] DO desceu: pedido de tecla
+20:33:31.521 [355826 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.521 RAW 355826 2 e21e613c 08 0:00
+20:33:31.521 [355831 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.522 [355831 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.522 [355831 ms] DO subiu
+20:33:31.522 [355831 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.522 RAW 355831 91 e22e19c5 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 1788:04 5dc:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 958:04 5ea:06 91b:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 639:06 8dc:04 631:06 92c:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.522 [355846 ms] DO desceu: pedido de tecla
+20:33:31.590 [355846 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.590 RAW 355846 2 e267c150 08 0:00
+20:33:31.590 [355851 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.590 [355851 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.590 [355851 ms] DO subiu
+20:33:31.590 [355851 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.590 RAW 355851 90 e2785815 00 0:01 669:03 714:01 b0a:03 15b4:01 4f2:00 5dc:02 762:00 b0a:02 714:00 af9:02 744:00 b0f:02 714:00 4a4:01 678:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:04 62a:06 936:04 62a:06 927:04 60f:06 900:04 63c:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 92d:04 5df:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.590 [355866 ms] DO desceu: pedido de tecla
+20:33:31.590 [355866 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.590 RAW 355866 2 e2b1fe08 08 0:00
+20:33:31.591 [355871 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.591 [355871 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.591 [355871 ms] DO subiu
+20:33:31.591 [355871 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.591 RAW 355871 91 e2c0cc5b 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 936:04 627:06 937:04 644:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5eb:00 16d:08
+20:33:31.591 [355886 ms] DO desceu: pedido de tecla
+20:33:31.591 [355886 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.591 RAW 355886 2 e2fa81d5 08 0:00
+20:33:31.591 [355891 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.591 [355891 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.592 [355891 ms] DO subiu
+20:33:31.592 [355891 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.592 RAW 355891 90 e30a0518 00 0:01 669:03 714:01 b58:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 678:03 714:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 96f:04 600:06 94e:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 90a:04 60b:06 93f:04 639:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.592 [355906 ms] DO desceu: pedido de tecla
+20:33:31.592 [355906 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.592 RAW 355906 2 e34398b7 08 0:00
+20:33:31.592 [355911 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.592 [355911 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.592 [355911 ms] DO subiu
+20:33:31.592 [355911 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6462 ns (~71 kHz), 13 blocos perdidos ate agora
+20:33:31.893 RAW 355911 91 e353574c 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 1776:04 60f:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 953:04 634:06 90c:04 61e:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.893 [355926 ms] DO desceu: pedido de tecla
+20:33:31.893 [355926 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.893 RAW 355926 2 e38cf8cb 08 0:00
+20:33:31.893 [355931 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.893 [355931 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.893 [355931 ms] DO subiu
+20:33:31.893 [355931 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.894 RAW 355931 91 e39ca4d6 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 5fb:06 1790:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 901:04 652:06 8cb:04 657:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 456:0e a6e:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:00 198:08
+20:33:31.894 [356163 ms] LEDS (HEF, 12 bits enviados): 100100000000
+20:33:31.894 [356163 ms] BLOCO 31 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 5925 ns / baixo 7300 ns (~75 kHz), 13 blocos perdidos ate agora
+20:33:31.894 RAW 356163 31 e6f095df 08 0:09 51:0b 5dc:09 62a:08 fc:0a 58e:08 714:0a 5dc:08 678:09 60:0b 5dc:09 62a:08 fc:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 714:0a 5dc:08 714:0a 58e:08 58e:18 58e:08
+20:33:31.989 [356242 ms] DO desceu: pedido de tecla
+20:33:31.989 [356242 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.989 RAW 356242 2 e8132e35 08 0:00
+20:33:31.989 # visor=488 teclas=349 outros=0 leds=385 pedidos=363 blocos_perdidos=13
+20:33:31.990 [356252 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.990 [356252 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.990 [356252 ms] DO subiu
+20:33:31.990 [356252 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.990 RAW 356252 91 e8329974 00 0:01 669:03 714:01 b0a:03 15b4:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 198:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:31.990 [356267 ms] DO desceu: pedido de tecla
+20:33:31.991 [356267 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.991 RAW 356267 2 e86c3433 08 0:00
+20:33:31.991 [356271 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.991 [356271 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.991 [356271 ms] DO subiu
+20:33:31.991 [356271 ms] BLOCO 91 transicoes, 755 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.991 RAW 356271 91 e87b0cc7 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 395a:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 935:04 657:06 8ec:04 630:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:31.991 [356286 ms] DO desceu: pedido de tecla
+20:33:31.991 [356286 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.991 RAW 356286 2 e8b4dc0f 08 0:00
+20:33:31.991 [356291 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.991 [356291 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.992 [356291 ms] DO subiu
+20:33:31.992 [356291 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:31.992 RAW 356291 91 e8c457e1 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 626:06 935:04 614:06 90c:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:31.992 [356306 ms] DO desceu: pedido de tecla
+20:33:31.993 [356306 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 13 blocos perdidos ate agora
+20:33:31.993 RAW 356306 2 e8fdf201 08 0:00
+20:33:31.993 [356311 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:31.993 [356311 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:31.993 [356311 ms] DO subiu
+20:33:32.033 [356311 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 13 blocos perdidos ate agora
+20:33:32.033 RAW 356311 90 e90d9527 00 0:01 669:03 714:01 b58:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 678:03 714:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 935:04 604:06 909:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 456:0e a6e:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:00[356321 ms] VISOR 0x42 bloco 0 (56 bits): 11100000 00000000 01110000 00011000 10001111 01100000 01000000
+20:33:32.033 [356321 ms] VISOR 0x42 bloco 1 (56 bits): 00000000 00001111 00011000 11100111 00010000 00000000 00000001
+20:33:32.033 [356321 ms] VISOR 0x42 bloco 2 (56 bits): 10011001 11101000 10011001 00101011 11011011 00000000 00000010
+20:33:32.034 [356321 ms] VISOR 0x42 bloco 3 (56 bits): 11011011 11011011 11110001 00000000 11100000 00000000 00000011
+20:33:32.034 [356321 ms] BLOCO 604 transicoes, 5723 us, mudaram: DATA CLOCK CE, fim D1 C0 E0 O1 S0, 333 ns/amostra, CLOCK min alto 7425 ns / baixo 11337 ns (~53 kHz), 13 blocos perdidos ate agora
+20:33:32.034  198:08
+20:33:32.034 RAW 356321 604 e91fa0ac 08 0:0a 73b:08 4b0:09 65a:0b 750:09 4fe:08 600:0a 750:08 ae6:0a 74a:08 af2:0a 750:08 ae6:0a 6fc:08 504:09 64e:0b 6fc:09 50a:08 600:0a 8ee:08 4b6:0c e88:0d 64e:0f 750:0d af2:0f 750:0d b3a:0f 702:0d 504:0c 600:0e 756:0c aec:0e 74a:0c af2:0e 6fc:0c b34:0e 6ff:0c af2:0e c3c:0c b37:0e 6fc:0c aec:0e 74a:0c ae6:0e 756:0c aec:0e 74a:0c af2:0e 750:0c ae0:0e 7[356326 ms] DO desceu: pedido de tecla
+20:33:32.034 [356326 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D1 C0 E0 O0 S0, 351 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.034 53:0c af2:0e 750:0c ae6:0e c42:0c aec:0e 74a:0c 4b6:0d 654:0f 74a:0d ae6:0f 756:0d aec:0f 750:0d 4ad:0c 654:0e 750:0c af2:0e 6fc:0c ae6:0e 74a:0c af2:0e c3c:0c b3a:0e 702:0c b19:0e 720:0c b10:0e 6ff:0c 4d9:0d 678:0f 70c:0d b1f:0f 744:0d 4b6:0c 654:0e 74a:0c af2:0e 6fc:0c b3a:0e c36:0c 4b0:0d 654:0f 74a:0d 2b2c:0c 654:0e 750:0c af2:0e 6fc:0c b3a:0e 702:0c 4b0:0d 64e:0f 756:0d b40:0f 6f6:0d b49:0f 6fc:0d b16:0f c90:0d 4b0:0c 606:0e 750:0c 4aa:0d 654:0f 74d:0d aec:0f 74a:0d 504:0c 600:0e 750:0c ae6:0e 756:0c aec:0e 750:0c af2:0e 6fc:0c ae6:0e c96:0c aec:0e 6fc:0c 4b6:0d 654:0f 74a:0d 4fe:0c 603:0e 750:0c ae6:0e 756:0c aef:0e 750:0c aa4:0e 781:0c adc:0e 705:0c b04:0e a92:0c 621:08 1aa1:0a 15a7:08 4ce:09 62a:0b 77d:09 4d4:08 627:0a 711:08 ae9:0a 76b:08 aec:0a 714:08 afe:0a 75e:08 48a:09 660:0b 726:09 4ef:08 606:0a 90c:08 48c:0c 14bb:0e 774:0c afc:0e 704:0c b0d:0e 44ff:0c af0:0e 709:0c aeb:0e 771:0c ae0:0e 729:0c af2:0e 75f:0c aef:0e c30:0c ae6:0e 726:0c b37:0e 723:0c b04:0e 74a:0c aa1:0e 768:0c 4ce:0d 664:0f 704:0d b10:0f 736:0d b3c:0f 712:0d b30:0f c41:0d 4d8:0c 63f:0e 70e:0c aff:0e 710:0c af2:0e 789:0c 471:0d 693:0f 708:0d b01:0f 74a:0d [356346 ms] DO subiu
+20:33:32.034 [356346 ms] DO desceu: pedido de tecla
+20:33:32.034 [356346 ms] BLOCO 2 transicoes, 0 us, mudaram: DATA DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.034 4d1:0c 636:0e 729:0c b37:0e 70b:0c afb:0e c47:0c 4c8:0d 678:0f 6fa:0d af8:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d b0a:0f c42:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:[356352 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.034 [356352 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.034 [356352 ms] DO subiu
+20:33:32.034 [356352 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.078 0c 62a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c ac5:0e 793:0c af1:0e 72f:0c ac5:0e 762:0c 4a4:0d 678:0f a20:0d 678:09 84c:08 125a:0a 714:08 4a4:09 678:0b 762:09 4a4:08 62a:0a 762:08 abc:0a 762:08 abc:0a 762:08 b0a:0a 714:08 4a4:09 678:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c eb2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c 4d0:0d 637:0f 747:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c 4a4:0d 678:0f c42:0d b0a:0f 714:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c abc:0e 762:0c b0a:0e c42:0c 4a4:0d 678:0f 714:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 5d00:0e 714:0c 4a4:0d 678:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d 4f2:0c 5dc:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f c42:0d b58:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f[356367 ms] DO desceu: pedido de tecla
+20:33:32.078 [356367 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.079  762:0d b0a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e c42:0c b05:0e 731:0c b19:0e 714:0c b0a:0e 714:0c b2b:0e 71a:0c b0a:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f 762:0d 4a4:0c 62a[356372 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.079 [356372 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.079 [356372 ms] DO subiu
+20:33:32.079 [356372 ms] BLOCO 91 transicoes, 755 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 331 ns/amostra, CLOCK min alto 7425 ns / baixo 6375 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.079 :0e a6e:0c 62a:08 1ae2:0a 714:08 4a4:09 678:0b 714:09 4f2:08 62a:0a 714:08 b0a:0a 762:08 abc:0a 762:08 ccd2:0a 714:08 4f2:09 62a:0b 762:09 4a4:08 62a:0a 8e8:08 4a4:0c eb2:0d 678:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c 4a4:0d 62a:0f 762:0d b0a:0f c42:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 714:0c 4f2:0d 62a:0f 762:0d b0a:0f c42:0d b0a:0f 714:0d b0a:0f 762:0d b0a:0f 762:0d b0a:0f 714:0d 4f2:0c 62a:0e 2c2e:0c b0d:0e 714:0c b0a:0e 714:0c 4f2:0d 62a:0f c42:0d 4f2:0c 62a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c 4f2:0d 62a:0f 762:0d b0a:0f 714:0d b0a:0f 762:0d 4a4:0c 62a:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 1ae2:0c abc:0e 762:0c abc:0e 78f:0c ad7:0e 744:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c abc:0e c42:0c b0a:0e 762:0c abc:0e 762:0c abc:0e 762:0c b0a:0e 714:0c b0a:0e 714:0c b0a:0e 762:0c 4[356387 ms] DO desceu: pedido de tecla
+20:33:32.079 [356387 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.079 a4:0d 62a:0f 762:0d b0a:0f a6e:0d 62a:09
+20:33:32.080 RAW 356326 2 e9472e27 09 0:01
+20:33:32.080 RAW 356346 2 e9908d5a 08 0:00
+20:33:32.080 RAW 356352 91 e9a12c7d 00 0:01 669:03 714:01 19aa:03 714:01 4f2:00 62a:02 714:00 b0a:02 762:00 abc:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:[356391 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.080 [356391 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.080 [356391 ms] DO subiu
+20:33:32.080 [356391 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 327 ns/amostra, CLOCK min alto 7450 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.080 02 8e8:00 62a:04 198:0c 4a4:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 198:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 90f:04 5fb:06 947:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:32.080 RAW 356367 2 e9daca7b 08 0:00
+20:33:32.130 RAW 356372 91 e9e99b14 00 0:01 639:03 750:01 aec:03 74a:01 4fe:00 600:02 750:00 ae6:02 74a:00 af2:02 750:00 ae6:02 6fc:00 504:01 654:03 6f6:01 50a:00 600:02 8ee:00 65a:04 168:0c 4b0:0e 8fa:04 600:06 942:04 600:06 94e:04 600:06 942:04 600:06 8f4:04 64e:06 942:04 600:06 1764:04 654:06 8fa:04 654:06 942:04 654:06 8f4:04 654:06 8ee:04 654:06 8f4:04 64e:06 8ee:04 654:06 8f4:04 64e:06 8fa:04 600:06 942:04 5fa:06 9a2:04 600:06 942:04 606:06 948:04 600:06 3948:04 600:06 942:04 606:06 948:04 600:06 [356407 ms] DO desceu: pedido de tecla
+20:33:32.130 [356407 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.131 8fa:04 654:06 8ee:04 1bc:0c 4b0:0e 9ed:0c 6c:04 5a9:06 948:04 5fa:06 948:04 606:06 942:04 5fa:06 948:04 603:06 942:04 60c:06 8fb:04 632:06 96f:04 5e8:00 17b:08
+20:33:32.131 RAW 356387 2 ea237197 08 0:00
+20:33:32.131 RAW 356391 90 ea32d4be 00 0:01 693:03 6fc:01 b46:03 753:01 4aa:00 600:02 73a:00 b08:02 771:00 ac2:02 74a:00 ae7:02 71c:00 4e1:01 641:03 771:01 4b2:00 625:02 8dc:00 62a:04 198:0c 4f2:0e 89a:04 62[356412 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.131 [356412 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.131 [356412 ms] DO subiu
+20:33:32.131 [356412 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.131 a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 147c:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:32.131 RAW 356407 2 ea6c8861 08 0:00
+20:33:32.131 RAW 356412 90 ea7c277f 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 89a:00 678:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 1788:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 198:0c 456:0e a6e:04 5dc:[356427 ms] DO desceu: pedido de tecla
+20:33:32.131 [356427 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.131 06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:00 14a:08
+20:33:32.131 RAW 356427 2 eab5c3e8 08 0:00
+20:33:32.131 [356432 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.131 [356432 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.131 [356432 ms] DO subiu
+20:33:32.131 [356432 ms] BLOCO 92 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 327 ns/amostra, CLOCK min alto 7454 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.131 RAW 356432 92 eac5809d 00 0:01 639:03 756:01 af8:03 75c:01 4df:00 5e8:02 724:00 af8:02 780:00 af9:02 6fd:00 ae6:02 74b:00 4d1:01 636:03 77a:01 4d1:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 147c:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:32.131 [356447 ms] DO desceu: pedido de tecla
+20:33:32.131 [356447 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.131 RAW 356447 2 eaff245f 08 0:00
+20:33:32.131 [356452 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.131 [356452 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.132 [356452 ms] DO subiu
+20:33:32.132 [356452 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.196 RAW 356452 91 eb0fb68f 00 0:01 669:03 762:01 b0a:03 15b4:01 4a4:00 62a:02 762:00 abc:02 762:00 abc:02 762:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 8e8:04 62a:06 936:04 604:06 965:04 609:06 92a:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 642:06 92a:04 62d:06 8e8:04 621:06 92a:04 1e6:0c 456:0e a20:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:32.196 [356467 ms] DO desceu: pedido de tecla
+20:33:32.196 [356467 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.196 RAW 356467 2 eb4960e1 08 0:00
+20:33:32.196 [356472 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.196 [356472 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.196 [356472 ms] DO subiu
+20:33:32.196 [356472 ms] BLOCO 91 transicoes, 726 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.196 RAW 356472 91 eb58491a 00 0:01 669:03 714:01 b0a:03 762:01 4f2:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 1788:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 1d52:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 612:06 95a:04 60b:06 93e:04 5dc:06 96b:04 5dc:00 198:08
+20:33:32.196 [356487 ms] DO desceu: pedido de tecla
+20:33:32.196 [356487 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.196 RAW 356487 2 eb9207d6 08 0:00
+20:33:32.196 [356492 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.196 [356492 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.196 [356492 ms] DO subiu
+20:33:32.196 [356492 ms] BLOCO 92 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.196 RAW 356492 92 eba169ef 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 1788:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 920:04 61f:06 904:04 1c5:0c 473:0e a20:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.196 [356507 ms] DO desceu: pedido de tecla
+20:33:32.197 [356507 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.197 RAW 356507 2 ebdb1df2 08 0:00
+20:33:32.197 [356512 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.197 [356512 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.197 [356512 ms] DO subiu
+20:33:32.197 [356512 ms] BLOCO 92 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.269 RAW 356512 92 ebeab647 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 636:06 90f:04 654:06 92a:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.269 [356527 ms] DO desceu: pedido de tecla
+20:33:32.269 [356527 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.269 RAW 356527 2 ec24595b 08 0:00
+20:33:32.269 [356532 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.269 [356532 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.269 [356532 ms] DO subiu
+20:33:32.269 [356532 ms] BLOCO 92 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.269 RAW 356532 92 ec340f2c 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 14ca:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 655:06 908:04 60a:06 92f:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 198:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 93f:04 60a:00 14f:08
+20:33:32.269 [356547 ms] DO desceu: pedido de tecla
+20:33:32.270 [356547 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.270 RAW 356547 2 ec6db807 08 0:00
+20:33:32.270 [356552 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.270 [356552 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.270 [356552 ms] DO subiu
+20:33:32.270 [356552 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.270 RAW 356552 90 ec7e4569 00 0:01 669:03 714:01 b0a:03 15b4:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 639:06 8ed:04 634:06 933:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 645:06 906:04 60f:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 627:06 918:04 1e6:0c 456:0e a20:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:32.270 [356567 ms] DO desceu: pedido de tecla
+20:33:32.270 [356567 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.270 RAW 356567 2 ecb7f51f 08 0:00
+20:33:32.270 [356572 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.270 [356572 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.270 [356572 ms] DO subiu
+20:33:32.270 [356572 ms] BLOCO 91 transicoes, 726 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.270 RAW 356572 91 ecc6a725 00 0:01 669:03 714:01 b0a:03 762:01 4f2:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 1bcc:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 626:06 91c:04 60f:06 936:04 5dc:06 936:04 62a:06 936:04 62a:00 14a:08
+20:33:32.270 [356587 ms] DO desceu: pedido de tecla
+20:33:32.270 [356587 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.270 RAW 356587 2 ed0052c1 08 0:00
+20:33:32.270 [356592 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.270 [356592 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.270 [356592 ms] DO subiu
+20:33:32.334 [356592 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.334 RAW 356592 90 ed0ff9aa 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 1788:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 62a:06 8e8:04 67f:06 902:04 609:06 939:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5e2:06 957:04 60f:06 936:04 5dc:06 936:04 62a:06 936:04 62a:00 14a:08
+20:33:32.335 [356607 ms] DO desceu: pedido de tecla
+20:33:32.335 [356607 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.335 RAW 356607 2 ed498d5e 08 0:00
+20:33:32.335 [356611 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.335 [356611 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.335 [356611 ms] DO subiu
+20:33:32.335 [356611 ms] BLOCO 91 transicoes, 689 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.335 RAW 356611 91 ed571acf 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 5dc:06 936:04 643:06 92c:04 60f:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.335 [356626 ms] DO desceu: pedido de tecla
+20:33:32.335 [356626 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.335 RAW 356626 2 ed90a09a 08 0:00
+20:33:32.335 [356632 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.335 [356632 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.335 [356632 ms] DO subiu
+20:33:32.335 [356632 ms] BLOCO 90 transicoes, 719 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.336 RAW 356632 90 eda297ee 00 0:01 669:03 714:01 b0a:03 762:01 4f2:00 5dc:02 1566:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 91c:00 5f9:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 17d6:04 5dc:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 456:0e a6e:04 5fa:06 91b:04 645:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:32.336 [356647 ms] DO desceu: pedido de tecla
+20:33:32.336 [356647 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.336 RAW 356647 2 eddc4c06 08 0:00
+20:33:32.336 [356651 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.336 [356651 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.336 [356651 ms] DO subiu
+20:33:32.336 [356651 ms] BLOCO 91 transicoes, 689 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.408 RAW 356651 91 ede9bae7 00 0:01 669:03 714:01 b0a:03 762:01 4f2:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 8a0:0c 6d:04 5f7:06 920:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 198:0c 456:0e a6e:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:00 14a:08
+20:33:32.408 [356666 ms] DO desceu: pedido de tecla
+20:33:32.408 [356666 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.408 RAW 356666 2 ee236005 08 0:00
+20:33:32.408 [356672 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.408 [356672 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.409 [356672 ms] DO subiu
+20:33:32.409 [356672 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.409 RAW 356672 90 ee3554a1 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 8bb:04 62d:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 1788:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 957:04 5f4:06 918:04 62a:06 936:04 198:0c 456:0e a6e:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:00 14a:08
+20:33:32.409 [356687 ms] DO desceu: pedido de tecla
+20:33:32.409 [356687 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.409 RAW 356687 2 ee6ee6e4 08 0:00
+20:33:32.409 [356692 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.409 [356692 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.409 [356692 ms] DO subiu
+20:33:32.410 [356692 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.410 RAW 356692 91 ee7e8b4b 00 0:01 669:03 714:01 b0a:03 762:01 4f2:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 5dc:06 936:04 64a:06 910:04 604:06 923:04 62a:06 936:04 62a:06 8e8:04 643:06 8f3:04 65d:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.410 [356707 ms] DO desceu: pedido de tecla
+20:33:32.410 [356707 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.410 RAW 356707 2 eeb822a4 08 0:00
+20:33:32.410 [356712 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.410 [356712 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.410 [356712 ms] DO subiu
+20:33:32.410 [356712 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.410 RAW 356712 91 eec7d85d 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 1788:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 633:06 92a:04 610:06 932:04 62a:06 8e8:04 62a:06 936:04 647:06 90a:04 60f:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.410 [356727 ms] DO desceu: pedido de tecla
+20:33:32.410 [356727 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.410 RAW 356727 2 ef0182fa 08 0:00
+20:33:32.410 [356732 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.410 [356732 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.411 [356732 ms] DO subiu
+20:33:32.474 [356732 ms] BLOCO 92 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.474 RAW 356732 92 ef11294a 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 1788:04 5dc:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 625:06 902:04 609:06 939:04 645:06 90f:04 636:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.475 [356747 ms] DO desceu: pedido de tecla
+20:33:32.475 [356747 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.475 RAW 356747 2 ef4abd61 08 0:00
+20:33:32.475 [356752 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.475 [356752 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.476 [356752 ms] DO subiu
+20:33:32.476 [356752 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.476 RAW 356752 91 ef5b654e 00 0:01 669:03 762:01 b0a:03 15b4:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5f5:06 8db:04 651:06 8f4:04 62a:06 912:04 64b:06 8f7:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 65a:06 8ee:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.476 [356767 ms] DO desceu: pedido de tecla
+20:33:32.476 [356767 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.476 RAW 356767 2 ef94fa4f 08 0:00
+20:33:32.476 [356772 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.476 [356772 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.476 [356772 ms] DO subiu
+20:33:32.476 [356772 ms] BLOCO 91 transicoes, 716 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.476 RAW 356772 91 efa3f3aa 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 1788:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8ee:04 660:06 8f1:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 10d4:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 92b:04 5f8:06 91f:04 61e:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:32.476 [356787 ms] DO desceu: pedido de tecla
+20:33:32.476 [356787 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.476 RAW 356787 2 efdda291 08 0:00
+20:33:32.476 [356792 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.476 [356792 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.476 [356792 ms] DO subiu
+20:33:32.477 [356792 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.547 RAW 356792 90 efed1380 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 147c:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 951:04 67c:06 8cf:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 953:04 5dd:06 915:04 61e:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.547 [356807 ms] DO desceu: pedido de tecla
+20:33:32.547 [356807 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.547 RAW 356807 2 f026b922 08 0:00
+20:33:32.547 [356812 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.547 [356812 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.547 [356812 ms] DO subiu
+20:33:32.547 [356812 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.547 RAW 356812 91 f03666d1 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 17d6:04 5dc:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8eb:04 61d:06 9b2:04 62a:06 8f4:04 64b:06 915:04 61e:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 456:0e a6e:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:00 198:08
+20:33:32.547 [356827 ms] DO desceu: pedido de tecla
+20:33:32.547 [356827 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.547 RAW 356827 2 f0701966 08 0:00
+20:33:32.547 [356832 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.547 [356832 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.547 [356832 ms] DO subiu
+20:33:32.547 [356832 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.547 RAW 356832 90 f07fb55a 00 0:01 669:03 714:01 b58:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 89a:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 147c:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 900:04 600:06 94e:04 62a:06 984:04 5dc:06 936:04 62a:06 917:04 64e:06 931:04 60c:06 8ee:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.547 [356847 ms] DO desceu: pedido de tecla
+20:33:32.547 [356847 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.547 RAW 356847 2 f0b95403 08 0:00
+20:33:32.547 [356852 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.547 [356852 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.547 [356852 ms] DO subiu
+20:33:32.547 [356852 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.547 RAW 356852 91 f0c9f35f 00 0:01 669:03 714:01 b0a:03 762:01 1344:00 62a:02 714:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 65c:03 748:01 4c8:00 5f4:02 8e8:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 95b:04 5f8:06 922:04 657:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 91e:04 61e:06 939:04 62a:06 936:04 198:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:32.548 [356867 ms] DO desceu: pedido de tecla
+20:33:32.548 [356867 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.548 RAW 356867 2 f1039004 08 0:00
+20:33:32.613 [356872 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.613 [356872 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.613 [356872 ms] DO subiu
+20:33:32.613 [356872 ms] BLOCO 92 transicoes, 759 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.614 RAW 356872 92 f11267b1 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 909:04 625:06 91d:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 3c66:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 5ee:06 960:04 604:06 923:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.614 [356887 ms] DO desceu: pedido de tecla
+20:33:32.614 [356887 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.614 RAW 356887 2 f14c3900 08 0:00
+20:33:32.614 [356892 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.614 [356892 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.614 [356892 ms] DO subiu
+20:33:32.614 [356892 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.614 RAW 356892 91 f15ba1c1 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 147c:06 984:04 62a:06 936:04 62a:06 8e8:04 666:06 937:04 5f6:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 618:06 912:04 65e:06 8f6:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.614 [356907 ms] DO desceu: pedido de tecla
+20:33:32.614 [356907 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.614 RAW 356907 2 f1954f8e 08 0:00
+20:33:32.614 [356912 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.614 [356912 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.615 [356912 ms] DO subiu
+20:33:32.615 [356912 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.615 RAW 356912 90 f1a4f413 00 0:01 669:03 714:01 b0a:03 762:01 4f2:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 147c:06 984:04 62a:06 906:04 5f4:06 966:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5f7:06 966:04 604:06 923:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 198:0c 4a4:0e a20:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.615 [356927 ms] DO desceu: pedido de tecla
+20:33:32.615 [356927 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.615 RAW 356927 2 f1de8ae5 08 0:00
+20:33:32.615 [356932 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.615 [356932 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.615 [356932 ms] DO subiu
+20:33:32.615 [356932 ms] BLOCO 92 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.683 RAW 356932 92 f1ee4338 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 147c:06 9a1:04 601:06 921:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 5e0:06 956:04 630:06 90f:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 198:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:32.683 [356947 ms] DO desceu: pedido de tecla
+20:33:32.683 [356947 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.683 RAW 356947 2 f227ea6f 08 0:00
+20:33:32.683 [356952 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.683 [356952 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.683 [356952 ms] DO subiu
+20:33:32.683 [356952 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.684 RAW 356952 91 f2388a61 00 0:01 669:03 714:01 b0a:03 15de:01 4aa:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 918:04 641:06 8d8:04 66b:06 8ee:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 92d:04 62a:06 936:04 5dc:06 936:04 1e6:0c 456:0e a20:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:32.684 [356967 ms] DO desceu: pedido de tecla
+20:33:32.684 [356967 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.684 RAW 356967 2 f27227c3 08 0:00
+20:33:32.684 [356972 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.684 [356972 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.684 [356972 ms] DO subiu
+20:33:32.684 [356972 ms] BLOCO 92 transicoes, 759 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.684 RAW 356972 92 f280fc64 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 952:04 5de:06 17c1:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 395a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 929:04 601:06 8fa:04 63c:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:32.684 [356987 ms] DO desceu: pedido de tecla
+20:33:32.684 [356987 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.684 RAW 356987 2 f2bacf36 08 0:00
+20:33:32.684 [356992 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.684 [356992 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.685 [356992 ms] DO subiu
+20:33:32.685 [356992 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.685 RAW 356992 90 f2ca3761 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 91e:04 606:06 918:04 62a:06 1788:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 61a:06 90d:04 661:06 905:04 198:0c 456:0e a6e:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:00 14a:08
+20:33:32.685 [357007 ms] DO desceu: pedido de tecla
+20:33:32.752 [357007 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.752 RAW 357007 2 f303e54c 08 0:00
+20:33:32.753 [357012 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.753 [357012 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.753 [357012 ms] DO subiu
+20:33:32.753 [357012 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.753 RAW 357012 90 f3138452 00 0:01 669:03 714:01 b58:03 714:01 4f2:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 926:04 610:06 91b:04 62a:06 936:04 62a:06 936:04 147c:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 917:04 61f:06 907:04 620:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 456:0e a6e:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 5dc:00 198:08
+20:33:32.753 [357027 ms] DO desceu: pedido de tecla
+20:33:32.753 [357027 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.753 RAW 357027 2 f34d2082 08 0:00
+20:33:32.753 [357032 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.754 [357032 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.754 [357032 ms] DO subiu
+20:33:32.754 [357032 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.754 RAW 357032 91 f35cdf3b 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 5dc:06 936:04 645:06 915:04 62d:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 1788:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 98f:04 62e:06 903:04 651:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 1e6:0c 456:0e a20:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.754 [357047 ms] DO desceu: pedido de tecla
+20:33:32.754 [357047 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.754 RAW 357047 2 f39680a5 08 0:00
+20:33:32.754 [357052 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.754 [357052 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.754 [357052 ms] DO subiu
+20:33:32.754 [357052 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.754 RAW 357052 91 f3a72253 00 0:01 669:03 714:01 19aa:03 714:01 4f2:00 62a:02 714:00 b0a:02 762:00 abc:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 198:0c 4a4:0e 8e8:04 62a:06 907:04 645:06 91d:04 624:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 92b:04 62c:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:32.754 [357067 ms] DO desceu: pedido de tecla
+20:33:32.754 [357067 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.754 RAW 357067 2 f3e0bd93 08 0:00
+20:33:32.754 [357072 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.754 [357072 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.754 [357072 ms] DO subiu
+20:33:32.754 [357072 ms] BLOCO 91 transicoes, 759 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.833 RAW 357072 91 f3ef871e 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4c6:0e 8c3:0c 6d:04 5ea:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 1788:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 3c66:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 1e6:0c 456:0e a20:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 66f:06 90f:04 607:06 905:04 62a:06 984:04 5dc:00 198:08
+20:33:32.833 [357087 ms] DO desceu: pedido de tecla
+20:33:32.833 [357087 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.833 RAW 357087 2 f42965c6 08 0:00
+20:33:32.833 [357092 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.833 [357092 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.833 [357092 ms] DO subiu
+20:33:32.833 [357092 ms] BLOCO 91 transicoes, 689 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.833 RAW 357092 91 f4369a4b 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 198:0c 456:0e a6e:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:00 14a:08
+20:33:32.834 [357107 ms] DO desceu: pedido de tecla
+20:33:32.834 [357107 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.834 RAW 357107 2 f4702e74 08 0:00
+20:33:32.834 [357124 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.834 [357124 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.834 [357124 ms] DO subiu
+20:33:32.834 [357124 ms] BLOCO 91 transicoes, 689 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.834 [357127 ms] LEDS (HEF, 12 bits enviados): 100100000000
+20:33:32.834 [357127 ms] BLOCO 31 transicoes, 168 us, mudaram: DATA CLOCK STR, fim D0 C0 E0 O1 S0, 346 ns/amostra, CLOCK min alto 5879 ns / baixo 7375 ns (~75 kHz), 14 blocos perdidos ate agora
+20:33:32.834 RAW 357124 91 f4ac63e4 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 644:06 934:04 60c:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.834 RAW 357127 31 f4bbe1f6 08 0:09 a4:0b 59e:09 651:08 c6:0a 5d0:08 709:0a 587:08 6ba:09 80:0b 5ab:09 64d:08 fc:0a 5a1:08 740:0a 58e:08 723:0a 583:08 74f:0a 5bb:08 6ea:0a 5a9:08 750:0a 5ac:08 702:0a 5ac:08 6f6:0a 5b2:08 5ac:18 5ac:08
+20:33:32.834 [357139 ms] DO desceu: pedido de tecla
+20:33:32.834 [357139 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 326 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.834 RAW 357139 2 f4e5ec88 08 0:00
+20:33:32.834 [357152 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.834 [357152 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.834 [357152 ms] DO subiu
+20:33:32.834 [357152 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.903 RAW 357152 90 f515a743 00 0:01 669:03 762:01 b0a:03 15b4:01 4a4:00 62a:02 762:00 abc:02 762:00 abc:02 762:00 b0a:02 714:00 4a4:01 678:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.903 [357168 ms] DO desceu: pedido de tecla
+20:33:32.903 [357168 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.904 RAW 357168 2 f54f51ce 08 0:00
+20:33:32.904 [357172 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.904 [357172 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.904 [357172 ms] DO subiu
+20:33:32.904 [357172 ms] BLOCO 90 transicoes, 726 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.904 RAW 357172 90 f55e3818 00 0:01 669:03 714:01 b0a:03 764:01 4c9:00 615:02 765:00 abc:02 762:00 abc:02 762:00 b0a:02 714:00 4a4:01 678:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 1da0:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 456:0e a6e:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8f0:04 657:06 8ef:04 630:06 984:04 5dc:00 198:08
+20:33:32.904 [357187 ms] DO desceu: pedido de tecla
+20:33:32.904 [357187 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.904 RAW 357187 2 f597fa31 08 0:00
+20:33:32.904 [357192 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.904 [357192 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.904 [357192 ms] DO subiu
+20:33:32.905 [357192 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7537 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.905 RAW 357192 90 f5a761c3 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 711:00 aff:02 728:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 89a:00 678:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 147c:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 948:04 600:06 954:04 198:0c 456:0e a6e:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:00 14a:08
+20:33:32.905 [357207 ms] DO desceu: pedido de tecla
+20:33:32.905 [357207 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.905 RAW 357207 2 f5e110f2 08 0:00
+20:33:32.905 [357212 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.905 [357212 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.905 [357212 ms] DO subiu
+20:33:32.905 [357212 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.906 RAW 357212 90 f5f0a470 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 79c:00 aa6:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 147c:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 938:04 5fd:06 94c:04 5e5:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.906 [357227 ms] DO desceu: pedido de tecla
+20:33:32.972 [357227 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.972 RAW 357227 2 f62a4c07 08 0:00
+20:33:32.972 [357232 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.972 [357232 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.972 [357232 ms] DO subiu
+20:33:32.972 [357232 ms] BLOCO 92 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.972 RAW 357232 92 f639fee7 00 0:01 669:03 762:01 aef:03 747:01 4a4:00 62a:02 762:00 abc:02 762:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 1788:04 5dc:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 917:04 65c:06 8cf:04 62d:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.972 [357247 ms] DO desceu: pedido de tecla
+20:33:32.972 [357247 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.973 RAW 357247 2 f673abb5 08 0:00
+20:33:32.973 [357253 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.973 [357253 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.973 [357253 ms] DO subiu
+20:33:32.973 [357253 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.973 RAW 357253 91 f68435fc 00 0:01 669:03 714:01 b0a:03 15b4:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 639:06 8df:04 654:06 92a:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 636:06 94e:04 198:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:32.973 [357268 ms] DO desceu: pedido de tecla
+20:33:32.973 [357268 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.973 RAW 357268 2 f6bde825 08 0:00
+20:33:32.973 [357272 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.973 [357272 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.973 [357272 ms] DO subiu
+20:33:32.973 [357272 ms] BLOCO 92 transicoes, 726 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:32.973 RAW 357272 92 f6cc9f80 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 1b7e:00 b0a:02 714:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 147c:06 936:04 62a:06 936:04 5dc:06 984:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:32.973 [357287 ms] DO desceu: pedido de tecla
+20:33:32.973 [357287 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:32.973 RAW 357287 2 f706451c 08 0:00
+20:33:32.973 [357292 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:32.973 [357292 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:32.973 [357292 ms] DO subiu
+20:33:32.973 [357292 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.058 RAW 357292 90 f715ead6 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 1788:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 644:06 8f5:04 66d:06 914:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:33.058 [357307 ms] DO desceu: pedido de tecla
+20:33:33.058 [357307 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.058 RAW 357307 2 f74f801f 08 0:00
+20:33:33.058 [357317 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.058 [357317 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.058 [357317 ms] DO subiu
+20:33:33.058 [357317 ms] BLOCO 91 transicoes, 689 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 325 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.058 RAW 357317 91 f7718276 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 984:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:33.058 [357332 ms] DO desceu: pedido de tecla
+20:33:33.058 [357332 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.058 RAW 357332 2 f7ab1bd6 08 0:00
+20:33:33.058 [357353 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.059 [357353 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.059 [357353 ms] DO subiu
+20:33:33.059 [357353 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.059 RAW 357353 91 f7f2ca8b 00 0:01 669:03 714:01 b0a:03 15b4:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 198:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5e8:06 91b:04 645:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:33.059 [357368 ms] DO desceu: pedido de tecla
+20:33:33.059 [357368 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.059 RAW 357368 2 f82c7c00 08 0:00
+20:33:33.059 [357372 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.059 [357372 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.059 [357372 ms] DO subiu
+20:33:33.059 [357372 ms] BLOCO 92 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.131 RAW 357372 92 f83b3811 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:33.131 [357387 ms] DO desceu: pedido de tecla
+20:33:33.131 [357387 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.131 RAW 357387 2 f874da9b 08 0:00
+20:33:33.131 [357392 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.131 [357392 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.131 [357392 ms] DO subiu
+20:33:33.131 [357392 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.131 RAW 357392 91 f8847a70 00 0:01 669:03 714:01 b58:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 89a:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 1788:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 948:04 615:06 906:04 627:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:33.131 [357407 ms] DO desceu: pedido de tecla
+20:33:33.131 [357407 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.131 RAW 357407 2 f8be158c 08 0:00
+20:33:33.131 [357412 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.131 [357412 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.131 [357412 ms] DO subiu
+20:33:33.131 [357412 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.132 RAW 357412 91 f8cdccbc 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 649:06 90e:04 654:06 8df:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:33.132 [357428 ms] DO desceu: pedido de tecla
+20:33:33.132 [357428 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.132 RAW 357428 2 f9077507 08 0:00
+20:33:33.132 [357433 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.132 [357433 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.132 [357433 ms] DO subiu
+20:33:33.132 [357433 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.132 RAW 357433 91 f91731c8 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 147c:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 98a:04 609:06 92c:04 625:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:33.132 [357448 ms] DO desceu: pedido de tecla
+20:33:33.132 [357448 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.132 RAW 357448 2 f950d4c1 08 0:00
+20:33:33.132 [357453 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.132 [357453 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.132 [357453 ms] DO subiu
+20:33:33.132 [357453 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.197 RAW 357453 90 f961615a 00 0:01 669:03 714:01 19aa:03 714:01 4f2:00 62a:02 714:00 b0a:02 762:00 abc:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 61b:06 91b:04 664:06 8e7:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 91c:04 623:06 906:04 1b3:0c 4a7:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:33.197 [357468 ms] DO desceu: pedido de tecla
+20:33:33.197 [357468 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.197 RAW 357468 2 f99b11ac 08 0:00
+20:33:33.197 [357473 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.197 [357473 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.197 [357473 ms] DO subiu
+20:33:33.197 [357473 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.197 RAW 357473 90 f9a9d03f 00 0:01 669:03 714:01 b58:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 89a:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 147c:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 198:0c 456:0e a6e:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:00 14a:08
+20:33:33.197 [357488 ms] DO desceu: pedido de tecla
+20:33:33.197 [357488 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.197 RAW 357488 2 f9e3705c 08 0:00
+20:33:33.197 [357493 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.197 [357493 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.198 [357493 ms] DO subiu
+20:33:33.198 [357493 ms] BLOCO 92 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.198 RAW 357493 92 f9f30b75 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 920:04 65c:06 91d:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:33.198 [357508 ms] DO desceu: pedido de tecla
+20:33:33.198 [357508 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.198 RAW 357508 2 fa2cab0e 08 0:00
+20:33:33.198 [357513 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.198 [357513 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.198 [357513 ms] DO subiu
+20:33:33.198 [357513 ms] BLOCO 92 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.270 RAW 357513 92 fa3c5bb7 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 93c:04 633:06 8d7:04 65f:06 8fd:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 5dc:00 198:08
+20:33:33.270 [357528 ms] DO desceu: pedido de tecla
+20:33:33.270 [357528 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.270 RAW 357528 2 fa760ad2 08 0:00
+20:33:33.270 [357533 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.270 [357533 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.270 [357533 ms] DO subiu
+20:33:33.270 [357533 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.270 RAW 357533 90 fa85af17 00 0:01 669:03 714:01 b58:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 89a:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 91e:04 65a:06 90c:04 5e5:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 5dc:00 198:08
+20:33:33.270 [357548 ms] DO desceu: pedido de tecla
+20:33:33.270 [357548 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.270 RAW 357548 2 fabf4544 08 0:00
+20:33:33.270 [357553 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.270 [357553 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.270 [357553 ms] DO subiu
+20:33:33.270 [357553 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.271 RAW 357553 90 facfec5f 00 0:01 669:03 762:01 b0a:03 15b4:01 4a4:00 62a:02 762:00 abc:02 762:00 abc:02 762:00 b0a:02 714:00 4a4:01 678:03 762:01 4a4:00 62a:02 8e8:00 62a:04 198:0c 4f2:0e 89a:04 62a:06 917:04 63b:06 906:04 647:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 65b:06 8e1:04 60f:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 91b:04 65d:06 8e8:04 62a:06 936:04 198:0c 456:0e a6e:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:00 198:08
+20:33:33.271 [357568 ms] DO desceu: pedido de tecla
+20:33:33.271 [357568 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.271 RAW 357568 2 fb098151 08 0:00
+20:33:33.271 [357573 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.271 [357573 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.271 [357573 ms] DO subiu
+20:33:33.271 [357573 ms] BLOCO 90 transicoes, 716 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.271 RAW 357573 90 fb187a85 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 13e0:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:04 62a:06 936:04 62a:06 8e8:04 62a:06 93a:04 614:06 91c:04 609:06 940:04 607:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:33.271 [357588 ms] DO desceu: pedido de tecla
+20:33:33.271 [357588 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.271 RAW 357588 2 fb522a2f 08 0:00
+20:33:33.271 [357593 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.271 [357593 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.271 [357593 ms] DO subiu
+20:33:33.336 [357593 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.336 RAW 357593 90 fb61a9d9 00 0:01 669:03 714:01 b58:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 678:03 714:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 1788:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 945:04 60c:06 910:04 638:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 957:04 5e2:06 918:04 62a:06 984:04 5dc:00 198:08
+20:33:33.336 [357608 ms] DO desceu: pedido de tecla
+20:33:33.336 [357608 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.336 RAW 357608 2 fb9b407e 08 0:00
+20:33:33.336 [357613 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.336 [357613 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.336 [357613 ms] DO subiu
+20:33:33.336 [357613 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.337 RAW 357613 91 fbaae7fa 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 664:06 908:04 5f7:06 92d:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 919:04 632:06 91b:04 62a:06 936:04 5dc:00 198:08
+20:33:33.337 [357628 ms] DO desceu: pedido de tecla
+20:33:33.337 [357628 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.337 RAW 357628 2 fbe47ae8 08 0:00
+20:33:33.337 [357633 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.337 [357633 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.337 [357633 ms] DO subiu
+20:33:33.337 [357633 ms] BLOCO 90 transicoes, 717 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.337 RAW 357633 90 fbf43bae 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 1788:04 62a:06 984:04 62a:06 14ca:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 95b:04 5f0:06 954:04 621:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 198:0c 456:0e a6e:04 5dc:06 936:04 62a:06 936:04 62a:06 8fa:04 609:06 93c:04 62a:06 936:04 5dc:06 936:04 62a:06 984:04 5dc:00 198:08
+20:33:33.337 [357648 ms] DO desceu: pedido de tecla
+20:33:33.337 [357648 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.337 RAW 357648 2 fc2dd949 08 0:00
+20:33:33.337 [357653 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.337 [357653 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.337 [357653 ms] DO subiu
+20:33:33.337 [357653 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.409 RAW 357653 90 fc3e7749 00 0:01 669:03 714:01 b58:03 1566:01 4f2:00 62a:02 714:00 b0a:02 762:00 abc:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 198:0c 4a4:0e 8e8:04 62a:06 8e8:04 66a:06 8e0:04 649:06 927:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 906:04 633:06 918:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 63c:06 906:04 62a:06 936:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:33.409 [357668 ms] DO desceu: pedido de tecla
+20:33:33.409 [357668 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.409 RAW 357668 2 fc781547 08 0:00
+20:33:33.409 [357673 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.409 [357673 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.409 [357673 ms] DO subiu
+20:33:33.409 [357673 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.409 RAW 357673 91 fc870773 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 1788:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 5f7:06 918:04 1b3:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 634:06 8f1:04 636:06 96e:04 5dc:00 198:08
+20:33:33.409 [357688 ms] DO desceu: pedido de tecla
+20:33:33.409 [357688 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.409 RAW 357688 2 fcc0bcab 08 0:00
+20:33:33.409 [357693 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.409 [357693 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.409 [357693 ms] DO subiu
+20:33:33.409 [357693 ms] BLOCO 90 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.409 RAW 357693 90 fcd02929 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 8e8:00 62a:04 14a:0c 4f2:0e 8e8:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 1788:04 62a:06 984:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 637:06 8da:04 646:06 927:04 198:0c 456:0e a86:04 5f4:06 918:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:00 198:08
+20:33:33.409 [357708 ms] DO desceu: pedido de tecla
+20:33:33.409 [357708 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.409 RAW 357708 2 fd09d1d4 08 0:00
+20:33:33.409 [357713 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.410 [357713 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.410 [357713 ms] DO subiu
+20:33:33.410 [357713 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.410 RAW 357713 91 fd197ddf 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 714:00 4f2:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 1788:04 5dc:06 984:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 906:04 640:06 925:04 5fe:06 93c:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 91b:04 198:0c 490:0e a22:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:33.410 [357728 ms] DO desceu: pedido de tecla
+20:33:33.410 [357728 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.410 RAW 357728 2 fd53318e 08 0:00
+20:33:33.410 [357733 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.410 [357733 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.410 [357733 ms] DO subiu
+20:33:33.710 [357733 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.710 RAW 357733 91 fd62c824 00 0:01 669:03 714:01 b0a:03 762:01 4a4:00 62a:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 62a:03 762:01 4a4:00 62a:02 8e8:00 678:04 14a:0c 4f2:0e 89a:0c 60:04 5dc:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 1788:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 62a:06 936:04 62a:06 8e8:04 648:06 936:04 5f7:06 91e:04 62a:06 936:04 62a:06 8f5:04 62c:06 918:04 198:0c 4a4:0e a20:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:33.710 [357748 ms] DO desceu: pedido de tecla
+20:33:33.710 [357748 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.710 RAW 357748 2 fd9c6bb6 08 0:00
+20:33:33.710 [357753 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.710 [357753 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.710 [357753 ms] DO subiu
+20:33:33.710 [357753 ms] BLOCO 91 transicoes, 704 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.710 RAW 357753 91 fdad02d5 00 0:01 669:03 714:01 b0a:03 762:01 1344:00 5dc:02 762:00 b0a:02 714:00 b0a:02 714:00 b0a:02 762:00 4a4:01 678:03 714:01 4f2:00 5dc:02 8e8:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 94f:04 5fc:06 93c:04 5e2:06 936:04 62a:06 936:04 62d:06 91b:04 5f7:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 93c:04 62d:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 8e8:04 62a:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 62a:06 984:04 5dc:00 198:08
+20:33:33.710 [357768 ms] DO desceu: pedido de tecla
+20:33:33.711 [357768 ms] BLOCO 2 transicoes, 0 us, mudaram: DO, fim D0 C0 E0 O0 S0, 325 ns/amostra, 14 blocos perdidos ate agora
+20:33:33.711 RAW 357768 2 fde6a763 08 0:00
+20:33:33.711 [357773 ms] TECLAS 0x43 (32 bits) DO: 10000000000000000000000010000000
+20:33:33.711 [357773 ms]   repouso=0 -> diferente: KD24  (tecla aparece a 5 V)
+20:33:33.711 [357773 ms] DO subiu
+20:33:33.711 [357773 ms] BLOCO 91 transicoes, 705 us, mudaram: DATA CLOCK CE DO, fim D0 C0 E0 O1 S0, 326 ns/amostra, CLOCK min alto 7550 ns / baixo 6250 ns (~72 kHz), 14 blocos perdidos ate agora
+20:33:33.711 RAW 357773 91 fdf5779f 00 0:01 669:03 762:01 b0a:03 714:01 4f2:00 62a:02 714:00 b0a:02 714:00 b0a:02 762:00 abc:02 762:00 4a4:01 678:03 714:01 4f2:00 62a:02 89a:00 678:04 14a:0c 4f2:0e 8e8:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 1788:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 984:04 62a:06 8e8:04 62a:06 936:04 64b:06 900:04 60c:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 8e8:04 1e6:0c 456:0e a20:0c 60:04 5dc:06 936:04 5dc:06 936:04 62a:06 936:04 62a:06 8e8:04 62a:06 936:04 62a:06 936:04 5dc:06 984:04 5ca:00 1e6:08

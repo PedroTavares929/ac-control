@@ -1,0 +1,2960 @@
+p1: ESP32 Series
+p1: Datasheet Version 5.3
+p1:  2.4 GHz Wi-Fi + Bluetooth® + Bluetooth LE SoC
+p1:  Including:
+p1:  ESP32-D0WD-V3
+p1:  ESP32-U4WDH
+p1:  ESP32-S0WD – Not Recommended for New Designs (NRND)
+p1:  ESP32-D0WD – Not Recommended for New Designs (NRND)
+p1:  ESP32-D0WDQ6 – Not Recommended for New Designs (NRND)
+p1:  ESP32-D0WDQ6-V3 – Not Recommended for New Designs (NRND)
+p1:  ESP32-D0WDR2-V3 – End of Life (EOL), upgraded to ESP32-D0WDRH2-V3
+p1:  www.espressif.com
+p2: Product Overview
+p2: ESP32 is a single 2.4 GHz Wi-Fi-and-Bluetooth combo chip designed with the TSMC low-power 40 nm
+p2: technology. It is designed to achieve the best power and RF performance, showing robustness, versatility and
+p2: reliability in a wide variety of applications and power scenarios.
+p2: For details on part numbers and ordering information, please refer to Section 1 ESP32 Series Comparison. For
+p2: details on chip revisions, please refer to ESP32 Chip Revision v3.0 User Guide and
+p2: ESP32 Series SoC Errata.
+p2: The functional block diagram of the SoC is shown below.
+p2:  In-Package
+p2:  Flash or PSRAM  Bluetooth  RF
+p2:  Bluetooth
+p2:  link  receive
+p2:  baseband
+p2:  SPI  controller
+p2:  Clock
+p2:  I2C  generator  Switch  Balun
+p2:  I2S  Wi-Fi  RF
+p2:  Wi-Fi MAC
+p2:  baseband  transmit
+p2:  SDIO
+p2:  UART
+p2:  Core and memory  Cryptographic hardware
+p2:  TWAI®  acceleration
+p2:  2 (or 1) x Xtensa® 32-bit
+p2:  ETH  LX6 Microprocessors
+p2:  SHA  RSA
+p2:  RMT
+p2:  PWM  ROM  SRAM  AES  RNG
+p2:  Touch sensor
+p2:  RTC
+p2:  DAC
+p2:  ADC  ULP  Recovery
+p2:  PMU
+p2:  coprocessor  memory
+p2:  Timers
+p2:  ESP32 Functional Block Diagram
+p2: Espressif Systems  2  ESP32 Series Datasheet v5.3
+p2:  Submit Documentation Feedback
+p3: Features
+p3: Wi-Fi
+p3:  • 802.11b/g/n
+p3:  • 802.11n (2.4 GHz), up to 150 Mbps
+p3:  • WMM
+p3:  • TX/RX A-MPDU, RX A-MSDU
+p3:  • Immediate Block ACK
+p3:  • Defragmentation
+p3:  • Automatic Beacon monitoring (hardware TSF)
+p3:  • Four virtual Wi-Fi interfaces
+p3:  • Simultaneous support for Infrastructure Station, SoftAP, and Promiscuous modes
+p3:  Note that when ESP32 is in Station mode, performing a scan, the SoftAP channel will be changed.
+p3:  • Antenna diversity
+p3: Bluetooth®
+p3:  • Compliant with Bluetooth v4.2 BR/EDR and Bluetooth LE specifications
+p3:  • Class-1, class-2 and class-3 transmitter without external power amplifier
+p3:  • Enhanced Power Control
+p3:  • +9 dBm transmitting power
+p3:  • NZIF receiver with –94 dBm Bluetooth LE sensitivity
+p3:  • Adaptive Frequency Hopping (AFH)
+p3:  • Standard HCI based on SDIO/SPI/UART
+p3:  • High-speed UART HCI, up to 4 Mbps
+p3:  • Bluetooth 4.2 BR/EDR and Bluetooth LE dual mode controller
+p3:  • Synchronous Connection-Oriented/Extended (SCO/eSCO)
+p3:  • CVSD and SBC for audio codec
+p3:  • Bluetooth Piconet and Scatternet
+p3:  • Multi-connections in Classic Bluetooth and Bluetooth LE
+p3:  • Simultaneous advertising and scanning
+p3: CPU and Memory
+p3:  • Xtensa® single-/dual-core 32-bit LX6 microprocessor(s)
+p3:  • CoreMark® score:
+p3:  – 1 core at 240 MHz: 539.98 CoreMark; 2.25 CoreMark/MHz
+p3: Espressif Systems  3  ESP32 Series Datasheet v5.3
+p3:  Submit Documentation Feedback
+p4:   – 2 cores at 240 MHz: 1079.96 CoreMark; 4.50 CoreMark/MHz
+p4:  • 448 KB ROM
+p4:  • 520 KB SRAM
+p4:  • 16 KB SRAM in RTC
+p4:  • QSPI supports multiple flash/SRAM chips
+p4: Clocks and Timers
+p4:  • Internal 8 MHz oscillator with calibration
+p4:  • Internal RC oscillator with calibration
+p4:  • External 2 MHz ~ 60 MHz crystal oscillator (40 MHz only for Wi-Fi/Bluetooth functionality)
+p4:  • External 32 kHz crystal oscillator for RTC with calibration
+p4:  • Two timer groups, including 2 × 64-bit timers and 1 × main watchdog in each group
+p4:  • One RTC timer
+p4:  • RTC watchdog
+p4: Advanced Peripheral Interfaces
+p4:  • 34 programmable GPIOs
+p4:  – Five strapping GPIOs
+p4:  – Six input-only GPIOs
+p4:  – Six GPIOs needed for in-package flash (ESP32-U4WDH) and in-package PSRAM
+p4:  (ESP32-D0WDRH2-V3)
+p4:  • 12-bit SAR ADC up to 18 channels
+p4:  • Two 8-bit DAC
+p4:  • 10 touch sensors
+p4:  • Four SPI interfaces
+p4:  • Two I2S interfaces
+p4:  • Two I2C interfaces
+p4:  • Three UART interfaces
+p4:  • One host (SD/eMMC/SDIO)
+p4:  • One slave (SDIO/SPI)
+p4:  • Pulse count controller
+p4:  • Ethernet MAC interface with dedicated DMA and IEEE 1588 support
+p4:  • TWAI® , compatible with ISO 11898-1 (CAN Specification 2.0)
+p4:  • RMT (TX/RX)
+p4: Espressif Systems  4  ESP32 Series Datasheet v5.3
+p4:  Submit Documentation Feedback
+p5:   • Motor PWM
+p5:  • LED PWM up to 16 channels
+p5: Power Management
+p5:  • Fine-resolution power control through a selection of clock frequency, duty cycle, Wi-Fi operating modes,
+p5:  and individual power control of internal components
+p5:  • Five power modes designed for typical scenarios: Active, Modem-sleep, Light-sleep, Deep-sleep,
+p5:  Hibernation
+p5:  • Power consumption in Deep-sleep mode is 10 µA
+p5:  • Ultra-Low-Power (ULP) coprocessors
+p5:  • RTC memory remains powered on in Deep-sleep mode
+p5: Security
+p5:  • Secure boot
+p5:  • Flash encryption
+p5:  • 1024-bit OTP, up to 768-bit for customers
+p5:  • Cryptographic hardware acceleration:
+p5:  – AES
+p5:  – Hash (SHA-2)
+p5:  – RSA
+p5:  – Random Number Generator (RNG)
+p5: Applications
+p5: With low power consumption, ESP32 is an ideal choice for IoT devices in the following areas:
+p5:  • Smart Home  • Audio Devices
+p5:  • Industrial Automation  • Generic Low-power IoT Sensor Hubs
+p5:  • Health Care  • Generic Low-power IoT Data Loggers
+p5:  • Consumer Electronics  • Cameras for Video Streaming
+p5:  • Smart Agriculture  • Speech Recognition
+p5:  • POS Machines  • Image Recognition
+p5:  • Service Robot  • SDIO Wi-Fi + Bluetooth Networking Card
+p5: Espressif Systems  5  ESP32 Series Datasheet v5.3
+p5:  Submit Documentation Feedback
+p6: Contents
+p6:  Note:
+p6:  Check the link or the QR code to make sure that you use the latest version of this document:
+p6:  https://www.espressif.com/documentation/esp32_datasheet_en.pdf
+p6: Contents
+p6: Product Overview  2
+p6: Features  3
+p6: Applications  5
+p6: 1  ESP32 Series Comparison  11
+p6: 1.1  Nomenclature  11
+p6: 1.2  Comparison  11
+p6: 2  Pins  12
+p6: 2.1  Pin Layout  12
+p6: 2.2  Pin Overview  14
+p6: 2.3  IO Pins  17
+p6:  2.3.1  Restrictions for GPIOs and RTC_GPIOs  17
+p6: 2.4  Analog Pins  17
+p6: 2.5  Power Supply  17
+p6:  2.5.1  Power Pins  17
+p6:  2.5.2  Power Scheme  18
+p6:  2.5.3  Chip Power-up and Reset  19
+p6: 2.6  Pin Mapping Between Chip and Flash/PSRAM  20
+p6: 3  Boot Configurations  22
+p6: 3.1  Chip Boot Mode Control  23
+p6: 3.2  Internal LDO (VDD_SDIO) Voltage Control  24
+p6: 3.3  U0TXD Printing Control  25
+p6: 3.4  Timing Control of SDIO Slave  25
+p6: 3.5  JTAG Signal Source Control  25
+p6: 4  Functional Description  26
+p6: 4.1  CPU and Memory  26
+p6:  4.1.1  CPU  26
+p6:  4.1.2  Internal Memory  26
+p6:  4.1.3  External Flash and RAM  27
+p6:  4.1.4  Address Mapping Structure  27
+p6:  4.1.5  Cache  29
+p6: 4.2  System Clocks  29
+p6:  4.2.1  CPU Clock  29
+p6: Espressif Systems  6  ESP32 Series Datasheet v5.3
+p6:  Submit Documentation Feedback
+p7: Contents
+p7:  4.2.2  RTC Clock  29
+p7:  4.2.3  Audio PLL Clock  30
+p7: 4.3  RTC and Low-power Management  30
+p7:  4.3.1  Power Management Unit (PMU)  30
+p7:  4.3.2  Ultra-Low-Power Coprocessor  31
+p7: 4.4  Timers and Watchdogs  31
+p7:  4.4.1  General Purpose Timers  31
+p7:  4.4.2  Watchdog Timers  31
+p7: 4.5  Cryptographic Hardware Accelerators  32
+p7: 4.6  Radio and Wi-Fi  32
+p7:  4.6.1  2.4 GHz Receiver  32
+p7:  4.6.2  2.4 GHz Transmitter  33
+p7:  4.6.3  Clock Generator  33
+p7:  4.6.4  Wi-Fi Radio and Baseband  33
+p7:  4.6.5  Wi-Fi MAC  34
+p7: 4.7  Bluetooth  34
+p7:  4.7.1  Bluetooth Radio and Baseband  34
+p7:  4.7.2  Bluetooth Interface  34
+p7:  4.7.3  Bluetooth Stack  35
+p7:  4.7.4  Bluetooth Link Controller  35
+p7: 4.8  Digital Peripherals  36
+p7:  4.8.1  General Purpose Input / Output Interface (GPIO)  36
+p7:  4.8.2  Serial Peripheral Interface (SPI)  36
+p7:  4.8.3  Universal Asynchronous Receiver Transmitter (UART)  36
+p7:  4.8.4  I2C Interface  37
+p7:  4.8.5  I2S Interface  38
+p7:  4.8.6  Remote Control Peripheral  38
+p7:  4.8.7  Pulse Counter Controller (PCNT)  38
+p7:  4.8.8  LED PWM Controller  39
+p7:  4.8.9  Motor Control PWM  39
+p7:  4.8.10 SD/SDIO/MMC Host Controller  40
+p7:  4.8.11  SDIO/SPI Slave Controller  41
+p7:  4.8.12  TWAI® Controller  42
+p7:  4.8.13  Ethernet MAC Interface  42
+p7: 4.9  Analog Peripherals  43
+p7:  4.9.1  Analog-to-Digital Converter (ADC)  43
+p7:  4.9.2  Digital-to-Analog Converter (DAC)  44
+p7:  4.9.3  Touch Sensor  44
+p7: 4.10  Peripheral Pin Configurations  46
+p7: 5  Electrical Characteristics  51
+p7: 5.1  Absolute Maximum Ratings  51
+p7: 5.2  Recommended Power Supply Characteristics  51
+p7: 5.3  DC Characteristics (3.3 V, 25 °C)  52
+p7: 5.4  RF Current Consumption in Active Mode  52
+p7: 5.5  Reliability  53
+p7: Espressif Systems  7  ESP32 Series Datasheet v5.3
+p7:  Submit Documentation Feedback
+p8: Contents
+p8: 5.6  Wi-Fi Radio  53
+p8: 5.7  Bluetooth Radio  54
+p8:  5.7.1  Receiver –Basic Data Rate  54
+p8:  5.7.2  Transmitter –Basic Data Rate  54
+p8:  5.7.3  Receiver –Enhanced Data Rate  55
+p8:  5.7.4  Transmitter –Enhanced Data Rate  55
+p8: 5.8  Bluetooth LE Radio  56
+p8:  5.8.1  Receiver  56
+p8:  5.8.2  Transmitter  58
+p8: 6  Packaging  59
+p8: Related Documentation and Resources  60
+p8: Appendix A –ESP32 Pin Lists  61
+p8: A.1. Notes on ESP32 Pin Lists  61
+p8: A.2. GPIO_Matrix  63
+p8: A.3. Ethernet_MAC  68
+p8: A.4. IO_MUX  68
+p8: Revision History  70
+p8: Espressif Systems  8  ESP32 Series Datasheet v5.3
+p8:  Submit Documentation Feedback
+p9: List of Tables
+p9: List of Tables
+p9:  1-1  ESP32 Series Comparison  11
+p9:  2-1  Pin Overview  14
+p9:  2-2 Analog Pins  17
+p9:  2-3 Power Pins  18
+p9:  2-4 Description of Timing Parameters for Power-up and Reset  19
+p9:  2-5 Pin-to-Pin Mapping Between Chip and In-Package Flash/PSRAM  20
+p9:  2-6 Pin-to-Pin Mapping Between Chip and Off-Package Flash/PSRAM  20
+p9:  3-1  Default Configuration of Strapping Pins  22
+p9:  3-2 Description of Timing Parameters for the Strapping Pins  23
+p9:  3-3 Chip Boot Mode Control  23
+p9:  3-4 U0TXD Printing Control  25
+p9:  3-5 Timing Control of SDIO Slave  25
+p9:  4-1  Memory and Peripheral Mapping  28
+p9:  4-2 Power Consumption by Power Modes  30
+p9:  4-3 ADC Characteristics  43
+p9:  4-4 ADC Calibration Results  44
+p9:  4-5 Capacitive-Sensing GPIOs Available on ESP32  45
+p9:  4-6 Peripheral Pin Configurations  46
+p9:  5-1  Absolute Maximum Ratings  51
+p9:  5-2 Recommended Power Supply Characteristics  51
+p9:  5-3 DC Characteristics (3.3 V, 25 °C)  52
+p9:  5-4 Current Consumption Depending on RF Modes  52
+p9:  5-5 Reliability Qualifications  53
+p9:  5-6 Wi-Fi Radio Characteristics  53
+p9:  5-7 Receiver Characteristics –Basic Data Rate  54
+p9:  5-8 Transmitter Characteristics –Basic Data Rate  54
+p9:  5-9 Receiver Characteristics –Enhanced Data Rate  55
+p9:  5-10 Transmitter Characteristics –Enhanced Data Rate  56
+p9:  5-11 Receiver Characteristics –Bluetooth LE  56
+p9:  5-12 Transmitter Characteristics –Bluetooth LE  58
+p9:  6-1 Notes on ESP32 Pin Lists  61
+p9:  6-2 GPIO_Matrix  63
+p9:  6-3 Ethernet_MAC  68
+p9: Espressif Systems  9  ESP32 Series Datasheet v5.3
+p9:  Submit Documentation Feedback
+p10: List of Figures
+p10: List of Figures
+p10:  1-1  ESP32 Series Nomenclature  11
+p10:  2-1  ESP32 Pin Layout (QFN 6*6, Top View)  12
+p10:  2-2 ESP32 Pin Layout (QFN 5*5, Top View)  13
+p10:  2-3 ESP32 Power Scheme  18
+p10:  2-4 Visualization of Timing Parameters for Power-up and Reset  19
+p10:  3-1  Visualization of Timing Parameters for the Strapping Pins  23
+p10:  3-2 Chip Boot Flow  24
+p10:  4-1  Address Mapping Structure  27
+p10:  6-1 QFN48 (6×6 mm) Package  59
+p10:  6-2 QFN48 (5×5 mm) Package  59
+p10: Espressif Systems  10  ESP32 Series Datasheet v5.3
+p10:  Submit Documentation Feedback
+p11: 1 ESP32 Series Comparison
+p11: 1 ESP32 Series Comparison
+p11: 1.1 Nomenclature
+p11:  ESP32  D  0  WD  R2  H  Q6  V3
+p11:  Chip revision v3.0 or newer
+p11:  Package
+p11:  Q6: QFN 6*6
+p11:  N/A: QFN 5*5
+p11:  High temperature
+p11:  In-package PSRAM
+p11:  R2: 2 MB PSRAM
+p11:  Connection
+p11:  WD: Wi-Fi b/g/n + Bluetooth/Bluetooth LE dual mode
+p11:  In-package flash
+p11:  0: No in-package flash
+p11:  2: 2 MB flash
+p11:  4: 4 MB flash
+p11:  Core
+p11:  D/U: Dual core
+p11:  S: Single core
+p11:  Chip Series
+p11:  Figure 1-1. ESP32 Series Nomenclature
+p11: 1.2  Comparison
+p11:  Table 1-1. ESP32 Series Comparison
+p11:  In-Package  VDD_SDIO
+p11:  Part Number1  Core  Chip Revision2  Flash/PSRAM  Package  Voltage
+p11:  ESP32-D0WD-V3  Dual core  v3.0/v3.14  —  QFN 5*5  1.8 V/3.3 V
+p11:  ESP32-D0WDR2-V3 (EOL)
+p11:  Dual core  v3.0/v3.14  2 MB PSRAM  QFN 5*5  3.3 V
+p11:  Upgraded to ESP32-D0WDRH2-V3 7
+p11:  ESP32-U4WDH  Dual core3  v3.0/v3.14  4 MB flash6  QFN 5*5  3.3 V
+p11:  ESP32-D0WDQ6-V3 (NRND)  Dual core  v3.0/v3.14  —  QFN 6*6  1.8 V/3.3 V
+p11:  ESP32-D0WD (NRND)  Dual core  v1.0/v1.15  —  QFN 5*5  1.8 V/3.3 V
+p11:  ESP32-D0WDQ6 (NRND)  Dual core  v1.0/v1.15  —  QFN 6*6  1.8 V/3.3 V
+p11:  ESP32-S0WD (NRND)  Single core  v1.0/v1.15  —  QFN 5*5  1.8 V/3.3 V
+p11:  1 All above chips support Wi-Fi b/g/n + Bluetooth/Bluetooth LE Dual Mode connection. For details on chip marking and
+p11:  packing, see Section 6 Packaging.
+p11:  2 Differences between ESP32 chip revisions and how to distinguish them are described in ESP32 Series SoC Errata.
+p11:  3 ESP32-U4WDH will be produced as dual-core instead of single core. See PCN-2021-021 for details.
+p11:  4 The chips will be produced with chip revision v3.1 inside. See PCN20220901 for details.
+p11:  5 The chips will be produced with chip revision v1.1 inside. See PCN20220901 for details.
+p11:  6 The in-package flash supports:
+p11:  - More than 100,000 program/erase cycles
+p11:  - More than 20 years data retention time
+p11:  7 ESP32-D0WDR2-V3 is end of life and upgraded to ESP32-D0WDRH2-V3. See PCN20251001 for details.
+p11: Espressif Systems  11  ESP32 Series Datasheet v5.3
+p11:  Submit Documentation Feedback
+p12: 2 Pins
+p12: 2 Pins
+p12: 2.1 Pin Layout
+p12:  VDD3P3_CPU
+p12:  CAP1  CAP2  VDDA  XTAL_P  XTAL_N  VDDA  GPIO21  U0TXD  U0RXD  GPIO22  GPIO19
+p12:  48  47  46  45  44  43  42  41  40  39  38  37
+p12:  VDDA  1  36  GPIO23
+p12:  LNA_IN  2  35  GPIO18
+p12:  VDD3P3  3  34  GPIO5
+p12:  VDD3P3  4  33  SD_DATA_1
+p12:  SENSOR_VP  5  32  SD_DATA_0
+p12:  SENSOR_CAPP  6  ESP32  31  SD_CLK
+p12:  SENSOR_CAPN  7  49 GND  30  SD_CMD
+p12:  SENSOR_VN  8  29  SD_DATA_3
+p12:  CHIP_PU  9  28  SD_DATA_2
+p12:  VDET_1  10  27  GPIO17
+p12:  VDET_2  11  26  VDD_SDIO
+p12:  32K_XP  12  25  GPIO16
+p12:  13  14  15  16  17  18  19  20  21  22  23  24
+p12:  32K_XN  GPIO25  GPIO26  GPIO27  MTMS  MTDI
+p12:  VDD3P3_RTC
+p12:  MTCK  MTDO  GPIO2  GPIO0  GPIO4
+p12:  Figure 2-1. ESP32 Pin Layout (QFN 6*6, Top View)
+p12: Espressif Systems  12  ESP32 Series Datasheet v5.3
+p12:  Submit Documentation Feedback
+p13: 2 Pins
+p13:  CAP1  CAP2  VDDA  XTAL_P  XTAL_N  VDDA  GPIO21  U0TXD  U0RXD  GPIO22
+p13:  48  47  46  45  44  43  42  41  40  39
+p13:  VDDA  1  38  GPIO19
+p13:  LNA_IN  2  37  VDD3P3_CPU
+p13:  VDD3P3  3  36  GPIO23
+p13:  VDD3P3  4  35  GPIO18
+p13:  SENSOR_VP  5  34  GPIO5
+p13:  SENSOR_CAPP  6  33  SD_DATA_1
+p13:  SENSOR_CAPN  7  ESP32  32  SD_DATA_0
+p13:  SENSOR_VN  8  49 GND  31  SD_CLK
+p13:  CHIP_PU  9  30  SD_CMD
+p13:  VDET_1  10  29  SD_DATA_3
+p13:  VDET_2  11  28  SD_DATA_2
+p13:  32K_XP  12  27  GPIO17
+p13:  32K_XN  13  26  VDD_SDIO
+p13:  GPIO25  14  25  GPIO16
+p13:  15  16  17  18  19  20  21  22  23  24
+p13:  GPIO26  GPIO27  MTMS  MTDI
+p13:  VDD3P3_RTC
+p13:  MTCK  MTDO  GPIO2  GPIO0  GPIO4
+p13:  Figure 2-2. ESP32 Pin Layout (QFN 5*5, Top View)
+p13: Espressif Systems  13  ESP32 Series Datasheet v5.3
+p13:  Submit Documentation Feedback
+p14:   Espressif Systems
+p14:  2 Pins
+p14:  2.2 Pin Overview
+p14:  Table 2-1. Pin Overview
+p14:  Name  No.  Type  Function
+p14:  Analog
+p14:  VDDA  1  P  Analog power supply (2.3 V ∼ 3.6 V)
+p14:  LNA_IN  2  I/O  RF input and output
+p14:  VDD3P3  3  P  Analog power supply (2.3 V ∼ 3.6 V)
+p14:  VDD3P3  4  P  Analog power supply (2.3 V ∼ 3.6 V)
+p14:  VDD3P3_RTC
+p14: Submit Documentation Feedback
+p14:  SENSOR_VP  5  I  GPIO36, ADC1_CH0,  RTC_GPIO0
+p14:  SENSOR_CAPP  6  I  GPIO37,  ADC1_CH1,  RTC_GPIO1
+p14:  SENSOR_CAPN  7  I  GPIO38, ADC1_CH2,  RTC_GPIO2
+p14:  SENSOR_VN  8  I  GPIO39,  ADC1_CH3,  RTC_GPIO3
+p14:  14  High: On; enables the chip
+p14:  CHIP_PU  9  I  Low: Off; the chip shuts down
+p14:  Note: Do not leave the CHIP_PU pin floating.
+p14:  VDET_1  10  I  GPIO34, ADC1_CH6,  RTC_GPIO4
+p14:  VDET_2  11  I  GPIO35, ADC1_CH7,  RTC_GPIO5
+p14:  32K_XP  12  I/O  GPIO32, ADC1_CH4,  RTC_GPIO9,  TOUCH9,  32K_XP (32.768 kHz crystal oscillator input)
+p14:  32K_XN  13  I/O  GPIO33, ADC1_CH5,  RTC_GPIO8,  TOUCH8,  32K_XN (32.768 kHz crystal oscillator output)
+p14:  GPIO25  14  I/O  GPIO25, ADC2_CH8,  RTC_GPIO6,  DAC_1,  EMAC_RXD0
+p14:  ESP32 Series Datasheet v5.3
+p14:  GPIO26  15  I/O  GPIO26, ADC2_CH9,  RTC_GPIO7,  DAC_2,  EMAC_RXD1
+p14:  GPIO27  16  I/O  GPIO27,  ADC2_CH7,  RTC_GPIO17,  TOUCH7,  EMAC_RX_DV
+p14:  MTMS  17  I/O  GPIO14,  ADC2_CH6,  RTC_GPIO16,  TOUCH6,  EMAC_TXD2,  HSPICLK,  HS2_CLK,  SD_CLK,  MTMS
+p14:  MTDI  18  I/O  GPIO12,  ADC2_CH5,  RTC_GPIO15,  TOUCH5,  EMAC_TXD3,  HSPIQ,  HS2_DATA2, SD_DATA2,  MTDI
+p14:  VDD3P3_RTC  19  P  Input power supply for RTC IO (2.3 V ∼ 3.6 V)
+p14:  MTCK  20  I/O  GPIO13,  ADC2_CH4,  RTC_GPIO14,  TOUCH4,  EMAC_RX_ER,  HSPID,  HS2_DATA3, SD_DATA3,  MTCK
+p14:  MTDO  21  I/O  GPIO15,  ADC2_CH3,  RTC_GPIO13,  TOUCH3,  EMAC_RXD3,  HSPICS0,  HS2_CMD,  SD_CMD,  MTDO
+p15:   Espressif Systems
+p15:  2 Pins
+p15:  Name  No.  Type  Function
+p15:  GPIO2  22  I/O  GPIO2,  ADC2_CH2,  RTC_GPIO12,  TOUCH2,  HSPIWP,  HS2_DATA0, SD_DATA0
+p15:  GPIO0  23  I/O  GPIO0,  ADC2_CH1,  RTC_GPIO11,  TOUCH1,  EMAC_TX_CLK, CLK_OUT1,
+p15:  GPIO4  24  I/O  GPIO4,  ADC2_CH0,  RTC_GPIO10,  TOUCH0,  EMAC_TX_ER,  HSPIHD,  HS2_DATA1,  SD_DATA1
+p15:  VDD_SDIO
+p15:  GPIO16  25  I/O  GPIO16,  HS1_DATA4,  U2RXD,  EMAC_CLK_OUT
+p15:  VDD_SDIO  26  P  Output power supply: 1.8 V or the same voltage as VDD3P3_RTC
+p15:  GPIO17  27  I/O  GPIO17,  HS1_DATA5,  U2TXD,  EMAC_CLK_OUT_180
+p15:  SD_DATA_2  28  I/O  GPIO9,  HS1_DATA2,  U1RXD,  SD_DATA2,  SPIHD
+p15:  SD_DATA_3  29  I/O  GPIO10,  HS1_DATA3,  U1TXD,  SD_DATA3,  SPIWP
+p15:  SD_CMD  30  I/O  GPIO11,  HS1_CMD,  U1RTS,  SD_CMD,  SPICS0
+p15: Submit Documentation Feedback
+p15:  SD_CLK  31  I/O  GPIO6,  HS1_CLK,  U1CTS,  SD_CLK,  SPICLK
+p15:  SD_DATA_0  32  I/O  GPIO7,  HS1_DATA0,  U2RTS,  SD_DATA0,  SPIQ
+p15:  SD_DATA_1  33  I/O  GPIO8,  HS1_DATA1,  U2CTS,  SD_DATA1,  SPID
+p15:  VDD3P3_CPU
+p15:  15
+p15:  GPIO5  34  I/O  GPIO5,  HS1_DATA6,  VSPICS0,  EMAC_RX_CLK
+p15:  GPIO18  35  I/O  GPIO18,  HS1_DATA7,  VSPICLK
+p15:  GPIO23  36  I/O  GPIO23, HS1_STROBE, VSPID
+p15:  VDD3P3_CPU  37  P  Input power supply for CPU IO (1.8 V ∼ 3.6 V)
+p15:  GPIO19  38  I/O  GPIO19,  U0CTS,  VSPIQ,  EMAC_TXD0
+p15:  GPIO22  39  I/O  GPIO22, U0RTS,  VSPIWP,  EMAC_TXD1
+p15:  U0RXD  40  I/O  GPIO3,  U0RXD,  CLK_OUT2
+p15:  ESP32 Series Datasheet v5.3
+p15:  U0TXD  41  I/O  GPIO1,  U0TXD,  CLK_OUT3,  EMAC_RXD2
+p15:  GPIO21  42  I/O  GPIO21,  VSPIHD,  EMAC_TX_EN
+p15:  Analog
+p15:  VDDA  43  P  Analog power supply (2.3 V ∼ 3.6 V)
+p15:  XTAL_N  44  O  External crystal output
+p15:  XTAL_P  45  I  External crystal input
+p15:  VDDA  46  P  Analog power supply (2.3 V ∼ 3.6 V)
+p15:  CAP2  47  I  Connects to a 3.3 nF (10%) capacitor and 20 kΩ resistor in parallel to CAP1
+p16:   Espressif Systems
+p16:  2 Pins
+p16:  Name  No.  Type  Function
+p16:  CAP1  48  I  Connects to a 10 nF series capacitor to ground
+p16:  GND  49  P  Ground
+p16:  Notes for Table 2-1 Pin Overview:
+p16:  1. Function names:
+p16:  CLK_OUT… clock output
+p16:  SPICLK 
+p16:  
+p16:  
+p16:  HSPICLK  SPI clock signal
+p16:  
+p16:  
+p16:  VSPICLK 
+p16: Submit Documentation Feedback
+p16:  HS…_CLK  SDIO Master clock signal
+p16:  SD_CLK  SDIO Slave clock signal
+p16:  }
+p16:  EMAC_TX_CLK
+p16:  EMAC clock signal
+p16:  EMAC_RX_CLK
+p16:  16  }
+p16:  U…_RTS
+p16:  UART0/1/2 hardware flow control signals
+p16:  U…_CTS
+p16:  }
+p16:  U…_RXD
+p16:  UART0/1/2 receive/transmit signals
+p16:  U…_TXD
+p16:  
+p16:  MTMS 
+p16:  
+p16:  
+p16:  MTDI 
+p16:  JTAG interface signals
+p16:  MTCK 
+p16:  
+p16:  
+p16:  
+p16:  
+p16:  ESP32 Series Datasheet v5.3
+p16:  MTDO
+p16:  GPIO…  General-purpose input/output with signals routed via the GPIO matrix. For
+p16:  more details on the GPIO matrix, see ESP32 Technical Reference Manual >
+p16:  Chapter IO MUX and GPIO Matrix。
+p16:  2. Regarding highlighted cells, see Section 2.3.1 Restrictions for GPIOs and RTC_GPIOs.
+p16:  3. For a quick reference guide to using the IO_MUX, Ethernet MAC, and GPIO Matrix pins of ESP32, please refer to Appendix ESP32 Pin Lists.
+p17: 2 Pins
+p17: 2.3 IO Pins
+p17: 2.3.1 Restrictions for GPIOs and RTC_GPIOs
+p17: All IO pins of the ESP32 have GPIO and some have RTC_GPIO pin functions. However, these IO pins are
+p17: multifunctional and can be configured for different purposes based on the requirements. Some IOs have
+p17: restrictions for usage. It is essential to consider their multiplexed nature and the limitations when using these
+p17: IO pins.
+p17: In Table 2-1 Pin Overview some pin functions are highlighted, specically:
+p17:  • GPIO – Input only pins, output is not supported due to lack of pull-up/pull-down resistors.
+p17:  • GPIO – allocated for communication with in-package flash/PSRAM and NOT recommended for other
+p17:  uses. For details, see Section 2.6 Pin Mapping Between Chip and Flash/PSRAM.
+p17:  • GPIO – have one of the following important functions:
+p17:  – Strapping pins – need to be at certain logic levels at startup. See Section 3 Boot Configurations.
+p17:  – JTAG interface – often used for debugging.
+p17:  – UART interface – often used for debugging.
+p17: See also Appendix A.1 – Notes on ESP32 Pin Lists.
+p17: 2.4  Analog Pins
+p17:  Table 2-2. Analog Pins
+p17:  Pin  Pin  Pin  Pin
+p17:  No.  Name  Type  Function
+p17:  2  LNA_IN  I/O  Low Noise Amplifier (LNA) input signal, Power Amplifier (PA) output signal
+p17:  High: on, enables the chip (Powered up).
+p17:  9  CHIP_PU  I  Low: off, the chip powers off (powered down).
+p17:  Note: Do not leave the CHIP_PU pin floating.
+p17:  44  XTAL_N  —  External clock input/output connected to chip’s crystal or oscillator.
+p17:  45  XTAL_P  —  P/N means differential clock positive/negative.
+p17: 2.5  Power Supply
+p17: 2.5.1 Power Pins
+p17: ESP32’s digital pins are divided into three different power domains:
+p17:  • VDD3P3_RTC
+p17:  • VDD3P3_CPU
+p17:  • VDD_SDIO
+p17: Espressif Systems  17  ESP32 Series Datasheet v5.3
+p17:  Submit Documentation Feedback
+p18: 2 Pins
+p18:  Table 2-3. Power Pins
+p18:  Pin  Pin  Power Supply
+p18:  No.  Name  Direction  Power Domain / Other  IO Pins
+p18:  1  VDDA  Input  Analog power domain
+p18:  3  VDD3P3  Input  Analog power domain
+p18:  4  VDD3P3  Input  Analog power domain
+p18:  19  VDD3P3_RTC1  Input  RTC and part of Digital power domains  RTC IO
+p18:  26  VDD3P3_SDIO2  Input/Output  Analog power domain
+p18:  37  VDD3P3_CPU3  Input  Digital power domain  Digital IO
+p18:  43  VDDA  Input  Analog power domain
+p18:  46  VDDA  Input  Analog power domain
+p18:  49  GND  –  External ground connection
+p18:  1 VDD3P3_RTC is also the input power supply for RTC and CPU.
+p18:  2 VDD_SDIO connects to the output of an internal LDO whose input is VDD3P3_RTC. When
+p18:  VDD_SDIO is connected to the same PCB net together with VDD3P3_RTC, the internal
+p18:  LDO is disabled automatically.
+p18:  3 VDD3P3_CPU is also the input power supply for CPU.
+p18: 2.5.2  Power Scheme
+p18: The power scheme is shown in Figure 2-3 ESP32 Power Scheme.
+p18:  VDD3P3_RTC  VDD3P3_CPU
+p18:  1.8 V  LDO  R=6Ω  LDO  1.1 V  LDO  1.1 V
+p18:  VDD_SDIO
+p18:  3.3 V/1.8 V
+p18:  SDIO  RTC  CPU
+p18:  Domain  Domain  Domain
+p18:  Figure 2-3. ESP32 Power Scheme
+p18: Espressif Systems  18  ESP32 Series Datasheet v5.3
+p18:  Submit Documentation Feedback
+p19: 2 Pins
+p19: The internal LDO can be configured as having 1.8 V, or the same voltage as VDD3P3_RTC. It can be powered
+p19: off via software to minimize the current of flash/SRAM during the Deep-sleep mode.
+p19: 2.5.3 Chip Power-up and Reset
+p19: Once the power is supplied to the chip, its power rails need a short time to stabilize. After that, CHIP_PU – the
+p19: pin used for power-up and reset – is pulled high to activate the chip. For information on CHIP_PU as well as
+p19: power-up and reset timing, see Figure 2-4 and Table 2-4.
+p19:  tST BL  tRST
+p19:  VDD3P3_RTC Min
+p19:  VDD
+p19:  VIL_nRST
+p19:  CHIP_PU
+p19:  Figure 2-4. Visualization of Timing Parameters for Power-up and Reset
+p19:  Table 2-4. Description of Timing Parameters for Power-up and Reset
+p19:  Parameter  Description  Min (µs)
+p19:  Time reserved for the 3.3 V rails to stabilize before the CHIP_PU
+p19:  tST BL  50
+p19:  pin is pulled high to activate the chip
+p19:  Time reserved for CHIP_PU to stay below VIL_nRST to reset the
+p19:  tRST  50
+p19:  chip (see Table 5-3)
+p19:  • In scenarios where ESP32 is powered up and down repeatedly by switching the power rails, while there
+p19:  is a large capacitor on the VDD33 rail and CHIP_PU and VDD33 are connected, simply switching off the
+p19:  CHIP_PU power rail and immediately switching it back on may cause an incomplete power discharge
+p19:  cycle and failure to reset the chip adequately.
+p19:  An additional discharge circuit may be required to accelerate the discharge of the large capacitor on rail
+p19:  VDD33, which will ensure proper power-on-reset when the ESP32 is powered up again.
+p19:  • When a battery is used as the power supply for the ESP32 series of chips and modules, a supply voltage
+p19:  supervisor is recommended, so that a boot failure due to low voltage is avoided. Users are
+p19:  recommended to pull CHIP_PU low if the power supply for ESP32 is below 2.3 V.
+p19: Notes on power supply:
+p19:  • The operating voltage of ESP32 ranges from 2.3 V to 3.6 V. When using a single-power supply, the
+p19:  recommended voltage of the power supply is 3.3 V, and its recommended output current is 500 mA or
+p19:  more.
+p19:  • PSRAM and flash both are powered by VDD_SDIO. If the chip has an in-package flash, the voltage of
+p19:  VDD_SDIO is determined by the operating voltage of the in-package flash. If the chip also connects to
+p19:  an external PSRAM, the operating voltage of external PSRAM must match that of the in-package flash.
+p19:  This also applies if the chip has an in-package PSRAM but also connects to an external flash.
+p19: Espressif Systems  19  ESP32 Series Datasheet v5.3
+p19:  Submit Documentation Feedback
+p20: 2 Pins
+p20:  • When VDD_SDIO 1.8 V is used as the power supply for external flash/PSRAM, a 2 kΩ grounding resistor
+p20:  should be added to VDD_SDIO. For the circuit design, please refer to
+p20:  ESP32 Hardware Design Guidelines.
+p20:  • When the three digital power supplies are used to drive peripherals, e.g., 3.3 V flash, they should comply
+p20:  with the peripherals’ specifications.
+p20: 2.6 Pin Mapping Between Chip and Flash/PSRAM
+p20: Table 2-5 lists the pin-to-pin mapping between the chip and the in-package flash/PSRAM. The chip pins listed
+p20: here are not recommended for other usage.
+p20: For the data port connection between ESP32 and off-package flash/PSRAM please refer to Table 2-6.
+p20:  Table 2-5. Pin-to-Pin Mapping Between Chip and In-Package Flash/PSRAM
+p20:  ESP32-U4WDH  In-Package Flash (4 MB)
+p20:  SD_DATA_1  IO0/DI
+p20:  GPIO17  IO1/DO
+p20:  SD_DATA_0  IO2/WP#
+p20:  SD_CMD  IO3/HOLD#
+p20:  SD_CLK  CLK
+p20:  GPIO16  CS#
+p20:  GND  VSS
+p20:  1
+p20:  VDD_SDIO  VDD
+p20:  ESP32-D0WDRH2-V3  In-Package PSRAM (2 MB)
+p20:  SD_DATA_1  SIO0/SI
+p20:  SD_DATA_0  SIO1/SO
+p20:  SD_DATA_3  SIO2
+p20:  SD_DATA_2  SIO3
+p20:  SD_CLK  SCLK
+p20:  2
+p20:  GPIO16  CE#
+p20:  GND  VSS
+p20:  1
+p20:  VDD_SDIO  VDD
+p20:  Table 2-6. Pin-to-Pin Mapping Between Chip and Off-Package Flash/PSRAM
+p20:  Chip Pin  Off-Package Flash
+p20:  SD_DATA_1/SPID  IO0/DI
+p20:  SD_DATA_0/SPIQ  IO1/DO
+p20:  SD_DATA_3/SPIWP  IO2/WP#
+p20:  SD_DATA_2/SPIHD  IO3/HOLD#
+p20:  SD_CLK  CLK
+p20:  SD_CMD  CS#
+p20:  GND  VSS
+p20:  VDD_SDIO  VDD
+p20:  Cont’d on next page
+p20: Espressif Systems  20  ESP32 Series Datasheet v5.3
+p20:  Submit Documentation Feedback
+p21: 2 Pins
+p21:  Table 2-6 – cont’d from previous page
+p21:  Chip Pin  Off-Package PSRAM
+p21:  Chip Pin  Off-Package PSRAM
+p21:  SD_DATA_1  SIO0/SI
+p21:  SD_DATA_0  SIO1/SO
+p21:  SD_DATA_3  SIO2
+p21:  SD_DATA_2  SIO3
+p21:  3
+p21:  SD_CLK/GPIO17  SCLK
+p21:  2
+p21:  GPIO16  CE#
+p21:  GND  VSS
+p21:  VDD_SDIO  VDD
+p21:  Note:
+p21:  1. As the in-package flash (ESP32-U4WDH) and the in-package PSRAM (ESP32-D0WDRH2-V3) operate at 3.3 V,
+p21:  VDD_SDIO must be powered by VDD3P3_RTC via a 6 Ω resistor. See Figure 2-3 ESP32 Power Scheme.
+p21:  2. If GPIO16 is used to connect to PSRAM’s CE# signal, please add a pull-up resistor at the GPIO16 pin. See
+p21:  ESP32-WROVER-E Datasheet > Figure Schematics of ESP32-WROVER-E.
+p21:  3. SD_CLK and GPIO17 pins are available to connect to the SCLK signal of external PSRAM.
+p21:  • If SD_CLK pin is selected, one GPIO (i.e., GPIO17) will be saved. The saved GPIO can be used for other
+p21:  purposes. This connection has passed internal tests, but relevant certification has not been completed.
+p21:  • Or GPIO17 pin is used to connect to the SCLK signal. This connection has passed relevant certification,
+p21:  see certificates for ESP32-WROVER-E.
+p21:  Please select the proper pin for your specific applications.
+p21: Espressif Systems  21  ESP32 Series Datasheet v5.3
+p21:  Submit Documentation Feedback
+p22: 3 Boot Configurations
+p22: 3  Boot Configurations
+p22: The chip allows for configuring the following boot parameters through strapping pins and eFuse bits at
+p22: power-up or a hardware reset, without microcontroller interaction.
+p22:  • Chip boot mode
+p22:  – Strapping pin: GPIO0 and GPIO2
+p22:  • Internal LDO (VDD_SDIO) Voltage
+p22:  – Strapping pin: MTDI
+p22:  – eFuse bit: EFUSE_SDIO_FORCE and EFUSE_SDIO_TIEH
+p22:  • U0TXD printing
+p22:  – Strapping pin: MTDO
+p22:  • Timing of SDIO Slave
+p22:  – Strapping pin: MTDO and GPIO5
+p22:  • JTAG signal source
+p22:  – eFuse bit: EFUSE_DISABLE_JTAG
+p22: The default values of all the above eFuse bits are 0, which means that they are not burnt. Given that eFuse is
+p22: one-time programmable, once an eFuse bit is programmed to 1, it can never be reverted to 0. For how to
+p22: program eFuse bits, please refer to ESP32 Technical Reference Manual > Chapter eFuse Controller.
+p22: The default values of the strapping pins, namely the logic levels, are determined by pins’internal weak
+p22: pull-up/pull-down resistors at reset if the pins are not connected to any circuit, or connected to an external
+p22: high-impedance circuit.
+p22:  Table 3-1. Default Configuration of Strapping Pins
+p22:  Strapping Pin  Default Configuration  Bit Value
+p22:  GPIO0  Pull-up  1
+p22:  GPIO2  Pull-down  0
+p22:  MTDI  Pull-down  0
+p22:  MTDO  Pull-up  1
+p22:  GPIO5  Pull-up  1
+p22: To change the bit values, the strapping pins should be connected to external pull-down/pull-up resistances. If
+p22: the ESP32 is used as a device by a host MCU, the strapping pin voltage levels can also be controlled by the
+p22: host MCU.
+p22: All strapping pins have latches. At system reset, the latches sample the bit values of their respective strapping
+p22: pins and store them until the chip is powered down or shut down. The states of latches cannot be changed in
+p22: any other way. It makes the strapping pin values available during the entire chip operation, and the pins are
+p22: freed up to be used as regular IO pins after reset.
+p22: The timing of signals connected to the strapping pins should adhere to the setup time and hold time
+p22: specifications in Table 3-2 and Figure 3-1.
+p22: Espressif Systems  22  ESP32 Series Datasheet v5.3
+p22:  Submit Documentation Feedback
+p23: 3 Boot Configurations
+p23:  Table 3-2. Description of Timing Parameters for the Strapping Pins
+p23:  Parameter  Description  Min (ms)
+p23:  Setup time is the time reserved for the power rails to stabilize be-
+p23:  tSU  0
+p23:  fore the CHIP_PU pin is pulled high to activate the chip.
+p23:  Hold time is the time reserved for the chip to read the strapping
+p23:  tH  pin values after CHIP_PU is already high and before these pins  1
+p23:  start operating as regular IO pins.
+p23:  tSU  tH
+p23:  VIH_nRST
+p23:  CHIP_PU
+p23:  VIH
+p23:  Strapping pin
+p23:  Figure 3-1. Visualization of Timing Parameters for the Strapping Pins
+p23: 3.1  Chip Boot Mode Control
+p23: GPIO0 and GPIO2 control the boot mode after the reset is released. See Table 3-3 Chip Boot Mode
+p23: Control.
+p23:  Table 3-3. Chip Boot Mode Control
+p23:  Boot Mode  GPIO0  GPIO2
+p23:  SPI Boot Mode  1  Any value
+p23:  Joint Download Boot Mode 2  0  0
+p23:  1 Bold marks the default value and configuration.
+p23:  2 Joint Download Boot mode supports the following
+p23:  download methods:
+p23:  • SDIO Download Boot
+p23:  • UART Download Boot
+p23: In Joint Download Boot mode, the detailed boot flow of the chip is put below 3-2.
+p23: Espressif Systems  23  ESP32 Series Datasheet v5.3
+p23:  Submit Documentation Feedback
+p24: 3 Boot Configurations
+p24:  Figure 3-2. Chip Boot Flow
+p24: uart_download_dis controls boot mode behaviors:
+p24: It permanently disables Download Boot mode when uart_download_dis is set to 1 (valid only for ESP32 chip
+p24: revisions v3.0 and higher).
+p24: 3.2  Internal LDO (VDD_SDIO) Voltage Control
+p24: The required VDD_SPI voltage for the chips of the ESP32 Series can be found in Table 1-1 Comparison.
+p24: MTDI is used to select the VDD_SDIO power supply voltage at reset:
+p24:  • MTDI = 0 (by default), VDD_SDIO pin is powered directly from VDD3P3_RTC. Typically this voltage is 3.3
+p24:  V. For more information, see Section 2.5.2 Power Scheme.
+p24:  • MTDI = 1, VDD_SDIO pin is powered from internal 1.8 V LDO.
+p24: This functionality can be overridden by setting EFUSE_SDIO_FORCE to 1, in which case the EFUSE_SDIO_TIEH
+p24: determines the VDD_SDIO voltage:
+p24:  • EFUSE_SDIO_TIEH = 0, VDD_SDIO connects to 1.8 V LDO.
+p24:  • EFUSE_SDIO_TIEH = 1, VDD_SDIO connects to VDD3P3_RTC.
+p24: Espressif Systems  24  ESP32 Series Datasheet v5.3
+p24:  Submit Documentation Feedback
+p25: 3 Boot Configurations
+p25: 3.3  U0TXD Printing Control
+p25: During booting, the strapping pin MTDO can be used to control the U0TXD Printing, as Table 3-4 shows.
+p25:  Table 3-4. U0TXD Printing Control
+p25:  U0TXD Printing Control  MTDO
+p25:  Enabled 1  1
+p25:  Disabled  0
+p25:  1 Bold marks the default value and
+p25:  configuration.
+p25: 3.4  Timing Control of SDIO Slave
+p25: The strapping pin MTDO and GPIO5 can be used to control the timing of SDIO slave, see Table 3-5 Timing
+p25: Control of SDIO Slave.
+p25:  Table 3-5. Timing Control of SDIO Slave
+p25:  Edge behavior  MTDO  GPIO5
+p25:  Falling edge sampling, falling edge output  0  0
+p25:  Falling edge sampling, rising edge output  0  1
+p25:  Rising edge sampling, falling edge output  1  0
+p25:  Rising edge sampling, rising edge output  1  1
+p25:  1 Bold marks the default value and configuration.
+p25: 3.5 JTAG Signal Source Control
+p25: If EFUSE_DISABLE_JTAG is set to 1, the source of JTAG signals can be disabled.
+p25: Espressif Systems  25  ESP32 Series Datasheet v5.3
+p25:  Submit Documentation Feedback
+p26: 4 Functional Description
+p26: 4 Functional Description
+p26: 4.1  CPU and Memory
+p26: 4.1.1 CPU
+p26: ESP32 contains one or two low-power Xtensa® 32-bit LX6 microprocessor(s) with the following
+p26: features:
+p26:  • 7-stage pipeline to support the clock frequency of up to 240 MHz (160 MHz for ESP32-S0WD (NRND))
+p26:  • 16/24-bit Instruction Set provides high code-density
+p26:  • Support for Floating Point Unit
+p26:  • Support for DSP instructions, such as a 32-bit multiplier, a 32-bit divider, and a 40-bit MAC
+p26:  • Support for 32 interrupt vectors from about 70 interrupt sources
+p26: The single-/dual-CPU interfaces include:
+p26:  • Xtensa RAM/ROM Interface for instructions and data
+p26:  • Xtensa Local Memory Interface for fast peripheral register access
+p26:  • External and internal interrupt sources
+p26:  • JTAG for debugging
+p26: For information about the Xtensa® Instruction Set Architecture, please refer to
+p26: Xtensa® Instruction Set Architecture (ISA) Summary.
+p26: 4.1.2 Internal Memory
+p26: ESP32’s internal memory includes:
+p26:  • 448 KB of ROM for booting and core functions
+p26:  • 520 KB of on-chip SRAM for data and instructions
+p26:  • 8 KB of SRAM in RTC, which is called RTC FAST Memory and can be used for data storage; it is accessed
+p26:  by the main CPU during RTC Boot from the Deep-sleep mode.
+p26:  • 8 KB of SRAM in RTC, which is called RTC SLOW Memory and can be accessed by the ULP coprocessor
+p26:  during the Deep-sleep mode.
+p26:  • 1 Kbit of eFuse: 256 bits are used for the system (MAC address and chip configuration) and the
+p26:  remaining 768 bits are reserved for customer applications, including flash-encryption and chip-ID.
+p26:  • In-package flash or PSRAM
+p26:  Note:
+p26:  Products in the ESP32 series differ from each other, in terms of their support for in-package flash or PSRAM and the
+p26:  size of them. For details, please refer to Section 1 ESP32 Series Comparison.
+p26: Espressif Systems  26  ESP32 Series Datasheet v5.3
+p26:  Submit Documentation Feedback
+p27: 4 Functional Description
+p27: 4.1.3 External Flash and RAM
+p27: ESP32 supports multiple external QSPI flash and external RAM (SRAM) chips. More details can be found in
+p27: ESP32 Technical Reference Manual > Chapter SPI Controller. ESP32 also supports hardware
+p27: encryption/decryption based on AES to protect developers’ programs and data in flash.
+p27: ESP32 can access the external QSPI flash and SRAM through high-speed caches.
+p27:  • Up to 16 MB of external flash can be mapped into CPU instruction memory space and read-only memory
+p27:  space simultaneously.
+p27:  – When external flash is mapped into CPU instruction memory space, up to 11 MB + 248 KB can be
+p27:  mapped at a time. Note that if more than 3 MB + 248 KB are mapped, cache performance will be
+p27:  reduced due to speculative reads by the CPU.
+p27:  – When external flash is mapped into read-only data memory space, up to 4 MB can be mapped at a
+p27:  time. 8-bit, 16-bit and 32-bit reads are supported.
+p27:  • External RAM can be mapped into CPU data memory space. SRAM up to 8 MB is supported and up to 4
+p27:  MB can be mapped at a time. 8-bit, 16-bit and 32-bit reads and writes are supported.
+p27:  Note:
+p27:  After ESP32 is initialized, firmware can customize the mapping of external RAM or flash into the CPU address space.
+p27: 4.1.4  Address Mapping Structure
+p27: The structure of address mapping is shown in Figure 4-1. The memory and peripheral mapping is shown in
+p27: Table 4-1.
+p27:  Figure 4-1. Address Mapping Structure
+p27: Espressif Systems  27  ESP32 Series Datasheet v5.3
+p27:  Submit Documentation Feedback
+p28: 4 Functional Description
+p28:  Table 4-1. Memory and Peripheral Mapping
+p28:  Category  Target  Start Address  End Address  Size
+p28:  Internal ROM 0  0×4000_0000  0×4005_FFFF  384 KB
+p28:  Internal ROM 1  0×3FF9_0000  0×3FF9_FFFF  64 KB
+p28:  Internal SRAM 0  0×4007_0000  0×4009_FFFF  192 KB
+p28:  0×3FFE_0000  0×3FFF_FFFF
+p28:  Embedded  Internal SRAM 1  128 KB
+p28:  0×400A_0000  0×400B_FFFF
+p28:  Memory
+p28:  Internal SRAM 2  0×3FFA_E000  0×3FFD_FFFF  200 KB
+p28:  0×3FF8_0000  0×3FF8_1FFF
+p28:  RTC FAST Memory  8 KB
+p28:  0×400C_0000  0×400C_1FFF
+p28:  RTC SLOW Memory  0×5000_0000  0×5000_1FFF  8 KB
+p28:  0×3F40_0000  0×3F7F_FFFF  4 MB
+p28:  External  External Flash
+p28:  0×400C_2000  0×40BF_FFFF  11 MB+248 KB
+p28:  Memory
+p28:  External RAM  0×3F80_0000  0×3FBF_FFFF  4 MB
+p28:  DPort Register  0×3FF0_0000  0×3FF0_0FFF  4 KB
+p28:  AES Accelerator  0×3FF0_1000  0×3FF0_1FFF  4 KB
+p28:  RSA Accelerator  0×3FF0_2000  0×3FF0_2FFF  4 KB
+p28:  SHA Accelerator  0×3FF0_3000  0×3FF0_3FFF  4 KB
+p28:  Secure Boot  0×3FF0_4000  0×3FF0_4FFF  4 KB
+p28:  Cache MMU Table  0×3FF1_0000  0×3FF1_3FFF  16 KB
+p28:  PID Controller  0×3FF1_F000  0×3FF1_FFFF  4 KB
+p28:  UART0  0×3FF4_0000  0×3FF4_0FFF  4 KB
+p28:  SPI1  0×3FF4_2000  0×3FF4_2FFF  4 KB
+p28:  SPI0  0×3FF4_3000  0×3FF4_3FFF  4 KB
+p28:  GPIO  0×3FF4_4000  0×3FF4_4FFF  4 KB
+p28:  RTC  0×3FF4_8000  0×3FF4_8FFF  4 KB
+p28:  IO MUX  0×3FF4_9000  0×3FF4_9FFF  4 KB
+p28:  SDIO Slave  0×3FF4_B000  0×3FF4_BFFF  4 KB
+p28:  UDMA1  0×3FF4_C000  0×3FF4_CFFF  4 KB
+p28:  Peripheral  I2S0  0×3FF4_F000  0×3FF4_FFFF  4 KB
+p28:  UART1  0×3FF5_0000  0×3FF5_0FFF  4 KB
+p28:  I2C0  0×3FF5_3000  0×3FF5_3FFF  4 KB
+p28:  UDMA0  0×3FF5_4000  0×3FF5_4FFF  4 KB
+p28:  SDIO Slave  0×3FF5_5000  0×3FF5_5FFF  4 KB
+p28:  RMT  0×3FF5_6000  0×3FF5_6FFF  4 KB
+p28:  PCNT  0×3FF5_7000  0×3FF5_7FFF  4 KB
+p28:  SDIO Slave  0×3FF5_8000  0×3FF5_8FFF  4 KB
+p28:  LED PWM  0×3FF5_9000  0×3FF5_9FFF  4 KB
+p28:  eFuse Controller  0×3FF5_A000  0×3FF5_AFFF  4 KB
+p28:  Flash Encryption  0×3FF5_B000  0×3FF5_BFFF  4 KB
+p28:  PWM0  0×3FF5_E000  0×3FF5_EFFF  4 KB
+p28:  TIMG0  0×3FF5_F000  0×3FF5_FFFF  4 KB
+p28:  TIMG1  0×3FF6_0000  0×3FF6_0FFF  4 KB
+p28:  SPI2  0×3FF6_4000  0×3FF6_4FFF  4 KB
+p28:  SPI3  0×3FF6_5000  0×3FF6_5FFF  4 KB
+p28: Espressif Systems  28  ESP32 Series Datasheet v5.3
+p28:  Submit Documentation Feedback
+p29: 4 Functional Description
+p29:  Category  Target  Start Address  End Address  Size
+p29:  SYSCON  0×3FF6_6000  0×3FF6_6FFF  4 KB
+p29:  I2C1  0×3FF6_7000  0×3FF6_7FFF  4 KB
+p29:  SDMMC  0×3FF6_8000  0×3FF6_8FFF  4 KB
+p29:  EMAC  0×3FF6_9000  0×3FF6_AFFF  8 KB
+p29:  TWAI  0×3FF6_B000  0×3FF6_BFFF  4 KB
+p29:  Peripheral
+p29:  PWM1  0×3FF6_C000  0×3FF6_CFFF  4 KB
+p29:  I2S1  0×3FF6_D000  0×3FF6_DFFF  4 KB
+p29:  UART2  0×3FF6_E000  0×3FF6_EFFF  4 KB
+p29:  PWM2  0×3FF6_F000  0×3FF6_FFFF  4 KB
+p29:  PWM3  0×3FF7_0000  0×3FF7_0FFF  4 KB
+p29:  RNG  0×3FF7_5000  0×3FF7_5FFF  4 KB
+p29: 4.1.5 Cache
+p29: ESP32 uses a two-way set-associative cache. Each of the two CPUs has 32 KB of cache featuring a block
+p29: size of 32 bytes for accessing external storage.
+p29: For details, see ESP32 Technical Reference Manual > Chapter System and Memory > Section Cache.
+p29: 4.2  System Clocks
+p29: 4.2.1  CPU Clock
+p29: Upon reset, an external crystal clock source is selected as the default CPU clock. The external crystal clock
+p29: source also connects to a PLL to generate a high-frequency clock (typically 160 MHz).
+p29: In addition, ESP32 has an internal 8 MHz oscillator. The application can select the clock source from the
+p29: external crystal clock source, the PLL clock or the internal 8 MHz oscillator. The selected clock source drives
+p29: the CPU clock directly, or after division, depending on the application.
+p29: 4.2.2  RTC Clock
+p29: The RTC clock has five possible sources:
+p29:  • External low-speed (32 kHz) crystal clock
+p29:  • External crystal clock divided by 4
+p29:  • Internal RC oscillator (typically about 150 kHz, and adjustable)
+p29:  • Internal 8 MHz oscillator
+p29:  • Internal 31.25 kHz clock (derived from the internal 8 MHz oscillator divided by 256)
+p29: When the chip is in the normal power mode and needs faster CPU accessing, the application can choose the
+p29: external high-speed crystal clock divided by 4 or the internal 8 MHz oscillator. When the chip operates in the
+p29: low-power mode, the application chooses the external low-speed (32 kHz) crystal clock, the internal RC clock
+p29: or the internal 31.25 kHz clock.
+p29: Espressif Systems  29  ESP32 Series Datasheet v5.3
+p29:  Submit Documentation Feedback
+p30: 4 Functional Description
+p30: 4.2.3 Audio PLL Clock
+p30: The audio clock is generated by the ultra-low-noise fractional-N PLL.
+p30: For details, see ESP32 Technical Reference Manual > Chapter Reset and Clock.
+p30: 4.3  RTC and Low-power Management
+p30: 4.3.1 Power Management Unit (PMU)
+p30: With the use of advanced power-management technologies, ESP32 can switch between different power
+p30: modes.
+p30:  • Power modes
+p30:  – Active mode: The chip radio is powered up. The chip can receive, transmit, or listen.
+p30:  – Modem-sleep mode: The CPU is operational and the clock is configurable. The Wi-Fi/Bluetooth
+p30:  baseband and radio are disabled.
+p30:  – Light-sleep mode: The CPU is paused. The RTC memory and RTC peripherals, as well as the ULP
+p30:  coprocessor are running. Any wake-up events (MAC, SDIO host, RTC timer, or external interrupts)
+p30:  will wake up the chip.
+p30:  – Deep-sleep mode: Only the RTC memory and RTC peripherals are powered up. Wi-Fi and Bluetooth
+p30:  connection data are stored in the RTC memory. The ULP coprocessor is functional.
+p30:  – Hibernation mode: The internal 8 MHz oscillator and ULP coprocessor are disabled. The RTC
+p30:  recovery memory is powered down. Only one RTC timer on the slow clock and certain RTC GPIOs
+p30:  are active. The RTC timer or the RTC GPIOs can wake up the chip from the Hibernation mode.
+p30:  Table 4-2. Power Consumption by Power Modes
+p30:  Power mode  Description  Power Consumption
+p30:  Wi-Fi Tx packet
+p30:  Please refer to
+p30:  Active (RF working)  Wi-Fi/BT Tx packet
+p30:  Table 5-4 for details.
+p30:  Wi-Fi/BT Rx and listening
+p30:  *  Dual-core chip(s)  30 mA ~ 68 mA
+p30:  240 MHz
+p30:  Single-core chip(s)  N/A
+p30:  The CPU is  *  Dual-core chip(s)  27 mA ~ 44 mA
+p30:  Modem-sleep  160 MHz
+p30:  powered up.  Single-core chip(s)  27 mA ~ 34 mA
+p30:  Dual-core chip(s)  20 mA ~ 31 mA
+p30:  Normal speed: 80 MHz
+p30:  Single-core chip(s)  20 mA ~ 25 mA
+p30:  Light-sleep  -  0.8 mA
+p30:  The ULP coprocessor is powered up.  150 µA
+p30:  Deep-sleep  ULP sensor-monitored pattern  100 µA @1% duty
+p30:  RTC timer + RTC memory  10 µA
+p30:  Hibernation  RTC timer only  5 µA
+p30:  Power off  CHIP_PU is set to low level, the chip is powered down.  1 µA
+p30:  • * Among the ESP32 series of SoCs, ESP32-D0WD-V3, ESP32-D0WDRH2-V3, ESP32-U4WDH, ESP32-D0WD
+p30:  (NRND), ESP32-D0WDQ6 (NRND), and ESP32-D0WDQ6-V3 (NRND) have a maximum CPU frequency of 240 MHz,
+p30: Espressif Systems  30  ESP32 Series Datasheet v5.3
+p30:  Submit Documentation Feedback
+p31: 4 Functional Description
+p31:  ESP32-S0WD (NRND) has a maximum CPU frequency of 160 MHz.
+p31:  • When Wi-Fi is enabled, the chip switches between Active and Modem-sleep modes. Therefore, power consumption
+p31:  changes accordingly.
+p31:  • In Modem-sleep mode, the CPU frequency changes automatically. The frequency depends on the CPU load and
+p31:  the peripherals used.
+p31:  • During Deep-sleep, when the ULP coprocessor is powered on, peripherals such as GPIO and RTC I2C are able to
+p31:  operate.
+p31:  • When the system works in the ULP sensor-monitored pattern, the ULP coprocessor works with the ULP sensor
+p31:  periodically and the ADC works with a duty cycle of 1%, so the power consumption is 100 µA.
+p31: 4.3.2 Ultra-Low-Power Coprocessor
+p31: The ULP coprocessor and RTC memory remain powered on during the Deep-sleep mode. Hence, the
+p31: developer can store a program for the ULP coprocessor in the RTC slow memory to access the peripheral
+p31: devices, internal timers and internal sensors during the Deep-sleep mode. This is useful for designing
+p31: applications where the CPU needs to be woken up by an external event, or a timer, or a combination of the
+p31: two, while maintaining minimal power consumption.
+p31: For details, see ESP32 Technical Reference Manual > Chapter ULP Coprocessor.
+p31: 4.4  Timers and Watchdogs
+p31: 4.4.1 General Purpose Timers
+p31: There are four general-purpose timers embedded in the chip. They are all 64-bit generic timers which are
+p31: based on 16-bit prescalers and 64-bit auto-reload-capable up/down-timers.
+p31: The timers feature:
+p31:  • A 16-bit clock prescaler, from 2 to 65536
+p31:  • A 64-bit timer
+p31:  • Configurable up/down timer: incrementing or decrementing
+p31:  • Halt and resume of time-base counter
+p31:  • Auto-reload at alarming
+p31:  • Software-controlled instant reload
+p31:  • Level and edge interrupt generation
+p31: For details, see ESP32 Technical Reference Manual > Chapter Timer Group.
+p31: 4.4.2  Watchdog Timers
+p31: The chip has three watchdog timers: one in each of the two timer modules (called the Main Watchdog Timer,
+p31: or MWDT) and one in the RTC module (called the RTC Watchdog Timer, or RWDT). These watchdog timers are
+p31: intended to recover from an unforeseen fault causing the application program to abandon its normal
+p31: sequence. A watchdog timer has four stages. Each stage may trigger one of three or four possible actions
+p31: upon the expiry of its programmed time period, unless the watchdog is fed or disabled. The actions are:
+p31: Espressif Systems  31  ESP32 Series Datasheet v5.3
+p31:  Submit Documentation Feedback
+p32: 4 Functional Description
+p32: interrupt, CPU reset, core reset, and system reset. Only the RWDT can trigger the system reset, and is able to
+p32: reset the entire chip, including the RTC itself. A timeout value can be set for each stage individually.
+p32: During flash boot the RWDT and the first MWDT start automatically in order to detect, and recover from,
+p32: booting problems.
+p32: The watchdogs have the following features:
+p32:  • Four stages, each of which can be configured or disabled separately
+p32:  • A programmable time period for each stage
+p32:  • One of three or four possible actions (interrupt, CPU reset, core reset, and system reset) upon the expiry
+p32:  of each stage
+p32:  • 32-bit expiry counter
+p32:  • Write protection that prevents the RWDT and MWDT configuration from being inadvertently altered
+p32:  • SPI flash boot protection
+p32:  If the boot process from an SPI flash does not complete within a predetermined time period, the
+p32:  watchdog will reboot the entire system.
+p32: For details, see ESP32 Technical Reference Manual > Chapter Watchdog Timers.
+p32: 4.5 Cryptographic Hardware Accelerators
+p32: ESP32 is equipped with hardware accelerators of general algorithms, such as AES (FIPS PUB 197), SHA (FIPS
+p32: PUB 180-4), and RSA. The chip also supports independent arithmetic, such as large-number modular
+p32: multiplication and large-number multiplication. The maximum operation length for RSA, large-number modular
+p32: multiplication, and large-number multiplication is 4096 bits.
+p32: The hardware accelerators greatly improve operation speed and reduce software complexity. They also
+p32: support code encryption and dynamic decryption, which ensures that code in the flash will not be
+p32: hacked.
+p32: 4.6  Radio and Wi-Fi
+p32: The radio module consists of the following blocks:
+p32:  • 2.4 GHz receiver
+p32:  • 2.4 GHz transmitter
+p32:  • Bias and regulators
+p32:  • Balun and transmit-receive switch
+p32:  • Clock generator
+p32: 4.6.1  2.4 GHz Receiver
+p32: The 2.4 GHz receiver demodulates the 2.4 GHz RF signal to quadrature baseband signals and converts them
+p32: to the digital domain with two high-resolution, high-speed ADCs. To adapt to varying signal channel
+p32: conditions, RF filters, Automatic Gain Control (AGC), DC offset cancelation circuits and baseband filters are
+p32: integrated in the chip.
+p32: Espressif Systems  32  ESP32 Series Datasheet v5.3
+p32:  Submit Documentation Feedback
+p33: 4 Functional Description
+p33: 4.6.2 2.4 GHz Transmitter
+p33: The 2.4 GHz transmitter modulates the quadrature baseband signals to the 2.4 GHz RF signal, and drives the
+p33: antenna with a high-powered Complementary Metal Oxide Semiconductor (CMOS) power amplifier. The use of
+p33: digital calibration further improves the linearity of the power amplifier, enabling state-of-the-art performance in
+p33: delivering up to +20.5 dBm of power for an 802.11b transmission and +18 dBm for an 802.11n transmission.
+p33: Additional calibrations are integrated to cancel any radio imperfections, such as:
+p33:  • Carrier leakage
+p33:  • I/Q phase matching
+p33:  • Baseband nonlinearities
+p33:  • RF nonlinearities
+p33:  • Antenna matching
+p33: These built-in calibration routines reduce the amount of time required for product testing, and render the
+p33: testing equipment unnecessary.
+p33: 4.6.3  Clock Generator
+p33: The clock generator produces quadrature clock signals of 2.4 GHz for both the receiver and the transmitter. All
+p33: components of the clock generator are integrated into the chip, including all inductors, varactors, filters,
+p33: regulators and dividers.
+p33: The clock generator has built-in calibration and self-test circuits. Quadrature clock phases and phase noise
+p33: are optimized on-chip with patented calibration algorithms which ensure the best performance of the receiver
+p33: and the transmitter.
+p33: 4.6.4  Wi-Fi Radio and Baseband
+p33: ESP32 implements a TCP/IP and full 802.11 b/g/n Wi-Fi MAC protocol. It supports the Basic Service Set (BSS)
+p33: STA and SoftAP operations under the Distributed Control Function (DCF). Power management is handled with
+p33: minimal host interaction to minimize the active-duty period.
+p33: The ESP32 Wi-Fi Radio and Baseband support the following features:
+p33:  • 802.11b/g/n
+p33:  • 802.11n MCS0-7 in both 20 MHz and 40 MHz bandwidth
+p33:  • 802.11n MCS32 (RX)
+p33:  • 802.11n 0.4 µs guard-interval
+p33:  • up to 150 Mbps of data rate
+p33:  • Receiving STBC 2×1
+p33:  • Up to 20.5 dBm of transmitting power
+p33:  • Adjustable transmitting power
+p33:  • Antenna diversity
+p33:  ESP32 supports antenna diversity with an external RF switch. One or more GPIOs control the RF switch
+p33:  and selects the best antenna to minimize the effects of channel fading.
+p33: Espressif Systems  33  ESP32 Series Datasheet v5.3
+p33:  Submit Documentation Feedback
+p34: 4 Functional Description
+p34: 4.6.5 Wi-Fi MAC
+p34: The ESP32 Wi-Fi MAC applies low-level protocol functions automatically. They are as follows:
+p34:  • Four virtual Wi-Fi interfaces
+p34:  • Simultaneous Infrastructure BSS Station mode/SoftAP mode/Promiscuous mode
+p34:  • RTS protection, CTS protection, Immediate Block ACK
+p34:  • Defragmentation
+p34:  • TX/RX A-MPDU, RX A-MSDU
+p34:  • TXOP
+p34:  • WMM
+p34:  • CCMP (CBC-MAC, counter mode), TKIP (MIC, RC4), WAPI (SMS4), WEP (RC4) and CRC
+p34:  • Automatic beacon monitoring (hardware TSF)
+p34: 4.7  Bluetooth
+p34: The chip integrates a Bluetooth link controller and Bluetooth baseband, which carry out the baseband
+p34: protocols and other low-level link routines, such as modulation/demodulation, packet processing, bit stream
+p34: processing, frequency hopping, etc.
+p34: 4.7.1  Bluetooth Radio and Baseband
+p34: The Bluetooth Radio and Baseband support the following features:
+p34:  • Class-1, class-2 and class-3 transmit output powers, and a dynamic control range of up to 21 dB
+p34:  • π/4 DQPSK and 8 DPSK modulation
+p34:  • High performance in NZIF receiver sensitivity with a minimum sensitivity of -94 dBm
+p34:  • Class-1 operation without external PA
+p34:  • Internal SRAM allows full-speed data-transfer, mixed voice and data, and full piconet operation
+p34:  • Logic for forward error correction, header error control, access code correlation, CRC, demodulation,
+p34:  encryption bit stream generation, whitening and transmit pulse shaping
+p34:  • ACL, SCO, eSCO, and AFH
+p34:  • A-law, µ-law, and CVSD digital audio CODEC in PCM interface
+p34:  • SBC audio CODEC
+p34:  • Power management for low-power applications
+p34:  • SMP with 128-bit AES
+p34: 4.7.2 Bluetooth Interface
+p34:  • Provides UART HCI interface, up to 4 Mbps
+p34:  • Provides SDIO/SPI HCI interface
+p34:  • Provides PCM/I2S audio interface
+p34: Espressif Systems  34  ESP32 Series Datasheet v5.3
+p34:  Submit Documentation Feedback
+p35: 4 Functional Description
+p35: 4.7.3  Bluetooth Stack
+p35: The Bluetooth stack of the chip is compliant with the Bluetooth v4.2 BR/EDR and Bluetooth LE specifications.
+p35: 4.7.4  Bluetooth Link Controller
+p35: The link controller operates in three major states: standby, connection and sniff. It enables multiple
+p35: connections, and other operations, such as inquiry, page, and secure simple-pairing, and therefore enables
+p35: Piconet and Scatternet. Below are the features:
+p35:  • Classic Bluetooth
+p35:  – Device Discovery (inquiry, and inquiry scan)
+p35:  – Connection establishment (page, and page scan)
+p35:  – Multi-connections
+p35:  – Asynchronous data reception and transmission
+p35:  – Synchronous links (SCO/eSCO)
+p35:  – Master/Slave Switch
+p35:  – Adaptive Frequency Hopping and Channel assessment
+p35:  – Broadcast encryption
+p35:  – Authentication and encryption
+p35:  – Secure Simple-Pairing
+p35:  – Multi-point and scatternet management
+p35:  – Sniff mode
+p35:  – Connectionless Slave Broadcast (transmitter and receiver)
+p35:  – Enhanced Power Control
+p35:  – Ping
+p35:  • Bluetooth Low Energy
+p35:  – Advertising
+p35:  – Scanning
+p35:  – Simultaneous advertising and scanning
+p35:  – Multiple connections
+p35:  – Asynchronous data reception and transmission
+p35:  – Adaptive Frequency Hopping and Channel assessment
+p35:  – Connection parameter update
+p35:  – Data Length Extension
+p35:  – Link Layer Encryption
+p35:  – LE Ping
+p35: Espressif Systems  35  ESP32 Series Datasheet v5.3
+p35:  Submit Documentation Feedback
+p36: 4 Functional Description
+p36: 4.8  Digital Peripherals
+p36: 4.8.1 General Purpose Input / Output Interface (GPIO)
+p36: ESP32 has 34 GPIO pins which can be assigned various functions by programming the appropriate registers.
+p36: There are several kinds of GPIOs: digital-only, analog-enabled, capacitive-touch-enabled, etc. Analog-enabled
+p36: GPIOs and Capacitive-touch-enabled GPIOs can be configured as digital GPIOs.
+p36: Most of the digital GPIOs can be configured as internal pull-up or pull-down, or set to high impedance. When
+p36: configured as an input, the input value can be read through the register. The input can also be set to
+p36: edge-trigger or level-trigger to generate CPU interrupts. Most of the digital IO pins are bi-directional,
+p36: non-inverting and tristate, including input and output buffers with tristate control. These pins can be
+p36: multiplexed with other functions, such as the SDIO, UART, SPI, etc. (More details can be found in the
+p36: Appendix, Table IO_MUX. ) For low-power operations, the GPIOs can be set to hold their states.
+p36: For details, see Section 4.10 Peripheral Pin Configurations, Appendix A –ESP32 Pin Lists and
+p36: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p36: 4.8.2  Serial Peripheral Interface (SPI)
+p36: ESP32 integrates four SPI controllers which can be used to communicate with external devices that use the
+p36: SPI protocol. Controller SPI0 is used as a buffer for accessing external memory. Controller SPI1 can be used
+p36: as a master. Controllers SPI2 and SPI3 can be configured as either a master or a slave.
+p36: SPI1, SPI2, and SPI3 use signal buses prefixed with SPI, HSPI, and VSPI, respectively.
+p36: Features of General Purpose SPI (GP-SPI)
+p36:  • Programmable data transfer length, in multiples of 1 byte
+p36:  • Four-line full-duplex/half-duplex communication and three-line half-duplex communication support
+p36:  • Master mode and slave mode
+p36:  • Programmable CPOL and CPHA
+p36:  • Programmable clock
+p36: For details, see ESP32 Technical Reference Manual > Chapter SPI Controller.
+p36: Pin Assignment
+p36: For SPI, the pins are multiplexed with GPIO6 ~ GPIO11 via the IO MUX. For HSPI, the pins are multiplexed with
+p36: GPIO2, GPIO4, GPIO12 ~ GPIO15 via the IO MUX. For VSPI, the pins are multiplexed with GPIO5, GPIO18 ~
+p36: GPIO19, GPIO21 ~ GPIO23 via the IO MUX.
+p36: For more information about the pin assignment, see Section 4.10 Peripheral Pin Configurations and
+p36: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p36: 4.8.3 Universal Asynchronous Receiver Transmitter (UART)
+p36: ESP32 has three UART interfaces that facilitate the transmission and reception of asynchronous serial data
+p36: between the chip and external UART devices.
+p36: Espressif Systems  36  ESP32 Series Datasheet v5.3
+p36:  Submit Documentation Feedback
+p37: 4 Functional Description
+p37: Feature List
+p37:  • Programmable baud rates up to 5 MBaud
+p37:  • RAM shared by TX FIFOs and RX FIFOs
+p37:  • Supports input baud rate self-check
+p37:  • Support for various lengths of data bits and stop bits
+p37:  • Parity bit support
+p37:  • Asynchronous communication (RS232 and RS485) and IrDA support
+p37:  • Supports DMA to communicate data in high speed
+p37:  • Supports UART wake-up
+p37:  • Supports both software and hardware flow control
+p37: For details, see ESP32 Technical Reference Manual > Chapter UART Controller.
+p37: Pin Assignment
+p37: The pins for UART can be chosen from any GPIOs via the GPIO Matrix.
+p37: For more information about the pin assignment, see Section 4.10 Peripheral Pin Configurations and
+p37: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p37: 4.8.4  I2C Interface
+p37: ESP32 has two I2C bus interfaces which can serve as I2C master or slave, depending on the user’s
+p37: configuration.
+p37: Feature List
+p37:  • Standard mode (100 Kbit/s)
+p37:  • Fast mode (400 Kbit/s)
+p37:  • Up to 5 MHz, yet constrained by SDA pull-up strength
+p37:  • Support for 7-bit and 10-bit addressing, as well as dual address mode
+p37:  • Supports continuous data transmission with disabled Serial Clock Line (SCL)
+p37:  • Supports programmable digital noise filter
+p37: Users can program command registers to control I2C interfaces, so that they have more flexibility.
+p37: For details, see ESP32 Technical Reference Manual > Chapter I2C Controller.
+p37: Pin Assignment
+p37: For regular I2C, the pins used can be chosen from any GPIOs via the GPIO Matrix.
+p37: For more information about the pin assignment, see Section 4.10 Peripheral Pin Configurations and
+p37: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p37: Espressif Systems  37  ESP32 Series Datasheet v5.3
+p37:  Submit Documentation Feedback
+p38: 4 Functional Description
+p38: 4.8.5 I2S Interface
+p38: The I2S Controller in the ESP32 chip provides a flexible communication interface for streaming digital data in
+p38: multimedia applications, particularly digital audio applications.
+p38: Feature List
+p38:  • Master mode and slave mode
+p38:  • Full-duplex and half-duplex communications
+p38:  • A variety of audio standards supported
+p38:  • Configurable high-precision output clock
+p38:  • Supports PDM signal input and output
+p38:  • Configurable data transmit and receive modes
+p38: For details, see ESP32 Technical Reference Manual > Chapter I2S Controller.
+p38: Pin Assignment
+p38: The pins for the I2S Controller can be chosen from any GPIOs via the GPIO Matrix.
+p38: For more information about the pin assignment, see Section 4.10 Peripheral Pin Configurations and
+p38: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p38: 4.8.6 Remote Control Peripheral
+p38: The Remote Control Peripheral (RMT) controls the transmission and reception of infrared remote control
+p38: signals.
+p38: Feature List
+p38:  • Eight channels for sending and receiving infrared remote control signals
+p38:  • Independent transmission and reception capabilities for each channel
+p38:  • Clock divider counter, state machine, and receiver for each RX channel
+p38:  • Supports various infrared protocols
+p38: For details, see ESP32 Technical Reference Manual > Chapter Remote Control Peripheral.
+p38: Pin Assignment
+p38: The pins for the Remote Control Peripheral can be chosen from any GPIOs via the GPIO Matrix.
+p38: For more information about the pin assignment, see Section 4.10 Peripheral Pin Configurations and
+p38: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p38: 4.8.7 Pulse Counter Controller (PCNT)
+p38: The pulse counter controller (PCNT) is designed to count input pulses by tracking rising and falling edges of
+p38: the input pulse signal.
+p38: Espressif Systems  38  ESP32 Series Datasheet v5.3
+p38:  Submit Documentation Feedback
+p39: 4 Functional Description
+p39: Feature List
+p39:  • Eight independent pulse counter units
+p39:  • Each pulse counter unit has a 16-bit signed counter register and two channels
+p39:  • Counter modes: increment, decrement, or disable
+p39:  • Glitch filtering for input pulse signals and control signals
+p39:  • Selection between counting on rising or falling edges of the input pulse signal
+p39: For details, see ESP32 Technical Reference Manual > Chapter Pulse Count Controller.
+p39: Pin Assignment
+p39: The pins for the Pulse Count Controller can be chosen from any GPIOs via the GPIO Matrix.
+p39: For more information about the pin assignment, see Section 4.10 Peripheral Pin Configurations and
+p39: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p39: 4.8.8  LED PWM Controller
+p39: The LED PWM Controller (LEDC) is designed to generate PWM signals for LED control.
+p39: Feature List
+p39:  • Sixteen independent PWM generators
+p39:  • Maximum PWM duty cycle resolution of 20 bits
+p39:  • Eight independent timers with 20-bit counters, configurable fractional clock dividers and counter
+p39:  overflow values
+p39:  • Adjustable phase of PWM signal output
+p39:  • PWM duty cycle dithering
+p39:  • Automatic duty cycle fading
+p39: For details, see ESP32 Technical Reference Manual > Chapter LED PWM Controller.
+p39: Pin Assignment
+p39: The pins for the LED PWM Controller can be chosen from any GPIOs via the GPIO Matrix.
+p39: For more information about the pin assignment, see Section 4.10 Peripheral Pin Configurations and
+p39: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p39: 4.8.9  Motor Control PWM
+p39: The Pulse Width Modulation (PWM) controller can be used for driving digital motors and smart lights. The
+p39: controller consists of PWM timers, the PWM operator and a dedicated capture sub-module. Each timer
+p39: provides timing in synchronous or independent form, and each PWM operator generates a waveform for one
+p39: PWM channel. The dedicated capture sub-module can accurately capture events with external timing.
+p39: Espressif Systems  39  ESP32 Series Datasheet v5.3
+p39:  Submit Documentation Feedback
+p40: 4 Functional Description
+p40: Feature List
+p40:  • Three PWM timers for precise timing and frequency control
+p40:  – Every PWM timer has a dedicated 8-bit clock prescaler
+p40:  – The 16-bit counter in the PWM timer can work in count-up mode, count-down mode, or
+p40:  count-up-down mode
+p40:  – A hardware sync can trigger a reload on the PWM timer with a phase register. It will also trigger the
+p40:  prescaler’restart, so that the timer’s clock can also be synced, with selectable hardware
+p40:  synchronization source
+p40:  • Three PWM operators for generating waveform pairs
+p40:  – Six PWM outputs to operate in several topologies
+p40:  – Configurable dead time on rising and falling edges; each set up independently
+p40:  – Modulating of PWM output by high-frequency carrier signals, useful when gate drivers are insulated
+p40:  with a transformer
+p40:  • Fault Detection module
+p40:  – Programmable fault handling in both cycle-by-cycle mode and one-shot mode
+p40:  – A fault condition can force the PWM output to either high or low logic levels
+p40:  • Capture module for hardware-based signal processing
+p40:  – Speed measurement of rotating machinery
+p40:  – Measurement of elapsed time between position sensor pulses
+p40:  – Period and duty cycle measurement of pulse train signals
+p40:  – Decoding current or voltage amplitude derived from duty-cycle-encoded signals of current/voltage
+p40:  sensors
+p40:  – Three individual capture channels, each of which with a 32-bit time-stamp register
+p40:  – Selection of edge polarity and prescaling of input capture signals
+p40:  – The capture timer can sync with a PWM timer or external signals
+p40: For details, see ESP32 Technical Reference Manual > Chapter Motor Control PWM.
+p40: Pin Assignment
+p40: The pins for the Motor Control PWM can be chosen from any GPIOs via the GPIO Matrix.
+p40: For more information about the pin assignment, see Section 4.10 Peripheral Pin Configurations and
+p40: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p40: 4.8.10 SD/SDIO/MMC Host Controller
+p40: An SD/SDIO/MMC host controller is available on ESP32.
+p40: Espressif Systems  40  ESP32 Series Datasheet v5.3
+p40:  Submit Documentation Feedback
+p41: 4 Functional Description
+p41: Feature List
+p41:  • Supports two external cards
+p41:  • Supports SD Memory Card standard: version 3.0 and version 3.01)
+p41:  • Supports SDIO Version 3.0
+p41:  • Supports Consumer Electronics Advanced Transport Architecture (CE-ATA Version 1.1)
+p41:  • Supports Multimedia Cards (MMC version 4.41, eMMC version 4.5 and version 4.51)
+p41: The controller allows up to 80 MHz clock output in three different data-bus modes: 1-bit, 4-bit, and 8-bit
+p41: modes. It supports two SD/SDIO/MMC4.41 cards in a 4-bit data-bus mode. It also supports one SD card
+p41: operating at 1.8 V.
+p41: For details, see ESP32 Technical Reference Manual > Chapter SD/MMC Host Controller.
+p41: Pin Assignment
+p41: The pins for SD/SDIO/MMC Host Controller are multiplexed with GPIO2, GPIO4, GPIO6 ~ GPIO15 via IO
+p41: MUX.
+p41: For more information about the pin assignment, see Section 4.10 Peripheral Pin Configurations and
+p41: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p41: 4.8.11  SDIO/SPI Slave Controller
+p41: ESP32 integrates an SD device interface that conforms to the industry-standard SDIO Card Specification
+p41: Version 2.0, and allows a host controller to access the SoC, using the SDIO bus interface and protocol. ESP32
+p41: acts as the slave on the SDIO bus. The host can access the SDIO-interface registers directly and can access
+p41: shared memory via a DMA engine, thus maximizing performance without engaging the processor cores.
+p41: Feature List
+p41: The SDIO/SPI slave controller supports the following features:
+p41:  • SPI, 1-bit SDIO, and 4-bit SDIO transfer modes over the full clock range from 0 to 50 MHz
+p41:  • Configurable sampling and driving clock edge
+p41:  • Special registers for direct access by host
+p41:  • Interrupts to host for initiating data transfer
+p41:  • Automatic loading of SDIO bus data and automatic discarding of padding data
+p41:  • Block size of up to 512 bytes
+p41:  • Interrupt vectors between the host and the slave, allowing both to interrupt each other
+p41:  • Supports DMA for data transfer
+p41: For details, see ESP32 Technical Reference Manual > Chapter SDIO Slave Controller.
+p41: Espressif Systems  41  ESP32 Series Datasheet v5.3
+p41:  Submit Documentation Feedback
+p42: 4 Functional Description
+p42: Pin Assignment
+p42: The pins for SDIO/SPI Slave Controller are multiplexed with GPIO2, GPIO4, GPIO6 ~ GPIO15 via IO MUX.
+p42: For more information about the pin assignment, see Section 4.10 Peripheral Pin Configurations and
+p42: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p42: 4.8.12 TWAI® Controller
+p42: The Two-wire Automotive Interface (TWAI® ) is a multi-master, multi-cast communication protocol designed for
+p42: automotive applications. The TWAI controller facilitates the communication based on this protocol.
+p42: Feature List
+p42:  • Compatible with ISO 11898-1 protocol (CAN Specification 2.0)
+p42:  • Standard frame format (11-bit ID) and extended frame format (29-bit ID)
+p42:  • Bit rates:
+p42:  – From 25 Kbit/s to 1 Mbit/s in chip revision v0.0/v1.0/v1.1
+p42:  – From 12.5 Kbit/s to 1 Mbit/s in chip revision v3.0/v3.1
+p42:  • Multiple modes of operation: Normal, Listen Only, and Self-Test
+p42:  • 64-byte receive FIFO
+p42:  • Special transmissions: single-shot transmissions and self reception
+p42:  • Acceptance filter (single and dual filter modes)
+p42:  • Error detection and handling: error counters, configurable error interrupt threshold, error code capture,
+p42:  arbitration lost capture
+p42: For details, see ESP32 Technical Reference Manual > Chapter Two-wire Automotive Interface (TWAI).
+p42: Pin Assignment
+p42: The pins for the Two-wire Automotive Interface can be chosen from any GPIOs via the GPIO Matrix.
+p42: For more information about the pin assignment, see Section 4.10 Peripheral Pin Configurations and
+p42: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p42: 4.8.13 Ethernet MAC Interface
+p42: An IEEE-802.3-2008-compliant Media Access Controller (MAC) is provided for Ethernet LAN communications.
+p42: ESP32 requires an external physical interface device (PHY) to connect to the physical LAN bus (twisted-pair,
+p42: fiber, etc.). The PHY is connected to ESP32 through 17 signals of MII or nine signals of RMII.
+p42: Feature List
+p42:  • 10 Mbps and 100 Mbps rates
+p42:  • Dedicated DMA controller allowing high-speed transfer between the dedicated SRAM and Ethernet MAC
+p42:  • Tagged MAC frame (VLAN support)
+p42: Espressif Systems  42  ESP32 Series Datasheet v5.3
+p42:  Submit Documentation Feedback
+p43: 4 Functional Description
+p43:  • Half-duplex (CSMA/CD) and full-duplex operation
+p43:  • MAC control sublayer (control frames)
+p43:  • 32-bit CRC generation and removal
+p43:  • Several address-filtering modes for physical and multicast address (multicast and group addresses)
+p43:  • 32-bit status code for each transmitted or received frame
+p43:  • Internal FIFOs to buffer transmit and receive frames. The transmit FIFO and the receive FIFO are both 512
+p43:  words (32-bit)
+p43:  • Hardware PTP (Precision Time Protocol) in accordance with IEEE 1588 2008 (PTP V2)
+p43:  • 25 MHz/50 MHz clock output
+p43: For details, see ESP32 Technical Reference Manual > Chapter Ethernet Media Access Controller (MAC).
+p43: Pin Assignment
+p43: For information about the pin assignment of Ethernet MAC Interface, see Section 4.10 Peripheral Pin
+p43: Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p43: 4.9 Analog Peripherals
+p43: 4.9.1 Analog-to-Digital Converter (ADC)
+p43: ESP32 integrates two 12-bit SAR ADCs and supports measurements on 18 channels (analog-enabled pins).
+p43: The ULP coprocessor in ESP32 is also designed to measure voltage, while operating in the sleep mode, which
+p43: enables low-power consumption. The CPU can be woken up by a threshold setting and/or via other
+p43: triggers.
+p43: Table 4-3 describes the ADC characteristics.
+p43:  Table 4-3. ADC Characteristics
+p43:  Parameter  Description  Min  Max  Unit
+p43:  RTC controller; ADC connected to an
+p43:  DNL (Differential nonlinearity)  –7  7  LSB
+p43:  external 100 nF capacitor; DC signal input;
+p43:  ambient temperature at 25 °C;
+p43:  INL (Integral nonlinearity)  –12  12  LSB
+p43:  Wi-Fi&Bluetooth off
+p43:  RTC controller  —  200  ksps
+p43:  Sampling rate
+p43:  DIG controller  —  2  Msps
+p43: Notes:
+p43:  • When atten = 3 and the measurement result is above 3000 (voltage at approx. 2450 mV), the ADC
+p43:  accuracy will be worse than described in the table above.
+p43:  • To get better DNL results, users can take multiple sampling tests with a filter, or calculate the average
+p43:  value.
+p43: Espressif Systems  43  ESP32 Series Datasheet v5.3
+p43:  Submit Documentation Feedback
+p44: 4 Functional Description
+p44:  • The input voltage range of GPIO pins within VDD3P3_RTC domain should strictly follow the DC
+p44:  characteristics provided in Table 5-3. Otherwise, measurement errors may be introduced, and chip
+p44:  performance may be affected.
+p44: By default, there are ±6% differences in measured results between chips. ESP-IDF provides couple of
+p44: calibration methods for ADC1. Results after calibration using eFuse Vref value are shown in Table 4-4. For
+p44: higher accuracy, users may apply other calibration methods provided in ESP-IDF, or implement their
+p44: own.
+p44:  Table 4-4. ADC Calibration Results
+p44:  Parameter  Description  Min  Max  Unit
+p44:  Atten = 0, effective measurement range of 100 ∼ 950 mV  –23  23  mV
+p44:  Atten = 1, effective measurement range of 100 ∼ 1250 mV  –30  30  mV
+p44:  Total error
+p44:  Atten = 2, effective measurement range of 150 ∼ 1750 mV  –40  40  mV
+p44:  Atten = 3, effective measurement range of 150 ∼ 2450 mV  –60  60  mV
+p44: For details, see ESP32 Technical Reference Manual > Chapter On-Chip Sensors and Analog Signal
+p44: Processing.
+p44: Pin Assignment
+p44: With appropriate settings, the ADCs can be configured to measure voltage on 18 pins maximum. For detailed
+p44: information about the pin assignment, see Section 4.10 Peripheral Pin Configurations and
+p44: ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p44: 4.9.2 Digital-to-Analog Converter (DAC)
+p44: Two 8-bit DAC channels can be used to convert two digital signals into two analog voltage signal outputs. The
+p44: design structure is composed of integrated resistor strings and a buffer. This dual DAC supports power supply
+p44: as input voltage reference. The two DAC channels can also support independent conversions.
+p44: For details, see ESP32 Technical Reference Manual > Chapter On-Chip Sensors and Analog Signal
+p44: Processing.
+p44: Pin Assignment
+p44: The DAC can be configured by GPIO 25 and GPIO 26. For detailed information about the pin assignment, see
+p44: Section 4.10 Peripheral Pin Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and
+p44: GPIO Matrix.
+p44: 4.9.3  Touch Sensor
+p44: ESP32 has 10 capacitive-sensing GPIOs, which detect variations induced by touching or approaching the
+p44: GPIOs with a finger or other objects. The low-noise nature of the design and the high sensitivity of the circuit
+p44: allow relatively small pads to be used. Arrays of pads can also be used, so that a larger area or more points
+p44: can be detected.
+p44: Espressif Systems  44  ESP32 Series Datasheet v5.3
+p44:  Submit Documentation Feedback
+p45: 4 Functional Description
+p45: Pin Assignment
+p45: The 10 capacitive-sensing GPIOs are listed in Table 4-5.
+p45:  Table 4-5. Capacitive-Sensing GPIOs Available on ESP32
+p45:  Capacitive-Sensing Signal Name  Pin Name
+p45:  T0  GPIO4
+p45:  T1  GPIO0
+p45:  T2  GPIO2
+p45:  T3  MTDO
+p45:  T4  MTCK
+p45:  T5  MTDI
+p45:  T6  MTMS
+p45:  T7  GPIO27
+p45:  T8  32K_XN
+p45:  T9  32K_XP
+p45: For details, see ESP32 Technical Reference Manual > Chapter On-Chip Sensors and Analog Signal
+p45: Processing.
+p45:  Note:
+p45:  ESP32 Touch Sensor has not passed the Conducted Susceptibility (CS) test for now, and thus has limited application
+p45:  scenarios.
+p45: Espressif Systems  45  ESP32 Series Datasheet v5.3
+p45:  Submit Documentation Feedback
+p46: 4 Functional Description
+p46: 4.10  Peripheral Pin Configurations
+p46:  Table 4-6. Peripheral Pin Configurations
+p46:  Interface  Signal  Pin  Function
+p46:  ADC1_CH0  SENSOR_VP
+p46:  ADC1_CH1  SENSOR_CAPP
+p46:  ADC1_CH2  SENSOR_CAPN
+p46:  ADC1_CH3  SENSOR_VN
+p46:  ADC1_CH4  32K_XP
+p46:  ADC1_CH5  32K_XN
+p46:  ADC1_CH6  VDET_1
+p46:  ADC1_CH7  VDET_2
+p46:  ADC2_CH0  GPIO4
+p46:  ADC  Two 12-bit SAR ADCs
+p46:  ADC2_CH1  GPIO0
+p46:  ADC2_CH2  GPIO2
+p46:  ADC2_CH3  MTDO
+p46:  ADC2_CH4  MTCK
+p46:  ADC2_CH5  MTDI
+p46:  ADC2_CH6  MTMS
+p46:  ADC2_CH7  GPIO27
+p46:  ADC2_CH8  GPIO25
+p46:  ADC2_CH9  GPIO26
+p46:  DAC_1  GPIO25
+p46:  DAC  Two 8-bit DACs
+p46:  DAC_2  GPIO26
+p46:  TOUCH0  GPIO4
+p46:  TOUCH1  GPIO0
+p46:  TOUCH2  GPIO2
+p46:  TOUCH3  MTDO
+p46:  TOUCH4  MTCK
+p46:  Touch Sensor  Capacitive touch sensors
+p46:  TOUCH5  MTDI
+p46:  TOUCH6  MTMS
+p46:  TOUCH7  GPIO27
+p46:  TOUCH8  32K_XN
+p46:  TOUCH9  32K_XP
+p46:  MTDI  MTDI
+p46:  MTCK  MTCK
+p46:  JTAG  JTAG for software debugging
+p46:  MTMS  MTMS
+p46:  MTDO  MTDO
+p46: Espressif Systems  46  ESP32 Series Datasheet v5.3
+p46:  Submit Documentation Feedback
+p47: 4 Functional Description
+p47:  Interface  Signal  Pin  Function
+p47:  HS2_CLK  MTMS
+p47:  HS2_CMD  MTDO
+p47:  SD/SDIO/MMC Host  HS2_DATA0  GPIO2
+p47:  Supports SD memory card V3.01 standard
+p47:  Controller  HS2_DATA1  GPIO4
+p47:  HS2_DATA2  MTDI
+p47:  HS2_DATA3  MTCK
+p47:  PWM0_OUT0~2
+p47:  PWM1_OUT_IN0~2
+p47:  Three channels of 16-bit timers generate
+p47:  PWM0_FLT_IN0~2
+p47:  PWM waveforms. Each channel has a pair
+p47:  PWM1_FLT_IN0~2
+p47:  Motor PWM  Any GPIO Pins  of output signals, three fault detection
+p47:  PWM0_CAP_IN0~2
+p47:  signals, three event-capture signals, and
+p47:  PWM1_CAP_IN0~2
+p47:  three sync signals.
+p47:  PWM0_SYNC_IN0~2
+p47:  PWM1_SYNC_IN0~2
+p47:  SD_CLK  MTMS
+p47:  SD_CMD  MTDO
+p47:  SDIO interface that conforms to the
+p47:  SDIO/SPI Slave  SD_DATA0  GPIO2
+p47:  industry standard SDIO 2.0 card
+p47:  Controller  SD_DATA1  GPIO4
+p47:  specification
+p47:  SD_DATA2  MTDI
+p47:  SD_DATA3  MTCK
+p47:  U0RXD_in
+p47:  U0CTS_in
+p47:  U0DSR_in
+p47:  U0TXD_out
+p47:  U0RTS_out
+p47:  U0DTR_out
+p47:  U1RXD_in  Three UART devices with hardware
+p47:  UART  Any GPIO Pins
+p47:  U1CTS_in  flow-control and DMA
+p47:  U1TXD_out
+p47:  U1RTS_out
+p47:  U2RXD_in
+p47:  U2CTS_in
+p47:  U2TXD_out
+p47:  U2RTS_out
+p47:  I2CEXT0_SCL_in
+p47:  I2CEXT0_SDA_in
+p47:  I2CEXT1_SCL_in
+p47:  I2CEXT1_SDA_in
+p47:  I2C  Any GPIO Pins  Two I2C devices in slave or master mode
+p47:  I2CEXT0_SCL_out
+p47:  I2CEXT0_SDA_out
+p47:  I2CEXT1_SCL_out
+p47:  I2CEXT1_SDA_out
+p47: Espressif Systems  47  ESP32 Series Datasheet v5.3
+p47:  Submit Documentation Feedback
+p48: 4 Functional Description
+p48:  Interface  Signal  Pin  Function
+p48:  ledc_hs_sig_out0~7  16 independent channels @80 MHz
+p48:  LED PWM  Any GPIO Pins
+p48:  ledc_ls_sig_out0~7  clock/RTC CLK. Duty accuracy: 16 bits.
+p48:  I2S0I_DATA_in0~15
+p48:  I2S0O_BCK_in
+p48:  I2S0O_WS_in
+p48:  I2S0I_BCK_in
+p48:  I2S0I_WS_in
+p48:  I2S0I_H_SYNC
+p48:  I2S0I_V_SYNC
+p48:  I2S0I_H_ENABLE
+p48:  I2S0O_BCK_out
+p48:  I2S0O_WS_out
+p48:  Stereo input and output from/to the audio
+p48:  I2S0I_BCK_out
+p48:  codec; parallel LCD data output; parallel
+p48:  I2S0I_WS_out
+p48:  camera data input.
+p48:  I2S0O_DATA_out0~23
+p48:  I2S  Any GPIO Pins
+p48:  I2S1I_DATA_in0~15
+p48:  I2S1O_BCK_in  Note: I2S0_CLK and I2S1_CLK can only
+p48:  I2S1O_WS_in  be mapped to GPIO0, U0RXD (GPIO3), or
+p48:  I2S1I_BCK_in  U0TXD (GPIO1) via IO MUX by selecting
+p48:  I2S1I_WS_in  GPIO functions CLK_OUT1, CLK_OUT2,
+p48:  I2S1I_H_SYNC  and CLK_OUT3. For more information,
+p48:  I2S1I_V_SYNC  see ESP32 Technical Reference Manual >
+p48:  I2S1I_H_ENABLE  Chapter IO_MUX and GPIO Matrix > Table
+p48:  I2S1O_BCK_out  IO MUX Pad Summary.
+p48:  I2S1O_WS_out
+p48:  I2S1I_BCK_out
+p48:  I2S1I_WS_out
+p48:  I2S1O_DATA_out0~23
+p48:  I2S0_CLK  GPIO0, U0RXD,
+p48:  I2S1_CLK  or U0TXD
+p48:  RMT_SIG_IN0~7  Eight channels for an IR transmitter and
+p48:  RMT  Any GPIO Pins
+p48:  RMT_SIG_OUT0~7  receiver of various waveforms
+p48:  HSPIQ_in/_out
+p48:  Standard SPI consists of clock,
+p48:  HSPID_in/_out
+p48:  chip-select, MOSI and MISO. These SPIs
+p48:  HSPICLK_in/_out
+p48:  can be connected to LCD and other
+p48:  HSPI_CS0_in/_out
+p48:  external devices. They support the
+p48:  HSPI_CS1_out
+p48:  following features:
+p48:  General Purpose  HSPI_CS2_out
+p48:  Any GPIO Pins  • Both master and slave modes;
+p48:  SPI  VSPIQ_in/_out
+p48:  • Four sub-modes of the SPI transfer
+p48:  VSPID_in/_out
+p48:  format;
+p48:  VSPICLK_in/_out
+p48:  • Configurable SPI frequency;
+p48:  VSPI_CS0_in/_out
+p48:  • Up to 64 bytes of FIFO and DMA.
+p48:  VSPI_CS1_out
+p48:  VSPI_CS2_out
+p48: Espressif Systems  48  ESP32 Series Datasheet v5.3
+p48:  Submit Documentation Feedback
+p49: 4 Functional Description
+p49:  Interface  Signal  Pin  Function
+p49:  SPIHD  SD_DATA_2
+p49:  SPIWP  SD_DATA_3
+p49:  SPICS0  SD_CMD
+p49:  SPICLK  SD_CLK
+p49:  SPIQ  SD_DATA_0
+p49:  SPID  SD_DATA_1
+p49:  HSPICLK  MTMS
+p49:  HSPICS0  MTDO
+p49:  Supports Standard SPI, Dual SPI, and
+p49:  HSPIQ  MTDI
+p49:  Parallel QSPI  Quad SPI that can be connected to the
+p49:  HSPID  MTCK
+p49:  external flash and SRAM
+p49:  HSPIHD  GPIO4
+p49:  HSPIWP  GPIO2
+p49:  VSPICLK  GPIO18
+p49:  VSPICS0  GPIO5
+p49:  VSPIQ  GPIO19
+p49:  VSPID  GPIO23
+p49:  VSPIHD  GPIO21
+p49:  VSPIWP  GPIO22
+p49:  EMAC_TX_CLK  GPIO0
+p49:  EMAC_RX_CLK  GPIO5
+p49:  EMAC_TX_EN  GPIO21
+p49:  EMAC_TXD0  GPIO19
+p49:  EMAC_TXD1  GPIO22
+p49:  EMAC_TXD2  MTMS
+p49:  EMAC_TXD3  MTDI
+p49:  EMAC_RX_ER  MTCK
+p49:  EMAC_RX_DV  GPIO27
+p49:  EMAC_RXD0  GPIO25
+p49:  EMAC  EMAC_RXD1  GPIO26  Ethernet MAC with MII/RMII interface
+p49:  EMAC_RXD2  U0TXD
+p49:  EMAC_RXD3  MTDO
+p49:  EMAC_CLK_OUT  GPIO16
+p49:  EMAC_CLK_OUT_180  GPIO17
+p49:  EMAC_TX_ER  GPIO4
+p49:  EMAC_MDC_out  Any GPIO Pins
+p49:  EMAC_MDI_in  Any GPIO Pins
+p49:  EMAC_MDO_out  Any GPIO Pins
+p49:  EMAC_CRS_out  Any GPIO Pins
+p49:  EMAC_COL_out  Any GPIO Pins
+p49: Espressif Systems  49  ESP32 Series Datasheet v5.3
+p49:  Submit Documentation Feedback
+p50: 4 Functional Description
+p50:  Interface  Signal  Pin  Function
+p50:  pcnt_sig_ch0_in0
+p50:  pcnt_sig_ch1_in0
+p50:  pcnt_ctrl_ch0_in0
+p50:  pcnt_ctrl_ch1_in0
+p50:  pcnt_sig_ch0_in1
+p50:  pcnt_sig_ch1_in1
+p50:  pcnt_ctrl_ch0_in1
+p50:  pcnt_ctrl_ch1_in1
+p50:  pcnt_sig_ch0_in2
+p50:  pcnt_sig_ch1_in2
+p50:  pcnt_ctrl_ch0_in2
+p50:  pcnt_ctrl_ch1_in2
+p50:  pcnt_sig_ch0_in3
+p50:  pcnt_sig_ch1_in3
+p50:  pcnt_ctrl_ch0_in3
+p50:  Operating in seven different modes, the
+p50:  pcnt_ctrl_ch1_in3
+p50:  Pulse Counter  Any GPIO Pins  pulse counter captures pulse and counts
+p50:  pcnt_sig_ch0_in4
+p50:  pulse edges.
+p50:  pcnt_sig_ch1_in4
+p50:  pcnt_ctrl_ch0_in4
+p50:  pcnt_ctrl_ch1_in4
+p50:  pcnt_sig_ch0_in5
+p50:  pcnt_sig_ch1_in5
+p50:  pcnt_ctrl_ch0_in5
+p50:  pcnt_ctrl_ch1_in5
+p50:  pcnt_sig_ch0_in6
+p50:  pcnt_sig_ch1_in6
+p50:  pcnt_ctrl_ch0_in6
+p50:  pcnt_ctrl_ch1_in6
+p50:  pcnt_sig_ch0_in7
+p50:  pcnt_sig_ch1_in7
+p50:  pcnt_ctrl_ch0_in7
+p50:  pcnt_ctrl_ch1_in7
+p50:  twai_rx
+p50:  twai_tx  Compatible with ISO 11898-1 protocol
+p50:  TWAI  Any GPIO Pins
+p50:  twai_bus_off_on  (CAN Specification 2.0)
+p50:  twai_clkout
+p50: Espressif Systems  50  ESP32 Series Datasheet v5.3
+p50:  Submit Documentation Feedback
+p51: 5 Electrical Characteristics
+p51: 5 Electrical Characteristics
+p51: 5.1  Absolute Maximum Ratings
+p51: Stresses above those listed in Table 5-1 Absolute Maximum Ratings may cause permanent damage to the
+p51: device. These are stress ratings only and normal operation of the device at these or any other conditions
+p51: beyond those indicated in Section 5.2 Recommended Power Supply Characteristics is not implied. Exposure
+p51: to absolute-maximum-rated conditions for extended periods may affect device reliability.
+p51:  Table 5-1. Absolute Maximum Ratings
+p51:  Parameter  Description  Min  Max  Unit
+p51:  VDDA, VDD3P3, VDD3P3_RTC,
+p51:  Allowed input voltage  –0.3  3.6  V
+p51:  VDD3P3_CPU, VDD_SDIO
+p51:  Ioutput 1  Cumulative IO output current  —  1200  mA
+p51:  TST ORE  Storage temperature  –40  150  °C
+p51:  1 The product proved to be fully functional after all its IO pins were pulled high while being connected
+p51:  to ground for 24 consecutive hours at ambient temperature of 25 °C.
+p51: 5.2  Recommended Power Supply Characteristics
+p51:  Table 5-2. Recommended Power Supply Characteristics
+p51:  Parameter  Description  Min  Typ  Max  Unit
+p51:  VDDA, VDD3P3_RTC, VDD3P3,  Voltage applied to power supply
+p51:  note 1
+p51:  2.3/3.0 note 2  3.3  3.6  V
+p51:  VDD_SDIO (3.3 V mode)  pins per power domain
+p51:  VDD3P3_CPU  Voltage applied to power supply pin  1.8  3.3  3.6  V
+p51:  Current delivered by external power
+p51:  IV DD  0.5  —  —  A
+p51:  supply
+p51:  T note 3  Operating temperature  –40  —  125  °C
+p51:  1.  • VDD_SDIO works as the power supply for the related IO, and also for an external device. Please refer to the
+p51:  Appendix IO_MUX of this datasheet for more details.
+p51:  • VDD_SDIO can be sourced internally by the ESP32 from the VDD3P3_RTC power domain:
+p51:  – When VDD_SDIO operates at 3.3 V, it is driven directly by VDD3P3_RTC through a 6 Ω resistor, therefore,
+p51:  there will be some voltage drop from VDD3P3_RTC.
+p51:  – When VDD_SDIO operates at 1.8 V, it can be generated from ESP32’s internal LDO. The maximum current
+p51:  this LDO can offer is 40 mA, and the output voltage range is 1.65 V ~ 2.0 V.
+p51:  • VDD_SDIO can also be driven by an external power supply.
+p51:  • Please refer to Section 2.5.2 Power Scheme, for more information.
+p51:  2.  • Chips with a 3.3 V flash or PSRAM in-package: this minimum voltage is 3.0 V;
+p51:  • Chips with no flash or PSRAM in-package: this minimum voltage is 2.3 V;
+p51:  • For more information, see Section 1 ESP32 Series Comparison.
+p51:  3. The operating temperature of ESP32-U4WDH and ESP32-D0WDRH2-V3 ranges from –40 °C to 85 °C, due to the
+p51:  in-package flash or PSRAM. For other chips that have no in-package flash or PSRAM, their operating temperature is
+p51:  –40 °C ~ 125 °C.
+p51: Espressif Systems  51  ESP32 Series Datasheet v5.3
+p51:  Submit Documentation Feedback
+p52: 5 Electrical Characteristics
+p52: 5.3  DC Characteristics (3.3 V, 25 °C)
+p52:  Table 5-3. DC Characteristics (3.3 V, 25 °C)
+p52:  Parameter  Description  Min  Typ  Max  Unit
+p52:  CIN  Pin capacitance  —  2  —  pF
+p52:  1  1
+p52:  VIH  High-level input voltage  0.75 × VDD  —  VDD + 0.3  V
+p52:  1
+p52:  VIL  Low-level input voltage  –0.3  —  0.25 × VDD  V
+p52:  IIH  High-level input current  —  —  50  nA
+p52:  IIL  Low-level input current  —  —  50  nA
+p52:  1
+p52:  VOH  High-level output voltage  0.8 × VDD  —  —  V
+p52:  1
+p52:  VOL  Low-level output voltage  —  —  0.1 × VDD  V
+p52:  VDD3P3_CPU
+p52:  High-level source current  —  40  —  mA
+p52:  1
+p52:  power domain 1, 2
+p52:  (VDD = 3.3 V,
+p52:  VDD3P3_RTC
+p52:  IOH  VOH >= 2.64 V,  —  40  —  mA
+p52:  power domain 1, 2
+p52:  output drive strength set
+p52:  VDD_SDIO power
+p52:  to the maximum)  —  20  —  mA
+p52:  domain 1, 3
+p52:  Low-level sink current
+p52:  IOL  (VDD 1 = 3.3 V, VOL = 0.495 V,  —  28  —  mA
+p52:  output drive strength set to the maximum)
+p52:  RP U  Resistance of internal pull-up resistor  —  45  —  kΩ
+p52:  RP D  Resistance of internal pull-down resistor  —  45  —  kΩ
+p52:  Chip reset release voltage (CHIP_PU voltage
+p52:  VIH_nRST  0.75 × VDD 1  —  VDD 1 + 0.3  V
+p52:  is within the specified range)
+p52:  Low-level input voltage of CHIP_PU
+p52:  VIL_nRST  —  —  0.6  V
+p52:  to shut down the chip
+p52:  1. Please see Table IO_MUX for IO’s power domain. VDD is the I/O voltage for a particular power domain of pins.
+p52:  2. For VDD3P3_CPU and VDD3P3_RTC power domain, per-pin current sourced in the same domain is gradually
+p52:  reduced from around 40 mA to around 29 mA, VOH >=2.64 V, as the number of current-source pins increases.
+p52:  3. For VDD_SDIO power domain, per-pin current sourced in the same domain is gradually reduced from around 30 mA
+p52:  to around 10 mA, VOH >=2.64 V, as the number of current-source pins increases.
+p52: 5.4  RF Current Consumption in Active Mode
+p52: The current consumption measurements are taken with a 3.3 V supply at 25 °C of ambient temperature at the
+p52: RF port. All transmitters’ measurements are based on a 50% duty cycle.
+p52:  Table 5-4. Current Consumption Depending on RF Modes
+p52:  Work Mode  Min  Typ  Max  Unit
+p52:  Transmit 802.11b, DSSS 1 Mbps, POUT = +19.5 dBm  —  240  —  mA
+p52:  Transmit 802.11g, OFDM 54 Mbps, POUT = +16 dBm  —  190  —  mA
+p52:  Transmit 802.11n, OFDM MCS7, POUT = +14 dBm  —  180  —  mA
+p52:  Receive 802.11b/g/n  —  95 ~ 100  —  mA
+p52: Espressif Systems  52  ESP32 Series Datasheet v5.3
+p52:  Submit Documentation Feedback
+p53: 5 Electrical Characteristics
+p53:  Work Mode  Min  Typ  Max  Unit
+p53:  Transmit BT/BLE, POUT = 0 dBm  —  130  —  mA
+p53:  Receive BT/BLE  —  95 ~ 100  —  mA
+p53: 5.5 Reliability
+p53:  Table 5-5. Reliability Qualifications
+p53:  Test Item  Test Conditions  Test Standard
+p53:  HTOL (High Temperature
+p53:  125 °C, 1000 hours  JESD22-A108
+p53:  Operating Life)
+p53:  ESD (Electro-Static  HBM (Human Body Mode) 1 ± 2000 V  JS-001
+p53:  2
+p53:  Discharge Sensitivity)  CDM (Charge Device Mode) ± 500 V  JS-002
+p53:  Current trigger ± 200 mA
+p53:  Latch up  JESD78
+p53:  Voltage trigger 1.5 × VDDmax
+p53:  Bake 24 hours @125 °C  J-STD-020,
+p53:  Preconditioning  Moisture soak (level 3: 192 hours @30 °C, 60% RH)  JESD47,
+p53:  IR reflow solder: 260 + 0 °C, 20 seconds, three  JESD22-A113
+p53:  times
+p53:  TCT (Temperature Cycling
+p53:  –65 °C / 150 °C, 500 cycles  JESD22-A104
+p53:  Test)
+p53:  Autoclave Test  121 °C, 100% RH, 96 hours  JESD22-A102
+p53:  uHAST  (Highly  Accel-
+p53:  130 °C, 85% RH, 96 hours  JESD22-A118
+p53:  erated  Stress  Test,
+p53:  unbiased)
+p53:  HTSL (High Temperature
+p53:  150 °C, 1000 hours  JESD22-A103
+p53:  Storage Life)
+p53:  1. JEDEC document JEP155 states that 500 V HBM allows safe manufacturing with a standard ESD control process.
+p53:  2. JEDEC document JEP157 states that 250 V CDM allows safe manufacturing with a standard ESD control process.
+p53: 5.6  Wi-Fi Radio
+p53:  Table 5-6. Wi-Fi Radio Characteristics
+p53:  Parameter  Description  Min  Typ  Max  Unit
+p53:  note1
+p53:  Operating frequency range  —  2412  —  2484  MHz
+p53:  note2
+p53:  Output impedance  -  -  note 2  —  Ω
+p53:  11n, MCS7  12  13  14  dBm
+p53:  TX power note3
+p53:  11b mode  18.5  19.5  20.5  dBm
+p53:  11b, 1 Mbps  —  –98  —  dBm
+p53:  11b, 11 Mbps  —  –88  —  dBm
+p53:  11g, 6 Mbps  —  –93  —  dBm
+p53:  11g, 54 Mbps  —  –75  —  dBm
+p53:  Sensitivity
+p53: Espressif Systems  53  ESP32 Series Datasheet v5.3
+p53:  Submit Documentation Feedback
+p54: 5 Electrical Characteristics
+p54:  Parameter  Description  Min  Typ  Max  Unit
+p54:  11n, HT20, MCS0  —  –93  —  dBm
+p54:  11n, HT20, MCS7  —  –73  —  dBm
+p54:  11n, HT40, MCS0  —  –90  —  dBm
+p54:  11n, HT40, MCS7  —  –70  —  dBm
+p54:  11g, 6 Mbps  —  27  —  dB
+p54:  11g, 54 Mbps  —  13  —  dB
+p54:  Adjacent channel rejection
+p54:  11n, HT20, MCS0  —  27  —  dB
+p54:  11n, HT20, MCS7  —  12  —  dB
+p54:  1. Device should operate in the frequency range allocated by regional regulatory authorities. Target operating
+p54:  frequency range is configurable by software.
+p54:  2. The typical value of the Wi-Fi radio output impedance is different between chips in different QFN packages. For
+p54:  chips in a QFN 6×6 package, the value is 30+j10 Ω. For chips in a QFN 5×5 package, the value is 35+j10 Ω.
+p54:  3. Target TX power is configurable based on device or certification requirements.
+p54: 5.7  Bluetooth Radio
+p54: 5.7.1  Receiver –Basic Data Rate
+p54:  Table 5-7. Receiver Characteristics –Basic Data Rate
+p54:  Parameter  Description  Min  Typ  Max  Unit
+p54:  Sensitivity @0.1% BER  —  –90  –89  –88  dBm
+p54:  Maximum received signal @0.1% BER  —  0  —  —  dBm
+p54:  Co-channel C/I  —  —  +7  —  dB
+p54:  F = F0 + 1 MHz  —  —  –6  dB
+p54:  F = F0 –1 MHz  —  —  –6  dB
+p54:  F = F0 + 2 MHz  —  —  –25  dB
+p54:  Adjacent channel selectivity C/I
+p54:  F = F0 –2 MHz  —  —  –33  dB
+p54:  F = F0 + 3 MHz  —  —  –25  dB
+p54:  F = F0 –3 MHz  —  —  –45  dB
+p54:  30 MHz ~ 2000 MHz  –10  —  —  dBm
+p54:  2000 MHz ~ 2400 MHz  –27  —  —  dBm
+p54:  Out-of-band blocking performance
+p54:  2500 MHz ~ 3000 MHz  –27  —  —  dBm
+p54:  3000 MHz ~ 12.5 GHz  –10  —  —  dBm
+p54:  Intermodulation  —  –36  —  —  dBm
+p54: 5.7.2 Transmitter –Basic Data Rate
+p54:  Table 5-8. Transmitter Characteristics –Basic Data Rate
+p54:  Parameter  Description  Min  Typ  Max  Unit
+p54:  RF transmit power note1  —  —  0  —  dBm
+p54:  Gain control step  —  —  3  —  dB
+p54: Espressif Systems  54  ESP32 Series Datasheet v5.3
+p54:  Submit Documentation Feedback
+p55: 5 Electrical Characteristics
+p55:  Parameter  Description  Min  Typ  Max  Unit
+p55:  RF power control range  —  –12  —  +9  dBm
+p55:  +20 dB bandwidth  —  —  0.9  —  MHz
+p55:  F = F0 ± 2 MHz  —  –47  —  dBm
+p55:  Adjacent channel transmit power  F = F0 ± 3 MHz  —  –55  —  dBm
+p55:  F = F0 ± > 3 MHz  —  –60  —  dBm
+p55:  ∆ f 1avg  —  —  —  155  kHz
+p55:  ∆ f 2max  —  133.7  —  —  kHz
+p55:  ∆ f 2avg /∆ f 1avg  —  —  0.92  —  —
+p55:  ICFT  —  —  –7  —  kHz
+p55:  Drift rate  —  —  0.7  —  kHz/50 µs
+p55:  Drift (DH1)  —  —  6  —  kHz
+p55:  Drift (DH5)  —  —  6  —  kHz
+p55:  1. There are in total eight power levels from level 0 to level 7, with transmit power ranging from –12 dBm to 9 dBm.
+p55:  When the power level rises by 1, the transmit power increases by 3 dB. Power level 4 is used by default and the
+p55:  corresponding transmit power is 0 dBm.
+p55: 5.7.3  Receiver –Enhanced Data Rate
+p55:  Table 5-9. Receiver Characteristics –Enhanced Data Rate
+p55:  Parameter  Description  Min  Typ  Max  Unit
+p55:  π/4 DQPSK
+p55:  Sensitivity @0.01% BER  —  –90  –89  –88  dBm
+p55:  Maximum received signal @0.01% BER  —  —  0  —  dBm
+p55:  Co-channel C/I  —  —  11  —  dB
+p55:  F = F0 + 1 MHz  —  –7  —  dB
+p55:  F = F0 –1 MHz  —  –7  —  dB
+p55:  F = F0 + 2 MHz  —  –25  —  dB
+p55:  Adjacent channel selectivity C/I
+p55:  F = F0 –2 MHz  —  –35  —  dB
+p55:  F = F0 + 3 MHz  —  –25  —  dB
+p55:  F = F0 –3 MHz  —  –45  —  dB
+p55:  8DPSK
+p55:  Sensitivity @0.01% BER  —  –84  –83  –82  dBm
+p55:  Maximum received signal @0.01% BER  —  —  –5  —  dBm
+p55:  C/I c-channel  —  —  18  —  dB
+p55:  F = F0 + 1 MHz  —  2  —  dB
+p55:  F = F0 –1 MHz  —  2  —  dB
+p55:  F = F0 + 2 MHz  —  –25  —  dB
+p55:  Adjacent channel selectivity C/I
+p55:  F = F0 –2 MHz  —  –25  —  dB
+p55:  F = F0 + 3 MHz  —  –25  —  dB
+p55:  F = F0 –3 MHz  —  –38  —  dB
+p55: 5.7.4  Transmitter –Enhanced Data Rate
+p55: Espressif Systems  55  ESP32 Series Datasheet v5.3
+p55:  Submit Documentation Feedback
+p56: 5 Electrical Characteristics
+p56:  Table 5-10. Transmitter Characteristics –Enhanced Data Rate
+p56:  Parameter  Description  Min  Typ  Max  Unit
+p56:  RF transmit power (see note under Table 5-10)  —  —  0  —  dBm
+p56:  Gain control step  —  —  3  —  dB
+p56:  RF power control range  —  –12  —  +9  dBm
+p56:  π/4 DQPSK max w0  —  —  –0.72  —  kHz
+p56:  π/4 DQPSK max wi  —  —  –6  —  kHz
+p56:  π/4 DQPSK max |wi + w0|  —  —  –7.42  —  kHz
+p56:  8DPSK max w0  —  —  0.7  —  kHz
+p56:  8DPSK max wi  —  —  –9.6  —  kHz
+p56:  8DPSK max |wi + w0|  —  —  –10  —  kHz
+p56:  RMS DEVM  —  4.28  —  %
+p56:  π/4 DQPSK modulation accuracy  99% DEVM  —  100  —  %
+p56:  Peak DEVM  —  13.3  —  %
+p56:  RMS DEVM  —  5.8  —  %
+p56:  8 DPSK modulation accuracy  99% DEVM  —  100  —  %
+p56:  Peak DEVM  —  14  —  %
+p56:  F = F0 ± 1 MHz  —  –46  —  dBm
+p56:  F = F0 ± 2 MHz  —  –40  —  dBm
+p56:  In-band spurious emissions
+p56:  F = F0 ± 3 MHz  —  –46  —  dBm
+p56:  F = F0 +/–> 3 MHz  —  —  –53  dBm
+p56:  EDR differential phase coding  —  —  100  —  %
+p56: 5.8 Bluetooth LE Radio
+p56: 5.8.1 Receiver
+p56:  Table 5-11. Receiver Characteristics –Bluetooth LE
+p56:  Parameter  Description  Min  Typ  Max  Unit
+p56:  Sensitivity @30.8% PER  —  –94  –93  –92  dBm
+p56:  Maximum received signal @30.8% PER  —  0  —  —  dBm
+p56:  Co-channel C/I  —  —  +10  —  dB
+p56:  F = F0 + 1 MHz  —  –5  —  dB
+p56:  F = F0 –1 MHz  —  –5  —  dB
+p56:  F = F0 + 2 MHz  —  –25  —  dB
+p56:  Adjacent channel selectivity C/I
+p56:  F = F0 –2 MHz  —  –35  —  dB
+p56:  F = F0 + 3 MHz  —  –25  —  dB
+p56:  F = F0 –3 MHz  —  –45  —  dB
+p56:  30 MHz ~ 2000 MHz  –10  —  —  dBm
+p56:  2000 MHz ~ 2400  –27  —  —  dBm
+p56:  Out-of-band blocking performance
+p56:  MHz
+p56:  2500 MHz ~ 3000  –27  —  —  dBm
+p56:  MHz
+p56: Espressif Systems  56  ESP32 Series Datasheet v5.3
+p56:  Submit Documentation Feedback
+p57: 5 Electrical Characteristics
+p57:  Parameter  Description  Min  Typ  Max  Unit
+p57:  3000 MHz ~ 12.5 GHz  –10  —  —  dBm
+p57:  Intermodulation  —  –36  —  —  dBm
+p57: Espressif Systems  57  ESP32 Series Datasheet v5.3
+p57:  Submit Documentation Feedback
+p58: 5 Electrical Characteristics
+p58: 5.8.2 Transmitter
+p58:  Table 5-12. Transmitter Characteristics –Bluetooth LE
+p58:  Parameter  Description  Min  Typ  Max  Unit
+p58:  RF transmit power (see note under Table 5-8)  —  —  0  —  dBm
+p58:  Gain control step  —  —  3  —  dB
+p58:  RF power control range  —  –12  —  +9  dBm
+p58:  F = F0 ± 2 MHz  —  –52  —  dBm
+p58:  Adjacent channel transmit power  F = F0 ± 3 MHz  —  –58  —  dBm
+p58:  F = F0 ± > 3 MHz  —  –60  —  dBm
+p58:  ∆ f 1avg  —  —  —  265  kHz
+p58:  ∆ f 2max  —  247  —  —  kHz
+p58:  ∆ f 2avg /∆ f 1avg  —  —  0.92  —  —
+p58:  ICFT  —  —  –10  —  kHz
+p58:  Drift rate  —  —  0.7  —  kHz/50 µs
+p58:  Drift  —  —  2  —  kHz
+p58: Espressif Systems  58  ESP32 Series Datasheet v5.3
+p58:  Submit Documentation Feedback
+p59: 6 Packaging
+p59: 6 Packaging
+p59:  • For information about tape, reel, and chip marking, please refer to ESP32 Chip Packaging Information.
+p59:  • The pins of the chip are numbered in anti-clockwise order starting from Pin 1 in the top view. For pin
+p59:  numbers and pin names, see also pin layout figures in Section 2.1 Pin Layout.
+p59:  Pin 1
+p59:  Pin 2  Pin 1
+p59:  Pin 3  Pin 2
+p59:  Pin 3
+p59:  Figure 6-1. QFN48 (6×6 mm) Package
+p59:  D
+p59:  D2
+p59:  PIN #1 DDT
+p59:  BY MARKING
+p59:  L  PIN #1 ID
+p59:  C0.350
+p59:  Dimensional Ref.
+p59:  REF. Min. Norn. Max.
+p59:  in 1
+p59:  Pn 2  L  A 0.800 0.850 0.900
+p59:  A1 0.000 -- 0.050
+p59:  L  A3  0.203 Ref.
+p59:  48L SLP
+p59:  (5x5r1r1)
+p59:  E
+p59:  e_f  +  E2
+p59:  D 4.950 5.000 5.050
+p59:  E 4.950 5.000 5.050
+p59:  02 3.650 3.700 3.750
+p59:  E2 3.650 3.700 3.750
+p59:  b 0.130 0.180 0.230
+p59:  b1 0.070 0.120 0.170
+p59:  0 a.a.a. C
+p59:  L 0.300 0.350 0.400
+p59:  bl
+p59:  0 a.a.a. C  48X  e  0.350 BSC
+p59:  Tol. of Form&Position
+p59:  aaa  0.10
+p59:  TOP VIEw  BOTTOM VIEw  bbb  0.10
+p59:  CCC  0.10
+p59:  ddd  0.05
+p59:  eee  0.08
+p59:  1//lccclCI
+p59:  fff  0.10
+p59:  Notes
+p59:  1. All DIMENSIONS ARE IN MILLIMETERS,
+p59:  SIDE VIEw  □  □
+p59:  2, DIMENSIONING AND T LERANCING PER JEDEC M -220,
+p59:  Figure 6-2. QFN48 (5×5 mm) Package
+p59: Espressif Systems  59  ESP32 Series Datasheet v5.3
+p59:  Submit Documentation Feedback
+p60: Related Documentation and Resources
+p60: Related Documentation and Resources
+p60: Related Documentation
+p60:  • ESP32 Technical Reference Manual – Detailed information on how to use the ESP32 memory and peripherals.
+p60:  • ESP32 Hardware Design Guidelines – Guidelines on how to integrate the ESP32 into your hardware product.
+p60:  • ESP32 ECO and Workarounds for Bugs – Correction of ESP32 design errors.
+p60:  • ESP32 Series SoC Errata – Descriptions of known errors in ESP32 series of SoCs.
+p60:  • Certificates
+p60:  https://espressif.com/en/support/documents/certificates
+p60:  • ESP32 Product/Process Change Notifications (PCN)
+p60:  https://espressif.com/en/support/documents/pcns
+p60:  • ESP32 Advisories – Information on security, bugs, compatibility, component reliability.
+p60:  https://espressif.com/en/support/documents/advisories
+p60:  • Documentation Updates and Update Notification Subscription
+p60:  https://espressif.com/en/support/download/documents
+p60: Developer Zone
+p60:  • ESP-IDF Programming Guide for ESP32 – Extensive documentation for the ESP-IDF development framework.
+p60:  • ESP-IDF and other development frameworks on GitHub.
+p60:  https://github.com/espressif
+p60:  • ESP32 BBS Forum – Engineer-to-Engineer (E2E) Community for Espressif products where you can post questions,
+p60:  share knowledge, explore ideas, and help solve problems with fellow engineers.
+p60:  https://esp32.com/
+p60:  • The ESP Journal – Best Practices, Articles, and Notes from Espressif folks.
+p60:  https://blog.espressif.com/
+p60:  • See the tabs SDKs and Demos, Apps, Tools, AT Firmware.
+p60:  https://espressif.com/en/support/download/sdks-demos
+p60: Products
+p60:  • ESP32 Series SoCs – Browse through all ESP32 SoCs.
+p60:  https://espressif.com/en/products/socs?id=ESP32
+p60:  • ESP32 Series Modules – Browse through all ESP32-based modules.
+p60:  https://espressif.com/en/products/modules?id=ESP32
+p60:  • ESP32 Series DevKits – Browse through all ESP32-based devkits.
+p60:  https://espressif.com/en/products/devkits?id=ESP32
+p60:  • ESP Product Selector – Find an Espressif hardware product suitable for your needs by comparing or applying filters.
+p60:  https://products.espressif.com/#/product-selector?language=en
+p60: Contact Us
+p60:  • See the tabs Sales Questions, Technical Enquiries, Circuit Schematic & PCB Design Review, Get Samples
+p60:  (Online stores), Become Our Supplier, Comments & Suggestions.
+p60:  https://espressif.com/en/contact-us/sales-questions
+p60: Espressif Systems  60  ESP32 Series Datasheet v5.3
+p60:  Submit Documentation Feedback
+p61: Appendix A
+p61: Appendix A –ESP32 Pin Lists
+p61: A.1. Notes on ESP32 Pin Lists
+p61:  Table 6-1. Notes on ESP32 Pin Lists
+p61:  No.  Description
+p61:  In Table IO_MUX, the boxes highlighted in yellow indicate the GPIO pins that are input-only.
+p61:  1
+p61:  Please see the following note for further details.
+p61:  GPIO pins 34-39 are input-only. These pins do not feature an output driver or internal pull-
+p61:  2  up/pull-down circuitry. The pin names are: SENSOR_VP (GPIO36), SENSOR_CAPP (GPIO37),
+p61:  SENSOR_CAPN (GPIO38), SENSOR_VN (GPIO39), VDET_1 (GPIO34), VDET_2 (GPIO35).
+p61:  The pins are grouped into four power domains: VDDA (analog power supply), VDD3P3_RTC
+p61:  (RTC power supply), VDD3P3_CPU (power supply of digital IOs and CPU cores), VDD_SDIO
+p61:  (power supply of SDIO IOs). VDD_SDIO is the output of the internal SDIO-LDO. The voltage of
+p61:  3
+p61:  SDIO-LDO can be configured at 1.8 V or be the same as that of VDD3P3_RTC. The strapping
+p61:  pin and eFuse bits determine the default voltage of the SDIO-LDO. Software can change
+p61:  the voltage of the SDIO-LDO by configuring register bits. For details, please see the column
+p61:  “Power Domain”in Table IO_MUX.
+p61:  The functional pins in the VDD3P3_RTC domain are those with analog functions, including
+p61:  4  the 32 kHz crystal oscillator, ADC, DAC, and the capacitive touch sensor. Please see columns
+p61:  “Analog Function 0 ~ 2” in Table IO_MUX.
+p61:  These VDD3P3_RTC pins support the RTC function, and can work during Deep-sleep. For
+p61:  5
+p61:  example, an RTC-GPIO can be used for waking up the chip from Deep-sleep.
+p61:  The GPIO pins support up to six digital functions, as shown in columns “Function 0 ~ 5” In
+p61:  Table IO_MUX. The function selection registers will be set as “N”, where N is the function
+p61:  number. Below are some definitions:
+p61:  • SD_* is for signals of the SDIO slave.
+p61:  • HS1_* is for Port 1 signals of the SDIO host.
+p61:  • HS2_* is for Port 2 signals of the SDIO host.
+p61:  6  • MT* is for signals of the JTAG.
+p61:  • U0* is for signals of the UART0 module.
+p61:  • U1* is for signals of the UART1 module.
+p61:  • U2* is for signals of the UART2 module.
+p61:  • SPI* is for signals of the SPI01 module.
+p61:  • HSPI* is for signals of the SPI2 module.
+p61:  • VSPI* is for signals of the SPI3 module.
+p61: Espressif Systems  61  ESP32 Series Datasheet v5.3
+p61:  Submit Documentation Feedback
+p62: Appendix A
+p62:  No.  Description
+p62:  Each column about digital “Function” is accompanied by a column about “Type”. Please
+p62:  see the following explanations for the meanings of “type” with respect to each “function”
+p62:  they are associated with. For each “Function-N”, “type” signifies:
+p62:  • I: input only. If a function other than “Function-N” is assigned, the input signal of
+p62:  “Function-N” is still from this pin.
+p62:  • I1: input only. If a function other than “Function-N” is assigned, the input signal of
+p62:  “Function-N” is always “1”.
+p62:  • I0: input only. If a function other than “Function-N” is assigned, the input signal of
+p62:  “Function-N” is always “0”.
+p62:  7
+p62:  • O: output only.
+p62:  • T: high-impedance.
+p62:  • I/O/T: combinations of input, output, and high-impedance according to the function
+p62:  signal.
+p62:  • I1/O/T: combinations of input, output, and high-impedance, according to the function
+p62:  signal. If a function is not selected, the input signal of the function is “1”.
+p62:  For example, pin 30 can function as HS1_CMD or SD_CMD, where HS1_CMD is of an“I1/O/T”
+p62:  type. If pin 30 is selected as HS1_CMD, this pin’s input and output are controlled by the SDIO
+p62:  host. If pin 30 is not selected as HS1_CMD, the input signal of the SDIO host is always “1”.
+p62:  Each digital output pin is associated with its configurable drive strength. Column “Drive
+p62:  Strength” in Table IO_MUX lists the default values. The drive strength of the digital output
+p62:  pins can be configured into one of the following four options:
+p62:  • 0: ~5 mA
+p62:  8  • 1: ~10 mA
+p62:  • 2: ~20 mA
+p62:  • 3: ~40 mA
+p62:  The default value is 2.
+p62:  The drive strength of the internal pull-up (wpu) and pull-down (wpd) is ~75 µA.
+p62:  Column“At Reset” in Table IO_MUX lists the status of each pin during reset, including input-
+p62:  9  enable (ie=1), internal pull-up (wpu) and internal pull-down (wpd). During reset, all pins are
+p62:  output-disabled.
+p62:  Column “After Reset” in Table IO_MUX lists the status of each pin immediately after reset,
+p62:  10  including input-enable (ie=1), internal pull-up (wpu) and internal pull-down (wpd). After reset,
+p62:  each pin is set to “Function 0”. The output-enable is controlled by digital Function 0.
+p62:  Table Ethernet_MAC is about the signal mapping inside Ethernet MAC. The Ethernet MAC
+p62:  supports MII and RMII interfaces, and supports both the internal PLL clock and the external
+p62:  11
+p62:  clock source. For the MII interface, the Ethernet MAC is with/without the TX_ERR signal.
+p62:  MDC, MDIO, CRS and COL are slow signals, and can be mapped onto any GPIO pin through
+p62:  the GPIO-Matrix.
+p62:  Table GPIO Matrix is for the GPIO-Matrix. The signals of the on-chip functional modules can
+p62:  be mapped onto any GPIO pin. Some signals can be mapped onto a pin by both IO-MUX
+p62:  12
+p62:  and GPIO-Matrix, as shown in the column tagged as“Same input signal from IO_MUX core”
+p62:  in Table GPIO Matrix.
+p62: Espressif Systems  62  ESP32 Series Datasheet v5.3
+p62:  Submit Documentation Feedback
+p63: Appendix A
+p63:  No.  Description
+p63:  *In Table GPIO_Matrix，the column “Default Value if unassigned”records the default value
+p63:  of the an input signal if no GPIO is assigned to it. The actual value is determined by register
+p63:  13
+p63:  GPIO_FUNCm_IN_INV_SEL and GPIO_FUNCm_IN_SEL. (The value of m ranges from 1 to
+p63:  255.)
+p63: A.2. GPIO_Matrix
+p63:  Table 6-2. GPIO_Matrix
+p63:  Signal  Same Input Signal  Output Enable
+p63:  No.  Input Signals  Default  from IO_MUX Core  Output Signals  Output Signal
+p63:  Value If
+p63:  Unassigned*
+p63:  0  SPICLK_in  0  yes  SPICLK_out  SPICLK_oe
+p63:  1  SPIQ_in  0  yes  SPIQ_out  SPIQ_oe
+p63:  2  SPID_in  0  yes  SPID_out  SPID_oe
+p63:  3  SPIHD_in  0  yes  SPIHD_out  SPIHD_oe
+p63:  4  SPIWP_in  0  yes  SPIWP_out  SPIWP_oe
+p63:  5  SPICS0_in  0  yes  SPICS0_out  SPICS0_oe
+p63:  6  SPICS1_in  0  no  SPICS1_out  SPICS1_oe
+p63:  7  SPICS2_in  0  no  SPICS2_out  SPICS2_oe
+p63:  8  HSPICLK_in  0  yes  HSPICLK_out  HSPICLK_oe
+p63:  9  HSPIQ_in  0  yes  HSPIQ_out  HSPIQ_oe
+p63:  10  HSPID_in  0  yes  HSPID_out  HSPID_oe
+p63:  11  HSPICS0_in  0  yes  HSPICS0_out  HSPICS0_oe
+p63:  12  HSPIHD_in  0  yes  HSPIHD_out  HSPIHD_oe
+p63:  13  HSPIWP_in  0  yes  HSPIWP_out  HSPIWP_oe
+p63:  14  U0RXD_in  0  yes  U0TXD_out  1’d1
+p63:  15  U0CTS_in  0  yes  U0RTS_out  1’d1
+p63:  16  U0DSR_in  0  no  U0DTR_out  1’d1
+p63:  17  U1RXD_in  0  yes  U1TXD_out  1’d1
+p63:  18  U1CTS_in  0  yes  U1RTS_out  1’d1
+p63:  23  I2S0O_BCK_in  0  no  I2S0O_BCK_out  1’d1
+p63:  24  I2S1O_BCK_in  0  no  I2S1O_BCK_out  1’d1
+p63:  25  I2S0O_WS_in  0  no  I2S0O_WS_out  1’d1
+p63:  26  I2S1O_WS_in  0  no  I2S1O_WS_out  1’d1
+p63:  27  I2S0I_BCK_in  0  no  I2S0I_BCK_out  1’d1
+p63:  28  I2S0I_WS_in  0  no  I2S0I_WS_out  1’d1
+p63:  29  I2CEXT0_SCL_in  1  no  I2CEXT0_SCL_out  1’d1
+p63:  30  I2CEXT0_SDA_in  1  no  I2CEXT0_SDA_out  1’d1
+p63:  31  pwm0_sync0_in  0  no  sdio_tohost_int_out  1’d1
+p63:  32  pwm0_sync1_in  0  no  pwm0_out0a  1’d1
+p63:  33  pwm0_sync2_in  0  no  pwm0_out0b  1’d1
+p63: Espressif Systems  63  ESP32 Series Datasheet v5.3
+p63:  Submit Documentation Feedback
+p64: Appendix A
+p64:  Signal  Same Input Signal  Output Enable
+p64:  No.  Input Signals  Default  from IO_MUX Core  Output Signals  Output Signal
+p64:  Value If
+p64:  Unassigned*
+p64:  34  pwm0_f0_in  0  no  pwm0_out1a  1’d1
+p64:  35  pwm0_f1_in  0  no  pwm0_out1b  1’d1
+p64:  36  pwm0_f2_in  0  no  pwm0_out2a  1’d1
+p64:  37  —  0  no  pwm0_out2b  1’d1
+p64:  39  pcnt_sig_ch0_in0  0  no  —  1’d1
+p64:  40  pcnt_sig_ch1_in0  0  no  —  1’d1
+p64:  41  pcnt_ctrl_ch0_in0  0  no  —  1’d1
+p64:  42  pcnt_ctrl_ch1_in0  0  no  —  1’d1
+p64:  43  pcnt_sig_ch0_in1  0  no  —  1’d1
+p64:  44  pcnt_sig_ch1_in1  0  no  —  1’d1
+p64:  45  pcnt_ctrl_ch0_in1  0  no  —  1’d1
+p64:  46  pcnt_ctrl_ch1_in1  0  no  —  1’d1
+p64:  47  pcnt_sig_ch0_in2  0  no  —  1’d1
+p64:  48  pcnt_sig_ch1_in2  0  no  —  1’d1
+p64:  49  pcnt_ctrl_ch0_in2  0  no  —  1’d1
+p64:  50  pcnt_ctrl_ch1_in2  0  no  —  1’d1
+p64:  51  pcnt_sig_ch0_in3  0  no  —  1’d1
+p64:  52  pcnt_sig_ch1_in3  0  no  —  1’d1
+p64:  53  pcnt_ctrl_ch0_in3  0  no  —  1’d1
+p64:  54  pcnt_ctrl_ch1_in3  0  no  —  1’d1
+p64:  55  pcnt_sig_ch0_in4  0  no  —  1’d1
+p64:  56  pcnt_sig_ch1_in4  0  no  —  1’d1
+p64:  57  pcnt_ctrl_ch0_in4  0  no  —  1’d1
+p64:  58  pcnt_ctrl_ch1_in4  0  no  —  1’d1
+p64:  61  HSPICS1_in  0  no  HSPICS1_out  HSPICS1_oe
+p64:  62  HSPICS2_in  0  no  HSPICS2_out  HSPICS2_oe
+p64:  63  VSPICLK_in  0  yes  VSPICLK_out_mux  VSPICLK_oe
+p64:  64  VSPIQ_in  0  yes  VSPIQ_out  VSPIQ_oe
+p64:  65  VSPID_in  0  yes  VSPID_out  VSPID_oe
+p64:  66  VSPIHD_in  0  yes  VSPIHD_out  VSPIHD_oe
+p64:  67  VSPIWP_in  0  yes  VSPIWP_out  VSPIWP_oe
+p64:  68  VSPICS0_in  0  yes  VSPICS0_out  VSPICS0_oe
+p64:  69  VSPICS1_in  0  no  VSPICS1_out  VSPICS1_oe
+p64:  70  VSPICS2_in  0  no  VSPICS2_out  VSPICS2_oe
+p64:  71  pcnt_sig_ch0_in5  0  no  ledc_hs_sig_out0  1’d1
+p64:  72  pcnt_sig_ch1_in5  0  no  ledc_hs_sig_out1  1’d1
+p64:  73  pcnt_ctrl_ch0_in5  0  no  ledc_hs_sig_out2  1’d1
+p64:  74  pcnt_ctrl_ch1_in5  0  no  ledc_hs_sig_out3  1’d1
+p64:  75  pcnt_sig_ch0_in6  0  no  ledc_hs_sig_out4  1’d1
+p64:  76  pcnt_sig_ch1_in6  0  no  ledc_hs_sig_out5  1’d1
+p64: Espressif Systems  64  ESP32 Series Datasheet v5.3
+p64:  Submit Documentation Feedback
+p65: Appendix A
+p65:  Signal  Same Input Signal  Output Enable
+p65:  No.  Input Signals  Default  from IO_MUX Core  Output Signals  Output Signal
+p65:  Value If
+p65:  Unassigned*
+p65:  77  pcnt_ctrl_ch0_in6  0  no  ledc_hs_sig_out6  1’d1
+p65:  78  pcnt_ctrl_ch1_in6  0  no  ledc_hs_sig_out7  1’d1
+p65:  79  pcnt_sig_ch0_in7  0  no  ledc_ls_sig_out0  1’d1
+p65:  80  pcnt_sig_ch1_in7  0  no  ledc_ls_sig_out1  1’d1
+p65:  81  pcnt_ctrl_ch0_in7  0  no  ledc_ls_sig_out2  1’d1
+p65:  82  pcnt_ctrl_ch1_in7  0  no  ledc_ls_sig_out3  1’d1
+p65:  83  rmt_sig_in0  0  no  ledc_ls_sig_out4  1’d1
+p65:  84  rmt_sig_in1  0  no  ledc_ls_sig_out5  1’d1
+p65:  85  rmt_sig_in2  0  no  ledc_ls_sig_out6  1’d1
+p65:  86  rmt_sig_in3  0  no  ledc_ls_sig_out7  1’d1
+p65:  87  rmt_sig_in4  0  no  rmt_sig_out0  1’d1
+p65:  88  rmt_sig_in5  0  no  rmt_sig_out1  1’d1
+p65:  89  rmt_sig_in6  0  no  rmt_sig_out2  1’d1
+p65:  90  rmt_sig_in7  0  no  rmt_sig_out3  1’d1
+p65:  91  —  —  —  rmt_sig_out4  1’d1
+p65:  92  —  —  —  rmt_sig_out6  1’d1
+p65:  94  twai_rx  1  no  rmt_sig_out7  1’d1
+p65:  95  I2CEXT1_SCL_in  1  no  I2CEXT1_SCL_out  1’d1
+p65:  96  I2CEXT1_SDA_in  1  no  I2CEXT1_SDA_out  1’d1
+p65:  97  host_card_detect_n_1  0  no  host_ccmd_od_pullup_en_n  1’d1
+p65:  98  host_card_detect_n_2  0  no  host_rst_n_1  1’d1
+p65:  99  host_card_write_prt_1  0  no  host_rst_n_2  1’d1
+p65:  100  host_card_write_prt_2  0  no  gpio_sd0_out  1’d1
+p65:  101  host_card_int_n_1  0  no  gpio_sd1_out  1’d1
+p65:  102  host_card_int_n_2  0  no  gpio_sd2_out  1’d1
+p65:  103  pwm1_sync0_in  0  no  gpio_sd3_out  1’d1
+p65:  104  pwm1_sync1_in  0  no  gpio_sd4_out  1’d1
+p65:  105  pwm1_sync2_in  0  no  gpio_sd5_out  1’d1
+p65:  106  pwm1_f0_in  0  no  gpio_sd6_out  1’d1
+p65:  107  pwm1_f1_in  0  no  gpio_sd7_out  1’d1
+p65:  108  pwm1_f2_in  0  no  pwm1_out0a  1’d1
+p65:  109  pwm0_cap0_in  0  no  pwm1_out0b  1’d1
+p65:  110  pwm0_cap1_in  0  no  pwm1_out1a  1’d1
+p65:  111  pwm0_cap2_in  0  no  pwm1_out1b  1’d1
+p65:  112  pwm1_cap0_in  0  no  pwm1_out2a  1’d1
+p65:  113  pwm1_cap1_in  0  no  pwm1_out2b  1’d1
+p65:  114  pwm1_cap2_in  0  no  pwm2_out1h  1’d1
+p65:  115  pwm2_flta  1  no  pwm2_out1l  1’d1
+p65:  116  pwm2_fltb  1  no  pwm2_out2h  1’d1
+p65:  117  pwm2_cap1_in  0  no  pwm2_out2l  1’d1
+p65: Espressif Systems  65  ESP32 Series Datasheet v5.3
+p65:  Submit Documentation Feedback
+p66: Appendix A
+p66:  Signal  Same Input Signal  Output Enable
+p66:  No.  Input Signals  Default  from IO_MUX Core  Output Signals  Output Signal
+p66:  Value If
+p66:  Unassigned*
+p66:  118  pwm2_cap2_in  0  no  pwm2_out3h  1’d1
+p66:  119  pwm2_cap3_in  0  no  pwm2_out3l  1’d1
+p66:  120  pwm3_flta  1  no  pwm2_out4h  1’d1
+p66:  121  pwm3_fltb  1  no  pwm2_out4l  1’d1
+p66:  122  pwm3_cap1_in  0  no  —  1’d1
+p66:  123  pwm3_cap2_in  0  no  twai_tx  1’d1
+p66:  124  pwm3_cap3_in  0  no  twai_bus_off_on  1’d1
+p66:  125  —  —  —  twai_clkout  1’d1
+p66:  140  I2S0I_DATA_in0  0  no  I2S0O_DATA_out0  1’d1
+p66:  141  I2S0I_DATA_in1  0  no  I2S0O_DATA_out1  1’d1
+p66:  142  I2S0I_DATA_in2  0  no  I2S0O_DATA_out2  1’d1
+p66:  143  I2S0I_DATA_in3  0  no  I2S0O_DATA_out3  1’d1
+p66:  144  I2S0I_DATA_in4  0  no  I2S0O_DATA_out4  1’d1
+p66:  145  I2S0I_DATA_in5  0  no  I2S0O_DATA_out5  1’d1
+p66:  146  I2S0I_DATA_in6  0  no  I2S0O_DATA_out6  1’d1
+p66:  147  I2S0I_DATA_in7  0  no  I2S0O_DATA_out7  1’d1
+p66:  148  I2S0I_DATA_in8  0  no  I2S0O_DATA_out8  1’d1
+p66:  149  I2S0I_DATA_in9  0  no  I2S0O_DATA_out9  1’d1
+p66:  150  I2S0I_DATA_in10  0  no  I2S0O_DATA_out10  1’d1
+p66:  151  I2S0I_DATA_in11  0  no  I2S0O_DATA_out11  1’d1
+p66:  152  I2S0I_DATA_in12  0  no  I2S0O_DATA_out12  1’d1
+p66:  153  I2S0I_DATA_in13  0  no  I2S0O_DATA_out13  1’d1
+p66:  154  I2S0I_DATA_in14  0  no  I2S0O_DATA_out14  1’d1
+p66:  155  I2S0I_DATA_in15  0  no  I2S0O_DATA_out15  1’d1
+p66:  156  —  —  —  I2S0O_DATA_out16  1’d1
+p66:  157  —  —  —  I2S0O_DATA_out17  1’d1
+p66:  158  —  —  —  I2S0O_DATA_out18  1’d1
+p66:  159  —  —  —  I2S0O_DATA_out19  1’d1
+p66:  160  —  —  —  I2S0O_DATA_out20  1’d1
+p66:  161  —  —  —  I2S0O_DATA_out21  1’d1
+p66:  162  —  —  —  I2S0O_DATA_out22  1’d1
+p66:  163  —  —  —  I2S0O_DATA_out23  1’d1
+p66:  164  I2S1I_BCK_in  0  no  I2S1I_BCK_out  1’d1
+p66:  165  I2S1I_WS_in  0  no  I2S1I_WS_out  1’d1
+p66:  166  I2S1I_DATA_in0  0  no  I2S1O_DATA_out0  1’d1
+p66:  167  I2S1I_DATA_in1  0  no  I2S1O_DATA_out1  1’d1
+p66:  168  I2S1I_DATA_in2  0  no  I2S1O_DATA_out2  1’d1
+p66:  169  I2S1I_DATA_in3  0  no  I2S1O_DATA_out3  1’d1
+p66:  170  I2S1I_DATA_in4  0  no  I2S1O_DATA_out4  1’d1
+p66:  171  I2S1I_DATA_in5  0  no  I2S1O_DATA_out5  1’d1
+p66: Espressif Systems  66  ESP32 Series Datasheet v5.3
+p66:  Submit Documentation Feedback
+p67: Appendix A
+p67:  Signal  Same Input Signal  Output Enable
+p67:  No.  Input Signals  Default  from IO_MUX Core  Output Signals  Output Signal
+p67:  Value If
+p67:  Unassigned*
+p67:  172  I2S1I_DATA_in6  0  no  I2S1O_DATA_out6  1’d1
+p67:  173  I2S1I_DATA_in7  0  no  I2S1O_DATA_out7  1’d1
+p67:  174  I2S1I_DATA_in8  0  no  I2S1O_DATA_out8  1’d1
+p67:  175  I2S1I_DATA_in9  0  no  I2S1O_DATA_out9  1’d1
+p67:  176  I2S1I_DATA_in10  0  no  I2S1O_DATA_out10  1’d1
+p67:  177  I2S1I_DATA_in11  0  no  I2S1O_DATA_out11  1’d1
+p67:  178  I2S1I_DATA_in12  0  no  I2S1O_DATA_out12  1’d1
+p67:  179  I2S1I_DATA_in13  0  no  I2S1O_DATA_out13  1’d1
+p67:  180  I2S1I_DATA_in14  0  no  I2S1O_DATA_out14  1’d1
+p67:  181  I2S1I_DATA_in15  0  no  I2S1O_DATA_out15  1’d1
+p67:  182  —  —  —  I2S1O_DATA_out16  1’d1
+p67:  183  —  —  —  I2S1O_DATA_out17  1’d1
+p67:  184  —  —  —  I2S1O_DATA_out18  1’d1
+p67:  185  —  —  —  I2S1O_DATA_out19  1’d1
+p67:  186  —  —  —  I2S1O_DATA_out20  1’d1
+p67:  187  —  —  —  I2S1O_DATA_out21  1’d1
+p67:  188  —  —  —  I2S1O_DATA_out22  1’d1
+p67:  189  —  —  —  I2S1O_DATA_out23  1’d1
+p67:  190  I2S0I_H_SYNC  0  no  pwm3_out1h  1’d1
+p67:  191  I2S0I_V_SYNC  0  no  pwm3_out1l  1’d1
+p67:  192  I2S0I_H_ENABLE  0  no  pwm3_out2h  1’d1
+p67:  193  I2S1I_H_SYNC  0  no  pwm3_out2l  1’d1
+p67:  194  I2S1I_V_SYNC  0  no  pwm3_out3h  1’d1
+p67:  195  I2S1I_H_ENABLE  0  no  pwm3_out3l  1’d1
+p67:  196  —  —  —  pwm3_out4h  1’d1
+p67:  197  —  —  —  pwm3_out4l  1’d1
+p67:  198  U2RXD_in  0  yes  U2TXD_out  1’d1
+p67:  199  U2CTS_in  0  yes  U2RTS_out  1’d1
+p67:  200  emac_mdc_i  0  no  emac_mdc_o  emac_mdc_o
+p67:  201  emac_mdi_i  0  no  emac_mdo_o  emac_mdo_o
+p67:  202  emac_crs_i  0  no  emac_crs_o  emac_crs_oe
+p67:  203  emac_col_i  0  no  emac_col_o  emac_col_oe
+p67:  204  pcmfsync_in  0  no  bt_audio0_irq  1’d1
+p67:  205  pcmclk_in  0  no  bt_audio1_irq  1’d1
+p67:  206  pcmdin  0  no  bt_audio2_irq  1’d1
+p67:  207  —  —  —  ble_audio0_irq  1’d1
+p67:  208  —  —  —  ble_audio1_irq  1’d1
+p67:  209  —  —  —  ble_audio2_irq  1’d1
+p67:  210  —  —  —  pcmfsync_out  pcmfsync_en
+p67:  211  —  —  —  pcmclk_out  pcmclk_en
+p67: Espressif Systems  67  ESP32 Series Datasheet v5.3
+p67:  Submit Documentation Feedback
+p68: Appendix A
+p68:  Signal  Same Input Signal  Output Enable
+p68:  No.  Input Signals  Default  from IO_MUX Core  Output Signals  Output Signal
+p68:  Value If
+p68:  Unassigned*
+p68:  212  —  —  —  pcmdout  pcmdout_en
+p68:  213  —  —  —  ble_audio_sync0_p  1’d1
+p68:  214  —  —  —  ble_audio_sync1_p  1’d1
+p68:  215  —  —  —  ble_audio_sync2_p  1’d1
+p68:  224  —  —  —  sig_in_func224  1’d1
+p68:  225  —  —  —  sig_in_func225  1’d1
+p68:  226  —  —  —  sig_in_func226  1’d1
+p68:  227  —  —  —  sig_in_func227  1’d1
+p68:  228  —  —  —  sig_in_func228  1’d1
+p68: A.3. Ethernet_MAC
+p68:  Table 6-3. Ethernet_MAC
+p68:  Pin Name  Function6  MII (int_osc)  MII (ext_osc)  RMII (int_osc)  RMII (ext_osc)
+p68:  GPIO0  EMAC_TX_CLK  TX_CLK (I)  TX_CLK (I)  CLK_OUT(O)  EXT_OSC_CLK(I)
+p68:  GPIO5  EMAC_RX_CLK  RX_CLK (I)  RX_CLK (I)  —  —
+p68:  GPIO21  EMAC_TX_EN  TX_EN(O)  TX_EN(O)  TX_EN(O)  TX_EN(O)
+p68:  GPIO19  EMAC_TXD0  TXD[0](O)  TXD[0](O)  TXD[0](O)  TXD[0](O)
+p68:  GPIO22  EMAC_TXD1  TXD[1](O)  TXD[1](O)  TXD[1](O)  TXD[1](O)
+p68:  MTMS  EMAC_TXD2  TXD[2](O)  TXD[2](O)  —  —
+p68:  MTDI  EMAC_TXD3  TXD[3](O)  TXD[3](O)  —  —
+p68:  MTCK  EMAC_RX_ER  RX_ER(I)  RX_ER(I)  —  —
+p68:  GPIO27  EMAC_RX_DV  RX_DV(I)  RX_DV(I)  CRS_DV(I)  CRS_DV(I)
+p68:  GPIO25  EMAC_RXD0  RXD[0](I)  RXD[0](I)  RXD[0](I)  RXD[0](I)
+p68:  GPIO26  EMAC_RXD1  RXD[1](I)  RXD[1](I)  RXD[1](I)  RXD[1](I)
+p68:  U0TXD  EMAC_RXD2  RXD[2](I)  RXD[2](I)  —  —
+p68:  MTDO  EMAC_RXD3  RXD[3](I)  RXD[3](I)  —  —
+p68:  GPIO16  EMAC_CLK_OUT  CLK_OUT(O)  —  CLK_OUT(O)  —
+p68:  GPIO17  EMAC_CLK_OUT_180  CLK_OUT_180(O) —  CLK_OUT_180(O) —
+p68:  GPIO4  EMAC_TX_ER  TX_ERR(O)*  TX_ERR(O)*  —  —
+p68:  In GPIO Matrix*  —  MDC(O)  MDC(O)  MDC(O)  MDC(O)
+p68:  In GPIO Matrix*  —  MDIO(IO)  MDIO(IO)  MDIO(IO)  MDIO(IO)
+p68:  In GPIO Matrix*  —  CRS(I)  CRS(I)  —  —
+p68:  In GPIO Matrix*  —  COL(I)  COL(I)  —  —
+p68:  *Notes: 1. The GPIO Matrix can be any GPIO. 2. The TX_ERR (O) is optional.
+p68: A.4. IO_MUX
+p68: For the list of IO_MUX pins, please see the next page.
+p68: Espressif Systems  68  ESP32 Series Datasheet v5.3
+p68:  Submit Documentation Feedback
+p69:   Espressif Systems
+p69:  IO_MUX  Appendix A
+p69:  Power Supply  Analog  Analog  Analog  RTC  RTC  Drive Strength
+p69:  Pin No.  Analog Pin  Digital Pin  Power Domain  Function0  Type  Function1  Type  Function2  Type  Function3  Type  Function4  Type  Function5  Type  At Reset  A ter Reset
+p69:  Pin  Function0  Function1  Function2  Function0  Function1  (2’d2: 20 mA)
+p69:  1  VDDA  VDDA supply in
+p69:  2  LNA_IN  VDD P
+p69:  3  VDD P  VDD P supply in
+p69:  4  VDD P  VDD P supply in
+p69:  5  SENSOR_VP  VDD P _RTC  ADC _CH  RTC_GPIO  GPIO  I  GPIO  I  oe=0, ie=0  oe=0, ie=0
+p69:  6  SENSOR_CAPP  VDD P _RTC  ADC _CH  RTC_GPIO  GPIO  I  GPIO  I  oe=0, ie=0  oe=0, ie=0
+p69:  7  SENSOR_CAPN  VDD P _RTC  ADC _CH  RTC_GPIO  GPIO  I  GPIO  I  oe=0, ie=0  oe=0, ie=0
+p69:  8  SENSOR_VN  VDD P _RTC  ADC _CH  RTC_GPIO  GPIO  I  GPIO  I  oe=0, ie=0  oe=0, ie=0
+p69:  9  CHIP_PU  VDD P _RTC
+p69:  10  VDET_  VDD P _RTC  ADC _CH  RTC_GPIO  GPIO  I  GPIO  I  oe=0, ie=0  oe=0, ie=0
+p69:  11  VDET_  VDD P _RTC  ADC _CH  RTC_GPIO  GPIO  I  GPIO  I  oe=0, ie=0  oe=0, ie=0
+p69:  12  K_XP  VDD P _RTC  XTAL_  K_P  ADC _CH  TOUCH  RTC_GPIO  GPIO  I/O/T  GPIO  I/O/T  2'd2  oe=0, ie=0  oe=0, ie=0
+p69:  13  K_XN  VDD P _RTC  XTAL_  K_N  ADC _CH  TOUCH  RTC_GPIO  GPIO  I/O/T  GPIO  I/O/T  2'd2  oe=0, ie=0  oe=0, ie=0
+p69:  14  GPIO  VDD P _RTC  DAC_  ADC _CH  RTC_GPIO  GPIO  I/O/T  GPIO  I/O/T  EMAC_RXD  I  2'd2  oe=0, ie=0  oe=0, ie=0
+p69:  15  GPIO  VDD P _RTC  DAC_  ADC _CH  RTC_GPIO  GPIO  I/O/T  GPIO  I/O/T  EMAC_RXD  I  2'd2  oe=0, ie=0  oe=0, ie=0
+p69:  16  GPIO  VDD P _RTC  ADC _CH  TOUCH  RTC_GPIO  GPIO  I/O/T  GPIO  I/O/T  EMAC_RX_DV  I  2'd2  oe=0, ie=0  oe=0, ie=0
+p69:  17  MTMS  VDD P _RTC  ADC _CH  TOUCH  RTC_GPIO  MTMS  I  HSPICLK  I/O/T  GPIO  I/O/T  HS _CLK  O  SD_CLK  I  EMAC_TXD  O  2'd2  oe=0, ie=0  oe=0, ie=1, wpu
+p69: Submit Documentation Feedback
+p69:  18  MTDI  VDD P _RTC  ADC _CH  TOUCH  RTC_GPIO  MTDI  I  HSPIQ  I/O/T  GPIO  I/O/T  HS _DATA  I /O/T  SD_DATA  I /O/T  EMAC_TXD  O  2'd2  oe=0, ie=1, wpd  oe=0, ie=1, wpd
+p69:  19  VDD P _RTC  VDD P _RTC supply in
+p69:  20  MTCK  VDD P _RTC  ADC _CH  TOUCH  RTC_GPIO  MTCK  I  HSPID  I/O/T  GPIO  I/O/T  HS _DATA  I /O/T  SD_DATA  I /O/T  EMAC_RX_ER  I  2'd2  oe=0, ie=0  oe=0, ie=1, wpd
+p69:  21  MTDO  VDD P _RTC  ADC _CH  TOUCH  RTC_GPIO  I C_SDA  MTDO  O/T  HSPICS  I/O/T  GPIO  I/O/T  HS _CMD  I /O/T  SD_CMD  I /O/T  EMAC_RXD  I  2'd2  oe=0, ie=1, wpu  oe=0, ie=1, wpu
+p69:  22  GPIO  VDD P _RTC  ADC _CH  TOUCH  RTC_GPIO  I C_SCL  GPIO  I/O/T  HSPIWP  I/O/T  GPIO  I/O/T  HS _DATA  I /O/T  SD_DATA  I /O/T  2'd2  oe=0, ie=1, wpd  oe=0, ie=1, wpd
+p69:  23  GPIO  VDD P _RTC  ADC _CH  TOUCH  RTC_GPIO  I C_SDA  GPIO  I/O/T  CLK_OUT  O  GPIO  I/O/T  EMAC_TX_CLK  I  2'd2  oe=0, ie=1, wpu  oe=0, ie=1, wpu
+p69:  24  GPIO  VDD P _RTC  ADC _CH  TOUCH  RTC_GPIO  I C_SCL  GPIO  I/O/T  HSPIHD  I/O/T  GPIO  I/O/T  HS _DATA  I /O/T  SD_DATA  I /O/T  EMAC_TX_ER  O  2'd2  oe=0, ie=1, wpd  oe=0, ie=1, wpd
+p69:  25  GPIO  VDD_SDIO  GPIO  I/O/T  GPIO  I/O/T  HS _DATA  I /O/T  U RXD  I  EMAC_CLK_OUT  O  2'd2  oe=0, ie=0  oe=0, ie=1
+p69:  26  VDD_SDIO  VDD_SDIO supply out/in
+p69:  69  27  GPIO  VDD_SDIO  GPIO  I/O/T  GPIO  I/O/T  HS _DATA  I /O/T  U TXD  O  EMAC_CLK_OUT_  O  2'd2  oe=0, ie=0  oe=0, ie=1
+p69:  28  SD_DATA_  VDD_SDIO  SD_DATA  I /O/T  SPIHD  I/O/T  GPIO  I/O/T  HS _DATA  I /O/T  U RXD  I  2'd2  oe=0, ie=1, wpu  oe=0, ie=1, wpu
+p69:  29  SD_DATA_  VDD_SDIO  SD_DATA  I /O/T SPIWP  I/O/T  GPIO  I/O/T  HS _DATA  I /O/T  U TXD  O  2'd2  oe=0, ie=1, wpu  oe=0, ie=1, wpu
+p69:  30  SD_CMD  VDD_SDIO  SD_CMD  I /O/T  SPICS  I/O/T  GPIO  I/O/T  HS _CMD  I /O/T  U RTS  O  2'd2  oe=0, ie=1, wpu  oe=0, ie=1, wpu
+p69:  31  SD_CLK  VDD_SDIO  SD_CLK  I  SPICLK  I/O/T  GPIO  I/O/T  HS _CLK  O  U CTS  I  2'd2  oe=0, ie=1, wpu  oe=0, ie=1, wpu
+p69:  32  SD_DATA_  VDD_SDIO  SD_DATA  I /O/T  SPIQ  I/O/T  GPIO  I/O/T  HS _DATA  I /O/T  U RTS  O  2'd2  oe=0, ie=1, wpu  oe=0, ie=1, wpu
+p69:  33  SD_DATA_  VDD_SDIO  SD_DATA  I /O/T  SPID  I/O/T  GPIO  I/O/T  HS _DATA  I /O/T  U CTS  I  2'd2  oe=0, ie=1, wpu  oe=0, ie=1, wpu
+p69:  34  GPIO  VDD P _CPU  GPIO  I/O/T  VSPICS  I/O/T  GPIO  I/O/T  HS _DATA  I /O/T  EMAC_RX_CLK  I  2'd2  oe=0, ie=1, wpu  oe=0, ie=1, wpu
+p69:  35  GPIO  VDD P _CPU  GPIO  I/O/T  VSPICLK  I/O/T  GPIO  I/O/T  HS _DATA  I /O/T  2'd2  oe=0, ie=0  oe=0, ie=1
+p69:  36  GPIO  VDD P _CPU  GPIO  I/O/T  VSPID  I/O/T  GPIO  I/O/T  HS _STROBE  I  2'd2  oe=0, ie=0  oe=0, ie=1
+p69:  37  VDD P _CPU  VDD P _CPU supply in
+p69:  38  GPIO  VDD P _CPU  GPIO  I/O/T  VSPIQ  I/O/T  GPIO  I/O/T  U CTS  I  EMAC_TXD  O  2'd2  oe=0, ie=0  oe=0, ie=1
+p69:  39  GPIO  VDD P _CPU  GPIO  I/O/T  VSPIWP  I/O/T  GPIO  I/O/T  U RTS  O  EMAC_TXD  O  2'd2  oe=0, ie=0  oe=0, ie=1
+p69:  40  U RXD  VDD P _CPU  U RXD  I  CLK_OUT  O  GPIO  I/O/T  2'd2  oe=0, ie=1, wpu  oe=0, ie=1, wpu
+p69:  41  U TXD  VDD P _CPU  U TXD  O  CLK_OUT  O  GPIO  I/O/T  EMAC_RXD  I  2'd2  oe=0, ie=1, wpu  oe=0, ie=1, wpu
+p69:  42  GPIO  VDD P _CPU  GPIO  I/O/T  VSPIHD  I/O/T  GPIO  I/O/T  EMAC_TX_EN  O  2'd2  oe=0, ie=0  oe=0, ie=1
+p69:  43  VDDA  VDDA supply in
+p69:  ESP32 Series Datasheet v5.3
+p69:  44  XTAL_N  VDDA
+p69:  45  XTAL_P  VDDA
+p69:  46  VDDA  VDDA supply in
+p69:  47  CAP  VDDA
+p69:  48  CAP  VDDA
+p69:  Total
+p69:  8  14  26
+p69:  Number
+p69:  Notes:
+p69:  • wpu: weak pull-up;
+p69:  • wpd: weak pull-down;
+p69:  • ie: input enable;
+p69:  • oe: output enable;
+p69:  • Please see Table: Notes on ESP  Pin Lists for more information.（请参考表：管脚清单说明。）
+p69:  0
+p69:  32
+p69:  12f101212
+p69:  3174
+p69:  017
+p69:  216
+p69:  3
+p69:  5
+p69:  9
+p69:  8  8
+p69:  4
+p69:  9
+p69:  5
+p69:  0
+p69:  3
+p69:  69
+p69:  8
+p69:  5
+p69:  3
+p69:  2
+p69:  6
+p69:  02
+p69:  274
+p69:  21  7
+p69:  4
+p69:  5
+p69:  3
+p69:  613
+p69:  2
+p69:  0
+p69:  0 13
+p69:  4
+p69:  8
+p69:  9
+p69:  5
+p69:  2
+p69:  6
+p69:  0
+p69:  13
+p69:  7  0
+p69:  4
+p69:  8
+p69:  9
+p69:  5
+p69:  3
+p69:  6
+p69:  217  6
+p69:  8
+p69:  9
+p69:  5
+p69:  2
+p69:  2174
+p69:  330
+p69:  13
+p69:  2
+p69:  0
+p69:  4
+p69:  5
+p69:  6
+p69:  2
+p69:  03
+p69:  27
+p69:  011  180  32
+p70: Revision History
+p70: Revision History
+p70:  Date  Version  Release notes
+p70:  Section 4.8.3 Universal Asynchronous Receiver Transmitter (UART) and 4.8.4
+p70:  2026.07  v5.3
+p70:  I2C Interface: Fixed typos
+p70:  • ESP32-D0WDR2-V3 is end of life and upgraded to ESP32-D0WDRH2-V3
+p70:  2025.11  v5.2
+p70:  • Table 1-1 Comparison: Updated ”Ordering Code” to ”Part Number”
+p70:  • Section 4.8.3 Universal Asynchronous Receiver Transmitter (UART): Added
+p70:  description ”Programmable baud rates up to 5 MBaud”
+p70:  2025.10  v5.1  • Section 3 Boot Configurations: Fixed the typo about Internal LDO (VDD_SDIO)
+p70:  Voltage Control
+p70:  • Fixed other typos
+p70:  • Table 2-3 Power Pins: Added power pin 1 VDDA
+p70:  2025.08  v5.0  • Updated Figure 3-1 Visualization of Timing Parameters for the Strapping Pins
+p70:  • Table 5-3 DC Characteristics (3.3 V, 25 °C): Added VIH_nRST
+p70:  • Section CPU and Memory: Improved CoreMark scores
+p70:  • Section 3.1 Chip Boot Mode Control: Modified the description from ”valid only
+p70:  2025.04  v4.9  for ESP32 ECO V3” to ”valid only for ESP32 chip revisions v3.0 and higher”
+p70:  • Section 4.8.2 Serial Peripheral Interface (SPI): Added information about SPI
+p70:  • Table 2-2 Analog Pins: Fixed typos about pin numbers
+p70:  • Section 3 Boot Configurations: Fixed the typo about JTAG signal source
+p70:  control
+p70:  2025.01  v4.8  • Section 2.2 Pin Overview: Added a note about JTAG interface signals
+p70:  • Table 2-5 Pin Mapping Between Chip and Flash/PSRAM: Modified a note
+p70:  about VDD_SDIO
+p70:  • Table 5-2 Recommended Power Supply Characteristics: Deleted a note about
+p70:  VDD3P3_RTC limitation
+p70:  2024.09  v4.7  • Section 4.1.1 CPU: Fixed the link to Cadence Xtensa ISA Summary
+p70:  • Section 4.8.7 Pulse Counter Controller (PCNT): Fixed the typo in the Feature
+p70:  List
+p70:  Cont’d on next page
+p70: Espressif Systems  70  ESP32 Series Datasheet v5.3
+p70:  Submit Documentation Feedback
+p71: Revision History
+p71:  Cont’d from previous page
+p71:  Date  Version  Release notes
+p71:  Improved the formatting, structure, and wording in the following sections:
+p71:  • Section 2 Pins
+p71:  2024.08  v4.6
+p71:  • Section 3 Boot Configurations (used to be named as ”Strapping Pins”)
+p71:  • Section 4 Functional Description
+p71:  Section 2.5.3 Chip Power-up and Reset: Updated the link to the VDD_SDIO 1.8 V
+p71:  2024.02  v4.5
+p71:  circuit design to ESP32 Hardware Design Guidelines
+p71:  2023.12  v4.4  Table 1-1 Comparison: Added information about flash under the table
+p71:  • Updated formatting throughout the document
+p71:  • Updated wording in some sections
+p71:  2023.07  v4.3
+p71:  • Added a new section 2.3.1 Restrictions for GPIOs and RTC_GPIOs
+p71:  • Added a new section 4.1.5 Cache
+p71:  • Removed contents about hall sensor according to PCN20221202
+p71:  2023.01  v4.2  • Section 4.9.3 Touch Sensor: Added a note about limited applications of touch
+p71:  sensor
+p71:  • Section 4.1.1 CPU: Added link to
+p71:  2022.12  v4.1  Xtensa® Instruction Set Architecture (ISA) Summary
+p71:  • Table 1-1 Comparison: Updated the description about chip revision upgrade
+p71:  • Section Product Overview: Updated the description
+p71:  • Table 2-6 Pin Mapping Between Chip and Flash/PSRAM: Added two notes
+p71:  below the table
+p71:  • Section 2.5.2 Power Scheme: Added a new item to “Notes on power supply”
+p71:  2022.10  v4.0
+p71:  • Updated Figure 1-1 ESP32 Series Nomenclature
+p71:  • Table 1-1 Comparison: Added a new column “VDD_SDIO Voltage”
+p71:  • Section 4.8.12 TWAI® Controller: Updated the bit rates
+p71:  • Added Not Recommended for New Designs (NRND) label to ESP32-S0WD
+p71:  Cont’d on next page
+p71: Espressif Systems  71  ESP32 Series Datasheet v5.3
+p71:  Submit Documentation Feedback
+p72: Revision History
+p72:  Cont’d from previous page
+p72:  Date  Version  Release notes
+p72:  • Added a new chip variant ESP32-D0WDR2-V3
+p72:  • Added Table 2-5 Pin Mapping Between Chip and Flash/PSRAM and Table 2-6
+p72:  Pin Mapping Between Chip and Flash/PSRAM
+p72:  • Updated Figure 6-2 QFN48 (5×5 mm) Package
+p72:  2022.03  v3.9
+p72:  • Updated Appendix IO_MUX
+p72:  • Updated Table 4-6 Peripheral Pin Configurations
+p72:  • Section 3.1 Chip Boot Mode Control: Added links to ESP32 Technical
+p72:  Reference Manual
+p72:  • Upgraded ESP32-U4WDH variant from single-core to dual-core, see
+p72:  PCN-2021-021. The single-core version coexists with the new dual-core
+p72:  version around December 2, 2021. The physical product is subject to batch
+p72:  tracking.
+p72:  • Section CPU and Memory: Added CoreMark® score
+p72:  2021.10  v3.8
+p72:  • Section 4.8.12 TWAI® Controller: Updated the description
+p72:  • Added Not Recommended for New Designs (NRND) label to the
+p72:  ESP32-D0WDQ6-V3 variant
+p72:  • Section 6 Packaging: Provided a link to Espressif Chip Package Information
+p72:  • Updated Section Bluetooth
+p72:  • Removed ESP32-D2WD variant
+p72:  • Section 4.7.1 Bluetooth Radio and Baseband: Updated wording
+p72:  2021.07  v3.7  • Updated pin function numbers starting from Function0
+p72:  • Added Not Recommended for New Designs (NRND) label to ESP32-D0WD and
+p72:  ESP32-D0WDQ6 variants
+p72:  • Updated Figure Block Diagram
+p72:  • Updated Table 5-5 Reliability
+p72:  • Updated Figure 2-3 ESP32 Power Scheme
+p72:  • Updated Table 5-2 Recommended Power Supply Characteristics
+p72:  2021.03  V3.6
+p72:  • Updated the notes below Table 2-4 Description of Timing Parameters for
+p72:  Power-up and Reset
+p72:  • Table 4-1, 4-6, Section 4.8.12 TWAI® Controller: Added more information about
+p72:  TWAI®
+p72:  Cont’d on next page
+p72: Espressif Systems  72  ESP32 Series Datasheet v5.3
+p72:  Submit Documentation Feedback
+p73: Revision History
+p73:  Cont’d from previous page
+p73:  Date  Version  Release notes
+p73:  • Table 2-1 Pin Overview: Updated the description for CAP2 from 3 nF to 3.3 nF
+p73:  • Section Advanced Peripheral Interfaces: Added TWAI®
+p73:  2021.01  V3.5
+p73:  • Updated Figure Block Diagram
+p73:  • Appendix IO_MUX: Updated the reset values for MTCK, MTMS, GPIO27
+p73:  • Added one chip variant: ESP32-U4WDH
+p73:  2020.04  V3.4  • Updated some figures in Table 4-2, 5-6, 5-7, 5-9, 5-11, 5-12
+p73:  • Table 5-7 Receiver –Basic Data Rate: Added a note under the table
+p73:  • Added two chip variants: ESP32-D0WD-V3 and ESP32-D0WDQ6-V3.
+p73:  2020.01  V3.3
+p73:  • Added a note under Table 4-3 Analog-to-Digital Converter (ADC)
+p73:  2019.10  V3.2  • Updated Figure 2-4 Visualization of Timing Parameters for Power-up and Reset
+p73:  • Table 2-1 Pin Overview: Added pin-pin mapping between ESP32-D2WD and
+p73:  2019.07  V3.1  the in-package flash under the table
+p73:  • Updated Figure 1-1 ESP32 Series Nomenclature
+p73:  • Section 3 Boot Configurations (used to be named as ”Strapping Pins”): Added
+p73:  2019.04  V3.0
+p73:  information about the setup and hold times for the strapping pins
+p73:  • Table 2-1 Pin Overview: Applied new formatting
+p73:  2019.02  V2.9  • Table 4-6 Peripheral Pin Configurations: Fixed typos with respect to the ADC1
+p73:  channel mappings
+p73:  • Changed the RF power control range in Table 5-7, 5-10, and 5-12 from –12 ~
+p73:  2019.01  V2.8  +12 to –12 ~ +9 dBm;
+p73:  • Small text changes
+p73:  • Updated Section Applications
+p73:  2018.11  V2.7
+p73:  • Table IO_MUX: Updated pin statuses at reset and after reset
+p73:  Cont’d on next page
+p73: Espressif Systems  73  ESP32 Series Datasheet v5.3
+p73:  Submit Documentation Feedback
+p74: Revision History
+p74:  Cont’d from previous page
+p74:  Date  Version  Release notes
+p74:  2018.10  V2.6  • Section 6 Packaging: Updated QFN package drawings
+p74:  • Table 5-1 Absolute Maximum Ratings: Added ”Cumulative IO output current”
+p74:  • Table 5-3 DC Characteristics (3.3 V, 25 °C): Added more parameters
+p74:  2018.08  V2.5
+p74:  • Appendix IO_MUX: Changed the power domain names to be consistent with
+p74:  the pin names
+p74:  • Deleted information on Packet Traffic Arbitration (PTA);
+p74:  • Added Figure 2-4 Visualization of Timing Parameters for Power-up and Reset
+p74:  2018.07  V2.4  • Table 4-2 Power Management Unit (PMU): Added the current consumption
+p74:  figures for dual-core SoCs
+p74:  • Updated Section 4.9.1 Analog-to-Digital Converter (ADC)
+p74:  • Table 4-2 Power Management Unit (PMU): Added the current consumption
+p74:  2018.06  V2.3
+p74:  figures at CPU frequency of 160 MHz
+p74:  • Table 2-1 Pin Overview: Changed the voltage range of VDD3P3_RTC from
+p74:  1.8-3.6 V to 2.3-3.6 V
+p74:  • Updated Section 2.5.2 Power Scheme
+p74:  • Updated Section 4.1.3 External Flash and RAM
+p74:  • Updated Table 4-2 Power Management Unit (PMU)
+p74:  • Removed content about temperature sensor;
+p74:  Changes to electrical characteristics:
+p74:  • Updated Table 5-1 Absolute Maximum Ratings
+p74:  • Added Table 5-2 Recommended Power Supply Characteristics
+p74:  2018.05  V2.2
+p74:  • Added Table 5-3 DC Characteristics (3.3 V, 25 °C)
+p74:  • Added Table 5-5 Reliability
+p74:  • Table 5-7 Receiver –Basic Data Rate: Updated the values of ”Gain control step”
+p74:  and ”Adjacent channel transmit power”
+p74:  • Table 5-10 Transmitter –Enhanced Data Rate: Updated the values of ”Gain
+p74:  control step”, ”π/4 DQPSK modulation accuracy”, ”8 DPSK modulation
+p74:  accuracy”, and ”In-band spurious emissions”
+p74:  • Table 5-12 Transmitter: Updated the values of ”Gain control step” and
+p74:  ”Adjacent channel transmit power”
+p74:  Cont’d on next page
+p74: Espressif Systems  74  ESP32 Series Datasheet v5.3
+p74:  Submit Documentation Feedback
+p75: Revision History
+p75:  Cont’d from previous page
+p75:  Date  Version  Release notes
+p75:  • Deleted software-specific features;
+p75:  • Deleted information on LNA pre-amplifier;
+p75:  2018.01  V2.1
+p75:  • Specified the CPU speed and flash speed of ESP32-D2WD;
+p75:  • Section 2.5.2 Power Scheme: Added notes
+p75:  2017.12  V2.0  • Section 6 Packaging: Added a note on the sequence of pin number
+p75:  • Table 2-1 Pin Overview: Updated the description of pin CHIP_PU
+p75:  • Section 2.5.2 Power Scheme: Added a note
+p75:  • Section 3 Boot Configurations (used to be named as ”Strapping Pins”):
+p75:  Updated the description of the chip’s system reset
+p75:  2017.10  V1.9
+p75:  • Section 4.6.4 Wi-Fi Radio and Baseband: Added a description of antenna
+p75:  diversity and selection
+p75:  • Table 4-2 Power Management Unit (PMU): Deleted ”Association sleep pattern”,
+p75:  added notes to Active sleep and Modem-sleep
+p75:  • Added Table 4-6 Peripheral Pin Configurations
+p75:  2017.08  V1.8
+p75:  • Figure Block Diagram: Corrected a typo
+p75:  Cont’d on next page
+p75: Espressif Systems  75  ESP32 Series Datasheet v5.3
+p75:  Submit Documentation Feedback
+p76: Revision History
+p76:  Cont’d from previous page
+p76:  Date  Version  Release notes
+p76:  • Section Bluetooth: Changed the transmitting power to +12 dBm; the sensitivity
+p76:  of NZIF receiver to –97 dBm
+p76:  • Table 2-1 Pin Overview: Added a note
+p76:  • section 4.1.1 CPU: Added 160 MHz clock frequency
+p76:  • Section 4.6.4 Wi-Fi Radio and Baseband: Changed the transmitting power
+p76:  from 21 dBm to 20.5 dBm
+p76:  • Section 4.7.1 Bluetooth Radio and Baseband: Changed the dynamic control
+p76:  range of class-1, class-2 and class-3 transmit output powers to ”up to 24
+p76:  dBm”; changed the dynamic range of NZIF receiver sensitivity to ”over 97 dB”
+p76:  • Table 4-2 Power Management Unit (PMU): Added two notes
+p76:  2017.08  V1.7  • Updated Section 4.8.1 General Purpose Input / Output Interface (GPIO)
+p76:  • Updated Section 4.8.11 SDIO/SPI Slave Controller
+p76:  • Updated Table 5-1 Absolute Maximum Ratings
+p76:  • Table 5.4 RF Current Consumption in Active Mode: Changed the duty cycle on
+p76:  which the transmitters’measurements are based to 50%.
+p76:  • Table 5-6 Wi-Fi Radio: Added a note on “Output impedance”
+p76:  • Table 5-7, 5-9, 5-11: Updated parameter ”Sensitivity”
+p76:  • Table 5-7, 5-10, 5-12: Updated parameters ”RF transmit power” and ”RF power
+p76:  control range”; added parameter ”Gain control step”
+p76:  • Deleted Chapters: ”Touch Sensor” and ”Code Examples”;
+p76:  • Added a link to certification download.
+p76:  • Section Complete Integration Solution: Changed the number of external
+p76:  components to 20
+p76:  2017.06  V1.6
+p76:  • Section 4.8.1 General Purpose Input / Output Interface (GPIO): Changed the
+p76:  number of GPIO pins to 34
+p76:  • Section CPU and Memory: Changed the power supply range
+p76:  • Section 2.5.2 Power Scheme: Updated the note
+p76:  • Updated Table 5-1 Absolute Maximum Ratings
+p76:  2017.06  V1.5
+p76:  • Table Notes on ESP32 Pin Lists: Changed the drive strength values of the
+p76:  digital output pins in Note 8
+p76:  • Added the option to subscribe for notifications of documentation changes
+p76:  Cont’d on next page
+p76: Espressif Systems  76  ESP32 Series Datasheet v5.3
+p76:  Submit Documentation Feedback
+p77: Revision History
+p77:  Cont’d from previous page
+p77:  Date  Version  Release notes
+p77:  • Section Clocks and Timers: Added a note to the frequency of the external
+p77:  crystal oscillator
+p77:  • Section 3 Boot Configurations (used to be named as ”Strapping Pins”): Added
+p77:  a note
+p77:  • Updated Section 4.3 RTC and Low-power Management
+p77:  2017.05  V1.4  • Table 5-1 Absolute Maximum Ratings: Changed the maximum driving capability
+p77:  from 12 mA to 80 mA
+p77:  • Table 5-6 Wi-Fi Radio: Changed the input impedance value of 50Ω to output
+p77:  impedance value of 30+j10 Ω
+p77:  • Table Notes on ESP32 Pin Lists: Added a note to No.8
+p77:  • Table IO_MUX: Deleted GPIO20
+p77:  • Added Appendix Notes on ESP32 Pin Lists
+p77:  2017.04  V1.3  • Updated Table 5-6 Wi-Fi Radio
+p77:  • Updated Figure 2-2 ESP32 Pin Layout (QFN 5*5, Top View)
+p77:  • Table 2-1 Pin Overview: Added a note
+p77:  2017.03  V1.2
+p77:  • Section 4.1.2 Internal Memory: Updated the note
+p77:  • Added Section 1 ESP32 Series Comparison
+p77:  • Updated Section MCU and Advanced Features
+p77:  • Updated Section Block Diagram
+p77:  • Updated Section 2 Pins
+p77:  2017.02  V1.1  • Updated Section CPU and Memory
+p77:  • Updated Section 4.2.3 Audio PLL Clock
+p77:  • Updated Section 5.1 Absolute Maximum Ratings
+p77:  • Updated Section 6 Packaging
+p77:  • Updated Section Related Documentation and Resources
+p77:  2016.08  V1.0  First release.
+p77: Espressif Systems  77  ESP32 Series Datasheet v5.3
+p77:  Submit Documentation Feedback
+p78: Disclaimer and Copyright Notice
+p78: Information in this document, including URL references, is subject to change without notice.
+p78: ALL THIRD PARTY’S INFORMATION IN THIS DOCUMENT IS PROVIDED AS IS WITH NO WARRANTIES TO ITS AUTHENTICITY AND
+p78: ACCURACY.
+p78: NO WARRANTY IS PROVIDED TO THIS DOCUMENT FOR ITS MERCHANTABILITY, NON-INFRINGEMENT, FITNESS FOR ANY PARTICULAR
+p78: PURPOSE, NOR DOES ANY WARRANTY OTHERWISE ARISING OUT OF ANY PROPOSAL, SPECIFICATION OR SAMPLE.
+p78: All liability, including liability for infringement of any proprietary rights, relating to use of information in this document is disclaimed. No
+p78: licenses express or implied, by estoppel or otherwise, to any intellectual property rights are granted herein.
+p78: The Wi-Fi Alliance Member logo is a trademark of the Wi-Fi Alliance. The Bluetooth logo is a registered trademark of Bluetooth SIG.
+p78: All trade names, trademarks and registered trademarks mentioned in this document are property of their respective owners, and are
+p78: hereby acknowledged.
+p78: Copyright © 2026 Espressif Systems (Shanghai) Co., Ltd. All rights reserved.
+p78: www.espressif.com
+p79: 

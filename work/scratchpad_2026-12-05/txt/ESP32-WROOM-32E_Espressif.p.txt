@@ -1,0 +1,2040 @@
+p1: ESP32-WROOM-32E
+p1: ESP32-WROOM-32UE
+p1: Datasheet Version 2.1
+p1:  2.4 GHz Wi-Fi + Bluetooth® + Bluetooth LE module
+p1:  Built around ESP32 series of SoCs, Xtensa® dual-core 32-bit LX6 microprocessor
+p1:  4/8/16 MB flash available
+p1:  26 GPIOs, rich set of peripherals
+p1:  On-board PCB antenna or external antenna connector
+p1:  ESP32-WROOM-32E  ESP32-WROOM-32UE
+p1:  www.espressif.com
+p2: 1 Module Overview
+p2: 1 Module Overview
+p2:  Note:
+p2:  Check the link or the QR code to make sure that you use the latest version of this document:
+p2:  https://espressif.com/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf
+p2: 1.1 Features
+p2: CPU and On-Chip Memory  touch sensor, ADC, DAC, TWAI® (compatible
+p2:  • ESP32-D0WD-V3 or ESP32-D0WDR2-V3  with ISO 11898-1, i.e. CAN Specification 2.0)
+p2:  embedded, Xtensa dual-core 32-bit LX6
+p2:  microprocessor, up to 240 MHz  Integrated Components on Module
+p2:  • 40 MHz crystal oscillator
+p2:  • 448 KB ROM
+p2:  • 4/8/16 MB SPI flash
+p2:  • 520 KB SRAM
+p2:  • ESP32-D0WDR2-V3 also provides 2 MB PSRAM
+p2:  • 16 KB SRAM in RTC
+p2: Wi-Fi  Antenna Options
+p2:  • 802.11b/g/n  • ESP32-WROOM-32E: On-board PCB antenna
+p2:  • Bit rate: 802.11n up to 150 Mbps  • ESP32-WROOM-32UE: external antenna via a
+p2:  connector
+p2:  • A-MPDU and A-MSDU aggregation
+p2:  • 0.4 µs guard interval support  Operating Conditions
+p2:  • Center frequency range of operating channel:  • Operating voltage/Power supply: 3.0 ~ 3.6 V
+p2:  2412 ~ 2484 MHz  • Operating ambient temperature:
+p2:  – 85 °C version: –40 ~ 85 °C
+p2: Bluetooth®
+p2:  • Bluetooth V4.2 BR/EDR and Bluetooth LE  – 105 °C version: –40 ~ 105 °C. Note that
+p2:  specification  only the modules embedded with a 4/8
+p2:  MB flash support this version.
+p2:  • Class-1, class-2 and class-3 transmitter
+p2:  • AFH  Certification
+p2:  • CVSD and SBC  • Bluetooth certification: BQB
+p2:  • RF certification: See certificates for
+p2: Peripherals  ESP32-WROOM-32E and ESP32-WROOM-32UE
+p2:  • Up to 26 GPIOs
+p2:  • Green certification: REACH/RoHS
+p2:  – 5 strapping GPIOs
+p2:  • SD card, UART, SPI, SDIO, I2C, LED PWM, Motor  Test
+p2:  PWM, I2S, IR, pulse counter, GPIO, capacitive  • HTOL/HTSL/uHAST/TCT/ESD
+p2: Espressif Systems  2  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p2:  Submit Documentation Feedback
+p3: 1 Module Overview
+p3: 1.2  Series Comparison
+p3: ESP32-WROOM-32E and ESP32-WROOM-32UE are two powerful, generic Wi-Fi MCU modules that have a rich
+p3: set of peripherals. They are an ideal choice for a wide variety of application scenarios related to Internet of
+p3: Things (IoT), such as embedded systems, smart home, wearable electronics, etc.
+p3: ESP32-WROOM-32E comes with a PCB antenna, and ESP32-WROOM-32UE with a connector for an external
+p3: antenna. The information in this datasheet is applicable to both modules.
+p3: The Series Comparison for the two modules is as follows:
+p3:  Table 1: ESP32-WROOM-32E Series Comparison1
+p3:  Ambient Temp.3  Size4
+p3:  Part Number  Flash2  PSRAM
+p3:  (°C)  (mm)
+p3:  ESP32-WROOM-32E-N4  4 MB (Quad SPI)  —  –40 ~ 85
+p3:  ESP32-WROOM-32E-N8  8 MB (Quad SPI)  —  –40 ~ 85
+p3:  ESP32-WROOM-32E-N16  16 MB (Quad SPI)  —  –40 ~ 85
+p3:  ESP32-WROOM-32E-H4  4 MB (Quad SPI)  —  –40 ~ 105
+p3:  18.0 × 25.5 × 3.1
+p3:  ESP32-WROOM-32E-H8  8 MB (Quad SPI)  —  –40 ~ 105
+p3:  ESP32-WROOM-32E-N4R2  4 MB (Quad SPI)  2 MB (Quad SPI)5  –40 ~ 85
+p3:  ESP32-WROOM-32E-N8R2  8 MB (Quad SPI)  2 MB (Quad SPI)5  –40 ~ 85
+p3:  ESP32-WROOM-32E-N16R2  16 MB (Quad SPI)  2 MB (Quad SPI)5  –40 ~ 85
+p3:  1 This table shares the same notes presented in the table 2 below.
+p3:  Table 2: ESP32-WROOM-32UE Series Comparison
+p3:  Ambient Temp.3  Size4
+p3:  Part Number  Flash2  PSRAM
+p3:  (°C)  (mm)
+p3:  ESP32-WROOM-32UE-N4  4 MB (Quad SPI)  —  –40 ~ 85
+p3:  ESP32-WROOM-32UE-N8  8 MB (Quad SPI)  —  –40 ~ 85
+p3:  ESP32-WROOM-32UE-N16  16 MB (Quad SPI)  —  –40 ~ 85
+p3:  ESP32-WROOM-32UE-H4  4 MB (Quad SPI)  —  –40 ~ 105
+p3:  18.0 × 19.2 × 3.2
+p3:  ESP32-WROOM-32UE-H8  8 MB (Quad SPI)  —  –40 ~ 105
+p3:  ESP32-WROOM-32UE-N4R2  4 MB (Quad SPI)  2 MB (Quad SPI)5  –40 ~ 85
+p3:  ESP32-WROOM-32UE-N8R2  8 MB (Quad SPI)  2 MB (Quad SPI)5  –40 ~ 85
+p3:  ESP32-WROOM-32UE-N16R2  16 MB (Quad SPI)  2 MB (Quad SPI)5  –40 ~ 85
+p3:  2 For specifications, refer to Section 6.5 Memory Specifications.
+p3:  3 Ambient temperature specifies the recommended temperature range of the environment immediately outside
+p3:  the Espressif module.
+p3:  4 For details, refer to Section 10.1 Module Dimensions.
+p3:  5 This module uses PSRAM integrated in the chip’s package.
+p3: At the core of the module is the ESP32-D0WD-V3 chip or ESP32-D0WDR2-V3 chip. The chip embedded is
+p3: designed to be scalable and adaptive. There are two CPU cores that can be individually controlled, and the
+p3: CPU clock frequency is adjustable from 80 MHz to 240 MHz. You can power off the CPU and make use of the
+p3: low-power coprocessor to constantly monitor the peripherals for changes or crossing of thresholds.
+p3: Espressif Systems  3  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p3:  Submit Documentation Feedback
+p4: 1 Module Overview
+p4:  Note:
+p4:  • For more information on ESP32-D0WD-V3 and ESP32-D0WDR2-V3 chip, please refer to ESP32 Series Datasheet.
+p4:  • For chip revision identification, ESP-IDF release that supports a specific chip revision, and other information on
+p4:  chip revisions, please refer to ESP32 Series SoC Errata > Section Chip Revision.
+p4: 1.3 Applications
+p4:  • Smart Home  • Audio Devices
+p4:  • Industrial Automation  • Generic Low-power IoT Sensor Hubs
+p4:  • Health Care  • Generic Low-power IoT Data Loggers
+p4:  • Consumer Electronics  • Cameras for Video Streaming
+p4:  • Smart Agriculture  • Speech Recognition
+p4:  • POS Machines  • Image Recognition
+p4:  • Service Robot  • SDIO Wi-Fi + Bluetooth Networking Card
+p4: Espressif Systems  4  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p4:  Submit Documentation Feedback
+p5: Contents
+p5: Contents
+p5: 1  Module Overview  2
+p5: 1.1  Features  2
+p5: 1.2  Series Comparison  3
+p5: 1.3  Applications  4
+p5: 2  Block Diagram  9
+p5: 3  Pin Definitions  10
+p5: 3.1  Pin Layout  10
+p5: 3.2  Pin Description  11
+p5: 4  Boot Configurations  13
+p5: 4.1  Chip Boot Mode Control  14
+p5: 4.2  Internal LDO (VDD_SDIO) Voltage Control  15
+p5: 4.3  U0TXD Printing Control  16
+p5: 4.4  Timing Control of SDIO Slave  16
+p5: 4.5  JTAG Signal Source Control  16
+p5: 4.6  Chip Power-up and Reset  16
+p5: 5  Peripherals  18
+p5: 5.1  Peripheral Overview  18
+p5: 5.2  Digital Peripherals  18
+p5:  5.2.1  General Purpose Input / Output Interface (GPIO)  18
+p5:  5.2.2  Serial Peripheral Interface (SPI)  18
+p5:  5.2.3  Universal Asynchronous Receiver Transmitter (UART)  19
+p5:  5.2.4  I2C Interface  19
+p5:  5.2.5  I2S Interface  20
+p5:  5.2.6  Remote Control Peripheral  20
+p5:  5.2.7  Pulse Counter Controller (PCNT)  21
+p5:  5.2.8  LED PWM Controller  21
+p5:  5.2.9  Motor Control PWM  22
+p5:  5.2.10 SD/SDIO/MMC Host Controller  23
+p5:  5.2.11  SDIO/SPI Slave Controller  23
+p5:  ®
+p5:  5.2.12 TWAI Controller  24
+p5:  5.2.13 Ethernet MAC Interface  24
+p5: 5.3  Analog Peripherals  25
+p5:  5.3.1  Analog-to-Digital Converter (ADC)  25
+p5:  5.3.2  Digital-to-Analog Converter (DAC)  26
+p5:  5.3.3  Touch Sensor  26
+p5: 6  Electrical Characteristics  28
+p5: 6.1  Absolute Maximum Ratings  28
+p5: 6.2  Recommended Operating Conditions  28
+p5: Espressif Systems  5  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p5:  Submit Documentation Feedback
+p6: Contents
+p6: 6.3  DC Characteristics (3.3 V, 25 °C)  28
+p6: 6.4  Current Consumption Characteristics  29
+p6: 6.5  Memory Specifications  30
+p6: 7  RF Characteristics  31
+p6: 7.1  Wi-Fi Radio  31
+p6:  7.1.1  Wi-Fi RF Transmitter (TX) Characteristics  31
+p6:  7.1.2  Wi-Fi RF Receiver (RX) Characteristics  31
+p6: 7.2  Bluetooth Radio  33
+p6:  7.2.1  Receiver – Basic Data Rate  33
+p6:  7.2.2  Transmitter – Basic Data Rate  33
+p6:  7.2.3  Receiver – Enhanced Data Rate  34
+p6:  7.2.4  Transmitter – Enhanced Data Rate  35
+p6: 7.3  Bluetooth LE Radio  35
+p6:  7.3.1  Receiver  35
+p6:  7.3.2  Transmitter  36
+p6: 8  Module Schematics  37
+p6: 9  Peripheral Schematics  39
+p6: 10 Physical Dimensions  40
+p6: 10.1  Module Dimensions  40
+p6: 10.2  Dimensions of External Antenna Connector  41
+p6: 11 PCB Layout Recommendations  43
+p6: 11.1  PCB Land Pattern  43
+p6: 11.2  Module Placement for PCB Design  45
+p6: 12 Product Handling  46
+p6: 12.1  Storage Conditions  46
+p6: 12.2  Electrostatic Discharge (ESD)  46
+p6: 12.3  Reflow Profile  46
+p6: 12.4  Ultrasonic Vibration  47
+p6: Datasheet Versioning  48
+p6: Related Documentation and Resources  49
+p6: Revision History  50
+p6: Espressif Systems  6  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p6:  Submit Documentation Feedback
+p7: List of Tables
+p7: List of Tables
+p7:  1  ESP32-WROOM-32E Series Comparison1  3
+p7:  2  ESP32-WROOM-32UE Series Comparison  3
+p7:  3  Pin Definitions  11
+p7:  4  Default Configuration of Strapping Pins  13
+p7:  5  Description of Timing Parameters for the Strapping Pins  14
+p7:  6  Chip Boot Mode Control  14
+p7:  7  U0TXD Printing Control  16
+p7:  8  Timing Control of SDIO Slave  16
+p7:  9  Description of Timing Parameters for Power-up and Reset  17
+p7:  10  ADC Characteristics  25
+p7:  11  ADC Calibration Results  26
+p7:  12  Capacitive-Sensing GPIOs Available on ESP32  26
+p7:  13  Absolute Maximum Ratings  28
+p7:  14  Recommended Operating Conditions  28
+p7:  15  DC Characteristics (3.3 V, 25 °C)  28
+p7:  16  Current Consumption Depending on RF Modes  29
+p7:  17  Flash Specifications  30
+p7:  18  PSRAM Specifications  30
+p7:  19  Wi-Fi RF Characteristics  31
+p7:  20  TX Power with Spectral Mask and EVM Meeting 802.11 Standards  31
+p7:  21  RX Sensitivity  31
+p7:  22  Maximum RX Level  32
+p7:  23  RX Adjacent Channel Rejection  33
+p7:  24  Bluetooth LE RF Characteristics  33
+p7:  25  Receiver Characteristics – Basic Data Rate  33
+p7:  26  Transmitter Characteristics – Basic Data Rate  34
+p7:  27  Receiver Characteristics – Enhanced Data Rate  34
+p7:  28  Transmitter Characteristics – Enhanced Data Rate  35
+p7:  29  Receiver Characteristics – Bluetooth LE  35
+p7:  30  Transmitter Characteristics – Bluetooth LE  36
+p7: Espressif Systems  7  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p7:  Submit Documentation Feedback
+p8: List of Figures
+p8: List of Figures
+p8:  1  ESP32-WROOM-32E Block Diagram  9
+p8:  2  ESP32-WROOM-32UE Block Diagram  9
+p8:  3  Pin Layout (Top View)  10
+p8:  4  Visualization of Timing Parameters for the Strapping Pins  14
+p8:  5  Chip Boot Flow  15
+p8:  6  Visualization of Timing Parameters for Power-up and Reset  16
+p8:  7  ESP32-WROOM-32E Schematics  37
+p8:  8  ESP32-WROOM-32UE Schematics  38
+p8:  9  Peripheral Schematics  39
+p8:  10  ESP32-WROOM-32E Physical Dimensions  40
+p8:  11  ESP32-WROOM-32UE Physical Dimensions  40
+p8:  12  Dimensions of External Antenna Connector  41
+p8:  13  ESP32-WROOM-32E Recommended PCB Land Pattern  43
+p8:  14  ESP32-WROOM-32UE Recommended PCB Land Pattern  44
+p8:  15  Reflow Profile  46
+p8: Espressif Systems  8  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p8:  Submit Documentation Feedback
+p9:   ESP32-WROOM-32UE
+p9:  QSPI Flash
+p9: 2 Block Diagram
+p9: 2 Block Diagram
+p9:  40 MHz
+p9:  3V3  Crystal  Antenna
+p9:  RF Matching
+p9:  ESP32-D0WD-V3
+p9:  EN  ESP32-D0WDR2-V3  GPIOs
+p9:  PSRAM(opt.)
+p9:  (QSPI)
+p9:  SPICS
+p9:  SPICLK
+p9:  SPIDI
+p9:  SPIDO
+p9:  SPIHD
+p9:  SPIWP
+p9:  VDD_SDIO
+p9:  ESP32-WROOM-32E
+p9:  QSPI Flash
+p9:  Figure 1: ESP32-WROOM-32E Block Diagram
+p9:  40 MHz
+p9:  3V3  Crystal  Antenna
+p9:  RF Matching
+p9:  ESP32-D0WD-V3
+p9:  EN  ESP32-D0WDR2-V3  GPIOs
+p9:  PSRAM(opt.)
+p9:  (QSPI)
+p9:  SPICS
+p9:  SPICLK
+p9:  SPIDI
+p9:  SPIDO
+p9:  SPIHD
+p9:  SPIWP
+p9:  VDD_SDIO
+p9:  ESP32-WROOM-32UE
+p9:  QSPI Flash
+p9:  Figure 2: ESP32-WROOM-32UE Block Diagram
+p9:  Note:
+p9:  For the pin mapping between the chip and the in-package flash/PSRAM, please refer to ESP32 Series Datasheet >
+p9:  Table Pin Mapping Between Chip and In-package Flash/PSRAM.
+p9:  40 MHz
+p9:  3V3  Crystal  Antenna
+p9:  RF Matching
+p9:  ESP32-D0WD-V3
+p9:  EN  ESP32-D0WDR2-V3  GPIOs
+p9:  PSRAM(opt.)
+p9:  (QSPI)
+p9:  SPICS
+p9:  SPICLK
+p9:  SPIDI
+p9:  SPIDO
+p9:  SPIHD
+p9: Espressif Systems  SPIWP
+p9:  VDD_SDIO 9  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p9:  Submit Documentation Feedback
+p9:  ESP32-WROOM-32E
+p9:  QSPI Flash
+p10: 3 Pin Definitions
+p10: 3  Pin Definitions
+p10: 3.1  Pin Layout
+p10: The pin diagram below shows the approximate location of pins on the module. For the actual diagram drawn to
+p10: scale, please refer to Figure 10.1 Module Dimensions.
+p10:  Keepout Zone
+p10:  A
+p10:  1  GND  GND  38
+p10:  2  3V3  IO23  37
+p10:  3  EN  IO22  36
+p10:  4  SENSOR_VP  TXD0  35
+p10:  5  SENSOR_VN  RXD0  34
+p10:  6  IO34  GND  GND  GND  IO21  33
+p10:  7  IO35  GND
+p10:  39
+p10:  GND
+p10:  GND  NC  32
+p10:  8  IO32  GND  GND  GND  IO19  31
+p10:  9  IO33  IO18  30
+p10:  10  IO25  IO5  29
+p10:  11  IO26  IO17  28
+p10:  12  IO27  IO16  27
+p10:  13  IO14  IO4  26
+p10:  14  IO12  GND  IO13  NC  NC  NC  NC  NC  NC  IO15  IO2  IO0  25
+p10:  15  16  17  18  19  20  21  22  23  24
+p10:  Figure 3: Pin Layout (Top View)
+p10:  Note A:
+p10:  • The zone marked with dotted lines is the antenna keepout zone. The pin layout of ESP32-WROOM-32UE is the
+p10:  same as that of ESP32-WROOM-32E, except that ESP32-WROOM-32UE has no keepout zone.
+p10:  • To learn more about the keepout zone for module’s antenna on the base board, please refer to
+p10:  ESP32 Hardware Design Guidelines > Section Positioning a Module on a Base Board.
+p10: Espressif Systems  10  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p10:  Submit Documentation Feedback
+p11: 3 Pin Definitions
+p11: 3.2  Pin Description
+p11: The module has 38 pins. See pin definitions in Table 3 Pin Description.
+p11: For peripheral pin configurations, please refer to Section 5.2 Digital Peripherals.
+p11:  Table 3: Pin Definitions
+p11:  Name  No.  Type1  Function
+p11:  GND  1  P  Ground
+p11:  3V3  2  P  Power supply
+p11:  High: On; enables the chip
+p11:  EN  3  I  Low: Off; the chip shuts down
+p11:  Note: Do not leave the pin floating.
+p11:  SENSOR_VP  4  I  GPIO36, ADC1_CH0, RTC_GPIO0
+p11:  SENSOR_VN  5  I  GPIO39, ADC1_CH3, RTC_GPIO3
+p11:  IO34  6  I  GPIO34, ADC1_CH6, RTC_GPIO4
+p11:  IO35  7  I  GPIO35, ADC1_CH7, RTC_GPIO5
+p11:  GPIO32, XTAL_32K_P (32.768 kHz crystal oscillator input), ADC1_CH4,
+p11:  IO32  8  I/O
+p11:  TOUCH9, RTC_GPIO9
+p11:  GPIO33, XTAL_32K_N (32.768 kHz crystal oscillator output),
+p11:  IO33  9  I/O
+p11:  ADC1_CH5, TOUCH8, RTC_GPIO8
+p11:  IO25  10  I/O  GPIO25, DAC_1, ADC2_CH8, RTC_GPIO6, EMAC_RXD0
+p11:  IO26  11  I/O  GPIO26, DAC_2, ADC2_CH9, RTC_GPIO7, EMAC_RXD1
+p11:  IO27  12  I/O  GPIO27, ADC2_CH7, TOUCH7, RTC_GPIO17, EMAC_RX_DV
+p11:  GPIO14, ADC2_CH6, TOUCH6, RTC_GPIO16, MTMS, HSPICLK,
+p11:  IO14  13  I/O
+p11:  HS2_CLK, SD_CLK, EMAC_TXD2
+p11:  GPIO12, ADC2_CH5, TOUCH5, RTC_GPIO15, MTDI, HSPIQ, HS2_DATA2,
+p11:  IO12  14  I/O
+p11:  SD_DATA2, EMAC_TXD3
+p11:  GND  15  P  Ground
+p11:  GPIO13, ADC2_CH4, TOUCH4, RTC_GPIO14, MTCK, HSPID, HS2_DATA3,
+p11:  IO13  16  I/O
+p11:  SD_DATA3, EMAC_RX_ER
+p11:  NC  17  -  See note 2
+p11:  NC  18  -  See note 2
+p11:  NC  19  -  See note 2
+p11:  NC  20  -  See note 2
+p11:  NC  21  -  See note 2
+p11:  NC  22  -  See note 2
+p11:  GPIO15, ADC2_CH3, TOUCH3, MTDO, HSPICS0, RTC_GPIO13,
+p11:  IO15  23  I/O
+p11:  HS2_CMD, SD_CMD, EMAC_RXD3
+p11:  GPIO2, ADC2_CH2, TOUCH2, RTC_GPIO12, HSPIWP, HS2_DATA0,
+p11:  IO2  24  I/O
+p11:  SD_DATA0
+p11:  IO0  25  I/O  GPIO0, ADC2_CH1, TOUCH1, RTC_GPIO11, CLK_OUT1, EMAC_TX_CLK
+p11:  GPIO4, ADC2_CH0, TOUCH0, RTC_GPIO10, HSPIHD, HS2_DATA1,
+p11:  IO4  26  I/O
+p11:  SD_DATA1, EMAC_TX_ER
+p11:  IO163  27  I/O  GPIO16, HS1_DATA4, U2RXD, EMAC_CLK_OUT
+p11:  Cont’d on next page
+p11: Espressif Systems  11  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p11:  Submit Documentation Feedback
+p12: 3 Pin Definitions
+p12:  Table 3 – cont’d from previous page
+p12:  Name  No.  Type1  Function
+p12:  IO17  28  I/O  GPIO17, HS1_DATA5, U2TXD, EMAC_CLK_OUT_180
+p12:  IO5  29  I/O  GPIO5, VSPICS0, HS1_DATA6, EMAC_RX_CLK
+p12:  IO18  30  I/O  GPIO18, VSPICLK, HS1_DATA7
+p12:  IO19  31  I/O  GPIO19, VSPIQ, U0CTS, EMAC_TXD0
+p12:  NC  32  -  -
+p12:  IO21  33  I/O  GPIO21, VSPIHD, EMAC_TX_EN
+p12:  RXD0  34  I/O  GPIO3, U0RXD, CLK_OUT2
+p12:  TXD0  35  I/O  GPIO1, U0TXD, CLK_OUT3, EMAC_RXD2
+p12:  IO22  36  I/O  GPIO22, VSPIWP, U0RTS, EMAC_TXD1
+p12:  IO23  37  I/O  GPIO23, VSPID, HS1_STROBE
+p12:  GND  38  P  Ground
+p12:  1 P: power supply; I: input; O: output.
+p12:  2 Pins GPIO6 to GPIO11 on the ESP32-D0WD-V3/ESP32-D0WDR2-V3 chip are connected to the SPI flash
+p12:  integrated on the module and are not led out.
+p12:  3 In module variants that have embedded QSPI PSRAM, i.e., that embed ESP32-D0WDR2-V3, IO16 is
+p12:  connected to the embedded PSRAM and can not be used for other functions.
+p12: Espressif Systems  12  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p12:  Submit Documentation Feedback
+p13: 4 Boot Configurations
+p13: 4 Boot Configurations
+p13:  Note:
+p13:  The content below is excerpted from ESP32 Series Datasheet > Section Boot Configurations. For the strapping pin
+p13:  mapping between the chip and modules, please refer to Chapter 8 Module Schematics.
+p13: The chip allows for configuring the following boot parameters through strapping pins and eFuse bits at
+p13: power-up or a hardware reset, without microcontroller interaction.
+p13:  • Chip boot mode
+p13:  – Strapping pin: GPIO0 and GPIO2
+p13:  • Internal LDO (VDD_SDIO) Voltage
+p13:  – Strapping pin: MTDI
+p13:  – eFuse bit: EFUSE_SDIO_FORCE and EFUSE_SDIO_TIEH
+p13:  • U0TXD printing
+p13:  – Strapping pin: MTDO
+p13:  • Timing of SDIO Slave
+p13:  – Strapping pin: MTDO and GPIO5
+p13:  • JTAG signal source
+p13:  – eFuse bit: EFUSE_DISABLE_JTAG
+p13: The default values of all the above eFuse bits are 0, which means that they are not burnt. Given that eFuse is
+p13: one-time programmable, once an eFuse bit is programmed to 1, it can never be reverted to 0. For how to
+p13: program eFuse bits, please refer to ESP32 Technical Reference Manual > Chapter eFuse Controller.
+p13: The default values of the strapping pins, namely the logic levels, are determined by pins’ internal weak
+p13: pull-up/pull-down resistors at reset if the pins are not connected to any circuit, or connected to an external
+p13: high-impedance circuit.
+p13:  Table 4: Default Configuration of Strapping Pins
+p13:  Strapping Pin  Default Configuration  Bit Value
+p13:  GPIO0  Pull-up  1
+p13:  GPIO2  Pull-down  0
+p13:  MTDI  Pull-down  0
+p13:  MTDO  Pull-up  1
+p13:  GPIO5  Pull-up  1
+p13: To change the bit values, the strapping pins should be connected to external pull-down/pull-up resistances. If
+p13: the ESP32 is used as a device by a host MCU, the strapping pin voltage levels can also be controlled by the
+p13: host MCU.
+p13: All strapping pins have latches. At system reset, the latches sample the bit values of their respective strapping
+p13: pins and store them until the chip is powered down or shut down. The states of latches cannot be changed in
+p13: Espressif Systems  13  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p13:  Submit Documentation Feedback
+p14: 4 Boot Configurations
+p14: any other way. It makes the strapping pin values available during the entire chip operation, and the pins are
+p14: freed up to be used as regular IO pins after reset.
+p14: The timing of signals connected to the strapping pins should adhere to the setup time and hold time
+p14: specifications in Table 5 and Figure 4.
+p14:  Table 5: Description of Timing Parameters for the Strapping Pins
+p14:  Parameter  Description  Min (ms)
+p14:  Setup time is the time reserved for the power rails to stabilize be-
+p14:  tSU  0
+p14:  fore the CHIP_PU pin is pulled high to activate the chip.
+p14:  Hold time is the time reserved for the chip to read the strapping
+p14:  tH  pin values after CHIP_PU is already high and before these pins  1
+p14:  start operating as regular IO pins.
+p14:  tSU  tH
+p14:  VIH_nRST
+p14:  CHIP_PU
+p14:  VIH
+p14:  Strapping pin
+p14:  Figure 4: Visualization of Timing Parameters for the Strapping Pins
+p14: 4.1  Chip Boot Mode Control
+p14: GPIO0 and GPIO2 control the boot mode after the reset is released. See Table 6 Chip Boot Mode
+p14: Control.
+p14:  Table 6: Chip Boot Mode Control
+p14:  Boot Mode  GPIO0  GPIO2
+p14:  SPI Boot Mode  1  Any value
+p14:  Joint Download Boot Mode 2  0  0
+p14:  1 Bold marks the default value and configuration.
+p14:  2 Joint Download Boot mode supports the following
+p14:  download methods:
+p14:  • SDIO Download Boot
+p14:  • UART Download Boot
+p14: In Joint Download Boot mode, the detailed boot flow of the chip is put below 5.
+p14: Espressif Systems  14  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p14:  Submit Documentation Feedback
+p15: 4 Boot Configurations
+p15:  Figure 5: Chip Boot Flow
+p15: uart_download_dis controls boot mode behaviors:
+p15: It permanently disables Download Boot mode when uart_download_dis is set to 1 (valid only for ESP32 chip
+p15: revisions v3.0 and higher).
+p15: 4.2  Internal LDO (VDD_SDIO) Voltage Control
+p15: MTDI is used to select the VDD_SDIO power supply voltage at reset:
+p15:  • MTDI = 0 (by default), VDD_SDIO pin is powered directly from VDD3P3_RTC. Typically this voltage is 3.3
+p15:  V. For more information, see ESP32 Series Datasheet > Section Power Scheme.
+p15:  • MTDI = 1, VDD_SDIO pin is powered from internal 1.8 V LDO.
+p15: This functionality can be overridden by setting EFUSE_SDIO_FORCE to 1, in which case the EFUSE_SDIO_TIEH
+p15: determines the VDD_SDIO voltage:
+p15:  • EFUSE_SDIO_TIEH = 0, VDD_SDIO connects to 1.8 V LDO.
+p15:  • EFUSE_SPI_TIEH = 1, VDD_SDIO connects to VDD3P3_RTC.
+p15: Espressif Systems  15  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p15:  Submit Documentation Feedback
+p16: 4 Boot Configurations
+p16: 4.3  U0TXD Printing Control
+p16: During booting, the strapping pin MTDO can be used to control the U0TXD Printing, as Table 7 shows.
+p16:  Table 7: U0TXD Printing Control
+p16:  U0TXD Printing Control  MTDO
+p16:  Enabled 1  1
+p16:  Disabled  0
+p16:  1 Bold marks the default value and
+p16:  configuration.
+p16: 4.4  Timing Control of SDIO Slave
+p16: The strapping pin MTDO and GPIO5 can be used to control the timing of SDIO slave, see Table 8 Timing
+p16: Control of SDIO Slave.
+p16:  Table 8: Timing Control of SDIO Slave
+p16:  Edge behavior  MTDO  GPIO5
+p16:  Falling edge sampling, falling edge output  0  0
+p16:  Falling edge sampling, rising edge output  0  1
+p16:  Rising edge sampling, falling edge output  1  0
+p16:  Rising edge sampling, rising edge output  1  1
+p16:  1 Bold marks the default value and configuration.
+p16: 4.5 JTAG Signal Source Control
+p16: If EFUSE_DISABLE_JTAG is set to 1, the source of JTAG signals can be disabled.
+p16: 4.6  Chip Power-up and Reset
+p16: Once the power is supplied to the chip, its power rails need a short time to stabilize. After that, CHIP_PU – the
+p16: pin used for power-up and reset – is pulled high to activate the chip. For information on CHIP_PU as well as
+p16: power-up and reset timing, see Figure 6 and Table 9.
+p16:  tST BL  tRST
+p16:  VDD3P3_RTC Min
+p16:  VDD
+p16:  VIL_nRST
+p16:  CHIP_PU
+p16:  Figure 6: Visualization of Timing Parameters for Power-up and Reset
+p16: Espressif Systems  16  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p16:  Submit Documentation Feedback
+p17: 4 Boot Configurations
+p17:  Table 9: Description of Timing Parameters for Power-up and Reset
+p17:  Parameter  Description  Min (µs)
+p17:  Time reserved for the 3.3 V rails to stabilize before the CHIP_PU
+p17:  tST BL  50
+p17:  pin is pulled high to activate the chip
+p17:  Time reserved for CHIP_PU to stay below VIL_nRST to reset the
+p17:  tRST  50
+p17:  chip (see Table 15)
+p17: For details, please refer to ESP32 Series Datasheet > Section Chip Power-up and Reset.
+p17: Espressif Systems  17  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p17:  Submit Documentation Feedback
+p18: 5 Peripherals
+p18: 5 Peripherals
+p18: 5.1  Peripheral Overview
+p18: ESP32-D0WD-V3 chip and ESP32-D0WDR2-V3 chip integrate a rich set of peripherals including SPI, I2S,
+p18: UART, I2C, pulse count controller, TWAI® , ADC, DAC, touch sensor, etc.
+p18: To learn more about on-chip components, please refer to ESP32 Series Datasheet > Section Functional
+p18: Description.
+p18:  Note:
+p18:  • The content below is sourced from ESP32 Series Datasheet > Section Functional Description. Some information
+p18:  may not be applicable to ESP32-WROOM-32E and ESP32-WROOM-32UE as not all the IO signals are exposed
+p18:  on the module.
+p18:  • To learn more about peripheral signals, please refer to ESP32 Technical Reference Manual > Section Peripheral
+p18:  Signal List.
+p18: 5.2  Digital Peripherals
+p18: 5.2.1  General Purpose Input / Output Interface (GPIO)
+p18: ESP32 has 34 GPIO pins which can be assigned various functions by programming the appropriate registers.
+p18: There are several kinds of GPIOs: digital-only, analog-enabled, capacitive-touch-enabled, etc. Analog-enabled
+p18: GPIOs and Capacitive-touch-enabled GPIOs can be configured as digital GPIOs.
+p18: Most of the digital GPIOs can be configured as internal pull-up or pull-down, or set to high impedance. When
+p18: configured as an input, the input value can be read through the register. The input can also be set to
+p18: edge-trigger or level-trigger to generate CPU interrupts. Most of the digital IO pins are bi-directional,
+p18: non-inverting and tristate, including input and output buffers with tristate control. These pins can be
+p18: multiplexed with other functions, such as the SDIO, UART, SPI, etc. (More details can be found in
+p18: ESP32 Series Datasheet > Appendix, Table IO_MUX. ) For low-power operations, the GPIOs can be set to hold
+p18: their states.
+p18: 5.2.2 Serial Peripheral Interface (SPI)
+p18: ESP32 integrates four SPI controllers which can be used to communicate with external devices that use the
+p18: SPI protocol. Controller SPI0 is used as a buffer for accessing external memory. Controller SPI1 can be used
+p18: as a master. Controllers SPI2 and SPI3 can be configured as either a master or a slave.
+p18: SPI1, SPI2, and SPI3 use signal buses prefixed with SPI, HSPI, and VSPI, respectively.
+p18: Features of General Purpose SPI (GP-SPI)
+p18:  • Programmable data transfer length, in multiples of 1 byte
+p18:  • Four-line full-duplex/half-duplex communication and three-line half-duplex communication support
+p18:  • Master mode and slave mode
+p18: Espressif Systems  18  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p18:  Submit Documentation Feedback
+p19: 5 Peripherals
+p19:  • Programmable CPOL and CPHA
+p19:  • Programmable clock
+p19: Pin Assignment
+p19: For SPI, the pins are multiplexed with GPIO6 ~ GPIO11 via the IO MUX. For HSPI, the pins are multiplexed with
+p19: GPIO2, GPIO4, GPIO12 ~ GPIO15 via the IO MUX. For VSPI, the pins are multiplexed with GPIO5, GPIO18 ~
+p19: GPIO19, GPIO21 ~ GPIO23 via the IO MUX.
+p19: For more information about the pin assignment, see ESP32 Series Datasheet > Section Peripheral Pin
+p19: Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p19: 5.2.3  Universal Asynchronous Receiver Transmitter (UART)
+p19: ESP32 has three UART interfaces that facilitate the transmission and reception of asynchronous serial data
+p19: between the chip and external UART devices.
+p19: Feature List
+p19:  • Programmable baud rates up to 5 MBaud
+p19:  • RAM shared by TX FIFOs and RX FIFOs
+p19:  • Supports input baud rate self-check
+p19:  • Support for various lengths of data bits and stop bits
+p19:  • Parity bit support
+p19:  • Asynchronous communication (RS232 and RS485) and IrDA support
+p19:  • Supports DMA to communicate data in high speed
+p19:  • Supports UART wake-up
+p19:  • Supports both software and hardware flow control
+p19: Pin Assignment
+p19: The pins for UART can be chosen from any GPIOs via the GPIO Matrix.
+p19: For more information about the pin assignment, see ESP32 Series Datasheet > Section Peripheral Pin
+p19: Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p19: 5.2.4  I2C Interface
+p19: ESP32 has two I2C bus interfaces which can serve as I2C master or slave, depending on the user’s
+p19: configuration.
+p19: Feature List
+p19:  • Standard mode (100 Kbit/s)
+p19:  • Fast mode (400 Kbit/s)
+p19:  • Up to 5 MHz, yet constrained by SDA pull-up strength
+p19: Espressif Systems  19  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p19:  Submit Documentation Feedback
+p20: 5 Peripherals
+p20:  • Support for 7-bit and 10-bit addressing, as well as dual address mode
+p20:  • Supports continuous data transmission with disabled Serial Clock Line (SCL)
+p20:  • Supports programmable digital noise filter
+p20: Users can program command registers to control I2C interfaces, so that they have more flexibility.
+p20: Pin Assignment
+p20: For regular I2C, the pins used can be chosen from any GPIOs via the GPIO Matrix.
+p20: For more information about the pin assignment, see ESP32 Series Datasheet > Section Peripheral Pin
+p20: Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p20: 5.2.5 I2S Interface
+p20: The I2S Controller in the ESP32 chip provides a flexible communication interface for streaming digital data in
+p20: multimedia applications, particularly digital audio applications.
+p20: Feature List
+p20:  • Master mode and slave mode
+p20:  • Full-duplex and half-duplex communications
+p20:  • A variety of audio standards supported
+p20:  • Configurable high-precision output clock
+p20:  • Supports PDM signal input and output
+p20:  • Configurable data transmit and receive modes
+p20: Pin Assignment
+p20: The pins for the I2S Controller can be chosen from any GPIOs via the GPIO Matrix.
+p20: For more information about the pin assignment, see ESP32 Series Datasheet > Section Peripheral Pin
+p20: Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p20: 5.2.6 Remote Control Peripheral
+p20: The Remote Control Peripheral (RMT) controls the transmission and reception of infrared remote control
+p20: signals.
+p20: Feature List
+p20:  • Eight channels for sending and receiving infrared remote control signals
+p20:  • Independent transmission and reception capabilities for each channel
+p20:  • Clock divider counter, state machine, and receiver for each RX channel
+p20:  • Supports various infrared protocols
+p20: Espressif Systems  20  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p20:  Submit Documentation Feedback
+p21: 5 Peripherals
+p21: Pin Assignment
+p21: The pins for the Remote Control Peripheral can be chosen from any GPIOs via the GPIO Matrix.
+p21: For more information about the pin assignment, see ESP32 Series Datasheet > Section Peripheral Pin
+p21: Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p21: 5.2.7 Pulse Counter Controller (PCNT)
+p21: The pulse counter controller (PCNT) is designed to count input pulses by tracking rising and falling edges of
+p21: the input pulse signal.
+p21: Feature List
+p21:  • Eight independent pulse counter units
+p21:  • Each pulse counter unit has a 16-bit signed counter register and two channels
+p21:  • Counter modes: increment, decrement, or disable
+p21:  • Glitch filtering for input pulse signals and control signals
+p21:  • Selection between counting on rising or falling edges of the input pulse signal
+p21: Pin Assignment
+p21: The pins for the Pulse Count Controller can be chosen from any GPIOs via the GPIO Matrix.
+p21: For more information about the pin assignment, see ESP32 Series Datasheet > Section Peripheral Pin
+p21: Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p21: 5.2.8 LED PWM Controller
+p21: The LED PWM Controller (LEDC) is designed to generate PWM signals for LED control.
+p21: Feature List
+p21:  • Sixteen independent PWM generators
+p21:  • Maximum PWM duty cycle resolution of 20 bits
+p21:  • Eight independent timers with 20-bit counters, configurable fractional clock dividers and counter
+p21:  overflow values
+p21:  • Adjustable phase of PWM signal output
+p21:  • PWM duty cycle dithering
+p21:  • Automatic duty cycle fading
+p21: Pin Assignment
+p21: The pins for the LED PWM Controller can be chosen from any GPIOs via the GPIO Matrix.
+p21: For more information about the pin assignment, see ESP32 Series Datasheet > Section Peripheral Pin
+p21: Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p21: Espressif Systems  21  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p21:  Submit Documentation Feedback
+p22: 5 Peripherals
+p22: 5.2.9 Motor Control PWM
+p22: The Pulse Width Modulation (PWM) controller can be used for driving digital motors and smart lights. The
+p22: controller consists of PWM timers, the PWM operator and a dedicated capture sub-module. Each timer
+p22: provides timing in synchronous or independent form, and each PWM operator generates a waveform for one
+p22: PWM channel. The dedicated capture sub-module can accurately capture events with external timing.
+p22: Feature List
+p22:  • Three PWM timers for precise timing and frequency control
+p22:  – Every PWM timer has a dedicated 8-bit clock prescaler
+p22:  – The 16-bit counter in the PWM timer can work in count-up mode, count-down mode, or
+p22:  count-up-down mode
+p22:  – A hardware sync can trigger a reload on the PWM timer with a phase register. It will also trigger the
+p22:  prescaler’ restart, so that the timer’s clock can also be synced, with selectable hardware
+p22:  synchronization source
+p22:  • Three PWM operators for generating waveform pairs
+p22:  – Six PWM outputs to operate in several topologies
+p22:  – Configurable dead time on rising and falling edges; each set up independently
+p22:  – Modulating of PWM output by high-frequency carrier signals, useful when gate drivers are insulated
+p22:  with a transformer
+p22:  • Fault Detection module
+p22:  – Programmable fault handling in both cycle-by-cycle mode and one-shot mode
+p22:  – A fault condition can force the PWM output to either high or low logic levels
+p22:  • Capture module for hardware-based signal processing
+p22:  – Speed measurement of rotating machinery
+p22:  – Measurement of elapsed time between position sensor pulses
+p22:  – Period and duty cycle measurement of pulse train signals
+p22:  – Decoding current or voltage amplitude derived from duty-cycle-encoded signals of current/voltage
+p22:  sensors
+p22:  – Three individual capture channels, each of which with a 32-bit time-stamp register
+p22:  – Selection of edge polarity and prescaling of input capture signals
+p22:  – The capture timer can sync with a PWM timer or external signals
+p22: Pin Assignment
+p22: The pins for the Motor Control PWM can be chosen from any GPIOs via the GPIO Matrix.
+p22: For more information about the pin assignment, see ESP32 Series Datasheet > Section Peripheral Pin
+p22: Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p22: Espressif Systems  22  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p22:  Submit Documentation Feedback
+p23: 5 Peripherals
+p23: 5.2.10  SD/SDIO/MMC Host Controller
+p23: An SD/SDIO/MMC host controller is available on ESP32.
+p23: Feature List
+p23:  • Supports two external cards
+p23:  • Supports SD Memory Card standard: version 3.0 and version 3.01)
+p23:  • Supports SDIO Version 3.0
+p23:  • Supports Consumer Electronics Advanced Transport Architecture (CE-ATA Version 1.1)
+p23:  • Supports Multimedia Cards (MMC version 4.41, eMMC version 4.5 and version 4.51)
+p23: The controller allows up to 80 MHz clock output in three different data-bus modes: 1-bit, 4-bit, and 8-bit
+p23: modes. It supports two SD/SDIO/MMC4.41 cards in a 4-bit data-bus mode. It also supports one SD card
+p23: operating at 1.8 V.
+p23: Pin Assignment
+p23: The pins for SD/SDIO/MMC Host Controller are multiplexed with GPIO2, GPIO4, GPIO6 ~ GPIO15 via IO
+p23: MUX.
+p23: For more information about the pin assignment, see ESP32 Series Datasheet > Section Peripheral Pin
+p23: Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p23: 5.2.11 SDIO/SPI Slave Controller
+p23: ESP32 integrates an SD device interface that conforms to the industry-standard SDIO Card Specification
+p23: Version 2.0, and allows a host controller to access the SoC, using the SDIO bus interface and protocol. ESP32
+p23: acts as the slave on the SDIO bus. The host can access the SDIO-interface registers directly and can access
+p23: shared memory via a DMA engine, thus maximizing performance without engaging the processor cores.
+p23: Feature List
+p23: The SDIO/SPI slave controller supports the following features:
+p23:  • SPI, 1-bit SDIO, and 4-bit SDIO transfer modes over the full clock range from 0 to 50 MHz
+p23:  • Configurable sampling and driving clock edge
+p23:  • Special registers for direct access by host
+p23:  • Interrupts to host for initiating data transfer
+p23:  • Automatic loading of SDIO bus data and automatic discarding of padding data
+p23:  • Block size of up to 512 bytes
+p23:  • Interrupt vectors between the host and the slave, allowing both to interrupt each other
+p23:  • Supports DMA for data transfer
+p23: Espressif Systems  23  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p23:  Submit Documentation Feedback
+p24: 5 Peripherals
+p24: Pin Assignment
+p24: The pins for SDIO/SPI Slave Controller are multiplexed with GPIO2, GPIO4, GPIO6 ~ GPIO15 via IO MUX.
+p24: For more information about the pin assignment, see ESP32 Series Datasheet > Section Peripheral Pin
+p24: Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p24: 5.2.12  TWAI® Controller
+p24: The Two-wire Automotive Interface (TWAI® ) is a multi-master, multi-cast communication protocol designed for
+p24: automotive applications. The TWAI controller facilitates the communication based on this protocol.
+p24: Feature List
+p24:  • Compatible with ISO 11898-1 protocol (CAN Specification 2.0)
+p24:  • Standard frame format (11-bit ID) and extended frame format (29-bit ID)
+p24:  • Bit rates:
+p24:  – From 25 Kbit/s to 1 Mbit/s in chip revision v0.0/v1.0/v1.1
+p24:  – From 12.5 Kbit/s to 1 Mbit/s in chip revision v3.0/v3.1
+p24:  • Multiple modes of operation: Normal, Listen Only, and Self-Test
+p24:  • 64-byte receive FIFO
+p24:  • Special transmissions: single-shot transmissions and self reception
+p24:  • Acceptance filter (single and dual filter modes)
+p24:  • Error detection and handling: error counters, configurable error interrupt threshold, error code capture,
+p24:  arbitration lost capture
+p24: Pin Assignment
+p24: The pins for the Two-wire Automotive Interface can be chosen from any GPIOs via the GPIO Matrix.
+p24: For more information about the pin assignment, see ESP32 Series Datasheet > Section Peripheral Pin
+p24: Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p24: 5.2.13  Ethernet MAC Interface
+p24: An IEEE-802.3-2008-compliant Media Access Controller (MAC) is provided for Ethernet LAN communications.
+p24: ESP32 requires an external physical interface device (PHY) to connect to the physical LAN bus (twisted-pair,
+p24: fiber, etc.). The PHY is connected to ESP32 through 17 signals of MII or nine signals of RMII.
+p24: Feature List
+p24:  • 10 Mbps and 100 Mbps rates
+p24:  • Dedicated DMA controller allowing high-speed transfer between the dedicated SRAM and Ethernet MAC
+p24:  • Tagged MAC frame (VLAN support)
+p24:  • Half-duplex (CSMA/CD) and full-duplex operation
+p24: Espressif Systems  24  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p24:  Submit Documentation Feedback
+p25: 5 Peripherals
+p25:  • MAC control sublayer (control frames)
+p25:  • 32-bit CRC generation and removal
+p25:  • Several address-filtering modes for physical and multicast address (multicast and group addresses)
+p25:  • 32-bit status code for each transmitted or received frame
+p25:  • Internal FIFOs to buffer transmit and receive frames. The transmit FIFO and the receive FIFO are both 512
+p25:  words (32-bit)
+p25:  • Hardware PTP (Precision Time Protocol) in accordance with IEEE 1588 2008 (PTP V2)
+p25:  • 25 MHz/50 MHz clock output
+p25: Pin Assignment
+p25: For information about the pin assignment of Ethernet MAC Interface, see ESP32 Series Datasheet > Section
+p25: Peripheral Pin Configurations and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO
+p25: Matrix.
+p25: 5.3  Analog Peripherals
+p25: 5.3.1 Analog-to-Digital Converter (ADC)
+p25: ESP32 integrates two 12-bit SAR ADCs and supports measurements on 18 channels (analog-enabled pins).
+p25: The ULP coprocessor in ESP32 is also designed to measure voltage, while operating in the sleep mode, which
+p25: enables low-power consumption. The CPU can be woken up by a threshold setting and/or via other
+p25: triggers.
+p25: Table 10 describes the ADC characteristics.
+p25:  Table 10: ADC Characteristics
+p25:  Parameter  Description  Min  Max  Unit
+p25:  RTC controller; ADC connected to an
+p25:  DNL (Differential nonlinearity)  –7  7  LSB
+p25:  external 100 nF capacitor; DC signal input;
+p25:  ambient temperature at 25 °C;
+p25:  INL (Integral nonlinearity)  –12  12  LSB
+p25:  Wi-Fi&Bluetooth off
+p25:  RTC controller  —  200  ksps
+p25:  Sampling rate
+p25:  DIG controller  —  2  Msps
+p25: Notes:
+p25:  • When atten = 3 and the measurement result is above 3000 (voltage at approx. 2450 mV), the ADC
+p25:  accuracy will be worse than described in the table above.
+p25:  • To get better DNL results, users can take multiple sampling tests with a filter, or calculate the average
+p25:  value.
+p25:  • The input voltage range of GPIO pins within VDD3P3_RTC domain should strictly follow the DC
+p25:  characteristics provided in Table 15. Otherwise, measurement errors may be introduced, and chip
+p25:  performance may be affected.
+p25: Espressif Systems  25  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p25:  Submit Documentation Feedback
+p26: 5 Peripherals
+p26: By default, there are ±6% differences in measured results between chips. ESP-IDF provides couple of
+p26: calibration methods for ADC1. Results after calibration using eFuse Vref value are shown in Table 11. For higher
+p26: accuracy, users may apply other calibration methods provided in ESP-IDF, or implement their own.
+p26:  Table 11: ADC Calibration Results
+p26:  Parameter  Description  Min  Max  Unit
+p26:  Atten = 0, effective measurement range of 100 ∼ 950 mV  –23  23  mV
+p26:  Atten = 1, effective measurement range of 100 ∼ 1250 mV  –30  30  mV
+p26:  Total error
+p26:  Atten = 2, effective measurement range of 150 ∼ 1750 mV  –40  40  mV
+p26:  Atten = 3, effective measurement range of 150 ∼ 2450 mV  –60  60  mV
+p26: Pin Assignment
+p26: With appropriate settings, the ADCs can be configured to measure voltage on 18 pins maximum. For detailed
+p26: information about the pin assignment, see ESP32 Series Datasheet > Section Peripheral Pin Configurations
+p26: and ESP32 Technical Reference Manual > Chapter IO_MUX and GPIO Matrix.
+p26: 5.3.2 Digital-to-Analog Converter (DAC)
+p26: Two 8-bit DAC channels can be used to convert two digital signals into two analog voltage signal outputs. The
+p26: design structure is composed of integrated resistor strings and a buffer. This dual DAC supports power supply
+p26: as input voltage reference. The two DAC channels can also support independent conversions.
+p26: Pin Assignment
+p26: The DAC can be configured by GPIO 25 and GPIO 26. For detailed information about the pin assignment, see
+p26: ESP32 Series Datasheet > Section Peripheral Pin Configurations and ESP32 Technical Reference Manual >
+p26: Chapter IO_MUX and GPIO Matrix.
+p26: 5.3.3 Touch Sensor
+p26: ESP32 has 10 capacitive-sensing GPIOs, which detect variations induced by touching or approaching the
+p26: GPIOs with a finger or other objects. The low-noise nature of the design and the high sensitivity of the circuit
+p26: allow relatively small pads to be used. Arrays of pads can also be used, so that a larger area or more points
+p26: can be detected.
+p26: Pin Assignment
+p26: The 10 capacitive-sensing GPIOs are listed in Table 12.
+p26:  Table 12: Capacitive-Sensing GPIOs Available on ESP32
+p26:  Capacitive-Sensing Signal Name  Pin Name
+p26:  T0  GPIO4
+p26:  T1  GPIO0
+p26:  T2  GPIO2
+p26:  T3  MTDO
+p26:  T4  MTCK
+p26: Espressif Systems  26  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p26:  Submit Documentation Feedback
+p27: 5 Peripherals
+p27:  Capacitive-Sensing Signal Name  Pin Name
+p27:  T5  MTDI
+p27:  T6  MTMS
+p27:  T7  GPIO27
+p27:  T8  32K_XN
+p27:  T9  32K_XP
+p27:  Note:
+p27:  ESP32 Touch Sensor has not passed the Conducted Susceptibility (CS) test for now, and thus has limited application
+p27:  scenarios.
+p27: Espressif Systems  27  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p27:  Submit Documentation Feedback
+p28: 6 Electrical Characteristics
+p28: 6 Electrical Characteristics
+p28: 6.1  Absolute Maximum Ratings
+p28: Stresses above those listed in Absolute Maximum Ratings may cause permanent damage to the device.
+p28: These are stress ratings only and functional operation of the device at these or any other conditions beyond
+p28: those indicated under Recommended Operating Conditions is not implied. Exposure to
+p28: absolute-maximum-rated conditions for extended periods may affect device reliability.
+p28:  Table 13: Absolute Maximum Ratings
+p28:  Symbol  Parameter  Min  Max  Unit
+p28:  VDD33  Power supply voltage  –0.3  3.6  V
+p28:  TST ORE  Storage temperature  –40  105  °C
+p28:  * Please  see  Appendix  IO  MUX  of
+p28:  ESP32 Series Datasheet for IO’s power domain.
+p28: 6.2  Recommended Operating Conditions
+p28:  Table 14: Recommended Operating Conditions
+p28:  Symbol  Parameter  Min  Typ  Max  Unit
+p28:  VDD33  Power supply voltage  3.0  3.3  3.6  V
+p28:  IV DD  Current delivered by external power supply  0.5  —  —  A
+p28:  85 °C version  85
+p28:  T  Operating ambient temperature  –40  —  °C
+p28:  105 °C version  105
+p28: 6.3 DC Characteristics (3.3 V, 25 °C)
+p28:  Table 15: DC Characteristics (3.3 V, 25 °C)
+p28:  Symbol  Parameter  Min  Typ  Max  Unit
+p28:  CIN  Pin capacitance  —  2  —  pF
+p28:  VIH  High-level input voltage  0.75 × VDD1  —  VDD1 + 0.3  V
+p28:  VIL  Low-level input voltage  –0.3  —  0.25 × VDD1  V
+p28:  IIH  High-level input current  —  —  50  nA
+p28:  IIL  Low-level input current  —  —  50  nA
+p28:  VOH  High-level output voltage  0.8 × VDD1  —  —  V
+p28:  VOL  Low-level output voltage  —  —  0.1 × VDD1  V
+p28:  Cont’d on next page
+p28: Espressif Systems  28  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p28:  Submit Documentation Feedback
+p29: 6 Electrical Characteristics
+p29:  Table 15 – cont’d from previous page
+p29:  Symbol  Parameter  Min  Typ  Max  Unit
+p29:  VDD3P3_CPU
+p29:  High-level source current  —  40  —  mA
+p29:  power  domain
+p29:  (VDD1 = 3.3 V,  1, 2
+p29:  IOH  VOH >= 2.64 V,
+p29:  VDD3P3_RTC
+p29:  output drive strength set  —  40  —  mA
+p29:  power  domain
+p29:  to the maximum)  1, 2
+p29:  VDD_SDIO power
+p29:  —  20  —  mA
+p29:  domain 1, 3
+p29:  Low-level sink current
+p29:  IOL  (VDD1 = 3.3 V, VOL = 0.495 V,  —  28  —  mA
+p29:  output drive strength set to the maximum)
+p29:  RP U  Resistance of internal pull-up resistor  —  45  —  kΩ
+p29:  RP D  Resistance of internal pull-down resistor  —  45  —  kΩ
+p29:  Chip reset release voltage (CHIP_PU voltage
+p29:  VIH_nRST  0.75 × VDD 1  —  VDD 1 + 0.3  V
+p29:  is within the specified range)
+p29:  Low-level input voltage of CHIP_PU
+p29:  VIL_nRST  —  —  0.6  V
+p29:  to shut down the chip
+p29:  1 Please see Appendix IO MUX of ESP32 Series Datasheet for IO’s power domain. VDD is the I/O voltage
+p29:  for a particular power domain of pins.
+p29:  2 For VDD3P3_CPU and VDD3P3_RTC power domain, per-pin current sourced in the same domain is
+p29:  gradually reduced from around 40 mA to around 29 mA, VOH >=2.64 V, as the number of current-source
+p29:  pins increases.
+p29:  3 Pins occupied by flash and/or PSRAM in the VDD_SDIO power domain were excluded from the test.
+p29: 6.4  Current Consumption Characteristics
+p29: Owing to the use of advanced power-management technologies, the module can switch between different
+p29: power modes. For details on different power modes, please refer to Section RTC and Low-Power
+p29: Management
+p29: in ESP32 Series Datasheet.
+p29: The current consumption measurements are taken with a 3.3 V supply at 25 °C ambient temperature.
+p29: TX current consumption is rated at a 100% duty cycle.
+p29: RX current consumption is rated when the peripherals are disabled and the CPU idle.
+p29:  Table 16: Current Consumption Depending on RF Modes
+p29:  Work mode  Description  Average (mA)  Peak (mA)
+p29:  802.11b, 20 MHz, 1 Mbps, @19.5 dBm  239  379
+p29:  802.11g, 20 MHz, 54 Mbps, @15 dBm  190  276
+p29:  TX
+p29:  802.11n, 20 MHz, MCS7, @13 dBm  183  258
+p29:  Active (RF working)
+p29:  802.11n, 40 MHz, MCS7, @13 dBm  165  211
+p29:  802.11b/g/n, 20 MHz  112  112
+p29:  RX
+p29:  802.11n, 40 MHz  118  118
+p29: Espressif Systems  29  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p29:  Submit Documentation Feedback
+p30: 6 Electrical Characteristics
+p30: 6.5  Memory Specifications
+p30: The data below is sourced from the memory vendor datasheet. These values are guaranteed through design
+p30: and/or characterization but are not fully tested in production. Devices are shipped with the memory
+p30: erased.
+p30:  Table 17: Flash Specifications
+p30:  Parameter  Description  Min  Typ  Max  Unit
+p30:  Power supply voltage (1.8 V)  1.65  1.80  2.00  V
+p30:  VCC
+p30:  Power supply voltage (3.3 V)  2.7  3.3  3.6  V
+p30:  FC  Maximum clock frequency  80  —  —  MHz
+p30:  —  Program/erase cycles  100,000  —  —  cycles
+p30:  TRET  Data retention time  20  —  —  years
+p30:  TP P  Page program time  —  0.8  5  ms
+p30:  TSE  Sector erase time (4 KB)  —  70  500  ms
+p30:  TBE1  Block erase time (32 KB)  —  0.2  2  s
+p30:  TBE2  Block erase time (64 KB)  —  0.3  3  s
+p30:  Chip erase time (16 Mb)  —  7  20  s
+p30:  Chip erase time (32 Mb)  —  20  60  s
+p30:  TCE  Chip erase time (64 Mb)  —  25  100  s
+p30:  Chip erase time (128 Mb)  —  60  200  s
+p30:  Chip erase time (256 Mb)  —  70  300  s
+p30:  Table 18: PSRAM Specifications
+p30:  Parameter  Description  Min  Typ  Max  Unit
+p30:  Power supply voltage (1.8 V)  1.62  1.80  1.98  V
+p30:  VCC
+p30:  Power supply voltage (3.3 V)  2.7  3.3  3.6  V
+p30:  FC  Maximum clock frequency  80  —  —  MHz
+p30: Espressif Systems  30  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p30:  Submit Documentation Feedback
+p31: 7 RF Characteristics
+p31: 7 RF Characteristics
+p31: This section contains tables with RF characteristics of the Espressif product.
+p31: The RF data is measured at the antenna port, where RF cable is connected, including the front-end loss. The
+p31: external antennas used for the tests on the modules with external antenna connectors have an impedance of
+p31: 50 Ω.Devices should operate in the center frequency range allocated by regional regulatory authorities. The
+p31: target center frequency range and the target transmit power are configurable by software. See ESP RF Test
+p31: Tool and Test Guide for instructions.
+p31: Unless otherwise stated, the RF tests are conducted with a 3.3 V (±5%) supply at 25 ºC ambient temperature.
+p31: 7.1 Wi-Fi Radio
+p31:  Table 19: Wi-Fi RF Characteristics
+p31:  Name  Description
+p31:  Center frequency range of operating channel  2412 ~ 2484 MHz
+p31:  Wi-Fi wireless standard  IEEE 802.11b/g/n
+p31: 7.1.1 Wi-Fi RF Transmitter (TX) Characteristics
+p31:  Table 20: TX Power with Spectral Mask and EVM Meeting 802.11 Standards
+p31:  Min  Typ  Max
+p31:  Rate
+p31:  (dBm)  (dBm)  (dBm)
+p31:  802.11b, 1 Mbps  —  19.5  —
+p31:  802.11b, 11 Mbps  —  19.5  —
+p31:  802.11g, 6 Mbps  —  18.0  —
+p31:  802.11g, 54 Mbps  —  14.0  —
+p31:  802.11n, HT20, MCS0  —  18.0  —
+p31:  802.11n, HT20, MCS7  —  13.0  —
+p31:  802.11n, HT40, MCS0  —  18.0  —
+p31:  802.11n, HT40, MCS7  —  13.0  —
+p31: 7.1.2 Wi-Fi RF Receiver (RX) Characteristics
+p31: For RX tests, the PER (packet error rate) limit is 8% for 802.11b, and 10% for 802.11g/n.
+p31:  Table 21: RX Sensitivity
+p31:  Min  Typ  Max
+p31:  Rate
+p31:  (dBm)  (dBm)  (dBm)
+p31:  802.11b, 1 Mbps  —  –97.0  —
+p31:  802.11b, 2 Mbps  —  –94.0  —
+p31:  Cont’d on next page
+p31: Espressif Systems  31  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p31:  Submit Documentation Feedback
+p32: 7 RF Characteristics
+p32:  Table 21 – cont’d from previous page
+p32:  Min  Typ  Max
+p32:  Rate
+p32:  (dBm)  (dBm)  (dBm)
+p32:  802.11b, 5.5 Mbps  —  –92.0  —
+p32:  802.11b, 11 Mbps  —  –88.0  —
+p32:  802.11g, 6 Mbps  —  –93.0  —
+p32:  802.11g, 9 Mbps  —  –91.0  —
+p32:  802.11g, 12 Mbps  —  –89.0  —
+p32:  802.11g, 18 Mbps  —  –87.0  —
+p32:  802.11g, 24 Mbps  —  –84.0  —
+p32:  802.11g, 36 Mbps  —  –80.0  —
+p32:  802.11g, 48 Mbps  —  –77.0  —
+p32:  802.11g, 54 Mbps  —  –75.0  —
+p32:  802.11n, HT20, MCS0  —  –92.0  —
+p32:  802.11n, HT20, MCS1  —  –88.0  —
+p32:  802.11n, HT20, MCS2  —  –86.0  —
+p32:  802.11n, HT20, MCS3  —  -83.0  —
+p32:  802.11n, HT20, MCS4  —  –80.0  —
+p32:  802.11n, HT20, MCS5  —  –76.0  —
+p32:  802.11n, HT20, MCS6  —  –74.0  —
+p32:  802.11n, HT20, MCS7  —  –72.0  —
+p32:  802.11n, HT40, MCS0  —  –89.0  —
+p32:  802.11n, HT40, MCS1  —  –85.0  —
+p32:  802.11n, HT40, MCS2  —  –83.0  —
+p32:  802.11n, HT40, MCS3  —  –80.0  —
+p32:  802.11n, HT40, MCS4  —  –76.0  —
+p32:  802.11n, HT40, MCS5  —  –72.0  —
+p32:  802.11n, HT40, MCS6  —  –71.0  —
+p32:  802.11n, HT40, MCS7  —  –69.0  —
+p32:  Table 22: Maximum RX Level
+p32:  Min  Typ  Max
+p32:  Rate
+p32:  (dBm)  (dBm)  (dBm)
+p32:  802.11b, 1 Mbps  —  5  —
+p32:  802.11b, 11 Mbps  —  5  —
+p32:  802.11g, 6 Mbps  —  0  —
+p32:  802.11g, 54 Mbps  —  -8  —
+p32:  802.11n, HT20, MCS0  —  0  —
+p32:  802.11n, HT20, MCS7  —  -8  —
+p32:  802.11n, HT40, MCS0  —  0  —
+p32:  802.11n, HT40, MCS7  —  -8  —
+p32: Espressif Systems  32  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p32:  Submit Documentation Feedback
+p33: 7 RF Characteristics
+p33:  Table 23: RX Adjacent Channel Rejection
+p33:  Min  Typ  Max
+p33:  Rate
+p33:  (dB)  (dB)  (dB)
+p33:  802.11b, 11 Mbps  —  35  —
+p33:  802.11g, 6 Mbps  —  27  —
+p33:  802.11g, 54 Mbps  —  13  —
+p33:  802.11n, HT20, MCS0  —  27  —
+p33:  802.11n, HT20, MCS7  —  12  —
+p33:  802.11n, HT40, MCS0  —  16  —
+p33:  802.11n, HT40, MCS7  —  7  —
+p33: 7.2 Bluetooth Radio
+p33:  Table 24: Bluetooth LE RF Characteristics
+p33:  Name  Description
+p33:  Center frequency range of operating channel  2402 ~ 2480 MHz
+p33:  RF transmit power range  –12.0 ~ 9.0 dBm
+p33: 7.2.1 Receiver – Basic Data Rate
+p33:  Table 25: Receiver Characteristics – Basic Data Rate
+p33:  Parameter  Conditions  Min  Typ  Max  Unit
+p33:  Sensitivity @0.1% BER  —  –90  –89  –88  dBm
+p33:  Maximum received signal @0.1% BER  —  0  —  —  dBm
+p33:  Co-channel C/I  —  —  +7  —  dB
+p33:  F = F0 + 1 MHz  —  —  –6  dB
+p33:  F = F0 – 1 MHz  —  —  –6  dB
+p33:  F = F0 + 2 MHz  —  —  –25  dB
+p33:  Adjacent channel selectivity C/I
+p33:  F = F0 – 2 MHz  —  —  –33  dB
+p33:  F = F0 + 3 MHz  —  —  –25  dB
+p33:  F = F0 – 3 MHz  —  —  –45  dB
+p33:  30 MHz ~ 2000 MHz  –10  —  —  dBm
+p33:  2000 MHz ~ 2400 MHz  –27  —  —  dBm
+p33:  Out-of-band blocking performance
+p33:  2500 MHz ~ 3000 MHz  –27  —  —  dBm
+p33:  3000 MHz ~ 12.5 GHz  –10  —  —  dBm
+p33:  Intermodulation  —  –36  —  —  dBm
+p33: 7.2.2  Transmitter – Basic Data Rate
+p33: Espressif Systems  33  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p33:  Submit Documentation Feedback
+p34: 7 RF Characteristics
+p34:  Table 26: Transmitter Characteristics – Basic Data Rate
+p34:  Parameter  Conditions  Min  Typ  Max  Unit
+p34:  RF transmit power*  —  —  0  —  dBm
+p34:  Gain control step  —  —  3  —  dB
+p34:  RF power control range  —  –12  —  +9  dBm
+p34:  +20 dB bandwidth  —  —  0.9  —  MHz
+p34:  F = F0 ± 2 MHz  —  –55  —  dBm
+p34:  Adjacent channel transmit power  F = F0 ± 3 MHz  —  –55  —  dBm
+p34:  F = F0 ± > 3 MHz  —  –59  —  dBm
+p34:  ∆ f 1avg  —  —  —  155  kHz
+p34:  ∆ f 2max  —  127  —  —  kHz
+p34:  ∆ f 2avg /∆ f 1avg  —  —  0.92  —  —
+p34:  ICFT  —  —  –7  —  kHz
+p34:  Drift rate  —  —  0.7  —  kHz/50 µs
+p34:  Drift (DH1)  —  —  6  —  kHz
+p34:  Drift (DH5)  —  —  6  —  kHz
+p34:  * There are a total of eight power levels from 0 to 7, and the transmit power ranges from –12 dBm
+p34:  to 9 dBm. When the power level rises by 1, the transmit power increases by 3 dB. Power level 4 is
+p34:  used by default and the corresponding transmit power is 0 dBm.
+p34: 7.2.3 Receiver – Enhanced Data Rate
+p34:  Table 27: Receiver Characteristics – Enhanced Data Rate
+p34:  Parameter  Conditions  Min  Typ  Max  Unit
+p34:  π/4 DQPSK
+p34:  Sensitivity @0.01% BER  —  –90  –89  –88  dBm
+p34:  Maximum received signal @0.01% BER  —  —  0  —  dBm
+p34:  Co-channel C/I  —  —  11  —  dB
+p34:  F = F0 + 1 MHz  —  –7  —  dB
+p34:  F = F0 – 1 MHz  —  –7  —  dB
+p34:  F = F0 + 2 MHz  —  –25  —  dB
+p34:  Adjacent channel selectivity C/I
+p34:  F = F0 – 2 MHz  —  –35  —  dB
+p34:  F = F0 + 3 MHz  —  –25  —  dB
+p34:  F = F0 – 3 MHz  —  –45  —  dB
+p34:  8DPSK
+p34:  Sensitivity @0.01% BER  —  –84  –83  –82  dBm
+p34:  Maximum received signal @0.01% BER  —  —  –5  —  dBm
+p34:  C/I c-channel  —  —  18  —  dB
+p34:  F = F0 + 1 MHz  —  2  —  dB
+p34:  F = F0 – 1 MHz  —  2  —  dB
+p34:  F = F0 + 2 MHz  —  –25  —  dB
+p34:  Adjacent channel selectivity C/I
+p34:  F = F0 – 2 MHz  —  –25  —  dB
+p34:  F = F0 + 3 MHz  —  –25  —  dB
+p34:  Cont’d on next page
+p34: Espressif Systems  34  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p34:  Submit Documentation Feedback
+p35: 7 RF Characteristics
+p35:  Table 27 – cont’d from previous page
+p35:  Parameter  Conditions  Min  Typ  Max  Unit
+p35:  F = F0 – 3 MHz  —  –38  —  dB
+p35: 7.2.4  Transmitter – Enhanced Data Rate
+p35:  Table 28: Transmitter Characteristics – Enhanced Data Rate
+p35:  Parameter  Conditions  Min  Typ  Max  Unit
+p35:  RF transmit power (see note under Table 26)  —  —  0  —  dBm
+p35:  Gain control step  —  —  3  —  dB
+p35:  RF power control range  —  –12  —  +9  dBm
+p35:  π/4 DQPSK max w0  —  —  –0.72  —  kHz
+p35:  π/4 DQPSK max wi  —  —  –6  —  kHz
+p35:  π/4 DQPSK max |wi + w0|  —  —  –7.42  —  kHz
+p35:  8DPSK max w0  —  —  0.7  —  kHz
+p35:  8DPSK max wi  —  —  –9.6  —  kHz
+p35:  8DPSK max |wi + w0|  —  —  –10  —  kHz
+p35:  RMS DEVM  —  4.28  —  %
+p35:  π/4 DQPSK modulation accuracy  99% DEVM  —  100  —  %
+p35:  Peak DEVM  —  13.3  —  %
+p35:  RMS DEVM  —  5.8  —  %
+p35:  8 DPSK modulation accuracy  99% DEVM  —  100  —  %
+p35:  Peak DEVM  —  14  —  %
+p35:  F = F0 ± 1 MHz  —  –46  —  dBm
+p35:  F = F0 ± 2 MHz  —  –44  —  dBm
+p35:  In-band spurious emissions
+p35:  F = F0 ± 3 MHz  —  –49  —  dBm
+p35:  F = F0 +/– > 3 MHz  —  —  –53  dBm
+p35:  EDR differential phase coding  —  —  100  —  %
+p35: 7.3 Bluetooth LE Radio
+p35: 7.3.1 Receiver
+p35:  Table 29: Receiver Characteristics – Bluetooth LE
+p35:  Parameter  Conditions  Min  Typ  Max  Unit
+p35:  Sensitivity @30.8% PER  —  –94  –93  –92  dBm
+p35:  Maximum received signal @30.8% PER  —  0  —  —  dBm
+p35:  Co-channel C/I  —  —  +10  —  dB
+p35:  F = F0 + 1 MHz  —  –5  —  dB
+p35:  F = F0 – 1 MHz  —  –5  —  dB
+p35:  F = F0 + 2 MHz  —  –25  —  dB
+p35:  Adjacent channel selectivity C/I
+p35:  F = F0 – 2 MHz  —  –35  —  dB
+p35:  F = F0 + 3 MHz  —  –25  —  dB
+p35: Espressif Systems  35  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p35:  Submit Documentation Feedback
+p36: 7 RF Characteristics
+p36:  Parameter  Conditions  Min  Typ  Max  Unit
+p36:  F = F0 – 3 MHz  —  –45  —  dB
+p36:  30 MHz ~ 2000 MHz  –10  —  —  dBm
+p36:  2000 MHz ~ 2400  –27  —  —  dBm
+p36:  Out-of-band blocking performance
+p36:  MHz
+p36:  2500 MHz ~ 3000  –27  —  —  dBm
+p36:  MHz
+p36:  3000 MHz ~ 12.5 GHz  –10  —  —  dBm
+p36:  Intermodulation  —  –36  —  —  dBm
+p36: 7.3.2 Transmitter
+p36:  Table 30: Transmitter Characteristics – Bluetooth LE
+p36:  Parameter  Conditions  Min  Typ  Max  Unit
+p36:  RF transmit power (see note under Table  —  —  0  —  dBm
+p36:  26)
+p36:  Gain control step  —  —  3  —  dB
+p36:  RF power control range  —  –12  —  +9  dBm
+p36:  F = F0 ± 2 MHz  —  –55  —  dBm
+p36:  Adjacent channel transmit power  F = F0 ± 3 MHz  —  –57  —  dBm
+p36:  F = F0 ± > 3 MHz  —  –59  —  dBm
+p36:  ∆ f 1avg  —  —  —  265  kHz
+p36:  ∆ f 2max  —  210  —  —  kHz
+p36:  ∆ f 2avg /∆ f 1avg  —  —  +0.92  —  —
+p36:  ICFT  —  —  –10  —  kHz
+p36:  Drift rate  —  —  0.7  —  kHz/50 µs
+p36:  Drift  —  —  2  —  kHz
+p36: Espressif Systems  36  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p36:  Submit Documentation Feedback
+p37:   Espressif Systems
+p37:  8 Module Schematics
+p37: D
+p37:  8 Module Schematics
+p37:  This is the reference design of the module.
+p37:  GND
+p37:  GND  4  U1  3  GND
+p37:  The values of C1 and C2 vary with  PCB ANTENNA
+p37:  GND XOUT
+p37:  the selection of the crystal.  GND
+p37:  C1  C2
+p37:  The value of R2 varies with the actual  TBD
+p37:  XIN
+p37:  TBD
+p37:  VDD33  PCB board.
+p37:  1  2
+p37:  Pin.38
+p37:  Pin.1  GND  GND  GND
+p37:  C3  C20  GND
+p37:  GND  GND  VDD33  Pin.37
+p37:  100pF  1uF  R1  20K(5%)  0  40MHz(±10ppm）  Pin.2  GPIO23
+p37:  VDD33  VDD33  IO23
+p37:  C5  3V3
+p37:  GND  GND  C6  GPIO21  Pin.36
+p37:  10nF/6.3V(10%)  R3  499  U0TXD  Pin.3  CHIP_PU  GPIO22
+p37:  3.3nF/6.3V(10%)  R2  U0RXD  D1  IO22
+p37:  GPIO22  EN
+p37:  C9  ESD
+p37:  SENSOR_VP
+p37:  Pin.35
+p37:  Pin.4  U0TXD
+p37:  0.1uF  GND  TXD0
+p37:  VDD33  SENSOR_VP
+p37:  Pin.34
+p37:  Submit Documentation Feedback
+p37:  GND  49
+p37:  48
+p37:  47
+p37:  46
+p37:  Pin.5  SENSOR_VN  U0RXD
+p37:  RXD0
+p37:  45
+p37:  44
+p37:  43
+p37:  42
+p37:  GND
+p37:  41
+p37:  40
+p37:  L5  2.0nH(0.1nH)  GND
+p37:  39
+p37:  SENSOR_VN
+p37: C  CAP1  Pin.33
+p37:  GND
+p37:  CAP2
+p37:  C13  C12  C11  C10  C21
+p37:  VDDA
+p37:  Pin.6  GPIO34  GPIO21
+p37:  XTAL_P
+p37:  XTAL_N
+p37:  VDDA  IO21
+p37:  GPIO21  C4  IO34
+p37:  10uF  NC  1uF  0.1uF  NC  U0TXD  VDD33
+p37:  U0RXD
+p37:  GPIO22  Pin.32
+p37:  0.1uF  Pin.7  GPIO35
+p37:  GND  GND  GND  GND  GND  VDD_SDIO  NC
+p37:  ANT1  1  38  GPIO19  IO35
+p37:  VDDA  GPIO19  EPAD  Pin.31
+p37:  1  L4  TBD  2  37  Pin.8  GPIO32  GPIO19
+p37:  2  3  LNA_IN  VDD3P3_CPU  36  GPIO23  IO19
+p37:  C15  C14  4  VDD3P3  GPIO23  35  GPIO18  IO32
+p37:  C16
+p37:  SENSOR_VP 5  VDD3P3  GPIO18  8  Pin.30
+p37:  PCB_ANT  34  GPIO5  Pin.9  GPIO33  GPIO18
+p37:  TBD  TBD  NC  6  SENSOR_VP  GPIO5  33  SDI/SD1  SCS/CMD  1  5  SDI/SD1  IO18
+p37:  37  C17  SENSOR_VN 8
+p37:  7  SENSOR_CAPP
+p37:  SENSOR_CAPN
+p37:  SD_DATA_1
+p37:  SD_DATA_0
+p37:  32
+p37:  31
+p37:  SDO/SD0
+p37:  SCK/CLK  SCK/CLK  6
+p37:  /CS
+p37:  VCC
+p37:  DI
+p37:  2  SDO/SD0
+p37:  IO33
+p37:  Pin.10  GPIO25  GPIO5
+p37:  Pin.29
+p37:  IO5
+p37:  GND  GND  GND  CHIP_PU  9  SENSOR_VN  SD_CLK  30  SCS/CMD  CLK  DO
+p37:  GND
+p37:  NC  GPIO34  10  CHIP_PU  SD_CMD  29  SWP/SD3  SHD/SD2  7  3  SWP/SD3  IO25
+p37:  VDET_1  SD_DATA_3  /HOLD  /WP  Pin.28
+p37:  GPIO35  11  28  SHD/SD2  Pin.11  GPIO26  GPIO17
+p37:  GPIO32  12  VDET_2  SD_DATA_2  27  GPIO17  U3  FLASH
+p37:  IO17
+p37:  The values of C15, L4 and C14  32K_XP  GPIO17  4  IO26
+p37:  GPIO33  13  26  Pin.27
+p37:  vary with the actual PCB board.  GPIO25  14  32K_XN
+p37:  GPIO26
+p37:  GPIO27  VDD_SDIO  25  GPIO16  GPIO27  GPIO16
+p37:  GPIO25  MTMS  GPIO16  Pin.12  IO16
+p37:  MTDI
+p37:  VDD3P3_RTC  GND  IO27
+p37:  NC: No component.  MTCK  Pin.26
+p37:  MTDO  C18  Pin.13  GPIO14  GPIO4
+p37:  GPIO2
+p37:  GPIO0  VDD_SDIO  IO4
+p37:  GPIO4  1uF
+p37:  IO14
+p37:  Pin.25
+p37:  U2  ESP32-D0WD-V3  Pin.14  GPIO12  GPIO0
+p37:  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p37:  15
+p37:  16
+p37:  17
+p37:  18
+p37:  19
+p37:  20
+p37:  21
+p37:  22
+p37:  23  ESP32-D0WDR2-V3  VDD33  IO0
+p37:  IO12
+p37:  24
+p37:  GPIO13  GPIO15
+p37:  GND
+p37:  GPIO2
+p37:  GND
+p37:  C19
+p37:  GPIO26  GPIO13
+p37:  0.1uF
+p37:  GPIO27  GPIO15
+p37:  GPIO2
+p37:  GPIO14  GPIO0
+p37:  GPIO12  GPIO4  GND
+p37:  Pin.15
+p37:  GND
+p37:  Pin.16
+p37:  IO13
+p37:  Pin.17
+p37:  NC
+p37: B
+p37:  Pin.18
+p37:  NC
+p37:  Pin.19
+p37:  NC
+p37:  Pin.20
+p37:  NC
+p37:  Pin.21
+p37:  NC
+p37:  Pin.22
+p37:  NC
+p37:  Pin.23
+p37:  IO15
+p37:  Pin.24
+p37:  IO2
+p37:  ESP32-WROOM-32E(pin-out)
+p37:  Figure 7: ESP32-WROOM-32E Schematics
+p37: A
+p38: D
+p38:  Espressif Systems
+p38:  8 Module Schematics
+p38:  GND
+p38:  4  U1  3
+p38:  The values of C1 and C2 vary with
+p38:  GND XOUT
+p38:  GND
+p38:  GND  GND
+p38:  the selection of the crystal.
+p38:  The value of R2 varies with the actual  C1  XIN  C2
+p38:  VDD33  PCB board.
+p38:  TBD  1  2  TBD
+p38:  Pin.38
+p38:  Pin.1  GND  GND  GND
+p38:  C3  C20  GND
+p38:  GND  GND  VDD33  Pin.37
+p38:  100pF  1uF  R1  20K(5%)  0  40MHz(±10ppm)  Pin.2  GPIO23
+p38:  VDD33  VDD33  IO23
+p38:  C5  3V3
+p38:  GND  GND  C6  GPIO21  Pin.36
+p38:  10nF/6.3V(10%)  R3  499  U0TXD  EN  GPIO22
+p38:  R2  D1
+p38:  Pin.3  IO22
+p38:  3.3nF/6.3V(10%)  U0RXD
+p38:  GPIO22  EN
+p38:  C9  ESD
+p38:  SENSOR_VP
+p38:  Pin.35
+p38:  Pin.4  U0TXD
+p38:  0.1uF  GND  TXD0
+p38:  VDD33  SENSOR_VP
+p38:  SENSOR_VN
+p38:  Pin.34
+p38:  GND  49
+p38:  48
+p38:  47
+p38:  46
+p38:  Pin.5  U0RXD
+p38:  RXD0
+p38:  45
+p38:  44
+p38:  43
+p38:  42
+p38:  GND
+p38:  41
+p38:  40
+p38:  L5  2.0nH(0.1nH)  GND
+p38:  39
+p38:  SENSOR_VN
+p38: C  CAP1  Pin.33
+p38:  GND
+p38:  CAP2
+p38:  C13  C11  C10  C21
+p38:  VDDA
+p38:  Pin.6  GPIO34  GPIO21
+p38:  XTAL_P
+p38:  XTAL_N
+p38:  VDDA  IO21
+p38:  GPIO21  C4  IO34
+p38:  10uF  1uF  0.1uF  NC  U0TXD  VDD33
+p38:  U0RXD
+p38:  GPIO22  Pin.32
+p38:  0.1uF  Pin.7  GPIO35
+p38:  GND  GND  GND  GND  VDD_SDIO  NC
+p38:  1  38  GPIO19  IO35
+p38:  LNA_IN  VDDA  GPIO19  EPAD  Pin.31
+p38:  1  L4  TBD  2  37  Pin.8  GPIO32  GPIO19
+p38:  3  LNA_IN  VDD3P3_CPU  36  GPIO23  IO19
+p38:  J39  C15  C14  4  VDD3P3  GPIO23  35  GPIO18
+p38:  IO32
+p38:  2  3
+p38:  SENSOR_VP  VDD3P3  GPIO18  8  Pin.30
+p38:  5  34  GPIO5  Pin.9  GPIO33  GPIO18
+p38:  IPEX  TBD  TBD  6  SENSOR_VP  GPIO5  33  SDI/SD1  SCS/CMD  1  5  SDI/SD1  IO18
+p38:  VCC
+p38:  SENSOR_CAPP  SD_DATA_1  /CS  DI  IO33
+p38:  Submit Documentation Feedback
+p38:  7  32  SDO/SD0  Pin.29
+p38:  SENSOR_VN  8  SENSOR_CAPN  SD_DATA_0  31  SCK/CLK  SCK/CLK  6  2  SDO/SD0  GPIO25  GPIO5
+p38:  SENSOR_VN  SD_CLK  CLK  DO  Pin.10  IO5
+p38:  GND  GND  GND  EN  9  30  SCS/CMD
+p38:  GND
+p38:  GPIO34  10  CHIP_PU  SD_CMD  29  SWP/SD3  SHD/SD2  7  3  SWP/SD3
+p38:  IO25
+p38:  VDET_1  SD_DATA_3  /HOLD  /WP  Pin.28
+p38:  GPIO35  11  28  SHD/SD2  Pin.11  GPIO26  GPIO17
+p38:  GPIO32  12  VDET_2  SD_DATA_2  27  GPIO17  U3  FLASH
+p38:  IO17
+p38:  The values of C15, L4 and C14  32K_XP  GPIO17  4  IO26
+p38:  GPIO33  13  26  Pin.27
+p38:  vary with the actual PCB board.  GPIO25  14  32K_XN
+p38:  GPIO26
+p38:  GPIO27  VDD_SDIO  25  GPIO16  GPIO27  GPIO16
+p38:  GPIO25  MTMS  GPIO16  Pin.12  IO16
+p38:  MTDI
+p38:  VDD3P3_RTC  GND  IO27
+p38:  NC: No component.  MTCK  Pin.26
+p38:  MTDO  C18  Pin.13  GPIO14  GPIO4
+p38:  GPIO2
+p38:  GPIO0  VDD_SDIO
+p38:  IO4
+p38:  GPIO4  1uF
+p38:  IO14
+p38:  Pin.25
+p38:  U2  ESP32-D0WD-V3  Pin.14  GPIO12  GPIO0
+p38:  IO0
+p38:  38
+p38:  15
+p38:  16
+p38:  17
+p38:  VDD33
+p38:  18
+p38:  19
+p38:  ESP32-D0WDR2-V3
+p38:  20
+p38:  21
+p38:  22
+p38:  23
+p38:  IO12
+p38:  24
+p38:  GPIO13  GPIO15
+p38:  GND
+p38:  GPIO2
+p38:  GND
+p38:  C19
+p38:  GPIO26  GPIO13
+p38:  0.1uF
+p38:  GPIO27  GPIO15
+p38:  GPIO2
+p38:  GPIO14  GPIO0
+p38:  GPIO12  GPIO4  GND
+p38:  Pin.15
+p38:  GND
+p38:  Pin.16
+p38:  IO13
+p38:  Pin.17
+p38:  NC
+p38: B
+p38:  Pin.18
+p38:  NC
+p38:  Pin.19
+p38:  NC
+p38:  Pin.20
+p38:  NC
+p38:  Pin.21
+p38:  NC
+p38:  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p38:  Pin.22
+p38:  NC
+p38:  Pin.23
+p38:  IO15
+p38:  Pin.24
+p38:  IO2
+p38:  ESP32-WROOM-32UE(pin-out)
+p38:  Figure 8: ESP32-WROOM-32UE Schematics
+p38: A
+p38:  Title
+p38:  <ESP32-WROOM-32UE>
+p38:  Size  Document Number
+p38:  C  <02_ESP32-WROOM-32UE>
+p38:  Date:  Monday, July 04, 2022  Sheet  2
+p38:  5  4  3  2  1
+p39:   9 Peripheral Schematics
+p39:  9  Peripheral Schematics
+p39:  This is the typical application circuit of the module connected with peripheral components (for example,
+p39:  power supply, antenna, reset button, JTAG interface, and UART interface).
+p39:  VDD33
+p39:  GND  GND
+p39:  ESP32-WROOM-32E/ESP32-WROOM-32UE
+p39:  39
+p39:  C1  C2  R1  TBD  1  P_GND 38  VDD33
+p39:  2  GND1  GND3  37  IO23  JP1
+p39:  22uF  0.1uF  C3  TBD  EN  3 3V3  IO23 36  IO22  1
+p39:  GND  EN  IO22  1
+p39:  I36  4  35  TXD0  2
+p39:  GND  GND  I39  5 SENSOR_VP  TXD0 34  RXD0  3  2
+p39:  C4 12pF(NC)  I34  6 SENSOR_VN  RXD0 33  IO21  4  3
+p39:  GND
+p39:  R4  X1: ESR = Max. 70 KΩ I35  7 IO34  IO21 32  4
+p39:  8 IO35  NC 31
+p39:  1
+p39:  X1  R3  0(NC)  IO32  IO19  UART
+p39:  R5  0(NC)  IO33  9  IO32  IO19 30  IO18
+p39:  32.768KHz(NC)
+p39:  IO25  10 IO33  IO18 29  IO5  GND  VDD33
+p39:  NC
+p39:  2
+p39:  R4: 5 MΩ ~ 10 MΩ  IO26  11 IO25  IO5 28  IO17
+p39:  GND
+p39:  C7  12pF(NC)  IO27  12 IO26  IO17 27  IO16  R6  10K
+p39:  IO14  13 IO27  IO16 26  IO4
+p39:  NC: No component.  IO12  14 IO14  IO4 25  IO0
+p39:  IO12  IO0  In module variants that have
+p39:  GND2
+p39:  IO13
+p39:  NC
+p39:  NC
+p39:  NC  embedded QSPI PSRAM,
+p39:  NC
+p39:  NC
+p39:  NC  i.e., that embed
+p39:  IO15
+p39:  IO2  ESP32-D0WDR2-V3, IO16
+p39:  U1  15
+p39:  16  should be pulled-up and can
+p39:  not be used for other funtion.
+p39:  17
+p39:  18
+p39:  19
+p39:  JP2
+p39:  20
+p39:  21
+p39:  22
+p39:  23
+p39:  24
+p39:  1
+p39:  2  GND
+p39:  IO13
+p39:  IO15
+p39:  IO2  Boot Option
+p39:  JP3  SW1
+p39:  IO14  TMS  1  R2  0  EN
+p39:  IO12  TDI  2  1
+p39:  IO13  TCK  3  2  C4  0.1uF
+p39:  IO15  TDO  4  3
+p39:  4
+p39:  JTAG  GND
+p39:  IO12 should be kept low when the module is powered on.
+p39:  Figure 9: Peripheral Schematics
+p39:  • Soldering the EPAD to the ground of the base board is not a must, however, it can optimize thermal
+p39:  performance. If you choose to solder it, please apply the correct amount of soldering paste. Too much
+p39:  soldering paste may increase the gap between the module and the baseboard. As a result, the adhesion
+p39:  between other pins and the baseboard may be poor.
+p39:  • To ensure that the power supply to the ESP32 chip is stable during power-up, it is advised to add an RC
+p39:  delay circuit at the EN pin. The recommended setting for the RC delay circuit is usually R = 10 kΩ and C =
+p39:  1 µF. However, specific parameters should be adjusted based on the power-up timing of the module and
+p39: 5
+p39:  the power-up and reset4 sequence timing of the chip. For ESP32’s
+p39:  3
+p39:  power-up and reset sequence timing
+p39:  2
+p39:  diagram, please refer to Section 4.6 Chip Power-up and Reset.
+p39:  • UART0 is used to download firmware and log output. When using the AT firmware, note that the UART
+p39:  GPIO is already configured. It is recommended to use the default configuration. Please refer to
+p39:  ESP-AT User Guide for ESP32 > Section Hardware Connection.
+p39:  Espressif Systems  39  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p39:  Submit Documentation Feedback
+p40: 10 Physical Dimensions
+p40: 10 Physical Dimensions
+p40:  ESP32-WROOM-32E Dimensions
+p40: 10.1 Module Dimensions  ESP32-WROOM-32E Dimensions
+p40:  Unit: mm
+p40:  Unit: mm
+p40:  18±0.15  3.1±0.15
+p40:  0.8
+p40:  18±0.15  3.1±0.15
+p40:  0.8
+p40:  6.19 6.19
+p40:  15.8  0.9
+p40:  25.5±0.15
+p40:  25.5±0.15  0.5
+p40:  0.9
+p40:  15.8
+p40:  38 x Ø0.55
+p40:  0.5
+p40:  16.5116.51
+p40:  3.7 3.7
+p40:  38 x 38
+p40:  0.9x 0.9
+p40:  17.6 17.6
+p40:  38 x Ø0.55
+p40:  3.7
+p40:  1.5 1.5 38 x 38
+p40:  0.9x 0.9  Ø  Ø  0.9 0.9
+p40:  0. 0.
+p40:  1.05 1.05
+p40:  3.7  7.5
+p40:  5  5
+p40:  1.27 1.27  10.2910.29
+p40:  7.5
+p40:  11.43  1.27
+p40:  38 x 0.45  1.1  38 x 0.85
+p40:  11.43  1.27
+p40:  38 xTop
+p40:  0.45
+p40:  View 1.1  Side View  38 x 0.85
+p40:  Bottom  View
+p40:  Top View  Side View  Bottom View
+p40:  Figure 10: ESP32-WROOM-32E Physical Dimensions
+p40:  ESP32-WROOM-32UE Dimensions
+p40:  ESP32-WROOM-32UE Dimensions
+p40:  Unit: mm
+p40:  Unit: mm
+p40:  18±0.15  3.2±0.15
+p40:  3.27  0.8
+p40:  18±0.15  3.2±0.15
+p40:  3.27  0.8
+p40:  10.75  0.9
+p40:  0.5
+p40:  19.2±0.15
+p40:  19.2±0.15  10.75  0.9
+p40:  3.07 3.07
+p40:  38 x Ø0.55  0.5
+p40:  3.7 3.7
+p40:  16.5116.51  15.65
+p40:  38 x Ø0.55
+p40:  13.0513.05  38 x 38
+p40:  0.9x 0.9
+p40:  3.7
+p40:  17.5 17.5
+p40:  0.5 0.5
+p40:  15.65
+p40:  1.5 1.5 38 x 380.9x 0.9
+p40:  3.7
+p40:  1.1 1.1
+p40:  7.5
+p40:  1.27 1.27  10.6710.67
+p40:  7.5
+p40:  11.43  1.27
+p40:  38 x 0.45 1.18  38 x 0.85
+p40:  11.43  1.27
+p40:  38 xTop
+p40:  0.45
+p40:  View1.18  Side View  38 x 0.85
+p40:  Bottom  View
+p40:  Top View  Side View  Bottom View
+p40:  Figure 11: ESP32-WROOM-32UE Physical Dimensions
+p40:  Note:
+p40:  For information about tape, reel, and product marking, please refer to ESP32 Module Packaging Information.
+p40: Espressif Systems  40  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p40:  Submit Documentation Feedback
+p41: 10 Physical Dimensions
+p41: 10.2  Dimensions of External Antenna Connector
+p41: ESP32-WROOM-32UE uses the first generation external antenna connector as shown in Figure 12 Dimensions
+p41: of External Antenna Connector. This connector is compatible with the following connectors:
+p41:  • U.FL Series connector from Hirose
+p41:  • MHF I connector from I-PEX
+p41:  • AMC connector from Amphenol
+p41:  Unit: mm
+p41:  Figure 12: Dimensions of External Antenna Connector
+p41: The external antenna used for ESP32-WROOM-32UE during certification testing is the first generation
+p41: Espressif Systems  41  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p41:  Submit Documentation Feedback
+p42: 10 Physical Dimensions
+p42: monopole antenna, with material code TFPD05H08750011.
+p42: The module does not include an external antenna upon shipment. If needed, select a suitable external
+p42: antenna based on the product’s usage environment and performance requirements.
+p42: It is recommended to select an antenna that meets the following requirements:
+p42:  • 2.4 GHz band
+p42:  • 50 Ω impedance
+p42:  • The maximum gain does not exceed 2.33 dBi, the gain of the antenna used for certification
+p42:  • The connector matches the specifications shown in Figure 12 Dimensions of External Antenna Connector
+p42:  Note:
+p42:  If you use an external antenna of a different type or gain, additional testing, such as EMC, may be required beyond the
+p42:  existing antenna test reports for Espressif modules. Specific requirements depend on the certification type.
+p42: Espressif Systems  42  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p42:  Submit Documentation Feedback
+p43: 11 PCB Layout Recommendations
+p43: 11  PCB Layout Recommendations
+p43: 11.1  PCB Land Pattern
+p43: This section provides the following resources for your reference:
+p43:  • Figures for recommended PCB land patterns with all the dimensions needed for PCB design. See Figure
+p43:  13 ESP32-WROOM-32E Recommended PCB Land Pattern and Figure 14 ESP32-WROOM-32UE
+p43:  Recommended PCB Land Pattern.
+p43:  • Source files of recommended PCB land patterns to measure dimensions not covered in Figure 13 and
+p43:  Figure 14. You can view the source files for ESP32-WROOM-32E and ESP32-WROOM-32UE with
+p43:  Autodesk Viewer.
+p43:  • 3D models of ESP32-WROOM-32E and ESP32-WROOM-32UE. Please make sure that you download the
+p43:  ESP32-WROOM-32E Land Pattern
+p43:  3D model file in .STEP format (beware that some browsers might add .txt).
+p43:  Unit: mm
+p43:  Via for thermal pad
+p43:  Copper
+p43:  18
+p43:  6.19
+p43:  38 x1.5  Antenna Area
+p43:  7.49
+p43:  1  38
+p43:  0.9
+p43:  38 x0.9
+p43:  0.5
+p43:  16.51  25.5
+p43:  3.7
+p43:  3.7  0.9  1.27
+p43:  10.29
+p43:  1.5  7.5
+p43:  0.5
+p43:  14  25
+p43:  0.5 1.27
+p43:  3.285 3.285
+p43:  17.5
+p43:  Figure 13: ESP32-WROOM-32E Recommended PCB Land Pattern
+p43:  ESP32-WROOM-32UE Land Pattern
+p43:  Unit: mm
+p43:  Via for thermal pad
+p43: Espressif Systems  43  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p43:  Copper
+p43:  Submit Documentation Feedback
+p43:  18
+p44:   ESP32-WROOM-32UE Land Pattern
+p44: 11 PCB Layout Recommendations
+p44:  Unit: mm
+p44:  Via for thermal pad
+p44:  Copper
+p44:  18
+p44:  38 x1.5
+p44:  1  38
+p44:  0.9
+p44:  1.19
+p44:  38 x0.9
+p44:  0.5
+p44:  16.51  19.2
+p44:  3.7
+p44:  3.7
+p44:  0.9  1.27
+p44:  10.67
+p44:  1.5
+p44:  0.5  7.5
+p44:  14  25
+p44:  0.5 1.27
+p44:  3.285 3.285
+p44:  17.5
+p44:  Figure 14: ESP32-WROOM-32UE Recommended PCB Land Pattern
+p44: Espressif Systems  44  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p44:  Submit Documentation Feedback
+p45: 11 PCB Layout Recommendations
+p45: 11.2  Module Placement for PCB Design
+p45: If module-on-board design is adopted, attention should be paid while positioning the module on the base
+p45: board. The interference of the base board on the module’s antenna performance should be minimized.
+p45: For details about module placement for PCB design, please refer to ESP32 Hardware Design Guidelines >
+p45: Section Positioning a Module on a Base Board.
+p45: Espressif Systems  45  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p45:  Submit Documentation Feedback
+p46: 12 Product Handling
+p46: 12 Product Handling
+p46: 12.1 Storage Conditions
+p46: The products sealed in moisture barrier bags (MBB) should be stored in a non-condensing atmospheric
+p46: environment of < 40 °C and 90%RH. The module is rated at the moisture sensitivity level (MSL) of 3.
+p46: After unpacking, the module must be soldered within 168 hours with the factory conditions 25 ± 5 °C and 60
+p46: %RH. If the above conditions are not met, the module needs to be baked.
+p46: 12.2 Electrostatic Discharge (ESD)
+p46:  • Human body model (HBM): ±2000 V
+p46:  • Charged-device model (CDM): ±500 V
+p46: 12.3 Reflow Profile
+p46: Solder the module in a single reflow.
+p46:  Temperature (℃)
+p46:  Peak Temp.
+p46:  235 ~ 250 ℃
+p46:  250
+p46:  Preheating zone  Reflow zone  Cooling zone
+p46:  150 ~ 200 ℃  60 ~ 120 s  !217 ℃ 60 ~ 90 s  –1 ~ –5 ℃/s
+p46:  217
+p46:  200
+p46:  Soldering time
+p46:  > 30 s
+p46:  Ramp-up zone
+p46:  1 ~ 3 ℃/s
+p46:  100
+p46:  50
+p46:  25
+p46:  Time (sec.)
+p46:  0
+p46:  0  50  100  150  200  250
+p46:  Ramp-up zone — Temp.: 25 ~ 150 ℃ Time: 60 ~ 90 s Ramp-up rate: 1 ~ 3 ℃/s
+p46:  Preheating zone — Temp.: 150 ~ 200 ℃ Time: 60 ~ 120 s
+p46:  Reflow zone — Temp.: >217 ℃ 7LPH60 ~ 90 s; Peak Temp.: 235 ~ 250 ℃ Time: 30 ~ 70 s
+p46:  Cooling zone — Peak Temp. ~ 180 ℃ Ramp-down rate: –1 ~ –5 ℃/s
+p46:  Solder — Sn-Ag-Cu (SAC305) lead-free solder alloy
+p46:  Figure 15: Reflow Profile
+p46: Espressif Systems  46  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p46:  Submit Documentation Feedback
+p47: 12 Product Handling
+p47: 12.4  Ultrasonic Vibration
+p47: Avoid exposing Espressif modules to vibration from ultrasonic equipment, such as ultrasonic welders or
+p47: ultrasonic cleaners. This vibration may induce resonance in the in-module crystal and lead to its malfunction or
+p47: even failure. As a consequence, the module may stop working or its performance may deteriorate.
+p47: Espressif Systems  47  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p47:  Submit Documentation Feedback
+p48: Datasheet Versioning
+p48: Datasheet Versioning
+p48:  Datasheet
+p48:  Status  Watermark  Definition
+p48:  Version
+p48:  This datasheet is under development for products
+p48:  v0.1 ~ v0.5
+p48:  Draft  Confidential  in the design stage. Specifications may change
+p48:  (excluding v0.5)
+p48:  without prior notice.
+p48:  This datasheet is actively updated for products in
+p48:  v0.5 ~ v1.0  Preliminary  the verification stage. Specifications may change
+p48:  Preliminary
+p48:  (excluding v1.0)  release  before mass production, and the changes will be
+p48:  documentation in the datasheet’s Revision History.
+p48:  This datasheet is publicly released for products in
+p48:  mass production. Specifications are finalized, and
+p48:  v1.0 and higher  Official release  —
+p48:  major changes will be communicated via Product
+p48:  Change Notifications (PCN).
+p48:  Not
+p48:  Recommended  This datasheet is updated less frequently for
+p48:  Any version  —
+p48:  for New Design  products not recommended for new designs.
+p48:  (NRND)1
+p48:  End of Life  This datasheet is no longer mtained for products
+p48:  Any version  —
+p48:  (EOL)2  that have reached end of life.
+p48:  1 Watermark will be added to the datasheet title page only when all the product variants covered by this
+p48:  datasheet are not recommended for new designs.
+p48:  2 Watermark will be added to the datasheet title page only when all the product variants covered by this
+p48:  datasheet have reached end of life.
+p48: Espressif Systems  48  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p48:  Submit Documentation Feedback
+p49: Related Documentation and Resources
+p49: Related Documentation and Resources
+p49: Related Documentation
+p49:  • ESP32 Series Datasheet – Specifications of the ESP32 hardware.
+p49:  • ESP32 Technical Reference Manual – Detailed information on how to use the ESP32 memory and peripherals.
+p49:  • ESP32 Hardware Design Guidelines – Guidelines on how to integrate the ESP32 into your hardware product.
+p49:  • ESP32 ECO and Workarounds for Bugs – Correction of ESP32 design errors.
+p49:  • ESP32 Series SoC Errata – Descriptions of known errors in ESP32 series of SoCs.
+p49:  • Certificates
+p49:  https://espressif.com/en/support/documents/certificates
+p49:  • ESP32 Product/Process Change Notifications (PCN)
+p49:  https://espressif.com/en/support/documents/pcns
+p49:  • ESP32 Advisories – Information on security, bugs, compatibility, component reliability.
+p49:  https://espressif.com/en/support/documents/advisories
+p49:  • Documentation Updates and Update Notification Subscription
+p49:  https://espressif.com/en/support/download/documents
+p49: Developer Zone
+p49:  • ESP-IDF Programming Guide for ESP32 – Extensive documentation for the ESP-IDF development framework.
+p49:  • ESP-IDF and other development frameworks on GitHub.
+p49:  https://github.com/espressif
+p49:  • ESP32 BBS Forum – Engineer-to-Engineer (E2E) Community for Espressif products where you can post questions,
+p49:  share knowledge, explore ideas, and help solve problems with fellow engineers.
+p49:  https://esp32.com/
+p49:  • The ESP Journal – Best Practices, Articles, and Notes from Espressif folks.
+p49:  https://blog.espressif.com/
+p49:  • See the tabs SDKs and Demos, Apps, Tools, AT Firmware.
+p49:  https://espressif.com/en/support/download/sdks-demos
+p49: Products
+p49:  • ESP32 Series SoCs – Browse through all ESP32 SoCs.
+p49:  https://espressif.com/en/products/socs?id=ESP32
+p49:  • ESP32 Series Modules – Browse through all ESP32-based modules.
+p49:  https://espressif.com/en/products/modules?id=ESP32
+p49:  • ESP32 Series DevKits – Browse through all ESP32-based devkits.
+p49:  https://espressif.com/en/products/devkits?id=ESP32
+p49:  • ESP Product Selector – Find an Espressif hardware product suitable for your needs by comparing or applying filters.
+p49:  https://products.espressif.com/#/product-selector?language=en
+p49: Contact Us
+p49:  • See the tabs Sales Questions, Technical Enquiries, Circuit Schematic & PCB Design Review, Get Samples
+p49:  (Online stores), Become Our Supplier, Comments & Suggestions.
+p49:  https://espressif.com/en/contact-us/sales-questions
+p49: Espressif Systems  49  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p49:  Submit Documentation Feedback
+p50: Revision History
+p50: Revision History
+p50:  Date  Version  Release notes
+p50:  • Table 1 Series Comparison and Table 2 Series Comparison: Updated ”Or-
+p50:  dering Code” to ”Part Number”
+p50:  2026-08-05  v2.1
+p50:  • Section 5.2.3 Universal Asynchronous Receiver Transmitter (UART) and
+p50:  5.2.4 I2C Interface: Fixed typos
+p50:  • Section 2 Block Diagram: Added a note about pin mapping between the
+p50:  chip and the in-package flash/PSRAM
+p50:  • Updated Figure 4 Visualization of Timing Parameters for the Strapping
+p50:  Pins
+p50:  2025-10-20  v2.0
+p50:  • Added Section 4.6 Chip Power-up and Reset
+p50:  • Table 15 DC Characteristics (3.3 V, 25 °C): Added VIH_nRST
+p50:  • Added Section 6.5 Memory Specifications
+p50:  • Added Section Datasheet Versioning
+p50:  • Section 10.2 Dimensions of External Antenna Connector: Added the ex-
+p50:  2025-07-15  v1.9
+p50:  ternal antenna information for certification.
+p50:  2025-04-14  v1.8  • Section 9 Peripheral Schematics: Added a note about UART
+p50:  • Improved the wording and structure of following sections:
+p50:  – Updated Section ”Strapping Pins” and renamed to 4 Boot Configu-
+p50:  rations
+p50:  – Added Chapter 5 Peripherals
+p50:  2024-09  v1.7  – Updated Table ”Wi-Fi RF Standards” and renamed to Wi-Fi RF Char-
+p50:  acteristics
+p50:  – Added notes about erase cycles and retention time for flash in Table
+p50:  2 Series Comparison
+p50:  – Updated note 1 in Chapter 9 Peripheral Schematics
+p50:  • Major updates:
+p50:  – Removed contents about hall sensor according to PCN20221202
+p50:  2023-01-18  v1.6  • Other updates:
+p50:  – Added source files of PCB land patterns and 3D models of the mod-
+p50:  ules in Section 11.1 PCB Land Pattern
+p50:  • Added module variants embedded with ESP32-D0WDR2-V3 chip
+p50:  • Added Table 1 Series Comparison and Table 2 Series Comparison
+p50:  • Added Figure 4 Visualization of Timing Parameters for the Strapping Pins
+p50:  2022-07-20  v1.5
+p50:  and Table 5 Description of Timing Parameters for the Strapping Pins in
+p50:  Section 4 Boot Configurations
+p50:  • Updated Section 12 Product Handling
+p50:  • Added a link to RF certificates in Section 1.1 Features
+p50:  2022-02-22  v1.4
+p50:  • Fixed a pin name typo in Figure 9 Peripheral Schematics
+p50:  Cont’d on next page
+p50: Espressif Systems  50  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p50:  Submit Documentation Feedback
+p51: Revision History
+p51:  Cont’d from previous page
+p51:  Date  Version  Release notes
+p51:  • Added a 105 °C module variant
+p51:  • Updated Table 13 Absolute Maximum Ratings
+p51:  • Updated Table 14 Recommended Operating Conditions
+p51:  • Replaced Espressif Product Ordering Information with ESP Product
+p51:  2021-11-08  v1.3  Selector
+p51:  • Updated the description of TWAI in Section 1.1 Features
+p51:  • Added a note below Figure 11 ESP32-WROOM-32UE Physical Dimensions
+p51:  • Upgraded figure formatting
+p51:  • Upgraded document formatting
+p51:  • Updated Figure 13 ESP32-WROOM-32E Recommended PCB Land Pat-
+p51:  tern, Figure 14 ESP32-WROOM-32UE Recommended PCB Land Pattern,
+p51:  Figure 10 ESP32-WROOM-32E Physical Dimensions, and Figure 11 ESP32-
+p51:  2021-02-09  v1.2
+p51:  WROOM-32UE Physical Dimensions
+p51:  • Modified the note below Figure 15 Reflow Profile
+p51:  • Updated the trade mark from TWAI™ to TWAI®
+p51:  • Updated the table 16 Current Consumption Depending on RF Modes
+p51:  2020-11-02  v1.1  • Added a note to EPAD in Section 11.1 PCB Land Pattern
+p51:  • Updated the note to RC circuit in Section 9 Peripheral Schematics
+p51:  2020-05-29  v1.0  Official release
+p51:  2020-05-18  v0.5  Preliminary release
+p51: Espressif Systems  51  ESP32-WROOM-32E & WROOM-32UE Datasheet v2.1
+p51:  Submit Documentation Feedback
+p52: Disclaimer and Copyright Notice
+p52: Information in this document, including URL references, is subject to change without notice.
+p52: ALL THIRD PARTY’S INFORMATION IN THIS DOCUMENT IS PROVIDED AS IS WITH NO WARRANTIES TO ITS AUTHENTICITY AND
+p52: ACCURACY.
+p52: NO WARRANTY IS PROVIDED TO THIS DOCUMENT FOR ITS MERCHANTABILITY, NON-INFRINGEMENT, FITNESS FOR ANY PARTICULAR
+p52: PURPOSE, NOR DOES ANY WARRANTY OTHERWISE ARISING OUT OF ANY PROPOSAL, SPECIFICATION OR SAMPLE.
+p52: All liability, including liability for infringement of any proprietary rights, relating to use of information in this document is disclaimed. No
+p52: licenses express or implied, by estoppel or otherwise, to any intellectual property rights are granted herein.
+p52: The Wi-Fi Alliance Member logo is a trademark of the Wi-Fi Alliance. The Bluetooth logo is a registered trademark of Bluetooth SIG.
+p52: All trade names, trademarks and registered trademarks mentioned in this document are property of their respective owners, and are
+p52: hereby acknowledged.
+p52: Copyright © 2026 Espressif Systems (Shanghai) Co., Ltd. All rights reserved.
+p52: www.espressif.com
+p53: 

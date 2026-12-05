@@ -1,0 +1,238 @@
+// ccb_sniffer v3: escuta o bus do painel Climatronic (Audi A4 B7) e, a pedido, simula uma tecla pelo DO.
+//
+// Ligações (cada sinal por um divisor de resistências, ver RELATORIO.html):
+//   DATA  (C3) -> GPIO 25      CLOCK (B3) -> GPIO 26      CE (B2) -> GPIO 27
+//   DO    (C2) -> GPIO 32      STR   (B7) -> GPIO 33      GND (B8) -> GND
+//   GPIO 13 -> 4,7 kΩ -> base do BC817 (coletor no DO, emissor no GND, 47 kΩ base-GND).
+//   GPIO 13 em alto = transístor ligado = DO puxado a 0 V.
+//
+// Escuta: o núcleo 1 lê os 5 pinos num ciclo apertado e guarda cada mudança com o instante.
+// Durante cada bloco de atividade as interrupções desse núcleo ficam desligadas (máx. 60 ms).
+//
+// Escrita (comando "k<KD>x<repetições>\n", ex. "k11x1"): com o bus parado e nenhuma tecla física,
+// puxa o DO a 0 V (pedido de tecla). Quando o MCU lê as teclas (endereço 0x43), larga o DO no 1.º bit
+// e no bit da tecla pedida, e puxa-o a 0 V em todos os outros. O que o MCU leu aparece na linha TECLAS.
+//
+// Série a 921600 baud. Comandos: 'r' RAW on/off, 's' contadores, "k11x1" tecla KD11 uma vez.
+
+#include <Arduino.h>
+#include "soc/gpio_reg.h"
+#include "soc/soc.h"
+#include "esp_cpu.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
+#define DEC_PRINTF Serial.printf
+#include "ccb_decode.h"
+
+static const int PIN_DATA = 25, PIN_CLK = 26, PIN_CE = 27, PIN_DO = 32, PIN_STR = 33, PIN_WRITE = 13;
+
+static const uint32_t CPU_HZ = 240000000UL;
+static const uint32_t MS_CYC = CPU_HZ / 1000UL;
+static const uint32_t IDLE_END_CYC = MS_CYC * 3UL;    // 3 ms sem mudanças = fim do bloco
+static const uint32_t MAX_BURST_CYC = MS_CYC * 60UL;  // bloco nunca passa de 60 ms
+static const int N = 8192;
+
+#define WR_PULL()    REG_WRITE(GPIO_OUT_W1TS_REG, 1u << PIN_WRITE)   // transístor ligado: DO a 0 V
+#define WR_RELEASE() REG_WRITE(GPIO_OUT_W1TC_REG, 1u << PIN_WRITE)   // transístor desligado
+
+struct Burst {
+  uint32_t t[N];
+  uint8_t v[N];
+  int n;
+  uint32_t ms;
+  uint32_t iters;
+  bool full, cut;
+  int8_t inj;     // 0 = escuta normal; 1 = o MCU leu; 2 = sem leitura (timeout); 3 = ocupado
+  int8_t injKD;
+};
+static Burst bufs[2];
+static QueueHandle_t qFull, qFree;
+static volatile bool rawOn = true;
+static volatile uint32_t lostBursts = 0;
+static volatile int injKD = 0, injReps = 0;
+static CcbDecoder dec;
+
+static inline uint8_t IRAM_ATTR sample() {
+  uint32_t a = REG_READ(GPIO_IN_REG);    // GPIO 0-31
+  uint32_t b = REG_READ(GPIO_IN1_REG);   // GPIO 32-39
+  return (uint8_t)(((a >> 25) & 0x7) | ((b & 0x3) << 3));  // DATA, CLK, CE, DO, STR
+}
+
+// Uma injeção de tecla. Corre com as interrupções desligadas e grava as transições em B.
+static int IRAM_ATTR injectOnce(Burst &B, uint8_t idle, int target) {
+  uint32_t t0 = esp_cpu_get_cycle_count();
+  int n = 0;
+  B.t[n] = t0; B.v[n] = idle; n++;
+  uint8_t prev = idle, addr = 0;
+  int addrCnt = 0, phase = 0, bit = -1, res = 2;
+  uint32_t doneAt = 0;
+  WR_PULL();                                   // pedido de tecla
+  for (;;) {
+    uint8_t s = sample();
+    uint32_t t = esp_cpu_get_cycle_count();
+    if (s != prev) {
+      uint8_t ch = s ^ prev;
+      if (ch & B_CLK) {
+        if (s & B_CLK) {
+          if (!(s & B_CE)) { addr = (uint8_t)((addr >> 1) | ((s & B_DATA) ? 0x80 : 0)); addrCnt++; }
+        } else if (phase == 1) {               // flanco descendente: prepara o bit seguinte
+          bit++;
+          if (bit == target) WR_RELEASE(); else WR_PULL();
+        }
+      }
+      if (ch & B_CE) {
+        if (s & B_CE) {
+          if (addrCnt >= 8 && addr == 0x43) { phase = 1; bit = 0; WR_RELEASE(); }   // 1.º bit = 1
+          else phase = 2;                                                           // outra trama: mantém o pedido
+          addrCnt = 0; addr = 0;
+        } else {
+          if (phase == 1) { WR_RELEASE(); res = 1; doneAt = t; }
+          phase = 0; addrCnt = 0; addr = 0;
+        }
+      }
+      B.t[n] = t; B.v[n] = s; prev = s;
+      if (++n >= N) break;
+    }
+    if (doneAt && (uint32_t)(t - doneAt) > MS_CYC * 2) break;   // 2 ms depois da leitura
+    if ((uint32_t)(t - t0) > MAX_BURST_CYC) break;              // o MCU não leu em 60 ms
+  }
+  WR_RELEASE();
+  B.n = n;
+  return res;
+}
+
+static void IRAM_ATTR samplerTask(void *) {
+  for (;;) {
+    int idx;
+    if (uxQueueMessagesWaiting(qFree) == 0) lostBursts++;
+    xQueueReceive(qFree, &idx, portMAX_DELAY);
+    Burst &B = bufs[idx];
+    B.inj = 0; B.injKD = 0; B.cut = false; B.full = false; B.iters = 0; B.n = 0;
+    uint8_t idle = sample(), v = idle;
+    uint32_t tWait = esp_cpu_get_cycle_count();
+    bool injected = false;
+    for (;;) {
+      v = sample();
+      if (v != idle) break;
+      if (injReps > 0 && (uint32_t)(esp_cpu_get_cycle_count() - tWait) > MS_CYC * 5) {
+        int kd = injKD;
+        if (!(idle & B_DO) || (idle & (B_CE | B_CLK | B_STR))) {
+          B.inj = 3; B.injKD = kd; injReps = 0;             // tecla física carregada ou bus ocupado
+        } else {
+          portDISABLE_INTERRUPTS();
+          int r = injectOnce(B, idle, kd);
+          portENABLE_INTERRUPTS();
+          B.inj = r; B.injKD = kd;
+          injReps = injReps - 1;
+        }
+        injected = true;
+        break;
+      }
+    }
+    if (!injected) {
+      portDISABLE_INTERRUPTS();
+      uint32_t t0 = esp_cpu_get_cycle_count();
+      B.t[0] = t0; B.v[0] = idle;
+      B.t[1] = t0; B.v[1] = v;
+      int n = 2;
+      uint8_t prev = v;
+      uint32_t last = t0, iters = 0;
+      bool cut = false;
+      for (;;) {
+        uint8_t s = sample();
+        uint32_t t = esp_cpu_get_cycle_count();
+        iters++;
+        if (s != prev) {
+          B.t[n] = t; B.v[n] = s; prev = s; last = t;
+          if (++n >= N) break;
+        } else if ((uint32_t)(t - last) > IDLE_END_CYC) break;
+        if ((uint32_t)(t - t0) > MAX_BURST_CYC) { cut = true; break; }
+      }
+      uint32_t tEnd = esp_cpu_get_cycle_count();
+      portENABLE_INTERRUPTS();
+      B.n = n; B.full = (n >= N); B.cut = cut;
+      B.iters = iters ? (uint32_t)((uint64_t)(tEnd - t0) * 1000000000ULL / CPU_HZ / iters) : 0;  // ns por amostra
+    }
+    if (B.n < 1) { B.t[0] = esp_cpu_get_cycle_count(); B.v[0] = idle; B.n = 1; }
+    B.ms = millis();
+    xQueueSend(qFull, &idx, portMAX_DELAY);
+  }
+}
+
+static char line[512];
+
+static void printRaw(const Burst &B) {
+  int j = snprintf(line, sizeof line, "RAW %lu %d %08lx %02x", (unsigned long)B.ms, B.n, (unsigned long)B.t[0], B.v[0]);
+  for (int i = 1; i < B.n; i++) {
+    if (j > (int)sizeof line - 24) { Serial.write(line, j); j = 0; }
+    j += snprintf(line + j, sizeof line - j, " %lx:%02x", (unsigned long)(B.t[i] - B.t[i - 1]), B.v[i]);
+  }
+  line[j++] = '\n';
+  Serial.write(line, j);
+}
+
+static char cmd[32];
+static int cmdLen = 0;
+
+static void handleCommand(const char *c) {
+  if (c[0] == 'k') {
+    int kd = 0, reps = 1;
+    if (sscanf(c + 1, "%dx%d", &kd, &reps) < 1) return;
+    if (kd < 1 || kd > 30 || reps < 1 || reps > 10) { Serial.printf("# INJ pedido invalido: %s\n", c); return; }
+    injKD = kd; injReps = reps;
+    Serial.printf("# INJ pedido: KD%d x%d\n", kd, reps);
+  }
+}
+
+static void samplerTask(void *);
+
+static void decoderTask(void *) {
+  // A série é iniciada aqui (núcleo 0) para a interrupção da UART ficar fora do núcleo que amostra.
+  Serial.setTxBufferSize(8192);
+  Serial.begin(921600);
+  vTaskDelay(pdMS_TO_TICKS(300));
+  Serial.println();
+  Serial.println("# ccb_sniffer v3 - escuta + teste de teclas pelo DO (GPIO13)");
+  Serial.println("# DATA=25 CLK=26 CE=27 DO=32 STR=33 | 'r' RAW, 's' contadores, 'k11x1' tecla KD11");
+  uint8_t s0 = sample();
+  Serial.printf("# estado agora: DATA=%d CLK=%d CE=%d DO=%d STR=%d\n", s0 & 1, (s0 >> 1) & 1, (s0 >> 2) & 1, (s0 >> 3) & 1, (s0 >> 4) & 1);
+  xTaskCreatePinnedToCore(samplerTask, "smp", 4096, nullptr, configMAX_PRIORITIES - 1, nullptr, 1);
+  for (;;) {
+    while (Serial.available()) {
+      int c = Serial.read();
+      if (cmdLen == 0 && c == 'r') { rawOn = !rawOn; Serial.printf("# RAW %s\n", rawOn ? "ligado" : "desligado"); continue; }
+      if (cmdLen == 0 && c == 's') {
+        Serial.printf("# visor=%ld teclas=%ld outros=%ld leds=%ld pedidos=%ld blocos_perdidos=%lu\n",
+                      dec.frames42, dec.frames43, dec.framesOther, dec.hefWrites, dec.doReq, (unsigned long)lostBursts);
+        continue;
+      }
+      if (c == '\n' || c == '\r') { if (cmdLen) { cmd[cmdLen] = 0; handleCommand(cmd); cmdLen = 0; } continue; }
+      if (cmdLen < (int)sizeof cmd - 1) cmd[cmdLen++] = (char)c;
+    }
+    int idx;
+    if (xQueueReceive(qFull, &idx, pdMS_TO_TICKS(200)) != pdTRUE) continue;
+    Burst &B = bufs[idx];
+    dec.beginBurst(B.ms);
+    for (int i = 0; i < B.n; i++) dec.feed(B.t[i], B.v[i]);
+    if (B.n > 1) dec.endBurst(B.n, B.t[B.n - 1] - B.t[0], B.full, B.cut, B.iters, lostBursts);
+    if (B.inj == 1) Serial.printf("# INJ KD%d: o MCU leu as teclas (ver a linha TECLAS acima)\n", B.injKD);
+    if (B.inj == 2) Serial.printf("# INJ KD%d: o MCU nao leu as teclas em 60 ms\n", B.injKD);
+    if (B.inj == 3) Serial.printf("# INJ KD%d: cancelado (tecla fisica carregada ou bus ocupado)\n", B.injKD);
+    if (rawOn) printRaw(B);
+    xQueueSend(qFree, &idx, portMAX_DELAY);
+  }
+}
+
+void setup() {
+  pinMode(PIN_WRITE, OUTPUT);
+  digitalWrite(PIN_WRITE, LOW);          // BC817 desligado
+  pinMode(PIN_DATA, INPUT); pinMode(PIN_CLK, INPUT); pinMode(PIN_CE, INPUT);
+  pinMode(PIN_DO, INPUT); pinMode(PIN_STR, INPUT);
+  qFull = xQueueCreate(2, sizeof(int));
+  qFree = xQueueCreate(2, sizeof(int));
+  for (int i = 0; i < 2; i++) xQueueSend(qFree, &i, 0);
+  disableCore1WDT();
+  xTaskCreatePinnedToCore(decoderTask, "dec", 8192, nullptr, 2, nullptr, 0);
+}
+
+void loop() { vTaskDelay(portMAX_DELAY); }

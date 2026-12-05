@@ -1,0 +1,22 @@
+TASK: download official datasheets (PDF) into the folder /home/server/Desktop/ac-control/datasheets/ and log them.
+
+Parts (wave 1):
+1. LC75854 — Sanyo / ON Semiconductor (onsemi) 1/4-duty LCD display driver with key input, CCB interface. We need the variant on the board, which is probably LC75854W (SQFP64) or LC75854E (QIP64E). Get the official datasheet that covers LC75854W and/or LC75854E (ideally the full doc with pin assignment, CCB serial data format, key scan, DO output). If both E and W have separate docs, get both.
+2. HEF4894B — Nexperia (12-stage shift-and-store register LED driver). Official Nexperia datasheet.
+3. MC9S12DG256 — Freescale/NXP HCS12 microcontroller, 112-pin LQFP ("CPV" suffix). Get the device user guide / data sheet that includes the pinout and electrical characteristics (e.g. "MC9S12DT256 Device User Guide" 9S12DT256DGV3, or the "MC9S12DT256 Data Sheet"). Also the short fact sheet if easy.
+4. TLE4208G — Infineon (quad half-bridge / motor driver). Official Infineon datasheet.
+5. SN74LVC245A — Texas Instruments octal bus transceiver with 5 V tolerant inputs. Official TI datasheet.
+6. ESP32 Series datasheet — Espressif (official PDF, esp32_datasheet_en.pdf) and ESP32-WROOM-32E datasheet (official Espressif PDF).
+7. CD4050B — Texas Instruments (hex non-inverting buffer, used as 5V->3.3V level shifter). Official TI datasheet.
+
+RULES:
+- Prefer manufacturer websites (onsemi.com, nexperia.com, nxp.com, infineon.com, ti.com, espressif.com). Only if the manufacturer copy is truly unavailable, use a well-known datasheet mirror (e.g. alldatasheet, datasheetarchive, kbiva.wordpress.com for LC75854), and mark it as MIRROR in the log.
+- Use curl -L with a generic browser User-Agent string. Do not send any personal information anywhere.
+- After each download, verify with `file` that it is really a PDF (not an HTML error page), run `pdfinfo` to get the page count, and run `pdftotext <file> - | grep -c -i <partnumber>` to confirm the part number appears in it. Delete anything that is not a valid PDF for the right part.
+- Do NOT substitute a "similar" part. If a datasheet cannot be found, say so in the log.
+- File names: <PartNumber>_<Manufacturer>.pdf (e.g. HEF4894B_Nexperia.pdf).
+- Do not execute, open in a browser, or extract anything other than reading text with pdftotext/pdfinfo. Do not create any scripts inside the datasheets folder.
+- Write/append a log table to /home/server/Desktop/ac-control/datasheets/SOURCES.md with columns: | Part | File | Source URL | Official or MIRROR | Pages | Part number found in text (count) | Notes |
+- Do not touch any other files in /home/server/Desktop/ac-control except inside datasheets/.
+
+FINAL ANSWER: print the SOURCES.md table and list anything you could not find.

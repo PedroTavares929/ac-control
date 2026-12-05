@@ -1,0 +1,1067 @@
+p1:  Product  Sample &  Technical  Tools &  Support &
+p1:  Folder  Buy  Documents  Software  Community
+p1:  SN74LVC245A
+p1:  SCAS218X – JANUARY 1993 – REVISED JANUARY 2015
+p1:  SN74LVC245A Octal Bus Transceiver With 3-State Outputs
+p1: 1 Features  2 Applications
+p1: •
+p1: 1  Operates From 1.65 V to 3.6 V  •  Cable Modem Termination Systems
+p1: •  Inputs Accept Voltages to 5.5 V  •  Servers
+p1: •  Max tpd of 6.3 ns at 3.3 V  •  LED Displays
+p1: •  Typical VOLP (Output Ground Bounce)  •  Network Switches
+p1:  < 0.8 V at VCC = 3.3 V, TA = 25°C  •  Telecom Infrastructure
+p1: •  Typical VOHV (Output VOH Undershoot)  •  Motor Drivers
+p1:  > 2 V at VCC = 3.3 V, TA = 25°C  •  I/O Expanders
+p1: •  Ioff Supports Live Insertion, Partial-Power-Down
+p1:  Mode and Back Drive protection  3 Description
+p1: •  Supports Mixed-Mode Signal Operation on All  These octal bus transceivers are designed for 1.65-V
+p1:  Ports (5-V Input/Output Voltage With 3.3-V VCC)  to 3.6-V VCC operation. The ’LVC245A devices are
+p1: •  Latch-Up Performance Exceeds 250 mA  designed for asynchronous communication between
+p1:  Per JESD 17  data buses.
+p1: •  ESD Protection Exceeds JESD 22  Device Information(1)
+p1:  – 2000-V Human-Body Model  PART NUMBER  PACKAGE (PIN)  BODY SIZE
+p1:  – 1000-V Charged-Device Model  VQFN (20)  4.50 mm × 3.50 mm
+p1:  SSOP (20)  7.50 mm × 5.30 mm
+p1:  SN74LVC245A  TSSOP (20)  6.50 mm × 4.40 mm
+p1:  TVSOP (20)  5.00 mm × 4.40 mm
+p1:  SOIC (20)  12.80 mm × 7.50 mm
+p1:  (1) For all available packages, see the orderable addendum at
+p1:  the end of the data sheet.
+p1: 4 Simplified Schematic
+p1:  1
+p1:  DIR
+p1:  19
+p1:  OE
+p1:  2
+p1:  A1
+p1:  18
+p1:  B1
+p1:  To Seven Other Channels
+p1:  Pin numbers shown are for the DB, DGV, DW, N, NS, PW, and RGY packages.
+p1: 1
+p1:  An IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,
+p1:  intellectual property matters and other important disclaimers. PRODUCTION DATA.
+p2: SN74LVC245A
+p2: SCAS218X – JANUARY 1993 – REVISED JANUARY 2015  www.ti.com
+p2:  Table of Contents
+p2:  1  Features .................................................................. 1  9.1  Overview ................................................................... 9
+p2:  2  Applications ........................................................... 1  9.2  Functional Block Diagram ......................................... 9
+p2:  3  Description ............................................................. 1  9.3  Feature Description................................................... 9
+p2:  9.4  Device Functional Modes.......................................... 9
+p2:  4  Simplified Schematic............................................. 1
+p2:  5  Revision History..................................................... 2  10 Application and Implementation........................ 10
+p2:  10.1 Application Information.......................................... 10
+p2:  6  Pin Configuration and Functions ......................... 3
+p2:  10.2 Typical Application ............................................... 10
+p2:  7  Specifications......................................................... 4
+p2:  11 Power Supply Recommendations ..................... 11
+p2:  7.1  Absolute Maximum Ratings ...................................... 4
+p2:  7.2  ESD Ratings.............................................................. 4  12 Layout................................................................... 11
+p2:  12.1 Layout Guidelines ................................................. 11
+p2:  7.3  Recommended Operating Conditions....................... 5
+p2:  12.2 Layout Example .................................................... 11
+p2:  7.4  Thermal Information .................................................. 5
+p2:  7.5  Electrical Characteristics........................................... 6  13 Device and Documentation Support ................. 12
+p2:  7.6  Switching Characteristics .......................................... 6  13.1 Trademarks ........................................................... 12
+p2:  7.7  Operating Characteristics.......................................... 7  13.2 Electrostatic Discharge Caution ............................ 12
+p2:  7.8  Typical Characteristics .............................................. 7  13.3 Glossary ................................................................ 12
+p2:  8  Parameter Measurement Information .................. 8  14 Mechanical, Packaging, and Orderable
+p2:  Information ........................................................... 12
+p2:  9  Detailed Description .............................................. 9
+p2: 5 Revision History
+p2: Changes from Revision W (May 2013) to Revision X  Page
+p2: •  Added Applications, Device Information table, Pin Functions table, ESD Ratings table, Thermal Information table,
+p2:  Typical Characteristics, Feature Description section, Device Functional Modes, Application and Implementation
+p2:  section, Power Supply Recommendations section, Layout section, Device and Documentation Support section, and
+p2:  Mechanical, Packaging, and Orderable Information section. ................................................................................................. 1
+p2: •  Deleted Ordering Information table. ....................................................................................................................................... 1
+p2: Changes from Revision V (September 2010) to Revision W  Page
+p2: •  Added –40°C to 125°C temperature specification to Recommended Operating Conditions table. ...................................... 5
+p2: 2  Submit Documentation Feedback  Copyright © 1993–2015, Texas Instruments Incorporated
+p2:  Product Folder Links: SN74LVC245A
+p3:   SN74LVC245A
+p3: www.ti.com  SCAS218X – JANUARY 1993 – REVISED JANUARY 2015
+p3: 6 Pin Configuration and Functions
+p3:  GQN OR ZQN PACKAGE
+p3:  (TOP VIEW)
+p3:  1  2  3  4
+p3:  A
+p3:  B
+p3:  C
+p3:  D
+p3:  E
+p3:  DB, DGV, DW, N, NS, OR PW PACKAGE  RGY PACKAGE
+p3:  (TOP VIEW)  (TOP VIEW)
+p3:  DIR  1  20  VCC  DIR  VCC
+p3:  A1  2  19  OE
+p3:  1  20
+p3:  A2  3  18  B1
+p3:  A1  2  19 OE
+p3:  A3  4  17  B2
+p3:  A2  3  18 B1
+p3:  A4  5  16  B3
+p3:  A3  4  17 B2
+p3:  A5  6  15  B4
+p3:  A4  5  16 B3
+p3:  A6  7  14  B5  A5  6  15 B4
+p3:  A7  8  13  B6  A6  7  14 B5
+p3:  A8  9  12  B7  A7  8  13 B6
+p3:  GND  10  11  B8  A8  9  12 B7
+p3:  10  11
+p3:  B8
+p3:  GND
+p3:  Pin Functions
+p3:  PIN
+p3:  DB, DGV,  TYPE  DESCRIPTION
+p3:  NAME  DW, NS, PW,  GQN or ZQN
+p3:  and RGY
+p3:  A1  2  A1  I/O  Transceiver I/O pin
+p3:  A2  3  B3  I/O  Transceiver I/O pin
+p3:  A3  4  B1  I/O  Transceiver I/O pin
+p3:  A4  5  C2  I/O  Transceiver I/O pin
+p3:  A5  6  C1  I/O  Transceiver I/O pin
+p3:  A6  7  D3  I/O  Transceiver I/O pin
+p3:  A7  8  D1  I/O  Transceiver I/O pin
+p3:  A8  9  E2  I/O  Transceiver I/O pin
+p3:  B1  18  B4  I/O  Transceiver I/O pin
+p3:  B2  17  B2  I/O  Transceiver I/O pin
+p3:  B3  16  C4  I/O  Transceiver I/O pin
+p3:  B4  15  C3  I/O  Transceiver I/O pin
+p3:  B5  14  D4  I/O  Transceiver I/O pin
+p3:  B6  13  D2  I/O  Transceiver I/O pin
+p3:  B7  12  E4  I/O  Transceiver I/O pin
+p3:  B8  11  E3  I/O  Transceiver I/O pin
+p3:  Direction control. When high, the signal propagates from A to B. When low, the signal
+p3:  DIR  1  A2  I
+p3:  propagates from B to A.
+p3:  OE  19  A4  I  Output enable
+p3:  GND  10  E1  —  Ground
+p3:  VCC  20  A3  —  Power pin
+p3: Copyright © 1993–2015, Texas Instruments Incorporated  Submit Documentation Feedback  3
+p3:  Product Folder Links: SN74LVC245A
+p4: SN74LVC245A
+p4: SCAS218X – JANUARY 1993 – REVISED JANUARY 2015  www.ti.com
+p4: 7 Specifications
+p4: 7.1 Absolute Maximum Ratings
+p4: over operating free-air temperature range (unless otherwise noted) (1)
+p4:  MIN  MAX  UNIT
+p4: VCC  Supply voltage range  –0.5  6.5  V
+p4:  (2)
+p4: VI  Input voltage range  –0.5  6.5  V
+p4: VO  Voltage range applied to any output in the high-impedance or power-off state (2)  –0.5  6.5  V
+p4: VO  Voltage range applied to any output in the high or low state (2) (3)  –0.5  VCC + 0.5  V
+p4: IIK  Input clamp current  VI < 0  –50  mA
+p4: IOK  Output clamp current  VO < 0  –50  mA
+p4: IO  Continuous output current  ±50  mA
+p4:  Continuous current through VCC or GND  ±100  mA
+p4: Tstg  Storage temperature range  –65  150  °C
+p4: (1)  Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings
+p4:  only, and functional operation of the device at these or any other conditions beyond those indicated under Recommended Operating
+p4:  Conditions is not implied. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.
+p4: (2)  The input and output negative-voltage ratings may be exceeded if the input and output current ratings are observed.
+p4: (3)  The value of VCC is provided in the Recommended Operating Conditions table.
+p4: 7.2 ESD Ratings
+p4:  PARAMETER  DEFINITION  VALUE  UNIT
+p4:  Human body model (HBM), per ANSI/ESDA/JEDEC JS-001, all pins (1)  2000
+p4:  Electrostatic
+p4: V(ESD)  Charged device model (CDM), per JEDEC specification JESD22-C101, all  V
+p4:  discharge  1000
+p4:  pins (2)
+p4: (1)  JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.
+p4: (2)  JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.
+p4: 4  Submit Documentation Feedback  Copyright © 1993–2015, Texas Instruments Incorporated
+p4:  Product Folder Links: SN74LVC245A
+p5:   SN74LVC245A
+p5: www.ti.com  SCAS218X – JANUARY 1993 – REVISED JANUARY 2015
+p5: 7.3 Recommended Operating Conditions
+p5: over operating free-air temperature range (unless otherwise noted) (1)
+p5:  TA = 25°C  –40°C TO 85°C  –40°C TO 125°C
+p5:  UNIT
+p5:  MIN  MAX  MIN  MAX  MIN  MAX
+p5:  Operating  1.65  3.6  1.65  3.6  1.65  3.6
+p5: VCC  Supply voltage  V
+p5:  Data retention only  1.5  1.5  1.5
+p5:  VCC = 1.65 V to 1.95 V  0.65 × VCC  0.65 × VCC  0.65 × VCC
+p5:  High-level input
+p5: VIH  VCC = 2.3 V to 2.7 V  1.7  1.7  1.7  V
+p5:  voltage
+p5:  VCC = 2.7 V to 3.6 V  2  2  2
+p5:  0.35 ×  0.35 ×
+p5:  VCC = 1.65 V to 1.95 V  0.35 × VCC
+p5:  VCC  VCC
+p5:  Low-level input
+p5: VIL  V
+p5:  voltage  VCC = 2.3 V to 2.7 V  0.7  0.7  0.7
+p5:  VCC = 2.7 V to 3.6 V  0.8  0.8  0.8
+p5: VI  Input voltage  0  5.5  0  5.5  0  5.5  V
+p5: VO  Output voltage  0  VCC  0  VCC  0  VCC  V
+p5:  VCC = 1.65 V  –4  –4  –4
+p5:  High-level output  VCC = 2.3 V  –8  –8  –8
+p5: IOH  mA
+p5:  current  VCC = 2.7 V  –12  –12  –12
+p5:  VCC = 3 V  –24  –24  –24
+p5:  VCC = 1.65 V  4  4  4
+p5:  Low-level output  VCC = 2.3 V  8  8  8
+p5: IOL  mA
+p5:  current  VCC = 2.7 V  12  12  12
+p5:  VCC = 3 V  24  24  24
+p5: Δt/Δv  Input transition rise or fall rate  10  10  10  ns/V
+p5: (1)  All unused inputs of the device must be held at VCC or GND to ensure proper device operation. Refer to the TI application report,
+p5:  Implications of Slow or Floating CMOS Inputs, literature number SCBA004.
+p5: 7.4 Thermal Information
+p5:  SN74LVC245A
+p5:  (1)  (2)  (2)  (2)  GQN or  UNI
+p5:  THERMAL METRIC  DB  DGV  DW  N (2)  NS (2)  PW (2)  RGY (3)
+p5:  ZQN (2)  T
+p5:  20 PINS
+p5:  Junction-to-ambient thermal
+p5: RθJA  106.5  124.1  92.9  78  59.2  83.6  108.1  44.0
+p5:  resistance
+p5: RθJC(t  Junction-to-case(top) thermal
+p5:  68.1  39.5  60.6  44.9  49.4  43.0  53.0
+p5: op)  resistance
+p5:  Junction-to-board thermal
+p5: RθJB  61.7  65.5  60.4  40.1  51.2  59.1  22.1
+p5:  resistance  °C/
+p5:  Junction-to-top characterization  W
+p5: ψJT  28.5  2.1  28.2  29.9  21.9  4.7  3.0
+p5:  parameter
+p5:  Junction-to-board
+p5: ψJB  61.2  64.9  60.0  39.9  50.8  58.6  22.2
+p5:  characterization parameter
+p5: RθJC(b Junction-to-case(bottom)
+p5:  —  —  —  —  —  —  16.6
+p5: ot)  thermal resistance
+p5: (1)  For more information about traditional and new thermal metrics, see the IC Package Thermal Metrics application report, SPRA953.
+p5: (2)  The package thermal impedance is calculated in accordance with JESD 51-7.
+p5: (3)  The package thermal impedance is calculated in accordance with JESD 51-5.
+p5: Copyright © 1993–2015, Texas Instruments Incorporated  Submit Documentation Feedback  5
+p5:  Product Folder Links: SN74LVC245A
+p6: SN74LVC245A
+p6: SCAS218X – JANUARY 1993 – REVISED JANUARY 2015  www.ti.com
+p6: 7.5 Electrical Characteristics
+p6: over recommended operating free-air temperature range (unless otherwise noted)
+p6:  TA = 25°C  –40°C TO 85°C  –40°C TO 125°C
+p6:  PARAMETER  TEST CONDITIONS  VCC  UNIT
+p6:  MIN  TYP  MAX  MIN MAX  MIN  MAX
+p6:  1.65 V
+p6:  IOH = –100 μA  to  VCC – 0.2  VCC – 0.2  VCC – 0.2
+p6:  3.6 V
+p6:  IOH = –4 mA  1.65 V  1.29  1.2  1.1
+p6: VOH  IOH = –8 mA  2.3 V  1.9  1.7  1.6  V
+p6:  2.7 V  2.2  2.2  2.1
+p6:  IOH = –12 mA
+p6:  3V  2.4  2.4  2.3
+p6:  IOH = –24 mA  3V  2.3  2.2  2.1
+p6:  1.65 V
+p6:  IOL = 100 μA  to  0.1  0.2  0.2
+p6:  3.6 V
+p6:  IOL = 4 mA  1.65 V  0.24  0.45  0.60
+p6: VOL  V
+p6:  IOL = 8 mA  2.3 V  0.3  0.7  0.75
+p6:  IOL = 12 mA  2.7 V  0.4  0.4  0.6
+p6:  IOL = 24 mA  3V  0.55  0.55  0.75
+p6:  Control
+p6: II  VI = 0 to 5.5 V  3.6 V  ±1  ±5  ±10  μA
+p6:  inputs
+p6: Ioff  VI or VO = 5.5 V  0  ±1  ±10  ±20  μA
+p6: IOZ (1)  VO = 0 to 5.5 V  3.6 V  ±1  ±10  ±20  μA
+p6:  VI = VCC or GND  1  10  30
+p6: ICC  IO = 0  3.6 V  μA
+p6:  3.6 V ≤ VI ≤ 5.5 V (2)  1  10  30
+p6:  One input at VCC – 0.6 V,  2.7 V to
+p6: ΔICC  500  500  5000  μA
+p6:  Other inputs at VCC or GND  3.6 V
+p6:  Control
+p6: Ci  VI = VCC or GND  3.3 V  4  pF
+p6:  inputs
+p6:  A or B
+p6: Cio  VI = VCC or GND  3.3 V  5.5  pF
+p6:  ports (3)
+p6: (1)  All typical values are at VCC = 3.3 V, TA = 25 C.
+p6: (2)  This applies in the disabled state only.
+p6: (3)  For I/O ports, the parameter Ioz includes the input leakage current.
+p6: 7.6 Switching Characteristics
+p6: over recommended operating free-air temperature range (unless otherwise noted) (see Figure 3)
+p6:  –40°C TO  –40°C TO
+p6:  FROM  TO  TA = 25°C
+p6:  PARAMETER  VCC  85°C  125°C  UNIT
+p6:  (INPUT)  (OUTPUT)
+p6:  MIN  TYP  MAX  MIN  MAX  MIN  MAX
+p6:  1.8 V ± 0.15 V  1  6  12.2  1  12.7  1  13.7
+p6:  2.5 V ± 0.2 V  1  3.9  7.8  1  8.3  1  9.1
+p6:  tpd  A or B  B or A  ns
+p6:  2.7 V  1  4.2  7.1  1  7.3  1  8.3
+p6:  3.3 V ± 0.3 V  1.5  3.8  6.1  1.5  6.3  1.5  7.3
+p6:  1.8 V ± 0.15 V  1  7  14.8  1  15.3  1  16.8
+p6:  2.5 V ± 0.2 V  1  4.5  10  1  10.5  1  12
+p6:  ten  OE  A or B  ns
+p6:  2.7 V  1  5.4  9.3  1  9.5  1  11
+p6:  3.3 V ± 0.3 V  1.5  4.4  8.3  1.5  8.5  1.5  10
+p6:  1.8 V ± 0.15 V  1  7.8  16.5  1  17  1  18
+p6:  2.5 V ± 0.2 V  1  4  9  1  9.5  1  10.5
+p6:  tdis  OE  A or B  ns
+p6:  2.7 V  1  4.4  8.3  1  8.5  1  9.5
+p6:  3.3 V ± 0.3 V  1.7  4.1  7.3  1.7  7.5  1.7  8.5
+p6:  tsk(o)  3.3 V ± 0.3 V  1  1.5  ns
+p6: 6  Submit Documentation Feedback  Copyright © 1993–2015, Texas Instruments Incorporated
+p6:  Product Folder Links: SN74LVC245A
+p7:   SN74LVC245A
+p7: www.ti.com  SCAS218X – JANUARY 1993 – REVISED JANUARY 2015
+p7: 7.7 Operating Characteristics
+p7: TA = 25°C
+p7:  TEST
+p7:  PARAMETER  VCC  TYP  UNIT
+p7:  CONDITIONS
+p7:  1.8 V  42
+p7:  Outputs enabled  2.5 V  43
+p7:  3.3 V  45
+p7: Cpd  Power dissipation capacitance per transceiver  f = 10 MHz  pF
+p7:  1.8 V  1
+p7:  Outputs disabled  2.5 V  1
+p7:  3.3 V  2
+p7: 7.8 Typical Characteristics
+p7:  14  10
+p7:  VCC = 3 V,  VCC = 3 V,
+p7:  TA = 25°C  TA = 25°C
+p7:  12
+p7:  tpd – Propagation Delay Time – ns
+p7:  One Output Switching
+p7:  tpd – Propagation Delay Time – ns
+p7:  One Output Switching
+p7:  Four Outputs Switching  8  Four Outputs Switching
+p7:  Eight Outputs Switching  Eight Outputs Switching
+p7:  10
+p7:  8  6
+p7:  6
+p7:  4
+p7:  4
+p7:  2  2
+p7:  0  50  100  150  200  250  300  0  50  100  150  200  250  300
+p7:  CL – Load Capacitance – pF  CL – Load Capacitance – pF
+p7:  Figure 1. Propagation Delay (Low to High Transition)  Figure 2. Propagation Delay (High to Low Transition)
+p7:  vs Load Capacitance  vs Load Capacitance
+p7: Copyright © 1993–2015, Texas Instruments Incorporated  Submit Documentation Feedback  7
+p7:  Product Folder Links: SN74LVC245A
+p8: SN74LVC245A
+p8: SCAS218X – JANUARY 1993 – REVISED JANUARY 2015  www.ti.com
+p8: 8 Parameter Measurement Information
+p8:  VLOAD
+p8:  RL  S1  Open
+p8:  From Output  TEST  S1
+p8:  Under Test  GND
+p8:  tPLH/tPHL  Open
+p8:  CL
+p8:  RL  tPLZ/tPZL  VLOAD
+p8:  (see Note A)
+p8:  tPHZ/tPZH  GND
+p8:  LOAD CIRCUIT
+p8:  INPUTS
+p8:  VCC  VM  VLOAD  CL  RL  V∆
+p8:  VI  tr/tf
+p8:  1.8 V ± 0.15 V  VCC  ≤2 ns  VCC/2  2 × VCC  30 pF  1 kΩ  0.15 V
+p8:  2.5 V ± 0.2 V  VCC  ≤2 ns  VCC/2  2 × VCC  30 pF  500 Ω  0.15 V
+p8:  2.7 V  2.7 V  ≤2.5 ns  1.5 V  6V  50 pF  500 Ω  0.3 V
+p8:  3.3 V ± 0.3 V  2.7 V  ≤2.5 ns  1.5 V  6V  50 pF  500 Ω  0.3 V
+p8:  VI
+p8:  Timing Input  VM
+p8:  0V
+p8:  tw
+p8:  VI  tsu  th
+p8:  VI
+p8:  Input  VM  VM
+p8:  Data Input  VM  VM
+p8:  0V  0V
+p8:  VOLTAGE WAVEFORMS  VOLTAGE WAVEFORMS
+p8:  PULSE DURATION  SETUP AND HOLD TIMES
+p8:  VI  VI
+p8:  VM  VM  Output
+p8:  Input  VM  VM
+p8:  Control
+p8:  0V  0V
+p8:  tPLH  tPHL  tPZL  tPLZ
+p8:  Output
+p8:  VOH  VLOAD/2
+p8:  Waveform 1
+p8:  Output  VM  VM  VM
+p8:  S1 at VLOAD  VOL + V∆
+p8:  VOL  (see Note B)  VOL
+p8:  tPHL  tPLH  tPZH  tPHZ
+p8:  VOH  Output
+p8:  VOH
+p8:  VM  VM  Waveform 2  VOH - V∆
+p8:  Output  VM
+p8:  S1 at GND
+p8:  VOL  ≈0 V
+p8:  (see Note B)
+p8:  VOLTAGE WAVEFORMS  VOLTAGE WAVEFORMS
+p8:  PROPAGATION DELAY TIMES  ENABLE AND DISABLE TIMES
+p8:  INVERTING AND NONINVERTING OUTPUTS  LOW- AND HIGH-LEVEL ENABLING
+p8:  NOTES: A. CL includes probe and jig capacitance.
+p8:  B. Waveform 1 is for an output with internal conditions such that the output is low, except when disabled by the output control.
+p8:  Waveform 2 is for an output with internal conditions such that the output is high, except when disabled by the output control.
+p8:  C. All input pulses are supplied by generators having the following characteristics: PRR≤ 10 MHz, ZO = 50 Ω.
+p8:  D. The outputs are measured one at a time, with one transition per measurement.
+p8:  E. tPLZ and tPHZ are the same as tdis.
+p8:  F. t PZL and tPZH are the same as ten.
+p8:  G. tPLH and tPHL are the same as tpd.
+p8:  H. All parameters and waveforms are not applicable to all devices.
+p8:  Figure 3. Load Circuit and Voltage Waveforms
+p8: 8  Submit Documentation Feedback  Copyright © 1993–2015, Texas Instruments Incorporated
+p8:  Product Folder Links: SN74LVC245A
+p9:   SN74LVC245A
+p9: www.ti.com  SCAS218X – JANUARY 1993 – REVISED JANUARY 2015
+p9: 9 Detailed Description
+p9: 9.1 Overview
+p9:  This octal bus transceiver is designed for 1.65-V to 3.6-V VCC operation.
+p9:  The SN74LVC245A device is designed for asynchronous communication between data buses. This device
+p9:  transmits data from the A bus to the B bus or from the B bus to the A bus, depending on the logic level at the
+p9:  direction-control (DIR) input. The output-enable (OE) input can be used to disable the device so the buses
+p9:  effectively are isolated.
+p9:  To ensure the high-impedance state during power up or power down, OE should be tied to VCC through a
+p9:  pull-up resistor; the minimum value of the resistor is determined by the current-sinking capability of the driver.
+p9:  Inputs can be driven from either 3.3-V or 5-V devices. This feature allows the use of this device as a
+p9:  translator in a mixed 3.3-V/5-V system environment.
+p9:  This device is fully specified for partial-power-down applications using Ioff. The Ioff circuitry disables the
+p9:  outputs, preventing damaging current backflow through the device when it is powered down.
+p9: 9.2 Functional Block Diagram
+p9:  1
+p9:  DIR
+p9:  19
+p9:  OE
+p9:  2
+p9:  A1
+p9:  18
+p9:  B1
+p9:  To Seven Other Channels
+p9:  Pin numbers shown are for the DB, DGV, DW, N, NS, PW, and RGY packages.
+p9: 9.3 Feature Description
+p9: •  Allows down voltage translation
+p9:  – 5 V to 3.3 V
+p9:  – 5 V or 3.3 V to 1.8 V
+p9: •  Inputs accept voltage levels up to 5.5 V
+p9: 9.4 Device Functional Modes
+p9:  Table 1. Function Table
+p9:  INPUTS
+p9:  OPERATION
+p9:  OE  DIR
+p9:  L  L  B data to A bus
+p9:  L  H  A data to B bus
+p9:  H  X  Isolation
+p9: Copyright © 1993–2015, Texas Instruments Incorporated  Submit Documentation Feedback  9
+p9:  Product Folder Links: SN74LVC245A
+p10: SN74LVC245A
+p10: SCAS218X – JANUARY 1993 – REVISED JANUARY 2015  www.ti.com
+p10: 10 Application and Implementation
+p10:  NOTE
+p10:  Information in the following applications sections is not part of the TI component
+p10:  specification, and TI does not warrant its accuracy or completeness. TI’s customers are
+p10:  responsible for determining suitability of components for their purposes. Customers should
+p10:  validate and test their design implementation to confirm system functionality.
+p10: 10.1 Application Information
+p10: SN74LVC245A is a high drive CMOS device that can be used for a multitude of bus interface type applications
+p10: where output drive or PCB trace length is a concern. The inputs can accept voltages to 5.5 V at any valid VCC
+p10: making it ideal for down translation.
+p10: 10.2 Typical Application
+p10:  Regulated 1.8 V  Regulated 1.65 V to 3.6 V
+p10: Regulated 5 V
+p10:  SN74LVC245A  SN74LVC245A
+p10:  1OE  VCC  1OE VCC
+p10:  DIR  DIR
+p10:  uC
+p10:  A1  B1  A1  B1
+p10:  uC  uC
+p10:  System Logic  uC  System Logic
+p10:  or  LEDs/Relays  LEDs/Relays
+p10:  System Logic
+p10:  A8  B8  LEDs/Relays  A8  B8
+p10:  Other System
+p10:  Boards
+p10:  GND  GND
+p10:  Figure 4. Typical Application Schematic
+p10: 10.2.1 Design Requirements
+p10: This device uses CMOS technology and has balanced output drive. Care should be taken to avoid bus
+p10: contention because it can drive currents that would exceed maximum limits. The high drive will also create fast
+p10: edges into light loads so routing and load conditions should be considered to prevent ringing.
+p10: 10.2.2 Detailed Design Procedure
+p10: 1. Recommended Input Conditions
+p10:  – For rise time and fall time specifcations, see (Δt/ΔV) in the Recommended Operating Conditions table.
+p10:  – For specified high and low levels, see (VIH and VIL) in the Recommended Operating Conditions table.
+p10:  – Inputs are overvoltage tolerant allowing them to go as high as (VI max) in the Recommended Operating
+p10:  Conditions table at any valid VCC.
+p10: 2. Recommend Output Conditions
+p10:  – Load currents should not exceed (IO max) per output and should not exceed (Continuous current through
+p10:  VCC or GND) total current for the part. These limits are located in the Absolute Maximum Ratings table.
+p10:  – Outputs should not be pulled above VCC.
+p10: 10  Submit Documentation Feedback  Copyright © 1993–2015, Texas Instruments Incorporated
+p10:  Product Folder Links: SN74LVC245A
+p11:   SN74LVC245A
+p11: www.ti.com  SCAS218X – JANUARY 1993 – REVISED JANUARY 2015
+p11: Typical Application (continued)
+p11: 10.2.3 Application Curves
+p11:  100  60
+p11:  TA = 25°C, VCC = 3 V,  TA = 25°C, VCC = 3 V,
+p11:  VIH = 3 V, VIL = 0 V,  40  VIH = 3 V, VIL = 0 V,
+p11:  80  All Outputs Switching  All Outputs Switching
+p11:  20
+p11:  60
+p11:  0
+p11:  I OL – mA  40  I OH – mA  –20
+p11:  –40
+p11:  20
+p11:  –60
+p11:  0
+p11:  –80
+p11:  –20  –100
+p11:  –0.2  0.0  0.2  0.4  0.6  0.8  1.0  1.2  1.4  1.6  –1  –0.5 0.0  0.5  1.0  1.5  2.0  2.5  3.0  3.5  4.0
+p11:  VOL – V  VOH – V
+p11:  Figure 5. Output Drive Current (IOL)  Figure 6. Output Drive Current (IOH)
+p11:  vs LOW-level Output Voltage (VOL)  vs HIGH-level Output Voltage (VOH)
+p11: 11 Power Supply Recommendations
+p11: The power supply can be any voltage between the MIN and MAX supply voltage rating located in the
+p11: Recommended Operating Conditions table.
+p11: Each VCC terminal should have a good bypass capacitor to prevent power disturbance. For devices with a single
+p11: supply, a 0.1 μF capacitor is recommended. If there are multiple VCC terminals then 0.01 μF or 0.022 μF
+p11: capacitors are recommended for each power terminal. It is ok to parallel multiple bypass capacitors to reject
+p11: different frequencies of noise. Multiple bypass capacitors may be paralleled to reject different frequencies of
+p11: noise. The bypass capacitor should be installed as close to the power terminal as possible for the best results.
+p11: 12 Layout
+p11: 12.1 Layout Guidelines
+p11: When using multiple bit logic devices, inputs should not float. In many cases, functions or parts of functions of
+p11: digital logic devices are unused. Some examples are when only two inputs of a triple-input AND gate are used,
+p11: or when only 3 of the 4-buffer gates are used. Such input pins should not be left unconnected because the
+p11: undefined voltages at the outside connections result in undefined operational states.
+p11: Specified in Figure 7 are rules that must be observed under all circumstances. All unused inputs of digital logic
+p11: devices must be connected to a high or low bias to prevent them from floating. The logic level that should be
+p11: applied to any particular unused input depends on the function of the device. Generally they will be tied to GND
+p11: or VCC, whichever makes more sense or is more convenient.
+p11: 12.2 Layout Example
+p11:  VCC  Input
+p11:  Unused Input  Output  Unused Input  Output
+p11:  Input
+p11:  Figure 7. Layout Diagram
+p11: Copyright © 1993–2015, Texas Instruments Incorporated  Submit Documentation Feedback  11
+p11:  Product Folder Links: SN74LVC245A
+p12: SN74LVC245A
+p12: SCAS218X – JANUARY 1993 – REVISED JANUARY 2015  www.ti.com
+p12: 13 Device and Documentation Support
+p12: 13.1 Trademarks
+p12: All trademarks are the property of their respective owners.
+p12: 13.2 Electrostatic Discharge Caution
+p12:  These devices have limited built-in ESD protection. The leads should be shorted together or the device placed in conductive foam
+p12:  during storage or handling to prevent electrostatic damage to the MOS gates.
+p12: 13.3 Glossary
+p12: SLYZ022 — TI Glossary.
+p12: This glossary lists and explains terms, acronyms and definitions.
+p12: 14 Mechanical, Packaging, and Orderable Information
+p12: The following pages include mechanical packaging and orderable information. This information is the most
+p12: current data available for the designated devices. This data is subject to change without notice and revision of
+p12: this document. For browser based versions of this data sheet, refer to the left hand navigation.
+p12: 12  Submit Documentation Feedback  Copyright © 1993–2015, Texas Instruments Incorporated
+p12:  Product Folder Links: SN74LVC245A
+p13:   PACKAGE OPTION ADDENDUM
+p13:  www.ti.com  10-Nov-2025
+p13: PACKAGING INFORMATION
+p13:  Orderable part number  Status  Material type  Package | Pins  Package qty | Carrier  RoHS  Lead finish/  MSL rating/  Op temp (°C)  Part marking
+p13:  (1)  (2)  (3)  Ball material  Peak reflow  (6)
+p13:  (4)  (5)
+p13:  SN74LVC245ADBR  Active  Production  SSOP (DB) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245ADBR.B  Active  Production  SSOP (DB) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245ADBRE4  Active  Production  SSOP (DB) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245ADBRG4  Active  Production  SSOP (DB) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245ADGVR  Active  Production  TVSOP (DGV) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245ADGVR.B  Active  Production  TVSOP (DGV) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245ADGVRG4  Active  Production  TVSOP (DGV) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245ADGVRG4.B  Active  Production  TVSOP (DGV) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245ADW  Active  Production  SOIC (DW) | 20  25 | TUBE  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LVC245A
+p13:  SN74LVC245ADW.B  Active  Production  SOIC (DW) | 20  25 | TUBE  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LVC245A
+p13:  SN74LVC245ADWR  Active  Production  SOIC (DW) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LVC245A
+p13:  SN74LVC245ADWR.B  Active  Production  SOIC (DW) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LVC245A
+p13:  SN74LVC245ADWRG4  Active  Production  SOIC (DW) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LVC245A
+p13:  SN74LVC245AN  Active  Production  PDIP (N) | 20  20 | TUBE  Yes  NIPDAU  N/A for Pkg Type  -40 to 125  SN74LVC245AN
+p13:  SN74LVC245AN.B  Active  Production  PDIP (N) | 20  20 | TUBE  Yes  NIPDAU  N/A for Pkg Type  -40 to 125  SN74LVC245AN
+p13:  SN74LVC245ANE4  Active  Production  PDIP (N) | 20  20 | TUBE  Yes  NIPDAU  N/A for Pkg Type  -40 to 125  SN74LVC245AN
+p13:  SN74LVC245ANS.B  Active  Production  SOP (NS) | 20  40 | TUBE  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LVC245A
+p13:  SN74LVC245ANSR  Active  Production  SOP (NS) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LVC245A
+p13:  SN74LVC245ANSR.B  Active  Production  SOP (NS) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LVC245A
+p13:  SN74LVC245ANSRG4  Active  Production  SOP (NS) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LVC245A
+p13:  SN74LVC245ANSRG4.B  Active  Production  SOP (NS) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LVC245A
+p13:  SN74LVC245APW  Active  Production  TSSOP (PW) | 20  70 | TUBE  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245APW.B  Active  Production  TSSOP (PW) | 20  70 | TUBE  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245APWE4  Active  Production  TSSOP (PW) | 20  70 | TUBE  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245APWG4  Active  Production  TSSOP (PW) | 20  70 | TUBE  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245APWR  Active  Production  TSSOP (PW) | 20  2000 | LARGE T&R  Yes  NIPDAU | SN  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245APWR.B  Active  Production  TSSOP (PW) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245APWRE4  Active  Production  TSSOP (PW) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  SN74LVC245APWRG3  Active  Production  TSSOP (PW) | 20  2000 | LARGE T&R  Yes  SN  Level-1-260C-UNLIM  -40 to 125  LC245A
+p13:  Addendum-Page 1
+p14:   PACKAGE OPTION ADDENDUM
+p14:  www.ti.com  10-Nov-2025
+p14:  Orderable part number  Status  Material type  Package | Pins  Package qty | Carrier  RoHS  Lead finish/  MSL rating/  Op temp (°C)  Part marking
+p14:  (1)  (2)  (3)  Ball material  Peak reflow  (6)
+p14:  (4)  (5)
+p14:  SN74LVC245APWRG3.B  Active  Production  TSSOP (PW) | 20  2000 | LARGE T&R  Yes  SN  Level-1-260C-UNLIM  -40 to 125  LC245A
+p14:  SN74LVC245APWRG4  Active  Production  TSSOP (PW) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p14:  SN74LVC245APWRG4.B  Active  Production  TSSOP (PW) | 20  2000 | LARGE T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p14:  SN74LVC245APWT  Active  Production  TSSOP (PW) | 20  250 | SMALL T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p14:  SN74LVC245APWT.B  Active  Production  TSSOP (PW) | 20  250 | SMALL T&R  Yes  NIPDAU  Level-1-260C-UNLIM  -40 to 125  LC245A
+p14:  SN74LVC245ARGYR  Active  Production  VQFN (RGY) | 20  3000 | LARGE T&R  Yes  NIPDAU  Level-2-260C-1 YEAR  -40 to 125  LC245A
+p14:  SN74LVC245ARGYR.B  Active  Production  VQFN (RGY) | 20  3000 | LARGE T&R  Yes  NIPDAU  Level-2-260C-1 YEAR  -40 to 125  LC245A
+p14:  SN74LVC245ARGYRG4  Active  Production  VQFN (RGY) | 20  3000 | LARGE T&R  Yes  NIPDAU  Level-2-260C-1 YEAR  -40 to 125  LC245A
+p14:  SN74LVC245ARGYRG4.B  Active  Production  VQFN (RGY) | 20  3000 | LARGE T&R  Yes  NIPDAU  Level-2-260C-1 YEAR  -40 to 125  LC245A
+p14: (1)
+p14:  Status: For more details on status, see our product life cycle.
+p14: (2)
+p14:  Material type: When designated, preproduction parts are prototypes/experimental devices, and are not yet approved or released for full production. Testing and final process, including without limitation quality assurance,
+p14: reliability performance testing, and/or process qualification, may not yet be complete, and this item is subject to further changes or possible discontinuation. If available for ordering, purchases will be subject to an additional
+p14: waiver at checkout, and are intended for early internal evaluation purposes only. These items are sold without warranties of any kind.
+p14: (3)
+p14:  RoHS values: Yes, No, RoHS Exempt. See the TI RoHS Statement for additional information and value definition.
+p14: (4)
+p14:  Lead finish/Ball material: Parts may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead finish/Ball material values may wrap to two lines if the finish value exceeds the maximum
+p14: column width.
+p14: (5)
+p14:  MSL rating/Peak reflow: The moisture sensitivity level ratings and peak solder (reflow) temperatures. In the event that a part has multiple moisture sensitivity ratings, only the lowest level per JEDEC standards is shown.
+p14: Refer to the shipping label for the actual reflow temperature that will be used to mount the part to the printed circuit board.
+p14: (6)
+p14:  Part marking: There may be an additional marking, which relates to the logo, the lot trace code information, or the environmental category of the part.
+p14: Multiple part markings will be inside parentheses. Only one part marking contained in parentheses and separated by a "~" will appear on a part. If a line is indented then it is a continuation of the previous line and the two
+p14: combined represent the entire part marking for that device.
+p14: Important Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information provided by third parties, and
+p14: makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and continues to take reasonable steps to provide representative
+p14: and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals. TI and TI suppliers consider certain information to be proprietary, and thus CAS numbers
+p14: and other limited information may not be available for release.
+p14:  Addendum-Page 2
+p15:   PACKAGE OPTION ADDENDUM
+p15:  www.ti.com  10-Nov-2025
+p15: In no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.
+p15: OTHER QUALIFIED VERSIONS OF SN74LVC245A :
+p15: • Enhanced Product : SN74LVC245A-EP
+p15: NOTE: Qualified Version Definitions:
+p15:  • Enhanced Product - Supports Defense, Aerospace and Medical Applications
+p15:  Addendum-Page 3
+p16:   PACKAGE MATERIALS INFORMATION
+p16: www.ti.com  10-Aug-2026
+p16: TAPE AND REEL INFORMATION
+p16:  REEL DIMENSIONS  TAPE DIMENSIONS
+p16:  K0  P1
+p16:  B0 W
+p16:  Reel
+p16:  Diameter
+p16:  Cavity  A0
+p16:  A0  Dimension designed to accommodate the component width
+p16:  B0  Dimension designed to accommodate the component length
+p16:  K0  Dimension designed to accommodate the component thickness
+p16:  W  Overall width of the carrier tape
+p16:  P1  Pitch between successive cavity centers
+p16:  Reel Width (W1)
+p16:  QUADRANT ASSIGNMENTS FOR PIN 1 ORIENTATION IN TAPE
+p16:  Sprocket Holes
+p16:  Q1  Q2  Q1  Q2
+p16:  Q3  Q4  Q3  Q4  User Direction of Feed
+p16:  Pocket Quadrants
+p16: *All dimensions are nominal
+p16:  Device  Package Package Pins  SPQ  Reel  Reel  A0  B0  K0  P1  W  Pin1
+p16:  Type Drawing  Diameter Width (mm)  (mm)  (mm)  (mm)  (mm) Quadrant
+p16:  (mm) W1 (mm)
+p16:  SN74LVC245ADBR  SSOP  DB  20  2000  330.0  16.4  8.2  7.5  2.5  12.0  16.0  Q1
+p16:  SN74LVC245ADGVR  TVSOP  DGV  20  2000  330.0  12.4  6.9  5.6  1.6  8.0  12.0  Q1
+p16:  SN74LVC245ADGVRG4  TVSOP  DGV  20  2000  330.0  12.4  6.9  5.6  1.6  8.0  12.0  Q1
+p16:  SN74LVC245ADWR  SOIC  DW  20  2000  330.0  24.4  10.9  13.3  2.7  12.0  24.0  Q1
+p16:  SN74LVC245ANSR  SOP  NS  20  2000  330.0  24.4  8.4  13.0  2.5  12.0  24.0  Q1
+p16:  SN74LVC245ANSRG4  SOP  NS  20  2000  330.0  24.4  8.4  13.0  2.5  12.0  24.0  Q1
+p16:  SN74LVC245APWR  TSSOP  PW  20  2000  330.0  16.4  6.95  7.0  1.4  8.0  16.0  Q1
+p16:  SN74LVC245APWR  TSSOP  PW  20  2000  330.0  16.4  6.95  7.1  1.6  8.0  16.0  Q1
+p16:  SN74LVC245APWRG3  TSSOP  PW  20  2000  330.0  16.4  6.95  7.1  1.6  8.0  16.0  Q1
+p16:  SN74LVC245APWRG4  TSSOP  PW  20  2000  330.0  16.4  6.95  7.0  1.4  8.0  16.0  Q1
+p16:  SN74LVC245APWT  TSSOP  PW  20  250  330.0  16.4  6.95  7.0  1.4  8.0  16.0  Q1
+p16:  SN74LVC245ARGYR  VQFN  RGY  20  3000  330.0  12.4  3.71  4.71  1.1  8.0  12.0  Q1
+p16:  SN74LVC245ARGYRG4  VQFN  RGY  20  3000  330.0  12.4  3.71  4.71  1.1  8.0  12.0  Q1
+p16:  Pack Materials-Page 1
+p17:   PACKAGE MATERIALS INFORMATION
+p17: www.ti.com  10-Aug-2026
+p17:  TAPE AND REEL BOX DIMENSIONS
+p17:  Width (mm)
+p17:  H
+p17:  W  L
+p17: *All dimensions are nominal
+p17:  Device  Package Type  Package Drawing  Pins  SPQ  Length (mm)  Width (mm)  Height (mm)
+p17:  SN74LVC245ADBR  SSOP  DB  20  2000  353.0  353.0  32.0
+p17:  SN74LVC245ADGVR  TVSOP  DGV  20  2000  353.0  353.0  32.0
+p17:  SN74LVC245ADGVRG4  TVSOP  DGV  20  2000  353.0  353.0  32.0
+p17:  SN74LVC245ADWR  SOIC  DW  20  2000  356.0  356.0  45.0
+p17:  SN74LVC245ANSR  SOP  NS  20  2000  356.0  356.0  45.0
+p17:  SN74LVC245ANSRG4  SOP  NS  20  2000  356.0  356.0  45.0
+p17:  SN74LVC245APWR  TSSOP  PW  20  2000  353.0  353.0  32.0
+p17:  SN74LVC245APWR  TSSOP  PW  20  2000  364.0  364.0  27.0
+p17:  SN74LVC245APWRG3  TSSOP  PW  20  2000  364.0  364.0  27.0
+p17:  SN74LVC245APWRG4  TSSOP  PW  20  2000  353.0  353.0  32.0
+p17:  SN74LVC245APWT  TSSOP  PW  20  250  353.0  353.0  32.0
+p17:  SN74LVC245ARGYR  VQFN  RGY  20  3000  353.0  353.0  32.0
+p17:  SN74LVC245ARGYRG4  VQFN  RGY  20  3000  353.0  353.0  32.0
+p17:  Pack Materials-Page 2
+p18:   PACKAGE MATERIALS INFORMATION
+p18: www.ti.com  10-Aug-2026
+p18: TUBE
+p18:  T - Tube
+p18:  height  L - Tube length
+p18:  W - Tube
+p18:  width
+p18:  B - Alignment groove width
+p18: *All dimensions are nominal
+p18:  Device  Package Name  Package Type  Pins  SPQ  L (mm)  W (mm)  T (µm)  B (mm)
+p18:  SN74LVC245ADW  DW  SOIC  20  25  507  12.83  5080  6.6
+p18:  SN74LVC245ADW.B  DW  SOIC  20  25  507  12.83  5080  6.6
+p18:  SN74LVC245AN  N  PDIP  20  20  506  13.97  11230  4.32
+p18:  SN74LVC245AN.B  N  PDIP  20  20  506  13.97  11230  4.32
+p18:  SN74LVC245ANE4  N  PDIP  20  20  506  13.97  11230  4.32
+p18:  SN74LVC245ANS.B  NS  SOP  20  40  530  10.5  4000  4.1
+p18:  SN74LVC245APW  PW  TSSOP  20  70  530  10.2  3600  3.5
+p18:  SN74LVC245APW.B  PW  TSSOP  20  70  530  10.2  3600  3.5
+p18:  SN74LVC245APWE4  PW  TSSOP  20  70  530  10.2  3600  3.5
+p18:  SN74LVC245APWG4  PW  TSSOP  20  70  530  10.2  3600  3.5
+p18:  Pack Materials-Page 3
+p19:   PACKAGE OUTLINE
+p19: DB0020A  SCALE 2.000
+p19:  SSOP - 2 mm max height
+p19:  SMALL OUTLINE PACKAGE
+p19:  C
+p19:  8.2
+p19:  TYP
+p19:  A  7.4
+p19:  0.1 C
+p19:  PIN 1 INDEX AREA  SEATING
+p19:  18X 0.65  PLANE
+p19:  20
+p19:  1
+p19:  2X
+p19:  7.5
+p19:  5.85
+p19:  6.9
+p19:  NOTE 3
+p19:  10
+p19:  11  0.38
+p19:  20X
+p19:  0.22
+p19:  5.6  0.1  C A B
+p19:  B
+p19:  5.0
+p19:  NOTE 4
+p19:  2 MAX
+p19:  (0.15) TYP  0.25
+p19:  SEE DETAIL A  GAGE PLANE
+p19:  0.95  0.05 MIN
+p19:  0 -8  0.55
+p19:  DETAIL A
+p19:  A 15
+p19:  TYPICAL
+p19:  4214851/B 08/2019
+p19: NOTES:
+p19: 1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+p19:  per ASME Y14.5M.
+p19: 2. This drawing is subject to change without notice.
+p19: 3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+p19:  exceed 0.15 mm per side.
+p19: 4. This dimension does not include interlead flash. Interlead flash shall not exceed 0.25 mm per side.
+p19: 5. Reference JEDEC registration MO-150.
+p19:  www.ti.com
+p20:   EXAMPLE BOARD LAYOUT
+p20: DB0020A  SSOP - 2 mm max height
+p20:  SMALL OUTLINE PACKAGE
+p20:  20X (1.85)  SYMM
+p20:  1  (R0.05) TYP
+p20:  20X (0.45)  20
+p20:  SYMM
+p20:  18X (0.65)
+p20:  10  11
+p20:  (7)
+p20:  LAND PATTERN EXAMPLE
+p20:  EXPOSED METAL SHOWN
+p20:  SCALE: 10X
+p20:  SOLDER MASK  METAL UNDER  SOLDER MASK
+p20:  METAL
+p20:  OPENING  SOLDER MASK  OPENING
+p20:  EXPOSED METAL  EXPOSED METAL
+p20:  0.07 MAX  0.07 MIN
+p20:  ALL AROUND  ALL AROUND
+p20:  NON-SOLDER MASK  SOLDER MASK
+p20:  DEFINED  DEFINED
+p20:  (PREFERRED)
+p20:  SOLDER MASK DETAILS
+p20:  15.000
+p20:  4214851/B 08/2019
+p20: NOTES: (continued)
+p20: 6. Publication IPC-7351 may have alternate designs.
+p20: 7. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+p20:  www.ti.com
+p21:   EXAMPLE STENCIL DESIGN
+p21: DB0020A  SSOP - 2 mm max height
+p21:  SMALL OUTLINE PACKAGE
+p21:  20X (1.85)  SYMM
+p21:  (R0.05) TYP
+p21:  1
+p21:  20X (0.45)  20
+p21:  SYMM
+p21:  18X (0.65)
+p21:  10  11
+p21:  (7)
+p21:  SOLDER PASTE EXAMPLE
+p21:  BASED ON 0.125 mm THICK STENCIL
+p21:  SCALE: 10X
+p21:  4214851/B 08/2019
+p21: NOTES: (continued)
+p21: 8. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+p21:  design recommendations.
+p21: 9. Board assembly site may have different recommendations for stencil design.
+p21:  www.ti.com
+p22:   MECHANICAL DATA
+p22:  MPDS006C – FEBRUARY 1996 – REVISED AUGUST 2000
+p22: DGV (R-PDSO-G**)  PLASTIC SMALL-OUTLINE
+p22:  24 PINS SHOWN
+p22:  0,23
+p22:  0,40  0,07 M
+p22:  0,13
+p22:  24  13
+p22:  0,16 NOM
+p22:  4,50  6,60
+p22:  4,30  6,20
+p22:  Gage Plane
+p22:  0,25
+p22:  0°–8°
+p22:  0,75
+p22:  1  12
+p22:  0,50
+p22:  A
+p22:  Seating Plane
+p22:  0,15
+p22:  1,20 MAX  0,08
+p22:  0,05
+p22:  PINS **
+p22:  14  16  20  24  38  48  56
+p22:  DIM
+p22:  A MAX  3,70  3,70  5,10  5,10  7,90  9,80  11,40
+p22:  A MIN  3,50  3,50  4,90  4,90  7,70  9,60  11,20
+p22:  4073251/E 08/00
+p22: NOTES: A.  All linear dimensions are in millimeters.
+p22:  B.  This drawing is subject to change without notice.
+p22:  C.  Body dimensions do not include mold flash or protrusion, not to exceed 0,15 per side.
+p22:  D.  Falls within JEDEC: 24/48 Pins – MO-153
+p22:  14/16/20/56 Pins – MO-194
+p22:  POST OFFICE BOX 655303  • DALLAS, TEXAS 75265
+p23:   GENERIC PACKAGE VIEW
+p23: RGY 20  VQFN - 1 mm max height
+p23: 3.5 x 4.5, 0.5 mm pitch  PLASTIC QUAD FGLATPACK - NO LEAD
+p23:  This image is a representation of the package family, actual package may vary.
+p23:  Refer to the product data sheet for package details.
+p23:  4225264/A
+p23:  www.ti.com
+p24:   PACKAGE OUTLINE
+p24: DW0020A  SCALE 1.200
+p24:  SOIC - 2.65 mm max height
+p24:  SOIC
+p24:  C
+p24:  10.63  SEATING PLANE
+p24:  TYP
+p24:  9.97
+p24:  PIN 1 ID  0.1 C
+p24:  A
+p24:  AREA
+p24:  18X 1.27
+p24:  20
+p24:  1
+p24:  13.0  2X
+p24:  12.6  11.43
+p24:  NOTE 3
+p24:  10
+p24:  11
+p24:  0.51
+p24:  20X
+p24:  7.6  0.31  2.65 MAX
+p24:  B  0.25  C A B
+p24:  7.4
+p24:  NOTE 4
+p24:  0.33
+p24:  TYP
+p24:  0.10
+p24:  0.25
+p24:  SEE DETAIL A  GAGE PLANE
+p24:  1.27  0.3
+p24:  0 -8  0.40  0.1
+p24:  DETAIL A
+p24:  TYPICAL
+p24:  4220724/A 05/2016
+p24: NOTES:
+p24: 1. All linear dimensions are in millimeters. Dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+p24:  per ASME Y14.5M.
+p24: 2. This drawing is subject to change without notice.
+p24: 3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+p24:  exceed 0.15 mm per side.
+p24: 4. This dimension does not include interlead flash. Interlead flash shall not exceed 0.43 mm per side.
+p24: 5. Reference JEDEC registration MS-013.
+p24:  www.ti.com
+p25:   EXAMPLE BOARD LAYOUT
+p25: DW0020A  SOIC - 2.65 mm max height
+p25:  SOIC
+p25:  20X (2)  SYMM
+p25:  1
+p25:  20
+p25:  20X (0.6)
+p25:  18X (1.27)
+p25:  SYMM
+p25:  (R0.05)
+p25:  TYP
+p25:  10  11
+p25:  (9.3)
+p25:  LAND PATTERN EXAMPLE
+p25:  SCALE:6X
+p25:  SOLDER MASK  METAL UNDER  SOLDER MASK
+p25:  METAL  OPENING
+p25:  OPENING  SOLDER MASK
+p25:  0.07 MAX  0.07 MIN
+p25:  ALL AROUND  ALL AROUND
+p25:  NON SOLDER MASK  SOLDER MASK
+p25:  DEFINED  DEFINED
+p25:  SOLDER MASK DETAILS
+p25:  4220724/A 05/2016
+p25: NOTES: (continued)
+p25: 6. Publication IPC-7351 may have alternate designs.
+p25: 7. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+p25:  www.ti.com
+p26:   EXAMPLE STENCIL DESIGN
+p26: DW0020A  SOIC - 2.65 mm max height
+p26:  SOIC
+p26:  20X (2)
+p26:  SYMM
+p26:  1
+p26:  20
+p26:  20X (0.6)
+p26:  18X (1.27)
+p26:  SYMM
+p26:  10  11
+p26:  (9.3)
+p26:  SOLDER PASTE EXAMPLE
+p26:  BASED ON 0.125 mm THICK STENCIL
+p26:  SCALE:6X
+p26:  4220724/A 05/2016
+p26: NOTES: (continued)
+p26: 8. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+p26:  design recommendations.
+p26: 9. Board assembly site may have different recommendations for stencil design.
+p26:  www.ti.com
+p27:   PACKAGE OUTLINE
+p27: PW0020A  SCALE 2.500
+p27:  TSSOP - 1.2 mm max height
+p27:  SMALL OUTLINE PACKAGE
+p27:  SEATING
+p27:  6.6  C
+p27:  TYP  PLANE
+p27:  A  6.2
+p27:  0.1 C
+p27:  PIN 1 INDEX AREA
+p27:  18X 0.65
+p27:  20
+p27:  1
+p27:  2X
+p27:  6.6  5.85
+p27:  6.4
+p27:  NOTE 3
+p27:  10
+p27:  11
+p27:  0.30
+p27:  20X
+p27:  4.5  0.19  1.2 MAX
+p27:  B
+p27:  4.3
+p27:  NOTE 4  0.1  C A B
+p27:  (0.15) TYP
+p27:  SEE DETAIL A
+p27:  0.25
+p27:  GAGE PLANE  0.15
+p27:  0.05
+p27:  0.75
+p27:  0.50
+p27:  0 -8
+p27:  DETAIL A
+p27:  A 20
+p27:  TYPICAL
+p27:  4220206/A 02/2017
+p27: NOTES:
+p27: 1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+p27:  per ASME Y14.5M.
+p27: 2. This drawing is subject to change without notice.
+p27: 3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+p27:  exceed 0.15 mm per side.
+p27: 4. This dimension does not include interlead flash. Interlead flash shall not exceed 0.25 mm per side.
+p27: 5. Reference JEDEC registration MO-153.
+p27:  www.ti.com
+p28:   EXAMPLE BOARD LAYOUT
+p28: PW0020A  TSSOP - 1.2 mm max height
+p28:  SMALL OUTLINE PACKAGE
+p28:  20X (1.5)  SYMM
+p28:  (R0.05) TYP
+p28:  1
+p28:  20X (0.45)  20
+p28:  SYMM
+p28:  18X (0.65)
+p28:  10  11
+p28:  (5.8)
+p28:  LAND PATTERN EXAMPLE
+p28:  EXPOSED METAL SHOWN
+p28:  SCALE: 10X
+p28:  SOLDER MASK  METAL UNDER  SOLDER MASK
+p28:  METAL  SOLDER MASK  OPENING
+p28:  OPENING
+p28:  EXPOSED METAL  EXPOSED METAL
+p28:  0.05 MAX  0.05 MIN
+p28:  ALL AROUND  ALL AROUND
+p28:  NON-SOLDER MASK  SOLDER MASK
+p28:  DEFINED  DEFINED
+p28:  (PREFERRED)  SOLDER MASK DETAILS
+p28:  15.000
+p28:  4220206/A 02/2017
+p28: NOTES: (continued)
+p28: 6. Publication IPC-7351 may have alternate designs.
+p28: 7. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+p28:  www.ti.com
+p29:   EXAMPLE STENCIL DESIGN
+p29: PW0020A  TSSOP - 1.2 mm max height
+p29:  SMALL OUTLINE PACKAGE
+p29:  20X (1.5)  SYMM
+p29:  (R0.05) TYP
+p29:  1
+p29:  20X (0.45)  20
+p29:  SYMM
+p29:  18X (0.65)
+p29:  10  11
+p29:  (5.8)
+p29:  SOLDER PASTE EXAMPLE
+p29:  BASED ON 0.125 mm THICK STENCIL
+p29:  SCALE: 10X
+p29:  4220206/A 02/2017
+p29: NOTES: (continued)
+p29: 8. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+p29:  design recommendations.
+p29: 9. Board assembly site may have different recommendations for stencil design.
+p29:  www.ti.com
+p30:   IMPORTANT NOTICE AND DISCLAIMER
+p30: TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES (INCLUDING REFERENCE
+p30: DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES “AS IS”
+p30: AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+p30: IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD
+p30: PARTY INTELLECTUAL PROPERTY RIGHTS.
+p30: These resources are intended for skilled developers designing with TI products. You are solely responsible for (1) selecting the appropriate
+p30: TI products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable
+p30: standards, and any other safety, security, regulatory or other requirements.
+p30: These resources are subject to change without notice. TI grants you permission to use these resources only for development of an
+p30: application that uses the TI products described in the resource. Other reproduction and display of these resources is prohibited. No license
+p30: is granted to any other TI intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and you fully
+p30: indemnify TI and its representatives against any claims, damages, costs, losses, and liabilities arising out of your use of these resources.
+p30: TI’s products are provided subject to TI’s Terms of Sale, TI’s General Quality Guidelines, or other applicable terms available either on
+p30: ti.com or provided in conjunction with such TI products. TI’s provision of these resources does not expand or otherwise alter TI’s applicable
+p30: warranties or warranty disclaimers for TI products. Unless TI explicitly designates a product as custom or customer-specified, TI products
+p30: are standard, catalog, general purpose devices.
+p30: TI objects to and rejects any additional or different terms you may propose.
+p30: IMPORTANT NOTICE
+p30:  Copyright © 2026, Texas Instruments Incorporated
+p30:  Last updated 10/2025
+p31: 

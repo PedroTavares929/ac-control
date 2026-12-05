@@ -1,0 +1,990 @@
+                          HEF4894B
+                          12-stage shift-and-store register LED driver
+                          Rev. 10 — 23 November 2021                                               Product data sheet
+
+
+
+
+1. General description
+                      The HEF4894B is a 12-stage serial shift register. It has a storage latch associated with each stage
+                      for strobing data from the serial input (D) to the parallel LED driver outputs (QP0 to QP11). Data is
+                      shifted on positive-going clock (CP) transitions. The data in each shift register stage is transferred
+                      to the storage register when the strobe (STR) input is HIGH. Data in the storage register appears at
+                      the output whenever the output enable (OE) input signal is HIGH.
+                      Two serial outputs (QS1 and QS2) are available for cascading a number of HEF4894B devices.
+                      Serial data is available at QS1 on positive-going clock edges to allow high-speed operation in
+                      cascaded systems with a fast clock rise time. The same serial data is available at QS2 on the next
+                      negative going clock edge. This is used for cascading HEF4894B devices when the clock has a
+                      slow rise time.
+                      It operates over a recommended VDD power supply range of 3 V to 15 V referenced to VSS (usually
+                      ground). Unused inputs must be connected to VDD, VSS, or another input.
+
+
+2. Features and benefits
+                      •   Wide supply voltage range from 3.0 V to 15.0 V
+                      •   CMOS low power dissipation
+                      •   High noise immunity
+                      •   Fully static operation
+                      •   5 V, 10 V, and 15 V parametric ratings
+                      •   Standardized symmetrical output characteristics
+                      •   Complies with JEDEC standard JESD 13-B
+                      •   ESD protection:
+                          • HBM JESD22-A114F exceeds 2000 V
+                          • MM JESD22-A115-B exceeds 200 V
+                      •   Specified from -40 °C to +85 °C and from -40 °C to +125 °C
+
+
+3. Ordering information
+Table 1. Ordering information
+Type number           Package
+                    Temperature range      Name         Description                                            Version
+HEF4894BT           -40 °C to +125 °C      SO20         plastic small outline package; 20 leads;               SOT163-1
+                                                        body width 7.5 mm
+HEF4894BTT          -40 °C to +125 °C      TSSOP20      plastic thin shrink small outline package; 20 leads;   SOT360-1
+                                                        body width 4.4 mm
+Nexperia                                                                                                                                                  HEF4894B
+                                                                                                        12-stage shift-and-store register LED driver
+
+
+4. Functional diagram
+                                                                            3          1
+
+
+                                                                           CP         STR
+                                                                                            QS1           11
+
+                                                                                            QS2           12
+                                                                                            QP0           4
+
+                                                                                            QP1           5
+
+                                                                                            QP2           6
+                                                         2         D
+                                                                                            QP3           7
+
+                                                                                            QP4           8
+
+                                                                                            QP5           9
+
+                                                                                            QP6           18
+
+                                                                                            QP7           17
+
+                                                                                            QP8           16
+
+                                                                                            QP9           15
+
+                                                                                           QP10           14
+
+                                                                                           QP11           13
+                                                                                OE
+
+
+                                                                                 19              001aai639
+
+Fig. 1.    Logic Symbol
+
+                              2
+                          D                                                                                                                12
+                                                             12-STAGE SHIFT REGISTER                                                            QS2
+                              3
+                       CP
+                                                                                                                                           11
+                                                                                                                                                QS1
+                              1
+                      STR                                    12-BIT STORAGE REGISTER
+
+
+                              19
+                       OE                                        OPEN-DRAIN OUTPUTS
+
+                                     4     5        6        7         8        9          18      17       16        15      14      13
+
+                                   QP0         QP2                QP4                 QP6               QP8                 QP10
+                                         QP1             QP3                QP5                 QP7              QP9               QP11 001aag118
+
+Fig. 2.    Functional diagram
+
+
+
+
+HEF4894B                                       All information provided in this document is subject to legal disclaimers.                             © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                        Rev. 10 — 23 November 2021                                                                                                 2 / 15
+Nexperia                                                                                                                                         HEF4894B
+                                                                                                       12-stage shift-and-store register LED driver
+
+
+                                 STAGE 0                     STAGE 1 TO 10                     STAGE 11
+                                                                                                                                         QS1
+                       D         D         Q               D                   Q10S              D          Q
+
+                                     FF0                                                             FF11                   D    Q       QS2
+
+                                 CP                                                              CP                         LATCH
+
+                      CP                                                                                                    LE
+
+
+                                 D         Q                                                     D          Q
+
+                                  LATCH                                                           LATCH
+
+                                 LE                                                              LE
+
+                     STR
+
+
+                     OE
+
+
+
+
+                                               QP0 QP1                            QP10                          QP11                 001aag119
+
+Fig. 3.    Logic diagram
+
+
+5. Pinning information
+
+                           5.1. Pinning
+
+                                                         STR       1                           20 VDD
+
+                                                             D     2                           19 OE
+
+                                                           CP      3                           18 QP6
+
+                                                         QP0       4                           17 QP7
+
+                                                         QP1       5                           16 QP8
+                                                                         HEF4894B
+                                                         QP2       6                           15 QP9
+
+                                                         QP3       7                           14 QP10
+
+                                                         QP4       8                           13 QP11
+
+                                                         QP5       9                           12 QS2
+
+                                                          VSS 10                               11 QS1
+
+                                                                                001aag117
+
+Fig. 4.    Pin configuration for SOT163-1 (SO20) and SOT360-1 (TSSOP20)
+
+
+
+
+HEF4894B                                       All information provided in this document is subject to legal disclaimers.                   © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                        Rev. 10 — 23 November 2021                                                                                       3 / 15
+Nexperia                                                                                                                                            HEF4894B
+                                                                                                       12-stage shift-and-store register LED driver
+
+
+                            5.2. Pin description
+Table 2. Pin description
+Symbol                                         Pin                                                                          Description
+D                                              2                                                                            serial input
+QP0 to QP11                                    4, 5, 6, 7, 8, 9, 18, 17, 16, 15, 14, 13                                     parallel output
+QS1                                            11                                                                           serial output
+QS2                                            12                                                                           serial output
+CP                                             3                                                                            clock input
+STR                                            1                                                                            strobe input
+OE                                             19                                                                           output enable input
+VDD                                            20                                                                           supply voltage
+VSS                                            10                                                                           ground (0 V)
+
+
+6. Functional description
+Table 3. Function table
+H = HIGH voltage level; L = LOW voltage level; X = don’t care; ↑ = LOW-to-HIGH clock transition;
+↓ = HIGH-to-LOW clock transition; Z = high-impedance OFF-state.
+                                                              th                                      th
+At the LOW-to-HIGH clock transition, the information in the 10 register stage is transferred to the 11 register stage and
+the QS output.
+Control                                                Input                         Parallel output                                   Serial output
+CP                OE                STR                D                             QP0                          QPn                  QS1[1]                QS2[2]
+↑                 L                 X                  X                             Z                            Z                    Q10S                  no change
+↓                 L                 X                  X                             Z                            Z                    no change             Q11S
+↑                 H                 L                  X                             no change                    no change            Q10S                  no change
+↑                 H                 H                  L                             Z                            QPn - 1              Q10S                  no change
+↑                 H                 H                  H                             L                            QPn - 1              Q10S                  no change
+↓                 H                 H                  H                             no change                    no change            no change             Q11S
+
+[1]   Q10S = the data in register stage 10 before the LOW-to-HIGH clock transition.
+[2]   Q11S = the data in register stage 11 before the HIGH-to-LOW clock transition.
+
+
+
+
+HEF4894B                                       All information provided in this document is subject to legal disclaimers.                       © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                        Rev. 10 — 23 November 2021                                                                                           4 / 15
+Nexperia                                                                                                                                         HEF4894B
+                                                                                                      12-stage shift-and-store register LED driver
+
+           clock input
+
+
+           data input
+
+
+        strobe input
+
+      output enable
+               input
+
+       internal Q0S
+              (FF 1)
+
+        QP0 output
+
+      internal Q10S
+             (FF 11)
+
+       QP10 output
+
+           serial QS1
+               output
+
+           serial QS2
+               output
+                                                                                                                                                                 001aag121
+
+Fig. 5.        Timing diagram
+
+
+7. Limiting values
+Table 4. Limiting values
+In accordance with the Absolute Maximum Rating System (IEC 60134).
+Symbol            Parameter                  Conditions                                                                               Min              Max             Unit
+VDD               supply voltage                                                                                                      -0.5              +18            V
+IIK               input clamping current     VI < -0.5 V or VI > VDD + 0.5 V                                                           -                ±10            mA
+VI                input voltage                                                                                                       -0.5        VDD + 0.5 V
+IOK               output clamping current    QSn outputs; VO < -0.5 V or VO > VDD + 0.5 V                                              -                ±10            mA
+                                             QPn outputs; VO < 0.5 V                                                                   -                 40            mA
+II                input leakage current                                                                                                -                ±10            mA
+IO                output current             QSn outputs                                                                               -                ±10            mA
+                                             QPn outputs                                                                               -                 40            mA
+Tstg              storage temperature                                                                                                 -65              +150            °C
+Tamb              ambient temperature                                                                                                 -40              +125            °C
+Ptot              total power dissipation    Tamb = -40 °C to +125 °C                                                           [1]    -                500            mW
+P                 power dissipation          per output                                                                                -                100            mW
+
+[1]    For SOT163-1 (SO20) package: Ptot derates linearly with 12.3 mW/K above 109 °C.
+       For SOT360-1 (TSSOP20) package: Ptot derates linearly with 10.0 mW/K above 100 °C.
+
+
+
+8. Recommended operating conditions
+Table 5. Recommended operating conditions
+Symbol       Parameter                    Conditions                                                                       Min        Typ           Max           Unit
+VDD                  supply voltage                                                                                         3          -             15           V
+VI                   input voltage                                                                                          0          -            VDD           V
+Tamb                 ambient temperature                   in free air                                                     -40         -           +125           °C
+
+
+
+HEF4894B                                      All information provided in this document is subject to legal disclaimers.                     © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                       Rev. 10 — 23 November 2021                                                                                         5 / 15
+Nexperia                                                                                                                                        HEF4894B
+                                                                                                        12-stage shift-and-store register LED driver
+
+Symbol        Parameter                                   Conditions                                                       Min     Typ             Max           Unit
+Δt/ΔV         input transition rise and fall rate         VDD = 5 V                                                         -           -          3.75          μs/V
+                                                          VDD = 10 V                                                        -           -             0.5        μs/V
+                                                          VDD = 15 V                                                        -           -          0.08          μs/V
+
+
+9. Static characteristics
+Table 6. Static characteristics
+VSS = 0 V; VI = VSS or VDD; unless otherwise specified.
+Symbol Parameter            Conditions         VDD              Tamb = -40 °C                  Tamb = +25 °C Tamb = +85 °C Tamb = +125 °C Unit
+                                                                  Min            Max             Min            Max       Min     Max          Min            Max
+VIH        HIGH-level       |IO| < 1 μA        5V                 3.5               -            3.5               -       3.5      -          3.5               -         V
+           input voltage                       10 V               7.0               -            7.0               -       7.0      -          7.0               -         V
+                                               15 V              11.0               -           11.0               -      11.0      -         11.0               -         V
+VIL        LOW-level        |IO| < 1 μA        5V                    -            1.5               -            1.5        -     1.5             -            1.5         V
+           input voltage                       10 V                  -            3.0               -            3.0        -     3.0             -            3.0         V
+                                               15 V                  -            4.0               -            4.0        -     4.0             -            4.0         V
+VOH        HIGH-level     QSn outputs;         5V                4.95               -           4.95               -      4.95      -         4.95               -         V
+           output voltage |IO| < 1 μA          10 V              9.95               -           9.95               -      9.95      -         9.95               -         V
+                                               15 V             14.95               -          14.95               -      14.95     -        14.95               -         V
+VOL        LOW-level      QSn outputs;         5V                    -           0.05               -           0.05        -     0.05            -           0.05         V
+           output voltage |IO| < 1 μA          10 V                  -           0.05               -           0.05        -     0.05            -           0.05         V
+                                               15 V                  -           0.05               -           0.05        -     0.05            -           0.05         V
+                            QPn outputs;       5V                    -           0.75               -           0.75        -     1.5             -            1.5         V
+                            |IO| < 20 mA       10 V                  -           0.75               -           0.75        -     1.5             -            1.5         V
+                                               15 V                  -           0.75               -           0.75        -     1.5             -            1.5         V
+IOH        HIGH-level       QSn outputs
+           output current      VO = 2.5 V      5V                    -           -1.7               -           -1.4        -     -1.1            -           -1.1         mA
+                               VO = 4.6 V      5V                    -          -0.64               -           -0.5        -     -0.36           -          -0.36 mA
+                               VO = 9.5 V      10 V                  -           -1.6               -           -1.3        -     -0.9            -           -0.9         mA
+                               VO = 13.5 V 15 V                      -           -4.2               -           -3.4        -     -2.4            -           -2.4         mA
+IOL        LOW-level        QSn outputs
+           output current      VO = 0.4 V      5V                0.64               -            0.5               -      0.36      -         0.36               -         mA
+                               VO = 0.5 V      10 V               1.6               -            1.3               -       0.9      -          0.9               -         mA
+                               VO = 1.5 V      15 V               4.2               -            3.2               -       2.4      -          2.4               -         mA
+II         input leakage                       15 V                  -           ±0.1               -           ±0.1        -     ±1.0            -           ±1.0         μA
+           current
+IOZ        OFF-state        QPn output         5V                    -              2               -              2        -      15             -             15         μA
+           output current   is HIGH;           10 V                  -              2               -              2        -      15             -             15         μA
+                            VO = 15 V
+                                               15 V                  -              2               -              2        -      15             -             15         μA
+IDD        supply current IO = 0 A             5V                    -              5               -              5        -     150             -           150          μA
+                                               10 V                  -             10               -             10        -     300             -           300          μA
+                                               15 V                  -             20               -             20        -     600             -           600          μA
+CI         input                               -                     -              -               -            7.5        -       -             -              -         pF
+           capacitance
+
+
+
+
+HEF4894B                                     All information provided in this document is subject to legal disclaimers.                     © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                      Rev. 10 — 23 November 2021                                                                                         6 / 15
+Nexperia                                                                                                                           HEF4894B
+                                                                                                    12-stage shift-and-store register LED driver
+
+
+10. Dynamic characteristics
+Table 7. Dynamic characteristics
+VSS = 0 V; Tamb = 25 °C unless otherwise specified. For test circuit see Fig. 10.
+Symbol Parameter             Conditions                           VDD                     Extrapolation formula          Min       Typ           Max         Unit
+tPHL       HIGH to LOW       CP to QS1; see Fig. 6                5V               [1] 132 ns + (0.55 ns/pF)CL            -        160            320        ns
+           propagation                                            10 V                    53 ns + (0.23 ns/pF)CL          -         65            130        ns
+           delay
+                                                                  15 V                    37 ns + (0.16 ns/pF)CL          -         45             90        ns
+                             CP to QS2; see Fig. 6                5V                      92 ns + (0.55 ns/pF)CL          -        120            240        ns
+                                                                  10 V                    39 ns + (0.23 ns/pF)CL          -         50            100        ns
+                                                                  15 V                    32 ns + (0.16 ns/pF)CL          -         40             80        ns
+tPLH       LOW to HIGH       CP to QS1; see Fig. 6                5V               [1] 102 ns + (0.55 ns/pF)CL            -        130            260        ns
+           propagation                                            10 V                    44 ns + (0.23 ns/pF)CL          -         55            110        ns
+           delay
+                                                                  15 V                    32 ns + (0.16 ns/pF)CL          -         40             80        ns
+                             CP to QS2; see Fig. 6                5V                      102 ns + (0.55 ns/pF)CL         -        130            260        ns
+                                                                  10 V                    49 ns + (0.23 ns/pF)CL          -         60            120        ns
+                                                                  15 V                    37 ns + (0.16 ns/pF)CL          -         45             90        ns
+tPZL       OFF-state         CP to QPn; see Fig. 6                5V                                                      -        240            480        ns
+           to LOW                                                 10 V                                                    -         80            160        ns
+           propagation
+           delay                                                  15 V                                                    -         55            110        ns
+                             STR to QPn; see Fig. 7               5V                                                      -        140            280        ns
+                                                                  10 V                                                    -         70            140        ns
+                                                                  15 V                                                    -         55            110        ns
+tPLZ       LOW to            CP to QPn; see Fig. 6 and 5 V                                                                -        170            340        ns
+           OFF-state         Fig. 7                    10 V                                                               -         75            150        ns
+           propagation
+           delay                                                  15 V                                                    -         60            120        ns
+                             STR to QPn; see Fig. 7               5V                                                      -        100            200        ns
+                                                                  10 V                                                    -         40            100        ns
+                                                                  15 V                                                    -         35             70        ns
+ten        enable time       OE to QPn; see Fig. 8                5V               [2]                                    -        100            200        ns
+                                                                  10 V                                                    -         55            110        ns
+                                                                  15 V                                                    -         50            100        ns
+tdis       disable time      OE to QPn; see Fig. 8                5V               [2]                                    -         80            160        ns
+                                                                  10 V                                                    -         40             80        ns
+                                                                  15 V                                                    -         30             60        ns
+tt         transition time   QS1, QS2; see Fig. 6                 5V           [1][3] 35 ns + (1.00 ns/pF)CL              -         85            170        ns
+                                                                  10 V                    19 ns + (0.42 ns/pF)CL          -         40             80        ns
+                                                                  15 V                    16 ns + (0.28 ns/pF)CL          -         30             60        ns
+tW         pulse width       CP; LOW and HIGH;                    5V                                                     60         30              -        ns
+                             see Fig. 6                           10 V                                                   30         15              -        ns
+                                                                  15 V                                                   24         12              -        ns
+                             STR; HIGH; see Fig. 7                5V                                                     80         40              -        ns
+                                                                  10 V                                                   60         30              -        ns
+                                                                  15 V                                                   24         12              -        ns
+
+
+
+
+HEF4894B                                    All information provided in this document is subject to legal disclaimers.         © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                     Rev. 10 — 23 November 2021                                                                             7 / 15
+Nexperia                                                                                                                                                    HEF4894B
+                                                                                                         12-stage shift-and-store register LED driver
+
+Symbol Parameter              Conditions                               VDD                     Extrapolation formula                              Min       Typ           Max         Unit
+tsu         set-up time       D to CP; see Fig. 9                      5V                                                                         60         30              -        ns
+                                                                       10 V                                                                       20         10              -        ns
+                                                                       15 V                                                                       15          5              -        ns
+th          hold time         D to CP; see Fig. 9                      5V                                                                         +5         -15             -        ns
+                                                                       10 V                                                                       20          5              -        ns
+                                                                       15 V                                                                       20          5              -        ns
+fclk(max)   maximum           CP; see Fig. 6                           5V                                                                          5         10              -        MHz
+            clock                                                      10 V                                                                       11         22              -        MHz
+            frequency
+                                                                       15 V                                                                       14         28              -        MHz
+
+[1]   The typical values of the propagation delay and transition times are calculated from the extrapolation formulas shown (CL in pF).
+[2]   ten is the same as tPZL and tdis is the same as tPLZ.
+[3]   tt is the same as tTLH and tTHL.
+
+Table 8. Dynamic power dissipation
+PD can be calculated from the formulas shown. VSS = 0 V; tr = tf ≤ 20 ns; Tamb = 25 °C.
+Symbol Parameter                         VDD          Typical formula                                                                Where
+                                                                                                                 2
+PD          dynamic power                5V           PD = 1200 x fi + Σ(fo x CL) x VDD μW                                           fi = input frequency in MHz;
+            dissipation                  10 V         PD = 5550 x fi + Σ(fo x CL) x VDD μW
+                                                                                                                 2                   fo = output frequency in MHz;
+                                                                                                                     2
+                                                                                                                                     CL = output load capacitance in pF;
+                                         15 V         PD = 15000 x fi + Σ(fo x CL) x VDD μW                                          Σ(fo x CL) = sum of the outputs;
+                                                                                                                                     VDD = supply voltage in V.
+
+
+
+                             10.1. Waveforms and test circuit
+                                                                            1/fclk(max)
+                                                 VI
+
+                                     CP input                VM
+
+                                                VSS
+                                                                     tW                     tW
+                                                                tPLZ                                           tPZL
+                                                VDD
+                                                                                                                              VY
+                                   QPn output
+                                                                     VX
+                                                VOL
+                                                                tPLH                                           tPHL
+
+                                                VOH
+                                                                    90 %
+                                   QS1 output                        VM
+
+                                                VOL              10 %
+                                                                tTLH                                          tTHL
+                                                                                            tPLH                                           tPHL
+                                                VOH
+                                                                               90 %
+                                   QS2 output                                    VM
+                                                                            10 %
+                                                VOL
+                                                                           tTLH                                               tTHL
+                                                                                                                                     001aag222
+
+            Measurement points are given in Table 9.
+            VOL and VOH are typical output voltage levels that occur with the output load.
+Fig. 6.     Propagation delay clock (CP) to output (QPn, QS1, QS2), clock pulse width and maximum clock frequency
+
+
+
+
+HEF4894B                                         All information provided in this document is subject to legal disclaimers.                             © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                          Rev. 10 — 23 November 2021                                                                                                 8 / 15
+Nexperia                                                                                                                                                 HEF4894B
+                                                                                                          12-stage shift-and-store register LED driver
+
+Table 9. Measurement points
+Supply                Input                                     Output
+VDD                        VM                                   VM                                             VX                                   VY
+5 V to 15 V                0.5VDD                               0.5VDD                                         0.1VO                                0.9VO
+
+                                                 VI
+
+                                     CP input                   VM
+
+                                                VSS
+                                                 VI
+                                    STR input                             VM
+                                                VSS
+                                                                               tW
+                                                                            tPLZ                                    tPZL
+                                                VDD
+                                                                                                                                VY
+                                   QPn output
+                                                                                          VX
+                                                VOL
+                                                                                                                                     001aag802
+
+           Measurement points are given in Table 9.
+           VOL is the typical output voltage level that occurs with the output load.
+Fig. 7.    Strobe (STR) to output (QPn) propagation delays and the strobe pulse width
+
+                                                       VI
+
+                                        OE input                     VM
+
+                                                  VSS
+                                                                       tPLZ                                        tPZL
+                                                 VDD
+                                            output                                                                              VY
+                                LOW to OFF-state
+                                OFF-state to LOW
+                                                 VOL                                 VX
+                                                              outputs                           outputs                              outputs
+                                                              enabled                           disabled                             enabled
+                                                                                                                                        001aag803
+
+           Measurement points are given in Table 9.
+           VOL is the typical output voltage level that occurs with the output load.
+Fig. 8.    Enable and disable times for input OE
+
+                                                  VI
+
+                                    CP input                        VM
+
+                                                VSS
+                                                                               tsu                                        tsu
+                                                                                          th                                     th
+                                                  VI
+
+                                      D input                                 VM
+
+                                                VSS
+
+                                                VDD
+
+                                  QPn output
+
+                                                VOL
+                                                                                                                                     001aag805
+
+           Measurement points are given in Table 9.
+           VOL is a typical output voltage level that occurs with the output load.
+           The shaded areas indicate when the input is permitted to change for predictable output performance.
+Fig. 9.    Set-up and hold times for the data input (D)
+
+
+
+
+HEF4894B                                          All information provided in this document is subject to legal disclaimers.                         © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                           Rev. 10 — 23 November 2021                                                                                             9 / 15
+Nexperia                                                                                                                                               HEF4894B
+                                                                                                             12-stage shift-and-store register LED driver
+
+                                                    VI
+                                                                                 90 %
+                                       input pulse
+                                                           10 %
+                                                VSS
+                                                                       tr                                                 tf
+
+                                                                                                                     VEXT
+
+                                                                                               VDD
+                                                                                                                           RL
+                                                                            VI                               VO
+                                                               G                               DUT
+
+                                                                                        RT                                  CL
+
+                                                                                                                                  001aag804
+
+            Test data is given in Table 10.
+            Definitions for test circuit:
+            RL = Load resistance;
+            CL = load capacitance;
+            RT = Termination resistance should be equal to output impedance of Zo of the pulse generator;
+            VEXT = External voltage for measuring switching times.
+Fig. 10. Test circuit for measuring switching times
+
+Table 10. Test data
+Supply            Input                                                     VEXT                                                          Load
+VDD                   VI                   tr, tf                           tPLZ, tPZL                     tPLH, tPHL                     CL                RL
+5 V to 15 V           VDD                  ≤ 20 ns                          VDD                            open                           50 pF             1 kΩ
+
+
+11. Application information
+                      VDD                                                                                                                                         VDD
+
+
+
+
+                             QP0 QP1                                    QP10 QP11                         QP0 QP1                                 QP10 QP11
+                            VDD                                                                          VDD                                            QS2
+                                             HEF4894B                                QS2                 D
+                                                                                                                                     HEF4894B
+                            D
+                                OE   STR                                CP            VSS                      OE        STR                      CP          VSS
+           PWM dimmer
+           input
+
+               CONTROL AND
+              SYNC CIRCUITRY
+
+
+
+               DATA     CLOCK
+
+                 from remote
+                   processor                                                                                                                                    001aag122
+
+            Application example: serial-to-parallel data converting LED driver.
+Fig. 11. Serial-to-parallel converting LED drivers
+
+
+
+
+HEF4894B                                             All information provided in this document is subject to legal disclaimers.                    © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                              Rev. 10 — 23 November 2021                                                                                      10 / 15
+Nexperia                                                                                                                                                                                       HEF4894B
+                                                                                                                          12-stage shift-and-store register LED driver
+
+
+12. Package outline
+
+  SO20: plastic small outline package; 20 leads; body width 7.5 mm                                                                                                                                        SOT163-1
+
+
+
+
+                                                       D                                                                                       E                               A
+                                                                                                                                                                                            X
+
+
+
+                                                                                                         c
+                           y                                                                                                                HE                                                   v M A
+
+
+
+                       Z
+
+                  20                                                                   11
+
+
+
+
+                                                                                                                                                               Q
+                                                                                                                    A2                                                                 A
+                                                                                                                          A1                                          (A 3 )
+
+                                 pin 1 index
+                                                                                                                                                                                   θ
+                                                                                                                                                           Lp
+                                                                                                                                                           L
+
+                      1                                                                10                                                      detail X
+                                                  e                                      w M
+                                                                             bp
+
+
+
+
+                                                                         0                           5                           10 mm
+                                                                                                  scale
+
+
+     DIMENSIONS (inch dimensions are derived from the original mm dimensions)
+                 A
+       UNIT                    A1     A2          A3        bp      c        D (1)       E (1)       e         HE           L         Lp            Q           v              w           y        Z
+                                                                                                                                                                                                        (1)
+                                                                                                                                                                                                               θ
+                max.
+                               0.3   2.45                  0.49   0.32       13.0        7.6                  10.65                   1.1           1.1                                             0.9
+           mm   2.65                           0.25                                                1.27                   1.4                                  0.25       0.25             0.1
+                               0.1   2.25                  0.36   0.23       12.6        7.4                  10.00                   0.4           1.0                                             0.4        8
+                                                                                                                                                                                                                   o
+                                                                                                                                                                                                                 o
+                           0.012 0.096                     0.019 0.013       0.51       0.30                  0.419       0.043                    0.043                                           0.035       0
+      inches    0.1                            0.01                                                0.05             0.055                                      0.01       0.01         0.004
+                           0.004 0.089                     0.014 0.009       0.49       0.29                  0.394       0.016                    0.039                                           0.016
+
+     Note
+     1. Plastic or metal protrusions of 0.15 mm (0.006 inch) maximum per side are not included.
+
+
+            OUTLINE                                                          REFERENCES                                                                     EUROPEAN
+                                                                                                                                                                                                 ISSUE DATE
+            VERSION                         IEC                   JEDEC                           JEITA                                                    PROJECTION
+
+                                                                                                                                                                                                  99-12-27
+            SOT163-1                    075E04                    MS-013
+                                                                                                                                                                                                  03-02-19
+
+
+
+Fig. 12. Package outline SOT163-1 (SO20)
+
+
+
+
+HEF4894B                                                          All information provided in this document is subject to legal disclaimers.                                           © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                                           Rev. 10 — 23 November 2021                                                                                                                11 / 15
+Nexperia                                                                                                                                                                                 HEF4894B
+                                                                                                                           12-stage shift-and-store register LED driver
+
+  TSSOP20: plastic thin shrink small outline package; 20 leads; body width 4.4 mm                                                                                                                  SOT360-1
+
+
+
+
+                                                            D                                                                             E                            A
+                                                                                                                                                                                X
+
+
+
+                                                                                                          c
+
+                                    y                                                                                                    HE                                         v M A
+
+
+
+                                Z
+
+                         20                                                         11
+
+
+
+
+                                                                                                                                                                  Q
+                                                                                                                A2                                                     (A 3 )       A
+                                                                                                                      A1
+                                             pin 1 index
+
+                                                                                                                                                                                θ
+                                                                                                                                                            Lp
+                                                                                                                                                        L
+                            1                                                       10
+                                                                                                                                                detail X
+                                                                                      w M
+                                                        e                bp
+
+
+
+
+                                                                                0                   2.5                    5 mm
+                                                                                                   scale
+
+
+     DIMENSIONS (mm are the original dimensions)
+                 A
+       UNIT            A1               A2         A3       bp       c        D (1)       E (2)       e         HE           L         Lp           Q            v         w         y       Z (1)      θ
+                max.
+
+           mm
+                       0.15             0.95                0.30   0.2         6.6        4.5                   6.6                   0.75         0.4                                       0.5        8o
+                1.1                              0.25                                               0.65                     1                                   0.2    0.13        0.1
+                       0.05             0.80                0.19   0.1         6.4        4.3                   6.2                   0.50         0.3                                       0.2        0o
+
+     Notes
+     1. Plastic or metal protrusions of 0.15 mm maximum per side are not included.
+     2. Plastic interlead protrusions of 0.25 mm maximum per side are not included.
+
+            OUTLINE                                                          REFERENCES                                                                      EUROPEAN
+                                                                                                                                                                                          ISSUE DATE
+            VERSION                          IEC                   JEDEC                          JEITA                                                     PROJECTION
+
+                                                                                                                                                                                           99-12-27
+            SOT360-1                                               MO-153
+                                                                                                                                                                                           03-02-19
+
+
+
+Fig. 13. Package outline SOT360-1 (TSSOP20)
+
+
+
+
+HEF4894B                                                           All information provided in this document is subject to legal disclaimers.                                   © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                                            Rev. 10 — 23 November 2021                                                                                                     12 / 15
+Nexperia                                                                                                                          HEF4894B
+                                                                                                  12-stage shift-and-store register LED driver
+
+
+13. Abbreviations
+Table 11. Abbreviations
+Acronym               Description
+CMOS                  Complementary Metal-Oxide Semiconductor
+DUT                   Device Under Test
+ESD                   ElectroStatic Discharge
+HBM                   Human Body Model
+LED                   Light Emitting Diode
+MM                    Machine Model
+
+
+14. Revision history
+Table 12. Revision history
+Document ID                Release date           Data sheet status                                       Change notice   Supersedes
+HEF4894B v.10             20211123                Product data sheet                                      -               HEF4894B v.9
+Modifications:            •   The format of this data sheet has been redesigned to comply with the identity guidelines of
+                              Nexperia.
+                          •   Legal texts have been adapted to the new company name where appropriate.
+                          •   Section 2 updated.
+                          •   Section 7: Derating values for Ptot total power dissipation updated.
+HEF4894B v.9              20160418                Product data sheet                                      -               HEF4894B v.8
+Modifications:            •   Type number HEF4894BP (SOT146-1) removed.
+HEF4894B v.8              20111122                Product data sheet                                      -               HEF4894B v.7
+Modifications:            •   Section Applications removed
+                          •   Table 6: IOH minimum values changed to maximum
+HEF4894B v.7              20100813                Product data sheet                                      -               HEF4894B v.6
+HEF4894B v.6              20100408                Product data sheet                                      -               HEF4894B v.5
+HEF4894B v.5              20091222                Product data sheet                                      -               HEF4894B v.4
+HEF4894B v.4              20080827                Product data sheet                                      -               HEF4894B_CNV v.3
+HEF4894B_CNV v.3          19950101                Product specification                                   -               HEF4894B_CNV v.2
+HEF4894B_CNV v.2          19950101                Product specification                                   -               -
+
+
+
+
+HEF4894B                                  All information provided in this document is subject to legal disclaimers.          © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                   Rev. 10 — 23 November 2021                                                                            13 / 15
+Nexperia                                                                                                                                                   HEF4894B
+                                                                                                                    12-stage shift-and-store register LED driver
+                                                                                                    injury, death or severe property or environmental damage. Nexperia and its
+
+15. Legal information                                                                               suppliers accept no liability for inclusion and/or use of Nexperia products in
+                                                                                                    such equipment or applications and therefore such inclusion and/or use is at
+                                                                                                    the customer’s own risk.
+                                                                                                    Quick reference data — The Quick reference data is an extract of the
+Data sheet status                                                                                   product data given in the Limiting values and Characteristics sections of this
+                                                                                                    document, and as such is not complete, exhaustive or legally binding.
+ Document status         Product            Definition                                              Applications — Applications that are described herein for any of these
+ [1][2]                  status [3]                                                                 products are for illustrative purposes only. Nexperia makes no representation
+ Objective [short]       Development        This document contains data from                        or warranty that such applications will be suitable for the specified use
+ data sheet                                 the objective specification for                         without further testing or modification.
+                                            product development.                                    Customers are responsible for the design and operation of their applications
+                                                                                                    and products using Nexperia products, and Nexperia accepts no liability for
+ Preliminary [short]     Qualification      This document contains data from
+                                                                                                    any assistance with applications or customer product design. It is customer’s
+ data sheet                                 the preliminary specification.
+                                                                                                    sole responsibility to determine whether the Nexperia product is suitable
+ Product [short]         Production         This document contains the product                      and fit for the customer’s applications and products planned, as well as
+ data sheet                                 specification.                                          for the planned application and use of customer’s third party customer(s).
+                                                                                                    Customers should provide appropriate design and operating safeguards to
+                                                                                                    minimize the risks associated with their applications and products.
+[1]   Please consult the most recently issued document before initiating or
+      completing a design.                                                                          Nexperia does not accept any liability related to any default, damage, costs
+[2]   The term 'short data sheet' is explained in section "Definitions".                            or problem which is based on any weakness or default in the customer’s
+[3]   The product status of device(s) described in this document may have                           applications or products, or the application or use by customer’s third party
+      changed since this document was published and may differ in case of                           customer(s). Customer is responsible for doing all necessary testing for the
+      multiple devices. The latest product status information is available on                       customer’s applications and products using Nexperia products in order to
+      the internet at https://www.nexperia.com.                                                     avoid a default of the applications and the products or of the application or
+                                                                                                    use by customer’s third party customer(s). Nexperia does not accept any
+                                                                                                    liability in this respect.
+Definitions                                                                                         Limiting values — Stress above one or more limiting values (as defined in
+Draft — The document is a draft version only. The content is still under                            the Absolute Maximum Ratings System of IEC 60134) will cause permanent
+internal review and subject to formal approval, which may result in                                 damage to the device. Limiting values are stress ratings only and (proper)
+modifications or additions. Nexperia does not give any representations or                           operation of the device at these or any other conditions above those
+warranties as to the accuracy or completeness of information included herein                        given in the Recommended operating conditions section (if present) or the
+and shall have no liability for the consequences of use of such information.                        Characteristics sections of this document is not warranted. Constant or
+                                                                                                    repeated exposure to limiting values will permanently and irreversibly affect
+Short data sheet — A short data sheet is an extract from a full data sheet
+                                                                                                    the quality and reliability of the device.
+with the same product type number(s) and title. A short data sheet is
+intended for quick reference only and should not be relied upon to contain                          Terms and conditions of commercial sale — Nexperia products are
+detailed and full information. For detailed and full information see the relevant                   sold subject to the general terms and conditions of commercial sale, as
+full data sheet, which is available on request via the local Nexperia sales                         published at http://www.nexperia.com/profile/terms, unless otherwise agreed
+office. In case of any inconsistency or conflict with the short data sheet, the                     in a valid written individual agreement. In case an individual agreement is
+full data sheet shall prevail.                                                                      concluded only the terms and conditions of the respective agreement shall
+                                                                                                    apply. Nexperia hereby expressly objects to applying the customer’s general
+Product specification — The information and data provided in a Product
+                                                                                                    terms and conditions with regard to the purchase of Nexperia products by
+data sheet shall define the specification of the product as agreed between
+                                                                                                    customer.
+Nexperia and its customer, unless Nexperia and customer have explicitly
+agreed otherwise in writing. In no event however, shall an agreement be                             No offer to sell or license — Nothing in this document may be interpreted
+valid in which the Nexperia product is deemed to offer functions and qualities                      or construed as an offer to sell products that is open for acceptance or the
+beyond those described in the Product data sheet.                                                   grant, conveyance or implication of any license under any copyrights, patents
+                                                                                                    or other industrial or intellectual property rights.
+                                                                                                    Export control — This document as well as the item(s) described herein
+Disclaimers                                                                                         may be subject to export control regulations. Export might require a prior
+Limited warranty and liability — Information in this document is believed                           authorization from competent authorities.
+to be accurate and reliable. However, Nexperia does not give any
+                                                                                                    Non-automotive qualified products — Unless this data sheet expressly
+representations or warranties, expressed or implied, as to the accuracy
+                                                                                                    states that this specific Nexperia product is automotive qualified, the
+or completeness of such information and shall have no liability for the
+                                                                                                    product is not suitable for automotive use. It is neither qualified nor tested in
+consequences of use of such information. Nexperia takes no responsibility
+                                                                                                    accordance with automotive testing or application requirements. Nexperia
+for the content in this document if provided by an information source outside
+                                                                                                    accepts no liability for inclusion and/or use of non-automotive qualified
+of Nexperia.
+                                                                                                    products in automotive equipment or applications.
+In no event shall Nexperia be liable for any indirect, incidental, punitive,
+                                                                                                    In the event that customer uses the product for design-in and use in
+special or consequential damages (including - without limitation - lost
+                                                                                                    automotive applications to automotive specifications and standards,
+profits, lost savings, business interruption, costs related to the removal
+                                                                                                    customer (a) shall use the product without Nexperia’s warranty of the
+or replacement of any products or rework charges) whether or not such
+                                                                                                    product for such automotive applications, use and specifications, and (b)
+damages are based on tort (including negligence), warranty, breach of
+                                                                                                    whenever customer uses the product for automotive applications beyond
+contract or any other legal theory.
+                                                                                                    Nexperia’s specifications such use shall be solely at customer’s own risk,
+Notwithstanding any damages that customer might incur for any reason                                and (c) customer fully indemnifies Nexperia for any liability, damages or failed
+whatsoever, Nexperia’s aggregate and cumulative liability towards customer                          product claims resulting from customer design and use of the product for
+for the products described herein shall be limited in accordance with the                           automotive applications beyond Nexperia’s standard warranty and Nexperia’s
+Terms and conditions of commercial sale of Nexperia.                                                product specifications.
+Right to make changes — Nexperia reserves the right to make changes                                 Translations — A non-English (translated) version of a document is for
+to information published in this document, including without limitation                             reference only. The English version shall prevail in case of any discrepancy
+specifications and product descriptions, at any time and without notice. This                       between the translated and English versions.
+document supersedes and replaces all information supplied prior to the
+publication hereof.
+                                                                                                    Trademarks
+Suitability for use — Nexperia products are not designed, authorized or
+warranted to be suitable for use in life support, life-critical or safety-critical                  Notice: All referenced brands, product names, service names and
+systems or equipment, nor in applications where failure or malfunction                              trademarks are the property of their respective owners.
+of an Nexperia product can reasonably be expected to result in personal
+
+
+
+
+HEF4894B                                                    All information provided in this document is subject to legal disclaimers.                 © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                                     Rev. 10 — 23 November 2021                                                                                   14 / 15
+Nexperia                                                                                                                                        HEF4894B
+                                                                                                                    12-stage shift-and-store register LED driver
+
+
+Contents
+1. General description...................................................... 1
+2. Features and benefits.................................................. 1
+3. Ordering information....................................................1
+4. Functional diagram.......................................................2
+5. Pinning information......................................................3
+5.1. Pinning.........................................................................3
+5.2. Pin description............................................................. 4
+6. Functional description................................................. 4
+7. Limiting values............................................................. 5
+8. Recommended operating conditions..........................5
+9. Static characteristics....................................................6
+10. Dynamic characteristics............................................ 7
+10.1. Waveforms and test circuit........................................ 8
+11. Application information............................................10
+12. Package outline........................................................ 11
+13. Abbreviations............................................................ 13
+14. Revision history........................................................13
+15. Legal information......................................................14
+
+© Nexperia B.V. 2021. All rights reserved
+
+For more information, please visit: http://www.nexperia.com
+For sales office addresses, please send an email to: salesaddresses@nexperia.com
+Date of release: 23 November 2021
+
+
+
+
+HEF4894B                                                    All information provided in this document is subject to legal disclaimers.      © Nexperia B.V. 2021. All rights reserved
+
+
+Product data sheet                                                     Rev. 10 — 23 November 2021                                                                        15 / 15
+

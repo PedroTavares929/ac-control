@@ -1,0 +1,137 @@
+// ccb_sniffer: escuta passiva do bus do painel Climatronic (Audi A4 B7) com um ESP32 WROOM-32.
+//
+// Ligações (cada sinal por um divisor de resistências, ver RELATORIO.html):
+//   DATA  (C3) -> GPIO 25      CLOCK (B3) -> GPIO 26      CE (B2) -> GPIO 27
+//   DO    (C2) -> GPIO 32      STR   (B7) -> GPIO 33      GND (B8) -> GND
+//   GPIO 13 = escrita (BC817 no DO). Neste firmware fica SEMPRE em baixo: só escuta.
+//
+// Como funciona: o núcleo 1 lê os 5 pinos num ciclo apertado e guarda cada mudança com o
+// instante (ciclos de CPU). Durante cada bloco de atividade as interrupções desse núcleo ficam
+// desligadas (no máximo 60 ms), para não perder flancos. O núcleo 0 descodifica e envia por série.
+//
+// Série a 921600 baud. Comandos: 'r' liga/desliga as linhas RAW, 's' mostra contadores.
+
+#include <Arduino.h>
+#include "soc/gpio_reg.h"
+#include "soc/soc.h"
+#include "esp_cpu.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
+#include "ccb_decode.h"
+
+static const int PIN_DATA = 25, PIN_CLK = 26, PIN_CE = 27, PIN_DO = 32, PIN_STR = 33, PIN_WRITE = 13;
+
+static const uint32_t CPU_HZ = 240000000UL;
+static const uint32_t IDLE_END_CYC = CPU_HZ / 1000UL * 3UL;    // 3 ms sem mudanças = fim do bloco
+static const uint32_t MAX_BURST_CYC = CPU_HZ / 1000UL * 60UL;  // bloco nunca passa de 60 ms
+static const int N = 8192;
+
+struct Burst {
+  uint32_t t[N];
+  uint8_t v[N];
+  int n;
+  uint32_t ms;
+  uint32_t iters;
+  bool full, cut;
+};
+static Burst bufs[2];
+static QueueHandle_t qFull, qFree;
+static volatile bool rawOn = true;
+static volatile uint32_t lostBursts = 0;
+static CcbDecoder dec;
+
+static inline uint8_t IRAM_ATTR sample() {
+  uint32_t a = REG_READ(GPIO_IN_REG);    // GPIO 0-31
+  uint32_t b = REG_READ(GPIO_IN1_REG);   // GPIO 32-39
+  return (uint8_t)(((a >> 25) & 0x7) | ((b & 0x3) << 3));  // DATA, CLK, CE, DO, STR
+}
+
+static void IRAM_ATTR samplerTask(void *) {
+  for (;;) {
+    int idx;
+    if (uxQueueMessagesWaiting(qFree) == 0) lostBursts++;
+    xQueueReceive(qFree, &idx, portMAX_DELAY);
+    Burst &B = bufs[idx];
+    uint8_t idle = sample(), v;
+    for (;;) { v = sample(); if (v != idle) break; }  // espera atividade
+    portDISABLE_INTERRUPTS();
+    uint32_t t0 = esp_cpu_get_cycle_count();
+    B.t[0] = t0; B.v[0] = idle;
+    B.t[1] = t0; B.v[1] = v;
+    int n = 2;
+    uint8_t prev = v;
+    uint32_t last = t0, iters = 0;
+    bool cut = false;
+    for (;;) {
+      uint8_t s = sample();
+      uint32_t t = esp_cpu_get_cycle_count();
+      iters++;
+      if (s != prev) {
+        B.t[n] = t; B.v[n] = s; prev = s; last = t;
+        if (++n >= N) break;
+      } else if ((uint32_t)(t - last) > IDLE_END_CYC) break;
+      if ((uint32_t)(t - t0) > MAX_BURST_CYC) { cut = true; break; }
+    }
+    uint32_t tEnd = esp_cpu_get_cycle_count();
+    portENABLE_INTERRUPTS();
+    B.n = n; B.full = (n >= N); B.cut = cut; B.ms = millis();
+    B.iters = iters ? (uint32_t)((uint64_t)(tEnd - t0) * 1000000000ULL / CPU_HZ / iters) : 0;  // ns por amostra
+    xQueueSend(qFull, &idx, portMAX_DELAY);
+  }
+}
+
+static char line[512];
+
+static void printRaw(const Burst &B) {
+  int j = snprintf(line, sizeof line, "RAW %lu %d %08lx %02x", (unsigned long)B.ms, B.n, (unsigned long)B.t[0], B.v[0]);
+  for (int i = 1; i < B.n; i++) {
+    if (j > (int)sizeof line - 24) { Serial.write(line, j); j = 0; }
+    j += snprintf(line + j, sizeof line - j, " %lx:%02x", (unsigned long)(B.t[i] - B.t[i - 1]), B.v[i]);
+  }
+  line[j++] = '\n';
+  Serial.write(line, j);
+}
+
+static void decoderTask(void *) {
+  // A série é iniciada aqui (núcleo 0) para a interrupção da UART ficar fora do núcleo que amostra.
+  Serial.setTxBufferSize(8192);
+  Serial.begin(921600);
+  vTaskDelay(pdMS_TO_TICKS(300));
+  Serial.println();
+  Serial.println("# ccb_sniffer v2 - escuta passiva (GPIO13 desligado)");
+  Serial.println("# DATA=25 CLK=26 CE=27 DO=32 STR=33 | 'r' RAW on/off, 's' contadores");
+  uint8_t s0 = sample();
+  Serial.printf("# estado agora: DATA=%d CLK=%d CE=%d DO=%d STR=%d\n", s0 & 1, (s0 >> 1) & 1, (s0 >> 2) & 1, (s0 >> 3) & 1, (s0 >> 4) & 1);
+  xTaskCreatePinnedToCore(samplerTask, "smp", 4096, nullptr, configMAX_PRIORITIES - 1, nullptr, 1);
+  for (;;) {
+    while (Serial.available()) {
+      int c = Serial.read();
+      if (c == 'r') { rawOn = !rawOn; Serial.printf("# RAW %s\n", rawOn ? "ligado" : "desligado"); }
+      if (c == 's') Serial.printf("# visor=%ld teclas=%ld outros=%ld leds=%ld pedidos=%ld blocos_perdidos=%lu\n",
+                                  dec.frames42, dec.frames43, dec.framesOther, dec.hefWrites, dec.doReq, (unsigned long)lostBursts);
+    }
+    int idx;
+    if (xQueueReceive(qFull, &idx, pdMS_TO_TICKS(200)) != pdTRUE) continue;
+    Burst &B = bufs[idx];
+    dec.beginBurst(B.ms);
+    for (int i = 0; i < B.n; i++) dec.feed(B.t[i], B.v[i]);
+    dec.endBurst(B.n, B.t[B.n - 1] - B.t[0], B.full, B.cut, B.iters, lostBursts);
+    if (rawOn) printRaw(B);
+    xQueueSend(qFree, &idx, portMAX_DELAY);
+  }
+}
+
+void setup() {
+  pinMode(PIN_WRITE, OUTPUT);
+  digitalWrite(PIN_WRITE, LOW);          // BC817 desligado: não mexe no DO
+  pinMode(PIN_DATA, INPUT); pinMode(PIN_CLK, INPUT); pinMode(PIN_CE, INPUT);
+  pinMode(PIN_DO, INPUT); pinMode(PIN_STR, INPUT);
+
+  qFull = xQueueCreate(2, sizeof(int));
+  qFree = xQueueCreate(2, sizeof(int));
+  for (int i = 0; i < 2; i++) xQueueSend(qFree, &i, 0);
+  disableCore1WDT();
+  xTaskCreatePinnedToCore(decoderTask, "dec", 8192, nullptr, 2, nullptr, 0);
+}
+
+void loop() { vTaskDelay(portMAX_DELAY); }

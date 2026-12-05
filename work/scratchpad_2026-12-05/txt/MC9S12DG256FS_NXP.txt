@@ -1,0 +1,165 @@
+16-bit Microcontrollers
+
+
+
+
+MC9S12DG256
+Target Applications
+                                                                       Features                                        Benefits
+> Automotive applications
+                                                                       High-Performance 16-bit HCS12 CPU Core
+> Industrial control
+                                                                       > 25 MHz bus operation at 5V for 40 ns          > Opcode compatible with the 68HC11
+                                                                         minimum instruction cycle time                  and 68HC12
+
+                                                                                                                       > C-optimized architecture produces extremely
+                                                                                                                         compact code
+                                                                       On-Chip Debug Interface
+                                                                       > Dedicated serial debug interface              > Real-time in-circuit emulation and debug
+                                                                                                                         without expensive and cumbersome
+                                                                       > On-chip breakpoints                             box emulators
+
+Overview                                                                                                               > Read/write memory and registers while running
+Freescale Semiconductor’s HCS12 Family of                                                                                at full speed
+microcontrollers (MCUs) is the next generation of                      Network Modules
+the highly successful 68HC12 architecture. Using
+                                                                       > Two msCAN modules implementing the CAN        > Ability to link modules for higher
+Freescale’s industry-leading 0.25 µs Flash, the                          2.0 A/B protocol                                buffer count
+MC9S12DG256 is part of a pin-compatible
+                                                                         • Five receive buffers per module with FIFO   > Programmable bit rate up to 1 Mbps
+family that scales from 32 KB to 512 KB of Flash                           storage scheme
+memory. The MC9S12DG256 provides an upward                                                                             > FIFO receive approach superior for
+                                                                         • Three transmit buffers per module with        event-driven networks
+migration path from Freescale’s 68HC08, 68HC11                             internal prioritization
+and 68HC12 architectures for applications that
+                                                                       Integrated Third-Generation Flash Memory
+need larger memory, more peripherals and higher
+performance. Also, with the increasing number of                       > In-application reprogrammable                 > Flexibility to change code in the field
+CAN-based electronic control units (ECUs), its                         > Self-timed, fast programming                  > Efficient end-of-line programming
+multiple network modules support this environment
+                                                                         • Fast Flash page erase—20 ms                 > Total program time for 256 KB code is less
+by enabling highly efficient communications                                (512 bytes)                                   than 10 seconds
+between different network buses.
+                                                                         • Can program 16 bits in 20 µs while          > Reduces production programming cost
+                                                                           in burst mode                                 through ultra-fast programming
+
+                                                                       > 5V Flash program/erase/read                   > No external high voltage or charge
+                                HCS12 CPU
+                                                                                                                         pump required
+                                                                       > Flash granularity—512 byte Flash
+                                                                         erase/2 byte Flash program                    > Virtual EEPROM implementation, Flash array
+    2 x SCI                                                                                                              usable for EE extension
+                                           256 KB Flash                > Four independently programmable
+                                                                         Flash arrays                                  > Can erase one array while executing code
+3 x SPI   I2C                                                                                                            from another
+                                                                       > Flexible block protection and security
+                                  12 KB RAM           4 KB EEPROM
+                                                                       4 KB Integrated EEPROM
+     Vreg
+
+
+
+                 Internal Bus
+   5V to 2.5V                                                          > Flexible protection scheme for protection     > Can erase 4 bytes at a time and program
+                                     ATD0                 ATD1           against accidental program or erase             2 bytes at a time for calibration, security,
+16-Key Wake-Up                    10-bit, 8-ch.        10-bit, 8-ch.                                                     personality and diagnostic information
+   IRQ Ports                                                           > EEPROM can be programmed in 46 µs
+
+                                     Enhanced Capture Timer
+                                          16-bit, 8-ch.
+
+
+    2 x CAN                                     PWM
+    2.0 A/B                           8-bit, 8 ch./16-bit, 4-ch.
+                                                                                                                         Data Sheets
+      Features                                                         Benefits                                          9S12DP256BDGV1 MC9S12DP256 Device Guide
+                                                                                                                         S12DP256PIMV2  MC9S12DP256 Port Integration
+      10-bit Analog-to-Digital Converter (ADC)                                                                                          Module Block Guide
+      > Two 8-channel ADC                                              > Fast, easy conversion from analog inputs like   S12BDMV4       HCS12 Background Debug (BDM)
+                                                                                                                                        Block Guide
+                                                                         position sensors, analog meters and
+      > 7 µs, 10-bit single conversion time, scan mode                   photovoltaic cells to digital values for        S12BKVD1       HCS12 Breakpoint (BKP) Block Guide
+        available                                                        CPU processing                                  S12CPUV2       HCS12 CPU Reference Manual
+                                                                                                                         S12MSCANV2     HCS12 Motorola Scalable Controller
+                                                                       > Can effectively have 3.5 µs conversion time                    Area Network Block Guide
+                                                                         by sampling same signal with both ADCs          S12ATD10B8CV2  HCS12 10-bit 8-channel Analog to
+                                                                                                                                        Digital Block Guide
+     Clock Generation Module with Phase-Lock Loop (PLL)
+                                                                                                                         S12CRGV3       HCS12 Clock Reset Generator
+      > Clock monitor with self clock mode in case of                  > Reliable, robust operation                                     Block Guide
+        no external clock                                                                                                S12ECT16B8CV1 HCS12 16-bit 8-channel Enhanced
+                                                                       > Provides high performance using low-cost                       Capture Timer Block Guide
+      > Programmable clock frequency with 1024                           reference crystals                              S12EETS4KV2    HCS12 4K EEPROM Block Guide
+        options ranging from divide by 16 to multiply
+                                                                       > Reduces generated noise                         S12FTS256KV2   HCS12 256K Flash Block Guide
+        by 64 from base oscillator
+                                                                                                                         S12IICV2       HCS12 I2C Block Guide
+      > Real-time interrupt                                            > Reduces power consumption
+                                                                                                                         S12INTV1       HCS12 Interrupt (INT) Block Guide
+      > Watchdog                                                       > Easily able to implement real-time clock        S12MEBIV3      HCS12 Multiplexed External Bus
+                                                                                                                                        Interface (MEBI) Block Guide
+     Enhanced Capture Timer                                                                                              S12MMCV4       HCS12 Module Mapping Control
+                                                                                                                                        (MMC) Block Guide
+      > 8-channel, 16-bit with input capture, output                   > Flexible, programmable timer system
+        compare and pulse accumulator                                                                                    S12PWM8B8CV1   HCS12 8-bit 8-channel Pulse-Width
+                                                                                                                                        Modulator Block Guide
+      > 16-bit modulus down counter                                                                                      S12SCIV2       HCS12 Serial Communications
+                                                                                                                                        Interface Block Guide
+     8-bit or 16-bit Pulse-Wide Modulation (PWM)
+                                                                                                                         S12SPIV2       HCS12 Serial Peripheral Interface
+      > 8-channel, 8-bit or 4-channel, 16-bit PWM                      > Efficiently implement motor control, battery                   Block Guide
+                                                                         charging or digital-to-analog functions         S12VREGV1      HCS12 Voltage Regulator
+      > PWM supports center aligned operation                                                                                           Block Guide
+     Two Serial Communications Interfaces
+      > 8192 prescaler option                                          > Asynchronous communication between the
+                                                                         MCU and a terminal, computer or a network       Cost-Effective Development Tools
+                                                                         of MCUs                                         For more information on development tools, please refer to
+                                                                                                                         the Freescale Development Tool Selector Guide (SG1011).
+                                                                       > Exact baud rate matching
+                                                                                                                         M68KIT912DP256        Evaluation kit for development and
+     Three Serial Peripheral Interfaces                                                                                  $495*                 evaluation of HCS12 application
+                                                                                                                                               code that includes the
+      > Up to 6.25 Mbps                                                > High-speed synchronous communication                                  M68EVB912DP256 and
+                                                                         between multiple MCUs or between MCU and                              USBMULTILINKBDM
+                                                                         serial peripherals
+                                                                                                                         M68CYCLONEPRO         HC08/HCS08/HC12/HCS12
+     Inter IC (I2C) Bus                                                                                                  $499*                 stand-alone Flash programmer or
+                                                                                                                                               in-circuit emulator, debugger, Flash
+      > 256 clock rate options                                         > Provides a simple, efficient method of data                           programmer; USB, serial or Ethernet
+                                                                         exchange between devices                                              interface options
+                                                                       > Minimizes the need for large numbers of         USBMULTILINKBDM Universal HCS08/HCS12 in-circuit
+                                                                                                                         $99*            emulator, debugger, and Flash
+                                                                         connections between devices and eliminates                      programmer; USB PC interface
+                                                                         the need for an address decoder
+                                                                                                                         CWX-H12-SE            CodeWarrior™ Special Edition for
+     Up to 91 Input/Output (I/O) Lines                                                                                   Free*                 HCS12 MCUs; includes integrated
+                                                                                                                                               development environment (IDE),
+      > Programmable pull-ups/pull-downs                               > Reduce system cost                                                    linker, debugger, unlimited
+                                                                                                                                               assembler, Processor Expert™
+      > Dual drive capability                                          > Able to tailor application for minimum EMC or                         auto-code generator, full-chip
+                                                                         high current loads                                                    simulation and limited C compiler
+
+
+
+   Application Notes and Engineering Bulletins                                                                           Package Options
+                                                                                                                         Part Number                Package      Temp. Range
+      AN2206        Security and Protection on the HCS12 Family                                                          MC9S12DG256BCFU 80 QFP   -40°C to +85°C
+                                                                                                                         MC9S12DG256BVFU 80 QFP   -40°C to +105°C
+      AN2213        Using Cosmic Software’s M68HC12 Compiler for MC9S12DP256
+                                                                                                                         MC9S12DG256BMFU 80 QFP   -40°C to +125°C
+      AN2216        MC9S12DP256 Software Development Using Metrowerks CodeWarrior™                                       MC9S12DG256BCPV 112 LQFP -40°C to +85°C
+                                                                                                                         MC9S12DG256BVPV 112 LQFP -40°C to +105°C
+      AN2250        Audio Reproduction on HCS12 Microcontrollers                                                         MC9S12DG256BMPV 112 LQFP -40°C to +125°C
+      EB386         HCS12 D-Family Compatibility                                                                                     80-Lead QFP        112-Lead LQFP
+
+
+
+
+Learn More: For more information about Freescale products, please visit www.freescale.com.
+*Price indicated is MSRP.
+Freescale™ and the Freescale logo are trademarks of Freescale Semiconductor, Inc. All other product or service names
+are the property of their respective owners. This product incorporates SuperFlash® technology licensed from SST.
+© Freescale Semiconductor, Inc. 2005
+Document Number: MC9S12DG256FS
+REV 2
+

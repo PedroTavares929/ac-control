@@ -1,0 +1,582 @@
+#!/usr/bin/env python3
+"""Interface web ao vivo para o ESP32 (ccb_sniffer).
+
+Uso:  python3 work/esp32/painel_live.py [/dev/ttyUSB0]   → abre http://localhost:8765
+
+Lê a série do ESP32, mostra o visor (bits), os LEDs, as teclas e o estado do bus, e grava
+quando carregas em "Gravar": analysis/captures/sessao_AAAAMMDD_HHMMSS.log (tudo, com RAW e marcas).
+Só lê: não envia nada ao painel.
+"""
+import datetime
+import glob
+import http.server
+import json
+import os
+import queue
+import re
+import socketserver
+import sys
+import threading
+import time
+
+import serial
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PORT_HTTP = 8765
+
+state = {
+    'connected': False, 'port': None, 'banner': [], 'display': {}, 'display_changed': {}, 'leds': None,
+    'leds_changed': [], 'keys': None, 'keys_ms': None, 'do_events': 0, 'bus': {}, 'pins': {}, 'counts': {},
+    'recording': None, 'last_rx': 0, 'log': [], 'snaps': 0, 'last_snap': None,
+}
+lock = threading.Lock()
+listeners = []
+rec_file = None
+ser_ref = None
+ser_lock = threading.Lock()
+
+
+SNAP_PATH = os.path.join(ROOT, 'analysis', 'captures', 'visor_registos.jsonl')
+tables = {}   # campo -> {'bits': [índices D], 'rows': [(valor, assinatura)]}
+
+
+def dbits(blocks):
+    # 4 blocos -> {número D (1..164): 0/1}. Bloco 0 tem D1–D44, os outros 40 bits cada.
+    out = {}
+    for b in range(4):
+        sb = blocks.get(str(b)) or blocks.get(b)
+        if not sb:
+            return None
+        n = 44 if b == 0 else 40
+        for i in range(n):
+            out[(i + 1) if b == 0 else 44 + 40 * (b - 1) + i + 1] = int(sb[i])
+    return out
+
+
+def build_tables():
+    global tables
+    if not os.path.exists(SNAP_PATH):
+        return
+    snaps = []
+    for l in open(SNAP_PATH, encoding='utf-8'):
+        try:
+            r = json.loads(l)
+        except Exception:
+            continue
+        d = dbits(r.get('blocks', {}))
+        if d:
+            snaps.append((r, d))
+    new = {}
+    for field in ('left',):
+        rows = [(r[field].strip().upper(), d) for r, d in snaps if r.get(field, '').strip()]
+        vals = sorted({v for v, _ in rows})
+        if len(vals) < 2:
+            continue
+        keys = sorted(rows[0][1])
+        # bits que mudam com o valor, mas não entre registos com o mesmo valor
+        noisy = set()
+        for v in vals:
+            same = [d for vv, d in rows if vv == v]
+            for k in keys:
+                if len({d[k] for d in same}) > 1:
+                    noisy.add(k)
+        varying = [k for k in keys if len({d[k] for _, d in rows}) > 1 and k not in noisy]
+        table = []
+        for v in vals:
+            same = [d for vv, d in rows if vv == v]
+            table.append((v, tuple(same[-1][k] for k in varying)))
+        new[field] = {'bits': varying, 'rows': table}
+    # O visor direito usa o mesmo desenho do esquerdo, 18 pinos (72 bits) antes: S1–S18 = S19–S36.
+    if 'left' in new:
+        lb = new['left']['bits']
+        keep = [i for i, k in enumerate(lb) if k > 72]
+        new['right'] = {'bits': [lb[i] - 72 for i in keep],
+                        'rows': [(v, tuple(sig[i] for i in keep)) for v, sig in new['left']['rows']]}
+    tables = new
+
+
+# Ventilação: 12 barras. A 1.ª (D157) está sempre acesa com a ventilação ligada; as outras 11 acendem
+# por esta ordem a cada toque no +. Nível = número de barras acesas (1 a 12).
+FAN_BITS = [157, 158, 159, 160, 156, 155, 154, 153, 149, 150, 151, 152]
+
+
+def decode_values():
+    with lock:
+        d = dbits(state['display'])
+    if not d:
+        return None
+    out = {}
+    for field, t in tables.items():
+        sig = tuple(d.get(k, 0) for k in t['bits'])
+        best = min(t['rows'], key=lambda r: sum(a != b for a, b in zip(r[1], sig)))
+        dist = sum(a != b for a, b in zip(best[1], sig))
+        out[field] = {'value': best[0], 'dist': dist, 'nbits': len(t['bits'])}
+    bars = sum(d.get(k, 0) for k in FAN_BITS)
+    contiguous = all(d.get(k, 0) for k in FAN_BITS[:bars])
+    out['fan'] = {'value': str(bars), 'dist': 0 if contiguous else 1, 'nbits': bars}
+    return out
+
+
+def now():
+    return datetime.datetime.now().strftime('%H:%M:%S.%f')[:-3]
+
+
+def push(kind, data):
+    msg = json.dumps({'kind': kind, 'data': data})
+    for q in list(listeners):
+        try:
+            q.put_nowait(msg)
+        except queue.Full:
+            pass
+
+
+def add_log(text):
+    with lock:
+        state['log'].append(text)
+        del state['log'][:-300]
+    push('log', text)
+
+
+def record(line):
+    global rec_file
+    if rec_file:
+        rec_file.write(f'{now()} {line}\n')
+
+
+RE_VISOR = re.compile(r'VISOR 0x42 bloco (\d) \((\d+) bits\): ([01 ]+)$')
+RE_LEDS = re.compile(r'LEDS \(HEF, (\d+) bits enviados\): ([01]+)')
+RE_TECLAS = re.compile(r'TECLAS 0x43 \((\d+) bits\) DO: ([01]+)')
+RE_DIF = re.compile(r'repouso=(\d) -> diferente: (.*)$')
+RE_BLOCO = re.compile(r'BLOCO (\d+) transicoes, (\d+) us, mudaram:([A-Z ]*), fim D(\d) C(\d) E(\d) O(\d) S(\d)(.*)$')
+RE_CLK = re.compile(r'CLOCK min alto (\d+) ns / baixo (\d+) ns \(~(\d+) kHz\)')
+RE_NS = re.compile(r'(\d+) ns/amostra')
+RE_LOST = re.compile(r'(\d+) blocos perdidos')
+RE_COUNTS = re.compile(r'# visor=(\d+) teclas=(\d+) outros=(\d+) leds=(\d+) pedidos=(\d+) blocos_perdidos=(\d+)')
+
+
+def handle(line):
+    record(line)
+    if line.startswith('RAW '):
+        return
+    with lock:
+        state['last_rx'] = time.time()
+    body = re.sub(r'^\[\d+ ms\]\s*', '', line)
+    m = RE_VISOR.search(body)
+    if m:
+        blk, bits = int(m.group(1)), m.group(3).replace(' ', '')
+        with lock:
+            old = state['display'].get(blk)
+            changed = [i for i in range(min(len(bits), len(old or ''))) if old[i] != bits[i]] if old else []
+            state['display'][blk] = bits
+            if changed:
+                state['display_changed'][blk] = {'t': time.time(), 'bits': changed}
+        push('display', {'block': blk, 'bits': bits, 'changed': changed})
+        dv = decode_values()
+        if dv is not None:
+            with lock:
+                old_dv = state.get('decoded')
+                state['decoded'] = dv
+            push('decoded', dv)
+            if old_dv and any(old_dv.get(f, {}).get('value') != dv[f]['value'] for f in dv):
+                add_log(f'{now()} VALORES: ' + ', '.join(f"{f}={dv[f]['value']}" for f in dv))
+        if changed:
+            add_log(f'{now()} visor bloco {blk}: mudaram os bits {",".join(str(c + 1) for c in changed)}')
+        return
+    m = RE_LEDS.search(body)
+    if m:
+        bits = m.group(2)
+        with lock:
+            old = state['leds']
+            changed = [i for i in range(12) if old and old[i] != bits[i]]
+            state['leds'] = bits
+        push('leds', {'bits': bits, 'changed': changed})
+        if changed:
+            add_log(f'{now()} LEDs: mudaram as posicoes {",".join(str(c + 1) for c in changed)} -> {bits}')
+        return
+    m = RE_TECLAS.search(body)
+    if m:
+        with lock:
+            state['keys'] = {'bits': m.group(2), 'diff': None}
+        return
+    m = RE_DIF.search(body)
+    if m:
+        with lock:
+            k = state['keys'] or {'bits': ''}
+            k['diff'] = m.group(2)
+            k['t'] = now()
+            state['keys'] = k
+        push('keys', k)
+        add_log(f'{now()} TECLA: {m.group(2)}')
+        return
+    if 'DO desceu' in body:
+        with lock:
+            state['do_events'] += 1
+        push('do', {'level': 0})
+        add_log(f'{now()} DO desceu (pedido de tecla)')
+        return
+    if 'DO subiu' in body:
+        push('do', {'level': 1})
+        return
+    m = RE_BLOCO.search(body)
+    if m:
+        bus = {'n': int(m.group(1)), 'us': int(m.group(2)), 'changed': m.group(3).split()}
+        pins = dict(zip(['DATA', 'CLOCK', 'CE', 'DO', 'STR'], [int(m.group(i)) for i in range(4, 9)]))
+        rest = m.group(9)
+        c = RE_CLK.search(rest)
+        if c:
+            bus.update({'hi_ns': int(c.group(1)), 'lo_ns': int(c.group(2)), 'khz': int(c.group(3))})
+        n = RE_NS.search(rest)
+        if n:
+            bus['ns_sample'] = int(n.group(1))
+        lost = RE_LOST.search(rest)
+        bus['lost'] = int(lost.group(1)) if lost else 0
+        bus['cut'] = 'CORTADO' in rest
+        bus['full'] = 'BUFFER CHEIO' in rest
+        with lock:
+            state['bus'] = bus
+            state['pins'] = pins
+        push('bus', {'bus': bus, 'pins': pins})
+        return
+    m = RE_COUNTS.search(line)
+    if m:
+        keys = ['visor', 'teclas', 'outros', 'leds', 'pedidos', 'perdidos']
+        with lock:
+            state['counts'] = dict(zip(keys, map(int, m.groups())))
+        push('counts', state['counts'])
+        return
+    if line.startswith('#'):
+        with lock:
+            state['banner'].append(line)
+            del state['banner'][:-6]
+        add_log(f'{now()} {line}')
+        return
+    add_log(f'{now()} {body}')
+
+
+def serial_loop(port_arg):
+    while True:
+        port = port_arg or next(iter(sorted(glob.glob('/dev/ttyUSB*') + glob.glob('/dev/ttyACM*'))), None)
+        if not port:
+            with lock:
+                state['connected'] = False
+            push('status', {'connected': False, 'port': None})
+            time.sleep(1)
+            continue
+        try:
+            ser = serial.Serial(port, 921600, timeout=0.3)
+        except Exception as e:
+            push('status', {'connected': False, 'port': port, 'error': str(e)})
+            time.sleep(1)
+            continue
+        global ser_ref
+        ser_ref = ser
+        with lock:
+            state['connected'], state['port'] = True, port
+        push('status', {'connected': True, 'port': port})
+        buf = b''
+        last_s = 0
+        try:
+            while True:
+                data = ser.read(4096)
+                if time.time() - last_s > 5:
+                    with ser_lock:
+                        ser.write(b's')
+                    last_s = time.time()
+                if not data:
+                    continue
+                buf += data
+                while b'\n' in buf:
+                    raw, buf = buf.split(b'\n', 1)
+                    handle(raw.decode('utf-8', 'replace').rstrip('\r'))
+        except Exception as e:
+            with lock:
+                state['connected'] = False
+            push('status', {'connected': False, 'port': port, 'error': str(e)})
+            try:
+                ser.close()
+            except Exception:
+                pass
+            time.sleep(1)
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def _json(self, obj, code=200):
+        body = json.dumps(obj).encode()
+        self.send_response(code)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path == '/':
+            body = PAGE.encode()
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        elif self.path == '/state':
+            with lock:
+                self._json(state)
+        elif self.path == '/events':
+            q = queue.Queue(maxsize=2000)
+            listeners.append(q)
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/event-stream')
+            self.send_header('Cache-Control', 'no-cache')
+            self.end_headers()
+            try:
+                while True:
+                    try:
+                        msg = q.get(timeout=10)
+                        self.wfile.write(f'data: {msg}\n\n'.encode())
+                    except queue.Empty:
+                        self.wfile.write(b': ping\n\n')
+                    self.wfile.flush()
+            except Exception:
+                pass
+            finally:
+                listeners.remove(q)
+        else:
+            self.send_error(404)
+
+    def do_POST(self):
+        global rec_file
+        n = int(self.headers.get('Content-Length') or 0)
+        data = json.loads(self.rfile.read(n) or b'{}')
+        if self.path == '/record':
+            if data.get('on') and not rec_file:
+                os.makedirs(os.path.join(ROOT, 'analysis', 'captures'), exist_ok=True)
+                name = datetime.datetime.now().strftime('sessao_%Y%m%d_%H%M%S.log')
+                rec_file = open(os.path.join(ROOT, 'analysis', 'captures', name), 'a', encoding='utf-8', buffering=1)
+                with lock:
+                    state['recording'] = 'analysis/captures/' + name
+                add_log(f'{now()} *** a gravar em analysis/captures/{name}')
+            elif not data.get('on') and rec_file:
+                rec_file.close()
+                rec_file = None
+                add_log(f'{now()} *** gravação parada: {state["recording"]}')
+                with lock:
+                    state['recording'] = None
+            push('rec', {'file': state['recording']})
+            self._json({'file': state['recording']})
+        elif self.path == '/press':
+            kd, reps = int(data.get('kd', 0)), int(data.get('reps', 1))
+            label = str(data.get('label', ''))[:40]
+            if not (1 <= kd <= 30 and 1 <= reps <= 10) or not ser_ref:
+                self._json({'ok': False}, 400)
+                return
+            record(f'### TESTE: {label} (KD{kd} x{reps})')
+            add_log(f'{now()} ### TESTE: {label} (KD{kd} x{reps})')
+            with ser_lock:
+                ser_ref.write(f'k{kd}x{reps}\n'.encode())
+            self._json({'ok': True})
+        elif self.path == '/snap':
+            entry = {k: str(data.get(k, '')).strip()[:20] for k in ('left', 'right', 'fan', 'note')}
+            entry['note'] = str(data.get('note', '')).strip()[:80]
+            with lock:
+                entry['blocks'] = {str(k): v for k, v in state['display'].items()}
+                entry['leds'] = state['leds']
+            entry['t'] = now()
+            os.makedirs(os.path.join(ROOT, 'analysis', 'captures'), exist_ok=True)
+            path = os.path.join(ROOT, 'analysis', 'captures', 'visor_registos.jsonl')
+            with open(path, 'a', encoding='utf-8') as f:
+                f.write(json.dumps(entry, ensure_ascii=False) + '\n')
+            with lock:
+                state['snaps'] = sum(1 for _ in open(path, encoding='utf-8'))
+                state['last_snap'] = {k: entry[k] for k in ('left', 'right', 'fan', 'note', 't')}
+            record('### VISOR: ' + json.dumps({k: entry[k] for k in ('left', 'right', 'fan', 'note')}, ensure_ascii=False))
+            add_log(f"{now()} ### VISOR registado: esq={entry['left']} dir={entry['right']} vent={entry['fan']} {entry['note']}")
+            push('snap', {'count': state['snaps'], 'last': state['last_snap']})
+            build_tables()
+            self._json({'ok': True, 'count': state['snaps']})
+        elif self.path == '/mark':
+            text = str(data.get('text', '')).strip()[:120]
+            if text:
+                record(f'### MARCA: {text}')
+                add_log(f'{now()} ### MARCA: {text}')
+            self._json({'ok': True})
+        else:
+            self.send_error(404)
+
+
+class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+
+PAGE = r'''<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climatronic ao vivo</title>
+<style>
+:root{--g:#2A2E33;--paper:#EEF0EE;--ink:#1C2226;--muted:#5D666B;--pcb:#1E6A4C;--red:#E0372C;--gold:#9A6B12;--rule:#CDD3CF}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Barlow",system-ui,sans-serif}
+header{background:var(--g);color:#eee;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header h1{font:600 22px "Barlow Condensed",system-ui,sans-serif;margin:0}
+.pill{padding:3px 10px;border-radius:999px;font-weight:600;font-size:13px}.on{background:#1E6A4C}.off{background:#8a2a22}.warn{background:#9A6B12}
+button{font:600 14px system-ui;padding:7px 14px;border-radius:6px;border:1px solid #1E6A4C;background:#1E6A4C;color:#fff;cursor:pointer}
+button.rec{background:#C8281F;border-color:#C8281F}button.ghost{background:#fff;color:var(--ink);border-color:#9aa39f}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;padding:16px 20px;max-width:1400px;margin:0 auto}
+section{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+h2{font:600 17px "Barlow Condensed",system-ui,sans-serif;margin:0 0 8px}
+.row{display:flex;align-items:center;gap:8px;margin:5px 0;flex-wrap:wrap}.lab{width:70px;font-weight:600;font-size:13px}
+.bits{display:flex;gap:2px;flex-wrap:nowrap}.bit{width:13px;height:18px;border-radius:2px;background:#dfe4e1;position:relative}
+.bit.one{background:#C8281F}.bit.ctl{outline:1px solid #9A6B12}.bit.ctl.one{background:#9A6B12}.bit.dd{outline:1px dashed #555}
+.bit.gap{margin-left:6px}.bit.chg{box-shadow:0 0 0 3px #2b8cff}
+.leds{display:flex;gap:8px}.led{width:34px;height:34px;border-radius:50%;background:#2d2f33;border:2px solid #111;display:grid;place-items:center;color:#aaa;font-size:12px}
+.led.one{background:#ffb02e;color:#222;box-shadow:0 0 12px #ffb02e}.led.chg{border-color:#2b8cff}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px}.kv b{color:var(--muted);font-weight:600}
+.pins{display:flex;gap:8px}.pin{padding:4px 8px;border-radius:5px;background:#dfe4e1;font-weight:600;font-size:13px}.pin.one{background:#1E6A4C;color:#fff}
+#log{height:300px;overflow:auto;font:12.5px/1.35 ui-monospace,Menlo,monospace;background:#16191c;color:#d8dcd9;border-radius:6px;padding:8px;white-space:pre-wrap}
+.marks{display:flex;flex-wrap:wrap;gap:6px}.marks button{background:#fff;color:var(--ink);border-color:#9aa39f;font-weight:500}
+.marks button:hover{border-color:#1E6A4C}#press button:not(:disabled){border-color:#C8281F}button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text]{font:inherit;padding:6px 8px;border:1px solid #9aa39f;border-radius:6px;min-width:220px}
+.hint{color:var(--muted);font-size:13px}.ctrl{font-size:13px;margin-top:6px}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Climatronic ao vivo</h1><span id="conn" class="pill off">ESP32 desligado</span><span id="age" class="hint" style="color:#bbb"></span>
+<span style="flex:1"></span><span id="recname" class="hint" style="color:#ddd"></span><button id="rec" class="rec">● Gravar</button></header>
+<main>
+<div>
+<section style="background:#1A1C1F;color:#eee;border-color:#000"><h2 style="color:#ddd">Valores lidos do painel</h2>
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:baseline" id="vals"></div>
+<p class="hint" style="color:#9aa">Comparação com a tabela feita a partir dos teus registos. “≈” quando o padrão não é exatamente igual a nenhum registado.</p></section>
+<section style="margin-top:16px"><h2>Visor (LC75854, escrita 0x42)</h2>
+<div id="disp"></div>
+<div class="ctrl" id="ctl"></div>
+<p class="hint">Vermelho = bit a 1. Dourado = bits de controlo. Contorno azul = mudou na última atualização. O visor é reescrito a cada ~5 s e quando algo muda.</p></section>
+<section style="margin-top:16px"><h2>LEDs de estado (HEF4894B)</h2><div class="leds" id="leds"></div>
+<p class="hint">Posições 1–12 pela ordem em que os bits chegam. Atualizados a cada ~1 s.</p></section>
+<section style="margin-top:16px;border-color:#1E6A4C"><h2>Descodificar o visor</h2>
+<p class="hint">1) Carrega no botão físico (ex.: Temp. esq. +). 2) Quando o visor mudar, escreve o que ele mostra e carrega <b>Enter</b> (ou Registar). Escreve LO/HI se for o caso. Os campos que não mudaram podem ficar como estão.</p>
+<div class="row"><span class="lab">Temp. esq.</span><button class="ghost" data-f="left" data-d="-0.5">−0,5</button><input type="text" id="sl" style="min-width:80px;width:80px" placeholder="22.0"><button class="ghost" data-f="left" data-d="0.5">+0,5</button>
+<span class="lab" style="margin-left:14px">Temp. dir.</span><button class="ghost" data-f="right" data-d="-0.5">−0,5</button><input type="text" id="sr" style="min-width:80px;width:80px" placeholder="22.0"><button class="ghost" data-f="right" data-d="0.5">+0,5</button></div>
+<div class="row"><span class="lab">Ventilação</span><button class="ghost" data-f="fan" data-d="-1">−1</button><input type="text" id="sf" style="min-width:60px;width:60px" placeholder="3"><button class="ghost" data-f="fan" data-d="1">+1</button>
+<span class="lab" style="margin-left:14px">Nota</span><input type="text" id="sn" placeholder="ex.: AUTO, ↓ pés, ecrã do meio…"></div>
+<div class="row"><span class="lab">Varrimento</span><select id="sweep"><option value="">nenhum (escrevo eu)</option>
+<option value="left:1">Temp. esq. a subir (LO → HI)</option><option value="left:-1">Temp. esq. a descer (HI → LO)</option>
+<option value="right:1">Temp. dir. a subir (LO → HI)</option><option value="right:-1">Temp. dir. a descer (HI → LO)</option>
+<option value="fan:1">Ventilação a subir</option><option value="fan:-1">Ventilação a descer</option></select>
+<span class="hint">depois de cada registo, o campo passa sozinho para o valor seguinte</span></div>
+<div class="row"><button id="snapbtn">Registar o que o visor mostra</button><span class="hint" id="snapinfo">0 registos</span></div></section>
+<section style="margin-top:16px;border-color:#C8281F"><h2>Testar botões (escrita pelo DO)</h2>
+<p class="hint">O ESP32 faz o pedido de tecla e responde à leitura do MCU com a tecla escolhida. Se o LC75854 continuar a puxar o DO, o MCU lê "nenhuma tecla" e nada acontece. Vê o resultado no registo (linha TECLAS e # INJ).</p>
+<div class="row"><label><input type="checkbox" id="arm"> <b>Ativar escrita</b></label>
+<label style="margin-left:12px">repetições <select id="reps"><option>1</option><option>3</option><option>6</option></select></label></div>
+<div class="marks" id="press"></div></section>
+<section style="margin-top:16px"><h2>Marcas (para descodificar)</h2>
+<p class="hint">Com a gravação ligada: clica na marca e logo a seguir carrega <b>uma vez</b> no botão do painel. Espera ~3 s entre botões.</p>
+<div class="marks" id="marks"></div>
+<div class="row" style="margin-top:8px"><input type="text" id="free" placeholder="outra marca (ex.: destrancar)"><button class="ghost" id="addmark">Marcar</button></div></section>
+</div>
+<div>
+<section><h2>Teclas e DO</h2><div class="kv" id="keys"></div></section>
+<section style="margin-top:16px"><h2>Bus</h2><div class="pins" id="pins"></div><div class="kv" id="bus" style="margin-top:8px"></div></section>
+<section style="margin-top:16px"><h2>Registo</h2><div id="log"></div></section>
+</div>
+</main>
+<script>
+const MARKS=["destrancar","ACC ligado","AUTO esq.","AUTO dir.","Recirculação","ECON","OFF","Ventilação +","Ventilação −",
+"Temp. esq. +","Temp. esq. −","Temp. dir. +","Temp. dir. −","Ar ↑ para-brisas","Ar → face","Ar ↓ pés","Desemb. frente","Desemb. trás","luzes ligadas","luzes desligadas"];
+const $=id=>document.getElementById(id);
+const KEYS=[["Recirculação",11],["ECON",12],["Recirc. automática (KD13?)",13],["Desemb. frente",14],["Ar ↑ para-brisas",16],["Ar → face",17],["Ar ↓ pés",18],
+["Desemb. trás",19],["Temp. esq. +",21],["Temp. esq. −",22],["Ventilação −",23],["AUTO esq.",24],["Temp. dir. +",26],["Temp. dir. −",27],["Ventilação +",28],["AUTO dir.",29]];
+let S={display:{},leds:null,keys:null,bus:{},pins:{},counts:{}}, last=0, chg={}, ledchg=[];
+function post(u,b){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json())}
+KEYS.forEach(([n,kd])=>{const b=document.createElement('button');b.textContent=n+' · KD'+kd;b.disabled=true;
+  b.onclick=()=>post('/press',{kd:kd,reps:+$('reps').value,label:n});$('press').appendChild(b)});
+$('arm').onchange=()=>{document.querySelectorAll('#press button').forEach(b=>b.disabled=!$('arm').checked)};
+const FID={left:'sl',right:'sr',fan:'sf'};
+const SEQ=['LO'];for(let t=16;t<=28.001;t+=0.5)SEQ.push(t.toFixed(1));SEQ.push('HI');
+function stepVal(f,dir){const el=$(FID[f]);const cur=(el.value||el.placeholder).trim().toUpperCase().replace(',','.');
+  if(f==='fan'){const n=parseInt(cur);el.value=String(isNaN(n)?0:Math.max(0,n+dir));return}
+  let i=SEQ.indexOf(cur);if(i<0){const v=parseFloat(cur);i=isNaN(v)?0:SEQ.indexOf((Math.round(v*2)/2).toFixed(1));if(i<0)i=0}
+  el.value=SEQ[Math.min(SEQ.length-1,Math.max(0,i+dir))]}
+document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>stepVal(b.dataset.f,parseFloat(b.dataset.d)>0?1:-1));
+function snap(){post('/snap',{left:$('sl').value,right:$('sr').value,fan:$('sf').value,note:$('sn').value}).then(r=>{$('snapinfo').textContent=r.count+' registos';$('sn').value='';
+  const sw=$('sweep').value;if(sw){const [f,d]=sw.split(':');stepVal(f,+d);$(FID[f]).select()}})}
+$('snapbtn').onclick=snap;['sl','sr','sf','sn'].forEach(id=>$(id).onkeydown=e=>{if(e.key==='Enter')snap()});
+MARKS.forEach(m=>{const b=document.createElement('button');b.textContent=m;b.onclick=()=>post('/mark',{text:m});$('marks').appendChild(b)});
+$('addmark').onclick=()=>{const v=$('free').value.trim();if(v){post('/mark',{text:v});$('free').value=''}};
+$('free').onkeydown=e=>{if(e.key==='Enter')$('addmark').click()};
+let recOn=false;
+$('rec').onclick=()=>post('/record',{on:!recOn}).then(r=>setRec(r.file));
+function setRec(f){recOn=!!f;$('rec').textContent=recOn?'■ Parar gravação':'● Gravar';$('recname').textContent=f?('a gravar: '+f):''}
+function drawDisplay(){
+  const d=$('disp');d.innerHTML='';
+  for(const blk of [0,1,2,3]){
+    const bits=S.display[blk];const row=document.createElement('div');row.className='row';
+    row.innerHTML='<span class="lab">bloco '+blk+'</span>';const w=document.createElement('div');w.className='bits';
+    const ch=chg[blk]&&Date.now()-chg[blk].t<6000?new Set(chg[blk].bits):new Set();
+    (bits||'').split('').forEach((c,i)=>{const s=document.createElement('span');
+      const isCtl=(blk===0&&i>=44&&i<54)||(blk>0&&i>=40&&i<54);const isDD=i>=54;
+      s.className='bit'+(c==='1'?' one':'')+(isCtl?' ctl':'')+(isDD?' dd':'')+(i%8===0&&i?' gap':'')+(ch.has(i)?' chg':'');
+      s.title=(blk===0?'D'+(i+1):'bit '+(i+1))+' = '+c;w.appendChild(s)});
+    if(!bits){w.innerHTML='<span class="hint">à espera…</span>'}
+    row.appendChild(w);d.appendChild(row)}
+  const b0=S.display[0];
+  if(b0&&b0.length===56){const g=i=>b0[i-1];
+    $('ctl').innerHTML='Controlo (bloco 0): <b>visor '+(g(53)==='0'?'LIGADO':'DESLIGADO')+'</b> (SC='+g(53)+') · S0S1='+g(47)+g(48)+' · K0K1='+g(49)+g(50)+' · P0P1='+g(51)+g(52)+' · DR='+g(54)}
+}
+const LEDN=['AUTO','—','—','AUTO','Desemb. trás','Ar ↓','Ar →','Ar ↑','Desemb. frente','Recirc. auto','ECON','Recirc.'];
+function drawVals(){const v=S.decoded||{};const lab={left:'Temp. esq.',right:'Temp. dir.',fan:'Ventilação (barras, 12 máx.)'};
+  let h='';for(const f of ['left','right','fan']){const x=v[f];
+    h+='<div><div style="color:#9aa;font-size:13px">'+lab[f]+'</div><div style="font:700 44px Barlow Condensed,system-ui;color:#E0372C;text-shadow:0 0 10px rgba(224,55,44,.5)">'+
+    (x?((x.dist?'≈':'')+x.value.replace('.',',')):'<span style="font-size:16px;color:#777">falta registar</span>')+'</div></div>'}
+  const on=(S.leds||'').split('').map((c,i)=>c==='1'?LEDN[i]:null).filter(x=>x&&x!=='—');
+  h+='<div><div style="color:#9aa;font-size:13px">LEDs acesos</div><div style="font-size:18px;color:#ffb02e">'+([...new Set(on)].join(' · ')||'nenhum')+'</div></div>';
+  $('vals').innerHTML=h}
+function drawLeds(){const l=$('leds');l.innerHTML='';const b=S.leds||'';for(let i=0;i<12;i++){const s=document.createElement('div');
+  s.className='led'+(b[i]==='1'?' one':'')+(ledchg.includes(i)?' chg':'');s.textContent=i+1;l.appendChild(s)}}
+function drawKeys(){const k=S.keys;const doL=S.pins.DO;
+  $('keys').innerHTML='<b>DO agora</b><span>'+(doL===undefined?'—':(doL?'1 (repouso, alto)':'0 (há tecla / pedido)'))+'</span>'+
+  '<b>Última leitura</b><span>'+(k?(k.diff||'')+' <span class="hint">'+(k.t||'')+'</span>':'nenhuma ainda (carrega num botão)')+'</span>'+
+  '<b>Bits DO</b><span style="font-family:ui-monospace,monospace;font-size:12px">'+(k?k.bits:'—')+'</span>'+
+  '<b>Pedidos</b><span>'+(S.counts.pedidos??'—')+'</span>'}
+function drawBus(){const p=$('pins');p.innerHTML='';for(const n of ['DATA','CLOCK','CE','DO','STR']){const s=document.createElement('span');
+  s.className='pin'+(S.pins[n]?' one':'');s.textContent=n+' '+(S.pins[n]??'?');p.appendChild(s)}
+  const b=S.bus,c=S.counts;
+  $('bus').innerHTML='<b>Relógio</b><span>'+(b.khz?('~'+b.khz+' kHz (alto '+b.hi_ns+' ns, baixo '+b.lo_ns+' ns)'):'—')+'</span>'+
+  '<b>Amostragem</b><span>'+(b.ns_sample?b.ns_sample+' ns/amostra':'—')+'</span>'+
+  '<b>Tramas</b><span>visor '+(c.visor??'—')+' · teclas '+(c.teclas??'—')+' · LEDs '+(c.leds??'—')+'</span>'+
+  '<b>Perdidos</b><span>'+(b.lost||0)+(b.cut?' · CORTADO':'')+(b.full?' · BUFFER CHEIO':'')+'</span>'}
+function addLog(t){const l=$('log');const at=l.scrollTop+l.clientHeight>=l.scrollHeight-20;l.textContent+=t+'\n';
+  if(l.textContent.length>60000)l.textContent=l.textContent.slice(-40000);if(at)l.scrollTop=l.scrollHeight}
+function setConn(c,port){$('conn').className='pill '+(c?'on':'off');$('conn').textContent=c?('ESP32 ligado ('+port+')'):'ESP32 desligado'}
+fetch('/state').then(r=>r.json()).then(st=>{S=Object.assign(S,st);$('snapinfo').textContent=(st.snaps||0)+' registos';setConn(st.connected,st.port);setRec(st.recording);
+  (st.log||[]).forEach(addLog);drawDisplay();drawLeds();drawKeys();drawBus();drawVals()});
+const es=new EventSource('/events');
+es.onmessage=e=>{const m=JSON.parse(e.data),d=m.data;last=Date.now();
+  if(m.kind==='display'){S.display[d.block]=d.bits;if(d.changed.length)chg[d.block]={t:Date.now(),bits:d.changed};drawDisplay()}
+  else if(m.kind==='leds'){S.leds=d.bits;if(d.changed.length)ledchg=d.changed;drawLeds();drawVals()}
+  else if(m.kind==='keys'){S.keys=d;drawKeys()}
+  else if(m.kind==='bus'){S.bus=d.bus;S.pins=d.pins;drawBus();drawKeys()}
+  else if(m.kind==='counts'){S.counts=d;drawBus();drawKeys()}
+  else if(m.kind==='log'){addLog(d)}
+  else if(m.kind==='status'){setConn(d.connected,d.port)}
+  else if(m.kind==='decoded'){S.decoded=d;drawVals()}
+  else if(m.kind==='rec'){setRec(d.file)}
+  else if(m.kind==='snap'){$('snapinfo').textContent=d.count+' registos (último: esq '+d.last.left+', dir '+d.last.right+', vent '+d.last.fan+')'}};
+setInterval(()=>{$('age').textContent=last?('último dado há '+Math.round((Date.now()-last)/1000)+' s'):'';drawDisplay()},1000);
+</script></body></html>'''
+
+
+def main():
+    port = sys.argv[1] if len(sys.argv) > 1 else None
+    build_tables()
+    threading.Thread(target=serial_loop, args=(port,), daemon=True).start()
+    srv = Server(('127.0.0.1', PORT_HTTP), Handler)
+    print(f'Interface em http://localhost:{PORT_HTTP}  (Ctrl+C para sair)', flush=True)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == '__main__':
+    main()

@@ -407,6 +407,18 @@ O CE e o DO têm um pull-up de 10 kΩ na placa, por isso usam resistências maio
 - Página ao vivo: `python3 work/esp32/painel_live.py` e abrir `http://localhost:8765`.
 - Captura em texto: `python3 work/esp32/capture.py` (guarda em `analysis/captures/`).
 
+### Teste de 1 botão com 2 PC817
+O teste mínimo antes de soldar os 8: a Recirculação com 2 PC817 ligados como na montagem final. Os LEDs acendem-se à mão, encostando um fio ao 3V3 do ESP32, sem firmware novo.
+
+![Teste de um botão: dois PC817 entre os pontos 46 e 50, acesos à mão a partir do 3V3](docs/img/teste_um_botao.png)
+
+- **Peças:** 2 × PC817, 2 × 470 Ω, 2 fios soldados aos pontos 46 e 50, fios curtos.
+- **Porquê 2 e não 1:** no final o sinal passa por 2 PC817 seguidos (grupo e coluna); com 1 o botão também funciona, mas não testa a montagem final.
+- **Ligações:** pino 2 dos dois ao GND do ESP32; pino 1 de cada um a uma 470 Ω, com as outras pontas juntas num fio de teste; pino 4 do PC817 do grupo ao ponto 46; pino 3 do grupo ao pino 4 da coluna (ponto comum); pino 3 da coluna ao ponto 50.
+- **Teste:** com o painel e o ESP32 ligados, encostar o fio de teste ao 3V3 durante ~0,5 s muda a Recirculação (tecla 11).
+- **Se não funcionar:** confirmar a orientação (ponto = pino 1); medir ~1,1–1,2 V entre os pinos 1 e 2 de cada PC817 com o fio encostado; experimentar só 1 PC817 (4 no 46, 3 no 50). Se funcionar com 1 e não com 2, a margem é curta e os pontos 46–49 apanham-se do lado do chip da resistência de 12 kΩ.
+- O fio de teste só toca no 3V3, nunca no 5V nem no VIN. O ponto comum não liga ao GND.
+
 ### O BC817 (escrita pelo DO, só na montagem de teste)
 ![BC817 marcado 6B: 1 base, 2 emissor, 3 coletor](docs/img/bc817.png)
 

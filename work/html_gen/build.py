@@ -1033,6 +1033,44 @@ def svg_button_zoom():
     return (f'<svg viewBox="0 0 1000 300" role="img" aria-labelledby="t-zoom"><title id="t-zoom">Um botão por dentro: uma dupla de pernas vai ao fio do grupo e a outra ao fio da coluna</title>' + "".join(o) + "</svg>")
 
 
+def svg_test_botao():
+    """Teste mínimo de um botão (Recirculação) com 2 PC817, acesos à mão a partir do 3V3."""
+    G = INK; o = []
+    BX0, BX1 = 300, 450
+    rows = [(60, "PC817 do GRUPO", "faz de L3", KSCOL[3], "ponto 46", "KS3 · grupo azul"),
+            (260, "PC817 da COLUNA", "faz de C1", KI_COL[1], "ponto 50", "KI1 · coluna 1")]
+    # 3V3 e o toque
+    o.append('<text x="20" y="182" class="h">3V3</text><text x="20" y="198" class="s">do ESP32</text>')
+    o.append(ln([(62, 185), (112, 185)], C33, 3) + f'<circle cx="118" cy="185" r="6" fill="#fff" stroke="{G}" stroke-width="2"/>')
+    o.append(f'<circle cx="150" cy="185" r="6" fill="#fff" stroke="{G}" stroke-width="2"/>' + ln([(156, 185), (190, 185)], C33, 3))
+    o.append(f'<path d="M114,168 Q134,150 154,168" fill="none" stroke="{RED}" stroke-width="2" stroke-dasharray="4 3"/>')
+    o.append(f'<text x="134" y="140" class="s" text-anchor="middle" style="fill:{RED}">o teu toque</text>')
+    o.append(f'<text x="134" y="218" class="s" text-anchor="middle">fio de teste</text><text x="134" y="234" class="s" text-anchor="middle">~0,5 s</text>')
+    o.append(dot(190, 185, C33) + ln([(190, 85), (190, 285)], C33, 3))
+    for y0, title, sub, col, pt, net in rows:
+        y1, y2 = y0 + 25, y0 + 85
+        o.append(ln([(190, y1), (225, y1)], C33, 3) + res_h(250, y1, "470 Ω", label_dy=-13) + ln([(275, y1), (BX0, y1)], C33, 3))
+        o.append(f'<rect x="{BX0}" y="{y0}" width="{BX1-BX0}" height="110" rx="6" fill="{CHIP}"/><circle cx="{BX0+14}" cy="{y0+14}" r="5" fill="#bbb"/>')
+        o.append(chip_txt((BX0 + BX1) / 2, y0 + 52, title, "middle", size=14, weight=700))
+        o.append(chip_txt((BX0 + BX1) / 2, y0 + 70, sub, "middle", col="#ddd", size=12, weight=500))
+        o.append(chip_txt(BX0 + 8, y1 + 4, "1", col=PINC, size=13) + chip_txt(BX0 + 8, y2 + 4, "2", col=PINC, size=13))
+        o.append(chip_txt(BX1 - 8, y1 + 4, "4", "end", col=PINC, size=13) + chip_txt(BX1 - 8, y2 + 4, "3", "end", col=PINC, size=13))
+        o.append(ln([(BX0, y2), (270, y2)], G, 2.4) + gsym(270, y2) + f'<text x="222" y="{y2+36}" class="s">GND do ESP32</text>')
+        o.append(f'<circle cx="700" cy="{y1 if y0 == 60 else y2}" r="13" fill="#E9B949" stroke="#9A7A2A" stroke-width="2"/>')
+    # lado do painel
+    o.append(ln([(BX1, 85), (687, 85)], KSCOL[3], 3.5))
+    o.append(f'<text x="722" y="81" class="h" style="fill:{KSCOL[3]}">ponto 46</text><text x="722" y="98" class="s">KS3 · grupo azul (pad dourado)</text>')
+    o.append(ln([(BX1, 145), (500, 145), (500, 285), (BX1, 285)], G, 3) + dot(500, 215))
+    o.append('<text x="512" y="210" class="h">ponto comum</text><text x="512" y="227" class="s">só junta estes dois pinos</text>')
+    o.append(ln([(BX1, 345), (687, 345)], KI_COL[1], 3.5))
+    o.append(f'<text x="722" y="341" class="h" style="fill:{KI_COL[1]}">ponto 50</text><text x="722" y="358" class="s">KI1 · coluna 1 (pad dourado)</text>')
+    o.append('<rect x="670" y="40" width="310" height="340" rx="14" fill="none" stroke="#8C9590" stroke-dasharray="6 5"/>')
+    o.append('<text x="966" y="62" class="s" text-anchor="end" style="fill:#5D666B">painel (lado dos chips)</text>')
+    o.append('<text x="20" y="420" class="s"><tspan font-weight="600">Funcionamento:</tspan> encostas o fio ao 3V3 → os LEDs dos dois PC817 acendem → os transístores ligam o ponto 46 ao 50 → o painel vê a Recirculação.</text>')
+    o.append('<text x="20" y="440" class="s">Na montagem de teste o GND do ESP32 já está ligado ao fio preto (B8), por isso não é preciso mais nenhum fio. O ponto preto em cada PC817 marca o pino 1.</text>')
+    return ('<svg viewBox="0 0 1000 455" role="img" aria-labelledby="t-tb"><title id="t-tb">Teste de um botão: dois PC817 entre os pontos 46 e 50, acesos à mão a partir do 3V3</title>' + "".join(o) + "</svg>")
+
+
 # ---------------------------------------------------------------- blocos de texto da página
 def key_table():
     keys = [("Recirculação", 11, 3, 1), ("ECON", 12, 3, 2), ("Recirculação automática", "13?", 3, 3), ("Desembaciador frente", 14, 3, 4),
@@ -1123,7 +1161,7 @@ def datasheets_list():
 
 def main():
     tpl = open(os.path.join(os.path.dirname(__file__), "template.html"), encoding="utf-8").read()
-    html = tpl.replace("{{SVG_BUS}}", svg_bus()).replace("{{SVG_CCB}}", svg_ccb()).replace("{{SVG_ESP}}", svg_esp()).replace("{{SVG_TEST}}", svg_test()).replace("{{SVG_MATRIX}}", svg_matrix()).replace("{{SVG_OPTOS}}", svg_optos()).replace("{{SVG_PC817}}", svg_pc817()).replace("{{SVG_INSIDE}}", svg_pc817_inside()).replace("{{SVG_CUT}}", svg_cut()).replace("{{SVG_RIBBON}}", svg_ribbon()).replace("{{SVG_FULL}}", svg_full()).replace("{{SVG_BC817}}", svg_bc817()).replace("{{RES_KIT}}", res_kit_table()).replace("{{SVG_FINAL_MAIN}}", svg_final_main()).replace("{{SVG_FINAL_SEATS}}", svg_final_seats()).replace("{{SVG_PINOUTS}}", svg_pinouts()).replace("{{SVG_SWITCH}}", svg_switch()).replace("{{SVG_BTN_ZOOM}}", svg_button_zoom()).replace("{{SVG_NET_KS}}", svg_buttons_net("ks")).replace("{{SVG_NET_KI}}", svg_buttons_net("ki")).replace("{{KEY_TABLE}}", key_table()).replace("{{LEDS_VISOR}}", leds_visor()).replace("{{OUTRAS_MEDICOES}}", outras_medicoes()).replace("{{GALLERY}}", gallery()).replace("{{DATASHEETS}}", datasheets_list())
+    html = tpl.replace("{{SVG_BUS}}", svg_bus()).replace("{{SVG_CCB}}", svg_ccb()).replace("{{SVG_ESP}}", svg_esp()).replace("{{SVG_TEST}}", svg_test()).replace("{{SVG_MATRIX}}", svg_matrix()).replace("{{SVG_OPTOS}}", svg_optos()).replace("{{SVG_PC817}}", svg_pc817()).replace("{{SVG_INSIDE}}", svg_pc817_inside()).replace("{{SVG_CUT}}", svg_cut()).replace("{{SVG_RIBBON}}", svg_ribbon()).replace("{{SVG_FULL}}", svg_full()).replace("{{SVG_BC817}}", svg_bc817()).replace("{{RES_KIT}}", res_kit_table()).replace("{{SVG_FINAL_MAIN}}", svg_final_main()).replace("{{SVG_FINAL_SEATS}}", svg_final_seats()).replace("{{SVG_PINOUTS}}", svg_pinouts()).replace("{{SVG_SWITCH}}", svg_switch()).replace("{{SVG_TEST_BOTAO}}", svg_test_botao()).replace("{{SVG_BTN_ZOOM}}", svg_button_zoom()).replace("{{SVG_NET_KS}}", svg_buttons_net("ks")).replace("{{SVG_NET_KI}}", svg_buttons_net("ki")).replace("{{KEY_TABLE}}", key_table()).replace("{{LEDS_VISOR}}", leds_visor()).replace("{{OUTRAS_MEDICOES}}", outras_medicoes()).replace("{{GALLERY}}", gallery()).replace("{{DATASHEETS}}", datasheets_list())
     codex = os.path.join(os.path.dirname(__file__), "codex_section.html")
     html = html.replace("{{CODEX}}", open(codex, encoding="utf-8").read() if os.path.exists(codex) else
                         "<p>A revisão independente com o Codex (gpt-astra@xhigh) ainda está a correr. Esta secção é preenchida quando terminar.</p>")

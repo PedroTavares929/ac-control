@@ -243,6 +243,34 @@ main > .tabs > .tp{padding-top:1.4rem}
 <div class="tp" id="bancada" data-title="Montagem de teste">
 <p class="lede">É a montagem que está ligada agora: leitura pelos 5 divisores e o ESP32 pelo USB. Ficam aqui também os testes e as opções estudadas antes da montagem final.</p>
 <div class="tabs">
+<div class="tp" id="teste-botao" data-title="Teste de 1 botão">
+<h2>Teste de 1 botão com 2 PC817</h2>
+<p class="lede">O teste mínimo antes de soldar os 8: um botão, a Recirculação, com 2 PC817 ligados como na montagem final. Não é preciso firmware novo: os LEDs dos PC817 acendem-se à mão, encostando um fio ao 3V3 do ESP32.</p>
+<figure>{{SVG_TEST_BOTAO}}</figure>
+<div class="cols">
+  <div><h3>O que precisas</h3>
+    <ul><li>2 × PC817</li><li>2 × resistência de 470 Ω</li><li>2 fios soldados aos pontos <b>46</b> e <b>50</b> (os pads dourados da <a href="#pinout-botoes">foto dos pontos</a>)</li><li>alguns fios curtos na zona de testes</li></ul>
+    <h3>Porque 2 PC817 e não 1</h3>
+    <p>Com 1 PC817 entre o 46 e o 50 o botão também funciona, mas não testa a montagem final. No final, o sinal do botão passa por <b>2</b> PC817 seguidos (o do grupo e o da coluna), e é isso que queremos confirmar.</p>
+  </div>
+  <div><h3>Passos</h3>
+    <ol class="steps">
+      <li>Painel desligado: solda um fio fino ao ponto 46 e outro ao ponto 50.</li>
+      <li>Na zona de testes, põe os 2 PC817 com o ponto (pino 1) do mesmo lado. Liga o pino 2 dos dois ao GND do ESP32 e o pino 1 de cada um a uma 470 Ω. Junta as outras pontas das duas 470 Ω num fio solto: é o <b>fio de teste</b>.</li>
+      <li>Lado do painel: o pino 4 do PC817 do grupo vai ao fio do ponto 46. O pino 3 do do grupo vai ao pino 4 do da coluna (é o ponto comum). O pino 3 do da coluna vai ao fio do ponto 50.</li>
+      <li>Liga o painel (ACC, ou os 12 V na bancada) e o ESP32 pelo USB.</li>
+      <li>Encosta o fio de teste ao pino <b>3V3</b> do ESP32 durante meio segundo. O LED da Recirculação deve mudar. Encosta outra vez para voltar ao que estava. Com a página ao vivo aberta, aparece a tecla 11.</li>
+    </ol>
+  </div>
+</div>
+<h3>Se não funcionar</h3>
+<ul>
+  <li>Confirma a orientação: o ponto de cada PC817 é o pino 1, e o pino 4 do PC817 do grupo está virado para o fio do 46.</li>
+  <li>Com o fio de teste encostado, mede entre os pinos 1 e 2 de cada PC817: ~1,1–1,2 V quer dizer que o LED está aceso.</li>
+  <li>Experimenta só 1 PC817 (pino 4 no 46, pino 3 no 50). Se com 1 funcionar e com 2 não, diz-me: muda-se o sítio onde se apanham os pontos 46 a 49.</li>
+</ul>
+<div class="alert"><strong>Cuidado:</strong> o fio de teste só toca no <b>3V3</b>, nunca no 5V nem no VIN. O ponto comum não liga ao GND.</div>
+</div>
 <div class="tp" id="ligacao" data-title="Ligação (divisores + PC817)">
   <h2>Montagem de teste (divisores + 8 PC817)</h2>
   <p class="lede">A versão de bancada, com os 5 divisores na leitura e o ESP32 alimentado pelo USB. A montagem final, com o CD4050, os bancos e a alimentação pelo C6, está no <a href="#final">Diagrama final</a>.</p>

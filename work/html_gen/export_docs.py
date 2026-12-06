@@ -15,7 +15,7 @@ FIGS = [("bus", "svg_bus", ()), ("ccb", "svg_ccb", ()), ("esp_proposta", "svg_es
         ("pc817_dentro", "svg_pc817_inside", ()), ("corte_do", "svg_cut", ()), ("flat_corte", "svg_ribbon", ()),
         ("montagem_teste", "svg_full", ()), ("final_geral", "svg_final_main", ()), ("final_bancos", "svg_final_seats", ()),
         ("final_pinagem", "svg_pinouts", ()), ("botao_pernas", "svg_switch", ()), ("botao_dentro", "svg_button_zoom", ()),
-        ("fios_grupos", "svg_buttons_net", ("ks",)), ("fios_colunas", "svg_buttons_net", ("ki",))]
+        ("fios_grupos", "svg_buttons_net", ("ks",)), ("fios_colunas", "svg_buttons_net", ("ki",)), ("teste_um_botao", "svg_test_botao", ())]
 
 CSS = """<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>html,body{margin:0;background:#fff}svg{display:block}

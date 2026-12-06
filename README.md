@@ -12,6 +12,7 @@ Engenharia inversa do painel do ar condicionado para o ler e comandar a partir d
 7. [Chips](#7-chips)
 8. [Fotos](#8-fotos)
 9. [Ficheiros e datasheets](#9-ficheiros-e-datasheets)
+10. [Controlo](#10-controlo)
 
 ---
 
@@ -127,14 +128,6 @@ Pontos com a orientação certa do LC75854 (pino 1 no ponto). Com o módulo liga
 | 52 | KI3 · coluna 3 | PC817 C3 | Recirc. auto, Ar ↓, Vent. −, Vent. + |
 | 53 | KI4 · coluna 4 | PC817 C4 | Desemb. frente e trás, AUTO esq. e dir. |
 
-### Passar os fios: de onde para onde
-![Setas de cada pad antigo (✕) para o pad certo (●) com o mesmo número](analysis/crops/checklist/pontos_botoes_mudar.jpg)
-
-### Pontos antigos (errados)
-Ficam aqui só até os fios estarem todos nos pontos certos. São linhas do visor (~2,5 V), seguidas a partir do canto errado do LC75854.
-
-![Os 8 pads antigos, que afinal são linhas do visor](analysis/crops/checklist/pontos_botoes_antigos.jpg)
-
 ### Como se encontram: pelo LC75854 (lado dos chips)
 ![LC75854 com os pinos 46 a 53 dos botões e os pinos de confirmação 56, 59 e 61 a 64](analysis/crops/checklist/lc75854_botoes.jpg)
 
@@ -173,7 +166,7 @@ O LC75854 tem 6 linhas KS e 5 colunas KI, mas este painel só usa KS3–KS6 e KI
 |---|---|---|---|
 | Recirculação | 11 | KS3 | KI1 |
 | ECON | 12 | KS3 | KI2 |
-| Recirculação automática | 13 (por confirmar) | KS3 | KI3 |
+| Recirculação automática | 13 | KS3 | KI3 |
 | Desembaciador frente | 14 | KS3 | KI4 |
 | Ar ↑ (para-brisas) | 16 | KS4 | KI1 |
 | Ar → (face) | 17 | KS4 | KI2 |
@@ -410,9 +403,19 @@ Leitura pelos 5 divisores e o ESP32 alimentado pelo USB do portátil.
 O CE e o DO têm um pull-up de 10 kΩ na placa, por isso usam resistências maiores. Não ligues os fios do painel diretamente ao ESP32: ele aguenta no máximo 3,6 V e o painel trabalha a 5 V.
 
 **Software**
-- Firmware: [`work/esp32/ccb_sniffer/`](work/esp32/ccb_sniffer). Descodifica as escritas no visor (0x42), as leituras de teclas (0x43), os LEDs (HEF + STR) e a velocidade do relógio. Comandos: `p11` carrega na tecla KD11 pelos PC817 (GPIO 16–19 e 21, 22, 23, 4); `k11x1` pelo DO (BC817, GPIO 13).
+- Firmware: [`work/esp32/ccb_sniffer/`](work/esp32/ccb_sniffer) (v6). Descodifica as escritas no visor (0x42), as leituras de teclas (0x43), os LEDs (HEF + STR) e a velocidade do relógio, e carrega nas teclas pelos PC817 (GPIO 16–19 e 21, 22, 23, 4). Comandos na série:
+
+  | Comando | O que faz |
+  |---|---|
+  | `p11` ou `p11,120` | toque na tecla KD11 (120 ms por omissão, 30–1000 ms) |
+  | `h11` ou `h11,60000` | mantém a KD11 carregada até `h0` (no máximo 5 s, ou o tempo dado, até 60 s) |
+  | `h0` | larga a tecla mantida pedida antes deste `h0` |
+  | `g160` | pausa depois de cada toque, em ms |
+  | `k11x1` | tecla KD11 pelo DO (BC817, GPIO 13; não funciona sem cortar o DO) |
+
+  Os toques entram numa fila de 16 e o próprio ESP32 impõe o ritmo, porque a série para o PC chega a atrasar-se 300–400 ms quando o visor muda.
 - Gravar no ESP32: `bash work/esp32/gravar_esp32.sh`.
-- Página ao vivo: `python3 work/esp32/painel_live.py` e abrir `http://localhost:8765`.
+- Página ao vivo: `python3 work/esp32/painel_live.py`. Abrir `http://localhost:8765` para o [controlo](#10-controlo) e `http://localhost:8765/debug` para os bits do visor, LEDs, teclas, bus e gravação.
 - Captura em texto: `python3 work/esp32/capture.py` (guarda em `analysis/captures/`).
 
 ### Teste de 1 botão com 2 PC817
@@ -423,7 +426,7 @@ O teste mínimo antes de soldar os 8: a Recirculação com 2 PC817 ligados como 
 - **Peças:** 2 × PC817, 2 × 470 Ω, 2 fios soldados aos pontos 46 e 50, 2 fios ao GPIO16 (RX2) e ao GPIO21 do ESP32.
 - **Porquê 2 e não 1:** no final o sinal passa por 2 PC817 seguidos (grupo e coluna); com 1 o botão também funciona, mas não testa a montagem final.
 - **Ligações:** pino 2 dos dois ao GND do ESP32; pino 1 do PC817 do grupo por 470 Ω ao GPIO16; pino 1 do da coluna por 470 Ω ao GPIO21; pino 4 do grupo ao ponto 46; pino 3 do grupo ao pino 4 da coluna (ponto comum); pino 3 da coluna ao ponto 50.
-- **Teste:** o firmware `ccb_sniffer` v4 aceita o comando `p11` (carregar na tecla KD11 pelos PC817 durante 150 ms). Na página ao vivo: "Testar botões", método PC817, "Recirculação · KD11". O LED da Recirculação muda e no registo aparece a tecla 11.
+- **Teste:** o comando `p11` carrega na tecla KD11 pelos PC817. Na página de depuração (`/debug`): "Testar botões", método PC817, "Recirculação · KD11". O LED da Recirculação muda e no registo aparece a tecla 11.
 - **Se não funcionar:** confirmar a orientação (ponto = pino 1); durante o toque, ~1,1–1,2 V entre os pinos 1 e 2 de cada PC817; experimentar só 1 PC817 (4 no 46, 3 no 50). Se funcionar com 1 e não com 2, a margem é curta e os pontos 46–49 apanham-se do lado do chip da resistência de 12 kΩ.
 - O ponto comum não liga ao GND.
 
@@ -569,3 +572,14 @@ Para regenerar: `python3 work/html_gen/build.py` (relatório) e `python3 -I work
 - [TJA1054 NXP](datasheets/TJA1054_NXP.pdf)
 - [TLE4208G Infineon](datasheets/TLE4208G_Infineon.pdf)
 - [TLE4271-2 Infineon](datasheets/TLE4271-2_Infineon.pdf)
+
+## 10. Controlo
+A página `http://localhost:8765` (com `python3 work/esp32/painel_live.py` a correr e o ESP32 ligado por USB) mostra o painel como no carro e carrega nos botões pelos PC817.
+
+![Página de controlo: visor com as duas temperaturas e a ventilação, rodeado pelos 16 botões na disposição do painel](docs/img/controlo.png)
+
+- **Disposição:** a mesma da frente do painel do A4 B7: AUTO nos cantos de cima, temperatura (− +) nos cantos de baixo, recirculação, ECON, recirculação automática e desembaciador da frente à esquerda do visor, distribuição do ar e desembaciador de trás à direita, ventilação (− +) por baixo do visor. No telemóvel fica em duas colunas, com o visor em cima.
+- **O que aparece vem do painel:** as temperaturas e a ventilação são lidas do visor; um botão só acende quando o painel acende o LED dele. Se a leitura do visor não for certa aparece "—"; com o visor apagado aparece "Painel em repouso".
+- **Toque e manter:** um clique é um toque. Se o botão ficar carregado mais de 0,35 s, passa a ficar carregado no painel até o soltares, como no carro: o AUTO mantido ~3 s iguala os dois lados (testado: 20,5 / 19,5 → 20,5 / 20,5). O ESP32 larga sozinho ao fim de 5 s.
+- **Rapidez:** um toque a cada 0,28 s (120 ms carregado + 160 ms de pausa). Medido em rajadas de 32 toques na temperatura: 32/32 contados. Com 100 ms de toque perde-se 1 em 32, e com menos de ~150 ms de pausa o painel ignora o toque seguinte.
+

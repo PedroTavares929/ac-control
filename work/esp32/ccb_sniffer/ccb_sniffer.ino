@@ -174,9 +174,14 @@ static void printRaw(const Burst &B) {
 // Botões pelos PC817, com os pinos da montagem final: grupo KS3..KS6 e coluna KI1..KI4.
 static const int PIN_KS[7] = {-1, -1, -1, 16, 17, 18, 19};   // índice = KS
 static const int PIN_KI[5] = {-1, 21, 22, 23, 4};            // índice = KI
-struct Press { int kd, ms; };
+// Toques pelos PC817. O ritmo é imposto aqui e não no PC: a série para o PC atrasa-se 300–400 ms quando o visor muda.
+// Medido a 2026-12-06: o painel só conta um toque com ~4 leituras seguidas (>= ~100 ms carregado) e ignora um toque
+// que chegue menos de ~150 ms depois de largar o anterior.
+struct Press { int kd, ms; bool hold; uint32_t rel; };
 static QueueHandle_t qPress;
-static volatile bool releaseNow = false;   // 'h0' larga a tecla mantida
+static volatile uint32_t releaseSeq = 0;   // 'h0' soma 1: larga o "manter" que estava à espera desse largar
+static volatile int gapMs = 200;           // pausa depois de largar (g<ms> muda)
+static const int HOLD_MIN = 120;           // um "manter" largado cedo ainda conta como toque
 
 static void pressTask(void *) {
   Press p;
@@ -184,12 +189,24 @@ static void pressTask(void *) {
     xQueueReceive(qPress, &p, portMAX_DELAY);
     int ks = (p.kd - 1) / 5 + 1, ki = (p.kd - 1) % 5 + 1;
     digitalWrite(PIN_KS[ks], HIGH); digitalWrite(PIN_KI[ki], HIGH);   // acende os dois LEDs: a tecla fica "carregada"
-    releaseNow = false;
-    for (int t = 0; t < p.ms && !releaseNow; t += 10) vTaskDelay(pdMS_TO_TICKS(10));
+    int t = 0;
+    for (; t < p.ms; t += 10) {
+      if (p.hold && t >= HOLD_MIN && releaseSeq != p.rel) break;
+      vTaskDelay(pdMS_TO_TICKS(10));
+    }
     digitalWrite(PIN_KS[ks], LOW); digitalWrite(PIN_KI[ki], LOW);
-    Serial.printf("# PC817 KD%d: largado ao fim de %d ms\n", p.kd, p.ms);
-    vTaskDelay(pdMS_TO_TICKS(300));                                    // pausa mínima entre toques
+    Serial.printf("# PC817 KD%d: largado ao fim de %d ms [%lu ms]\n", p.kd, t, (unsigned long)millis());
+    vTaskDelay(pdMS_TO_TICKS(gapMs));
   }
+}
+
+static void queuePress(int kd, int ms, bool hold) {
+  int ks = (kd - 1) / 5 + 1, ki = (kd - 1) % 5 + 1;
+  if (kd < 1 || ks < 3 || ks > 6 || ki < 1 || ki > 4) { Serial.printf("# PC817 pedido invalido: KD%d\n", kd); return; }
+  Press p = {kd, ms, hold, releaseSeq};
+  if (xQueueSend(qPress, &p, 0) != pdTRUE) { Serial.println("# PC817 fila cheia: toque ignorado"); return; }
+  Serial.printf("# PC817 KD%d: %s %d ms (KS%d = GPIO%d, KI%d = GPIO%d) [%lu ms]\n", kd, hold ? "manter ate" : "a carregar",
+                ms, ks, PIN_KS[ks], ki, PIN_KI[ki], (unsigned long)millis());
 }
 
 static char cmd[32];
@@ -203,25 +220,24 @@ static void handleCommand(const char *c) {
     injKD = kd; injReps = reps;
     Serial.printf("# INJ pedido: KD%d x%d\n", kd, reps);
   }
-  if (c[0] == 'h') {                       // h11: manter a tecla KD11 carregada até 60 s (para medir); h0: largar
-    int kd = 0;
-    if (sscanf(c + 1, "%d", &kd) < 1) return;
-    if (kd == 0) { releaseNow = true; Serial.println("# PC817 a largar"); return; }
-    int ks = (kd - 1) / 5 + 1, ki = (kd - 1) % 5 + 1;
-    if (kd < 1 || ks < 3 || ks > 6 || ki < 1 || ki > 4) { Serial.printf("# PC817 pedido invalido: %s\n", c); return; }
-    Press p = {kd, 60000};
-    if (xQueueSend(qPress, &p, 0) != pdTRUE) { Serial.println("# PC817 ocupado: espera pelo toque anterior"); return; }
-    Serial.printf("# PC817 KD%d: mantida ate 60 s (KS%d = GPIO%d, KI%d = GPIO%d); 'h0' larga\n", kd, ks, PIN_KS[ks], ki, PIN_KI[ki]);
+  if (c[0] == 'h') {                       // h11[,ms]: manter KD11 até 'h0' (no máximo 5 s, ou ms até 60 s); h0: largar
+    int kd = 0, ms = 5000;
+    if (sscanf(c + 1, "%d,%d", &kd, &ms) < 1) return;
+    if (kd == 0) { releaseSeq++; Serial.println("# PC817 a largar"); return; }
+    queuePress(kd, constrain(ms, HOLD_MIN, 60000), true);
     return;
   }
-  if (c[0] == 'p') {                       // p11 ou p11,150: carregar na tecla KD11 pelos PC817 durante 150 ms
-    int kd = 0, ms = 150;
+  if (c[0] == 'p') {                       // p11 ou p11,120: carregar na tecla KD11 pelos PC817 durante 120 ms
+    int kd = 0, ms = 120;
     if (sscanf(c + 1, "%d,%d", &kd, &ms) < 1) return;
-    int ks = (kd - 1) / 5 + 1, ki = (kd - 1) % 5 + 1;
-    if (kd < 1 || ks < 3 || ks > 6 || ki < 1 || ki > 4 || ms < 30 || ms > 1000) { Serial.printf("# PC817 pedido invalido: %s\n", c); return; }
-    Press p = {kd, ms};
-    if (xQueueSend(qPress, &p, 0) != pdTRUE) { Serial.println("# PC817 ocupado: espera pelo toque anterior"); return; }
-    Serial.printf("# PC817 KD%d: a carregar (KS%d = GPIO%d, KI%d = GPIO%d, %d ms)\n", kd, ks, PIN_KS[ks], ki, PIN_KI[ki], ms);
+    if (ms < 30 || ms > 1000) { Serial.printf("# PC817 pedido invalido: %s\n", c); return; }
+    queuePress(kd, ms, false);
+    return;
+  }
+  if (c[0] == 'g') {                       // g200: pausa depois de cada toque (ms)
+    int ms = 0;
+    if (sscanf(c + 1, "%d", &ms) == 1 && ms >= 20 && ms <= 2000) { gapMs = ms; Serial.printf("# PC817 pausa %d ms\n", ms); }
+    return;
   }
 }
 
@@ -230,10 +246,11 @@ static void samplerTask(void *);
 static void decoderTask(void *) {
   // A série é iniciada aqui (núcleo 0) para a interrupção da UART ficar fora do núcleo que amostra.
   Serial.setTxBufferSize(8192);
+  Serial.setTxBufferSize(8192);            // a escuta não fica parada à espera da série
   Serial.begin(921600);
   vTaskDelay(pdMS_TO_TICKS(300));
   Serial.println();
-  Serial.println("# ccb_sniffer v4 - escuta + teste de teclas pelo DO (GPIO13) e pelos PC817");
+  Serial.println("# ccb_sniffer v6 - escuta + teste de teclas pelo DO (GPIO13) e pelos PC817");
   Serial.println("# DATA=25 CLK=26 CE=27 DO=32 STR=33 | 'r' RAW, 's' contadores, 'k11x1' tecla KD11 pelo DO, 'p11' tecla KD11 pelos PC817, 'h11' mantem, 'h0' larga");
   uint8_t s0 = sample();
   Serial.printf("# estado agora: DATA=%d CLK=%d CE=%d DO=%d STR=%d\n", s0 & 1, (s0 >> 1) & 1, (s0 >> 2) & 1, (s0 >> 3) & 1, (s0 >> 4) & 1);
@@ -271,7 +288,7 @@ void setup() {
   pinMode(PIN_DO, INPUT); pinMode(PIN_STR, INPUT);
   for (int i = 3; i <= 6; i++) { pinMode(PIN_KS[i], OUTPUT); digitalWrite(PIN_KS[i], LOW); }   // PC817 apagados
   for (int i = 1; i <= 4; i++) { pinMode(PIN_KI[i], OUTPUT); digitalWrite(PIN_KI[i], LOW); }
-  qPress = xQueueCreate(1, sizeof(Press));
+  qPress = xQueueCreate(16, sizeof(Press));
   qFull = xQueueCreate(2, sizeof(int));
   qFree = xQueueCreate(2, sizeof(int));
   for (int i = 0; i < 2; i++) xQueueSend(qFree, &i, 0);

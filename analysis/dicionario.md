@@ -15,7 +15,7 @@ O 1.º bit é sempre 1. KD = 5 × (KS − 1) + KI.
 |---|---|---|---|
 | Recirculação | 11 | KS3 | KI1 |
 | ECON | 12 | KS3 | KI2 |
-| Recirculação automática | **por confirmar** (provavelmente 13: KS3 KI3) | | |
+| Recirculação automática | 13 | KS3 | KI3 |
 | Desembaciador frente | 14 | KS3 | KI4 |
 | Ar ↑ (para-brisas) | 16 | KS4 | KI1 |
 | Ar → (face) | 17 | KS4 | KI2 |
@@ -31,6 +31,8 @@ O 1.º bit é sempre 1. KD = 5 × (KS − 1) + KI.
 | AUTO dir. | 29 | KS6 | KI4 |
 
 O pedido de tecla repete-se a cada ~20 ms enquanto o botão está carregado (o MCU lê sempre a mesma tecla).
+
+Confirmado a 2026-12-06 (`analysis/captures/sessao_20261206_163526.log`): os 16 carregados pelos PC817 (150 ms) foram lidos no bus, e cada botão com LED acendeu o LED da tabela abaixo (o KD13 acendeu a posição 10, Recirc. automática).
 
 ## LEDs de estado (HEF4894B, posição 1–12 pela ordem de chegada dos bits)
 Confirmado pelo utilizador no carro a 2026-12-05 (e coerente com a gravação).

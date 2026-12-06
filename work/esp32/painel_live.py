@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Interface web ao vivo para o ESP32 (ccb_sniffer).
 
-Uso:  python3 work/esp32/painel_live.py [/dev/ttyUSB0]   → abre http://localhost:8765
+Uso:  python3 work/esp32/painel_live.py [/dev/ttyUSB0]
 
-Lê a série do ESP32, mostra o visor (bits), os LEDs, as teclas e o estado do bus, e grava
-quando carregas em "Gravar": analysis/captures/sessao_AAAAMMDD_HHMMSS.log (tudo, com RAW e marcas).
-Só lê: não envia nada ao painel.
+  http://localhost:8765/        controlo: temperaturas, ventilação e os 16 botões (pelos PC817)
+  http://localhost:8765/debug   depuração: bits do visor, LEDs, teclas, bus e gravação
+
+Grava quando carregas em "Gravar" (depuração): analysis/captures/sessao_AAAAMMDD_HHMMSS.log (tudo, com RAW e marcas).
 """
 import datetime
 import glob
@@ -27,8 +28,23 @@ PORT_HTTP = 8765
 state = {
     'connected': False, 'port': None, 'banner': [], 'display': {}, 'display_changed': {}, 'leds': None,
     'leds_changed': [], 'keys': None, 'keys_ms': None, 'do_events': 0, 'bus': {}, 'pins': {}, 'counts': {},
-    'recording': None, 'last_rx': 0, 'log': [], 'snaps': 0, 'last_snap': None,
+    'recording': None, 'last_rx': 0, 'log': [], 'snaps': 0, 'last_snap': None, 'blank': None,
 }
+
+# Os 16 botões (KD = 5 × (KS − 1) + KI), confirmados pelos PC817 a 2026-12-06.
+BUTTONS = {11: 'Recirculação', 12: 'ECON', 13: 'Recirc. automática', 14: 'Desemb. frente', 16: 'Ar ↑ para-brisas',
+           17: 'Ar → face', 18: 'Ar ↓ pés', 19: 'Desemb. trás', 21: 'Temp. esq. +', 22: 'Temp. esq. −', 23: 'Ventilação −',
+           24: 'AUTO esq.', 26: 'Temp. dir. +', 27: 'Temp. dir. −', 28: 'Ventilação +', 29: 'AUTO dir.'}
+# Toques da página de controlo. O ritmo é imposto pelo ESP32 (firmware v6: fila de 16 e uma pausa depois de cada
+# toque, que o servidor acerta para PAUSA ao ligar): o servidor só encaminha. Toque curto = 'p<KD>,TOQUE'. Manter (a página só pede depois de 0,35 s
+# carregado; no carro, AUTO mantido iguala os dois lados) = 'h<KD>' e, ao soltar, 'h0'. O ESP32 larga sozinho
+# ao fim de 5 s. Cada 'h0' larga o "manter" pedido antes dele, por isso a ordem dos pedidos chega.
+# Medido a 2026-12-06 em rajadas de 32 toques: 120 + 160 ms contou 32/32 (um toque a cada 0,28 s); com 100 ms de
+# toque, ou menos de ~150 ms de pausa, o painel começa a perder toques.
+TOQUE = 120          # ms: o painel só conta a tecla com ~4 leituras seguidas
+PAUSA = 160          # ms depois de largar, antes do toque seguinte
+holds = set()        # ids de "manter" em curso
+early = set()        # ids largados antes de o pedido de manter chegar
 lock = threading.Lock()
 listeners = []
 rec_file = None
@@ -171,6 +187,14 @@ def handle(line):
             if changed:
                 state['display_changed'][blk] = {'t': time.time(), 'bits': changed}
         push('display', {'block': blk, 'bits': bits, 'changed': changed})
+        with lock:
+            d = dbits(state['display'])
+        if d is not None:
+            blank = not any(d.values())     # visor apagado: painel em repouso (carro trancado ou sem 5 V)
+            with lock:
+                was, state['blank'] = state['blank'], blank
+            if was != blank:
+                push('panel', {'blank': blank})
         dv = decode_values()
         if dv is not None:
             with lock:
@@ -270,6 +294,8 @@ def serial_loop(port_arg):
             continue
         global ser_ref
         ser_ref = ser
+        with ser_lock:
+            ser.write(f'h0\ng{PAUSA}\n'.encode())   # larga qualquer tecla que tenha ficado carregada; acerta a pausa
         with lock:
             state['connected'], state['port'] = True, port
         push('status', {'connected': True, 'port': port})
@@ -299,6 +325,11 @@ def serial_loop(port_arg):
             time.sleep(1)
 
 
+def send(cmd):
+    with ser_lock:
+        ser_ref.write((cmd + '\n').encode())
+
+
 class Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -312,8 +343,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path == '/':
-            body = PAGE.encode()
+        if self.path in ('/', '/debug'):
+            body = (CONTROL if self.path == '/' else PAGE).encode()
             self.send_response(200)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', str(len(body)))
@@ -345,7 +376,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.send_error(404)
 
     def do_POST(self):
-        global rec_file
+        global rec_file, TOQUE
         n = int(self.headers.get('Content-Length') or 0)
         data = json.loads(self.rfile.read(n) or b'{}')
         if self.path == '/record':
@@ -364,6 +395,44 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     state['recording'] = None
             push('rec', {'file': state['recording']})
             self._json({'file': state['recording']})
+        elif self.path == '/tecla':
+            kd = int(data.get('kd', 0))
+            tid = str(data.get('id', ''))[:40]
+            if kd not in BUTTONS:
+                self._json({'ok': False, 'erro': 'botão desconhecido'}, 400)
+                return
+            if not (state['connected'] and ser_ref):
+                self._json({'ok': False, 'erro': 'ESP32 desligado'}, 503)
+                return
+            if tid and tid not in early:
+                holds.add(tid)
+                send(f'h{kd}')
+                tipo = 'manter'
+            else:
+                early.discard(tid)
+                send(f'p{kd},{TOQUE}')
+                tipo = 'toque'
+            record(f'### CONTROLO: {BUTTONS[kd]} (KD{kd}) {tipo}')
+            add_log(f'{now()} ### CONTROLO: {BUTTONS[kd]} (KD{kd}) {tipo}')
+            self._json({'ok': True})
+        elif self.path == '/largar':
+            tid = str(data.get('id', ''))[:40]
+            if tid in holds:
+                holds.discard(tid)
+                if ser_ref:
+                    send('h0')
+            elif tid:
+                early.add(tid)
+                if len(early) > 100:
+                    early.clear()
+            self._json({'ok': True})
+        elif self.path == '/afinar':
+            # afinar com o servidor a correr (testes): {"toque": ms, "pausa": ms depois de cada toque, no ESP32}
+            TOQUE = min(1000, max(30, int(data.get('toque', TOQUE))))
+            if 'pausa' in data and ser_ref:
+                send(f"g{min(2000, max(20, int(data['pausa'])))}")
+            add_log(f'{now()} CONTROLO: toque {TOQUE} ms, pausa {data.get("pausa", "igual")}')
+            self._json({'toque': TOQUE})
         elif self.path == '/press':
             kd, reps = int(data.get('kd', 0)), int(data.get('reps', 1))
             label = str(data.get('label', ''))[:40]
@@ -372,7 +441,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 return
             method = data.get('method') if data.get('method') in ('pc817', 'hold', 'release') else 'do'
             if method in ('hold', 'release'):
-                cmd = f'h{kd}' if method == 'hold' else 'h0'
+                cmd = f'h{kd},60000' if method == 'hold' else 'h0'
                 record(f'### TESTE PC817 {method}: {label} (KD{kd})')
                 add_log(f'{now()} ### TESTE PC817 {method}: {label} (KD{kd})')
                 with ser_lock:
@@ -452,7 +521,7 @@ input[type=text]{font:inherit;padding:6px 8px;border:1px solid #9aa39f;border-ra
 .hint{color:var(--muted);font-size:13px}.ctrl{font-size:13px;margin-top:6px}
 @media(max-width:1000px){main{grid-template-columns:1fr}}
 </style></head><body>
-<header><h1>Climatronic ao vivo</h1><span id="conn" class="pill off">ESP32 desligado</span><span id="age" class="hint" style="color:#bbb"></span>
+<header><h1>Climatronic ao vivo</h1><a href="/" style="color:#ddd;margin-right:10px">Controlo</a><span id="conn" class="pill off">ESP32 desligado</span><span id="age" class="hint" style="color:#bbb"></span>
 <span style="flex:1"></span><span id="recname" class="hint" style="color:#ddd"></span><button id="rec" class="rec">● Gravar</button></header>
 <main>
 <div>
@@ -498,7 +567,7 @@ input[type=text]{font:inherit;padding:6px 8px;border:1px solid #9aa39f;border-ra
 const MARKS=["destrancar","ACC ligado","AUTO esq.","AUTO dir.","Recirculação","ECON","OFF","Ventilação +","Ventilação −",
 "Temp. esq. +","Temp. esq. −","Temp. dir. +","Temp. dir. −","Ar ↑ para-brisas","Ar → face","Ar ↓ pés","Desemb. frente","Desemb. trás","luzes ligadas","luzes desligadas"];
 const $=id=>document.getElementById(id);
-const KEYS=[["Recirculação",11],["ECON",12],["Recirc. automática (KD13?)",13],["Desemb. frente",14],["Ar ↑ para-brisas",16],["Ar → face",17],["Ar ↓ pés",18],
+const KEYS=[["Recirculação",11],["ECON",12],["Recirc. automática",13],["Desemb. frente",14],["Ar ↑ para-brisas",16],["Ar → face",17],["Ar ↓ pés",18],
 ["Desemb. trás",19],["Temp. esq. +",21],["Temp. esq. −",22],["Ventilação −",23],["AUTO esq.",24],["Temp. dir. +",26],["Temp. dir. −",27],["Ventilação +",28],["AUTO dir.",29]];
 let S={display:{},leds:null,keys:null,bus:{},pins:{},counts:{}}, last=0, chg={}, ledchg=[];
 function post(u,b){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json())}
@@ -580,12 +649,212 @@ setInterval(()=>{$('age').textContent=last?('último dado há '+Math.round((Date
 </script></body></html>'''
 
 
+CONTROL = r'''<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climatronic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sala:#1F2225;      /* fundo à volta do painel */
+  --plastico:#2B2F33;  /* frente do painel */
+  --tecla:#3A3F44;     /* botão */
+  --legenda:#DADDE0;   /* letras dos botões, como as do carro */
+  --apagado:#8B9398;   /* textos secundários */
+  --luz:#FF4D2E;       /* iluminação vermelha do Audi: LEDs e algarismos */
+  --vidro:#170E0C;     /* janela do visor */
+  --fantasma:#3B201B;  /* segmentos apagados do visor */
+}
+*{box-sizing:border-box}
+html{background:var(--sala)}
+body{margin:0;min-height:100vh;color:var(--legenda);font:500 16px/1.35 "Barlow Semi Condensed",system-ui,sans-serif;
+  display:flex;flex-direction:column;align-items:center;padding:20px 14px 28px;
+  background:radial-gradient(120% 80% at 50% 0%,#2A2E32 0%,var(--sala) 60%)}
+a{color:var(--apagado)}a:hover{color:var(--legenda)}
+.estado{width:100%;max-width:980px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font-size:15px;color:var(--apagado);margin:0 4px 12px}
+.estado b{font-weight:500;color:var(--legenda)}
+.ponto{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:#6F7A80;vertical-align:1px}
+.ok .ponto{background:#6DBB78}.mal .ponto{background:var(--luz)}
+
+.painel{width:100%;max-width:980px;border-radius:22px;padding:22px;
+  background:linear-gradient(180deg,#32373B 0%,var(--plastico) 38%,#262A2E 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 -2px 0 rgba(0,0,0,.35) inset,0 18px 40px rgba(0,0,0,.45)}
+
+/* visor */
+.visor{position:relative;border-radius:10px;padding:14px 20px 10px;background:var(--vidro);
+  box-shadow:0 0 0 2px #121416,0 3px 10px rgba(0,0,0,.7) inset;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px}
+.visor::after{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;
+  background:linear-gradient(165deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 35%)}
+.temp{font-weight:600;font-size:clamp(40px,5.6vw,62px);line-height:.9;letter-spacing:.01em;font-variant-numeric:tabular-nums;
+  color:var(--luz);text-shadow:0 0 14px rgba(255,77,46,.45)}
+.temp sup{font-size:.38em;font-weight:500;vertical-align:.95em;margin-left:2px}
+.zona.dir{text-align:right}
+.rotulo.pequeno{font-size:14px;margin-top:6px}
+.rotulo{display:block;margin-top:8px;font-size:15px;color:#A9675B}
+.temp.nada{color:var(--fantasma);text-shadow:none}
+.vent{display:flex;flex-direction:column;align-items:center;padding-bottom:2px}
+.barras{display:flex;align-items:flex-end;gap:3px;height:44px}
+.barras i{display:block;width:6px;border-radius:1px;background:var(--fantasma)}
+.barras i.on{background:var(--luz);box-shadow:0 0 8px rgba(255,77,46,.5)}
+.aviso{grid-column:1/-1;text-align:center;font-size:20px;color:#A9675B;padding:22px 0 18px}
+
+/* frente do painel: a mesma disposição do A4 B7 (vista de frente) */
+.frente{display:grid;grid-template-columns:1fr 1fr 2.5fr 1fr 1fr;gap:16px 18px;align-items:stretch;
+  grid-template-areas:
+    "autoE recirc lcd  arup   autoD"
+    ".     econ   lcd  arface ."
+    "tempE rauto  vent ardown tempD"
+    ".     defF   .    defR   ."}
+.visor{grid-area:lcd}
+.a-autoE{grid-area:autoE}.a-autoD{grid-area:autoD}.a-recirc{grid-area:recirc}.a-econ{grid-area:econ}.a-rauto{grid-area:rauto}
+.a-defF{grid-area:defF}.a-defR{grid-area:defR}.a-arup{grid-area:arup}.a-arface{grid-area:arface}.a-ardown{grid-area:ardown}
+.a-tempE{grid-area:tempE}.a-tempD{grid-area:tempD}.a-vent{grid-area:vent;width:72%;justify-self:center}
+.tecla{position:relative;min-height:64px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:16px 6px 8px;border:0;border-radius:7px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font:inherit;font-size:18px;font-weight:600;letter-spacing:.04em;color:var(--legenda);
+  background:linear-gradient(180deg,#43494E 0%,var(--tecla) 55%,#33383C 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.09) inset,0 -1px 0 rgba(0,0,0,.4) inset,0 2px 0 #1B1E20,0 4px 8px rgba(0,0,0,.35);
+  transition:transform .06s,box-shadow .06s}
+.tecla svg{width:48px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tecla svg text{fill:currentColor;stroke:none;font:600 8px "Barlow Semi Condensed",sans-serif}
+.tecla:active,.tecla.carregada{transform:translateY(2px);
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 0 0 #1B1E20,0 1px 3px rgba(0,0,0,.4)}
+.tecla:focus-visible{outline:2px solid var(--legenda);outline-offset:3px}
+.tecla:disabled{cursor:not-allowed;color:#6B7378}
+/* balanceiros: temperatura e ventilação, duas metades juntas como no carro */
+.balanco{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:7px;background:#1B1E20;box-shadow:0 4px 8px rgba(0,0,0,.35)}
+.balanco .tecla{box-shadow:0 1px 0 rgba(255,255,255,.09) inset,0 -1px 0 rgba(0,0,0,.4) inset,0 2px 0 #1B1E20;padding-top:8px}
+.balanco .tecla:first-child{border-radius:7px 2px 2px 7px}.balanco .tecla:last-child{border-radius:2px 7px 7px 2px}
+.balanco .sinal{font-size:30px;font-weight:400;line-height:1}
+.balanco svg{width:34px;height:34px}.balanco svg.pequena{width:24px;height:24px}
+.led{position:absolute;top:7px;left:50%;width:22px;height:3px;margin-left:-11px;border-radius:2px;background:#24272A;
+  box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.tecla.on .led{background:var(--luz);box-shadow:0 0 6px 1px rgba(255,77,46,.7)}
+.tecla.enviada::after{content:"";position:absolute;inset:-3px;border-radius:9px;border:1px solid rgba(218,221,224,.35);
+  animation:enviada .6s ease-out forwards}
+@keyframes enviada{to{opacity:0;inset:-8px}}
+.nota{max-width:980px;width:100%;margin:14px 4px 0;font-size:15px;color:var(--apagado)}
+
+@media (max-width:760px){
+  body{padding:14px 10px 22px}
+  .painel{padding:14px;border-radius:18px}
+  .frente{grid-template-columns:1fr 1fr;gap:12px 14px;
+    grid-template-areas:"lcd lcd" "tempE tempD" "vent vent" "autoE autoD" "recirc arup" "econ arface" "rauto ardown" "defF defR"}
+  .a-vent{width:60%;justify-self:center}
+  .visor{padding:14px 14px 10px;gap:6px}
+  .temp{font-size:clamp(34px,11vw,56px)}
+  .temp sup{font-size:.32em}
+  .tecla{min-height:58px}
+}
+@media (prefers-reduced-motion:reduce){.tecla{transition:none}.tecla.enviada::after{animation:none;opacity:0}}
+</style></head><body>
+
+<div class="estado" id="estado"><span id="estado-txt"><span class="ponto"></span>A ligar…</span><a href="/debug">Ver bus e bits</a></div>
+
+<main class="painel"><div class="frente">
+  <section class="visor" id="visor" aria-live="polite">
+    <div class="zona"><div class="temp nada" id="t-esq">—</div><span class="rotulo">Condutor</span></div>
+    <div class="vent"><div class="barras" id="barras" aria-hidden="true"></div><span class="rotulo" id="v-txt">Ventilação</span></div>
+    <div class="zona dir"><div class="temp nada" id="t-dir">—</div><span class="rotulo">Passageiro</span></div>
+  </section>
+  <button class="tecla a-autoE" data-kd="24" data-led="auto" title="AUTO (condutor)" aria-label="AUTO (condutor)"><span class="led"></span>AUTO</button>
+  <button class="tecla a-recirc" data-kd="11" data-led="recirc" title="Recirculação" aria-label="Recirculação"><span class="led"></span><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M2 19v-4l5.5-1.6L11.5 7h13l4.5 6.4L34 15v4z"/><path d="M21.5 14a3.5 3.5 0 1 1-3.5-3.5"/><path d="M16.6 9 18.2 10.5 16.7 12"/></svg></button>
+  <button class="tecla a-econ" data-kd="12" data-led="econ" title="ECON (sem ar condicionado)" aria-label="ECON (sem ar condicionado)"><span class="led"></span>ECON</button>
+  <button class="tecla a-rauto" data-kd="13" data-led="rauto" title="Recirculação automática" aria-label="Recirculação automática"><span class="led"></span><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M2 19v-4l5.5-1.6L11.5 7h13l4.5 6.4L34 15v4z"/><path d="M21.5 14a3.5 3.5 0 1 1-3.5-3.5"/><path d="M16.6 9 18.2 10.5 16.7 12"/><text x="27" y="12">A</text></svg></button>
+  <button class="tecla a-defF" data-kd="14" data-led="frente" title="Desembaciador da frente" aria-label="Desembaciador da frente"><span class="led"></span><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 20q15-4.5 30 0L29.5 5q-11.5-3-23 0z"/><path d="M12 17q-1.4-1.6 0-3.2t0-3.2"/><path d="M18 17q-1.4-1.6 0-3.2t0-3.2"/><path d="M24 17q-1.4-1.6 0-3.2t0-3.2"/><path d="M10.6 11.2 12 9.6l1.4 1.6M16.6 11.2 18 9.6l1.4 1.6M22.6 11.2 24 9.6l1.4 1.6"/></svg></button>
+  <button class="tecla a-arup" data-kd="16" data-led="para" title="Ar ao para-brisas" aria-label="Ar ao para-brisas"><span class="led"></span><svg viewBox="0 0 36 24" aria-hidden="true"><circle cx="11" cy="5.5" r="2.2"/><path d="M10.5 9.3 9.3 16.5h6.2l1.8 6"/><path d="M6.5 8.5 5.6 18h4"/><path d="M17 2.5h9" stroke-dasharray="2 2"/><path d="M28 15 22 5.5"/><path d="M21.8 9.4 22 5.5l3.4 1.8"/></svg></button>
+  <button class="tecla a-arface" data-kd="17" data-led="face" title="Ar à cara" aria-label="Ar à cara"><span class="led"></span><svg viewBox="0 0 36 24" aria-hidden="true"><circle cx="11" cy="5.5" r="2.2"/><path d="M10.5 9.3 9.3 16.5h6.2l1.8 6"/><path d="M6.5 8.5 5.6 18h4"/><path d="M32 6h-15"/><path d="M20 3l-3 3 3 3"/></svg></button>
+  <button class="tecla a-ardown" data-kd="18" data-led="pes" title="Ar aos pés" aria-label="Ar aos pés"><span class="led"></span><svg viewBox="0 0 36 24" aria-hidden="true"><circle cx="11" cy="5.5" r="2.2"/><path d="M10.5 9.3 9.3 16.5h6.2l1.8 6"/><path d="M6.5 8.5 5.6 18h4"/><path d="M32 12l-9 9"/><path d="M23 17v4h4"/></svg></button>
+  <button class="tecla a-defR" data-kd="19" data-led="tras" title="Desembaciador de trás" aria-label="Desembaciador de trás"><span class="led"></span><svg viewBox="0 0 36 24" aria-hidden="true"><rect x="4" y="4" width="28" height="16" rx="2.5"/><path d="M12 17q-1.4-1.6 0-3.2t0-3.2"/><path d="M18 17q-1.4-1.6 0-3.2t0-3.2"/><path d="M24 17q-1.4-1.6 0-3.2t0-3.2"/><path d="M10.6 11.2 12 9.6l1.4 1.6M16.6 11.2 18 9.6l1.4 1.6M22.6 11.2 24 9.6l1.4 1.6"/></svg></button>
+  <button class="tecla a-autoD" data-kd="29" data-led="auto" title="AUTO (passageiro)" aria-label="AUTO (passageiro)"><span class="led"></span>AUTO</button>
+  <div class="balanco a-tempE"><button class="tecla" data-kd="22" title="Baixar a temperatura do condutor" aria-label="Baixar a temperatura do condutor"><span class="sinal">−</span></button><button class="tecla" data-kd="21" title="Subir a temperatura do condutor" aria-label="Subir a temperatura do condutor"><span class="sinal">+</span></button></div>
+  <div class="balanco a-vent"><button class="tecla" data-kd="23" title="Menos ventilação" aria-label="Menos ventilação"><svg class="pequena" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><g><path d="M12 10.4c-.6-3.6 1.4-6.6 4-6.4 1.8.2 1.6 3.4-1.8 5.8"/></g><path transform="rotate(120 12 12)" d="M12 10.4c-.6-3.6 1.4-6.6 4-6.4 1.8.2 1.6 3.4-1.8 5.8"/><path transform="rotate(240 12 12)" d="M12 10.4c-.6-3.6 1.4-6.6 4-6.4 1.8.2 1.6 3.4-1.8 5.8"/></svg></button><button class="tecla" data-kd="28" title="Mais ventilação" aria-label="Mais ventilação"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><g><path d="M12 10.4c-.6-3.6 1.4-6.6 4-6.4 1.8.2 1.6 3.4-1.8 5.8"/></g><path transform="rotate(120 12 12)" d="M12 10.4c-.6-3.6 1.4-6.6 4-6.4 1.8.2 1.6 3.4-1.8 5.8"/><path transform="rotate(240 12 12)" d="M12 10.4c-.6-3.6 1.4-6.6 4-6.4 1.8.2 1.6 3.4-1.8 5.8"/></svg></button></div>
+  <div class="balanco a-tempD"><button class="tecla" data-kd="27" title="Baixar a temperatura do passageiro" aria-label="Baixar a temperatura do passageiro"><span class="sinal">−</span></button><button class="tecla" data-kd="26" title="Subir a temperatura do passageiro" aria-label="Subir a temperatura do passageiro"><span class="sinal">+</span></button></div>
+</div></main>
+<p class="nota">Os botões funcionam como no carro: carregar e manter mantém (por exemplo, o AUTO mantido iguala os dois lados). Os valores e as luzes vêm do próprio painel.</p>
+
+<script>
+const $=id=>document.getElementById(id);
+const LED={1:'auto',4:'auto',5:'tras',6:'pes',7:'face',8:'para',9:'frente',10:'rauto',11:'econ',12:'recirc'};
+const S={connected:false,leds:null,decoded:null,blank:null,lastLed:0};
+const keys=[...document.querySelectorAll('.tecla')];
+for(let i=0;i<12;i++)$('barras').appendChild(Object.assign(document.createElement('i'),{style:'height:'+(22+i*78/11)+'%'}));
+
+function temp(el,v){
+  const ok=v&&v.dist===0&&!S.blank&&S.connected;
+  el.classList.toggle('nada',!ok);
+  if(!ok){el.textContent='—';el.title=v&&v.dist>0?'Leitura incerta':'';return}
+  el.title='';
+  if(/^\d/.test(v.value)){el.innerHTML=v.value.replace('.',',')+'<sup>°C</sup>'}else el.textContent=v.value;
+}
+function render(){
+  const d=S.decoded||{},stale=S.connected&&S.lastLed&&Date.now()-S.lastLed>4000;
+  let cls='',txt;
+  if(!S.connected){cls='mal';txt='ESP32 desligado. Liga o cabo USB.'}
+  else if(stale){cls='mal';txt='Sem dados do painel há '+Math.round((Date.now()-S.lastLed)/1000)+' s.'}
+  else if(S.blank){txt='Painel em repouso (carro trancado ou sem 5 V).'}
+  else{cls='ok';txt='<b>Painel ligado</b>'}
+  $('estado-txt').className=cls;$('estado-txt').innerHTML='<span class="ponto"></span>'+txt;
+
+  temp($('t-esq'),d.left);temp($('t-dir'),d.right);
+  const f=d.fan,showFan=f&&!S.blank&&S.connected,n=showFan?parseInt(f.value)||0:0;
+  [...$('barras').children].forEach((b,i)=>b.classList.toggle('on',i<n));
+  $('v-txt').textContent=!showFan?'Ventilação':f.dist>0?'Ventilação: leitura incerta':n===0?'Ventilação desligada':'Ventilação '+n+' de 12';
+
+  const lit=new Set();if(S.leds&&!S.blank)[...S.leds].forEach((b,i)=>{if(b==='1'&&LED[i+1])lit.add(LED[i+1])});
+  keys.forEach(k=>{k.disabled=!S.connected;if(k.dataset.led)k.classList.toggle('on',lit.has(k.dataset.led))});
+}
+let seq=0;
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).then(r=>r.json());
+function erro(t){$('estado-txt').className='mal';$('estado-txt').innerHTML='<span class="ponto"></span>'+t}
+// Toque curto ao soltar; se o botão ficar carregado mais de 0,35 s, passa a "manter" até soltares (como no carro).
+function carregar(k){
+  if(k._t||k._id||k.disabled)return;
+  k.classList.add('carregada');k.classList.remove('enviada');void k.offsetWidth;k.classList.add('enviada');
+  k._t=setTimeout(()=>{k._t=null;const id='m'+(++seq)+'-'+Date.now();k._id=id;
+    k._pedido=post('/tecla',{kd:+k.dataset.kd,id}).then(r=>{if(!r.ok)erro('Botão não carregado: '+r.erro+'.')}).catch(()=>erro('Sem ligação ao servidor.'))},350);
+}
+function largar(k){
+  k.classList.remove('carregada');
+  if(k._t){clearTimeout(k._t);k._t=null;
+    post('/tecla',{kd:+k.dataset.kd}).then(r=>{if(!r.ok)erro('Toque não enviado: '+r.erro+'.')}).catch(()=>erro('Sem ligação ao servidor.'));return}
+  const id=k._id;if(!id)return;k._id=null;
+  // só larga depois de o pedido de manter ter chegado
+  (k._pedido||Promise.resolve()).finally(()=>post('/largar',{id}).catch(()=>{}));
+}
+keys.forEach(k=>{
+  k.addEventListener('pointerdown',e=>{if(e.button!==0)return;k.setPointerCapture(e.pointerId);carregar(k)});
+  for(const ev of ['pointerup','pointercancel','lostpointercapture'])k.addEventListener(ev,()=>largar(k));
+  k.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();carregar(k)}});
+  k.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();largar(k)}});
+  k.addEventListener('blur',()=>largar(k));
+  k.addEventListener('contextmenu',e=>e.preventDefault());
+});
+addEventListener('pagehide',()=>keys.forEach(k=>{if(k._id)largar(k)}));
+fetch('/state').then(r=>r.json()).then(st=>{Object.assign(S,{connected:st.connected,leds:st.leds,decoded:st.decoded,blank:st.blank});
+  if(st.leds)S.lastLed=Date.now();render()});
+const es=new EventSource('/events');
+es.onmessage=e=>{const m=JSON.parse(e.data),d=m.data;
+  if(m.kind==='leds'){S.leds=d.bits;S.lastLed=Date.now()}
+  else if(m.kind==='decoded')S.decoded=d;
+  else if(m.kind==='panel')S.blank=d.blank;
+  else if(m.kind==='status')S.connected=d.connected;
+  else return;
+  render()};
+es.onerror=()=>{S.connected=false;render()};
+es.onopen=()=>fetch('/state').then(r=>r.json()).then(st=>{S.connected=st.connected;render()});
+setInterval(render,1000);
+</script></body></html>'''
+
+
 def main():
     port = sys.argv[1] if len(sys.argv) > 1 else None
     build_tables()
     threading.Thread(target=serial_loop, args=(port,), daemon=True).start()
     srv = Server(('127.0.0.1', PORT_HTTP), Handler)
-    print(f'Interface em http://localhost:{PORT_HTTP}  (Ctrl+C para sair)', flush=True)
+    print(f'Controlo em http://localhost:{PORT_HTTP}  ·  depuração em http://localhost:{PORT_HTTP}/debug  (Ctrl+C para sair)', flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

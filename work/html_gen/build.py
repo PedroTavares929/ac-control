@@ -435,7 +435,7 @@ def svg_optos():
         o.append(f'<line x1="716" y1="{y+23}" x2="770" y2="{y+23}" stroke="{G}" stroke-width="4"/>')
         o.append(f'<text x="778" y="{y+28}" class="h">KI{k+1}</text><text x="822" y="{y+28}" class="s">(pata KI)</text>')
         o.append(f'<text x="668" y="{y+62}" text-anchor="middle" class="s" fill="{PCB}">LED ← GPIO</text>')
-    o.append('<text x="20" y="400" class="s">Para “Temp. esq. +” (KS5 · KI1) o ESP32 acende só o LED do L5 e do C1 durante ~150 ms: KS5 → ponto comum → KI1, como um dedo.</text>')
+    o.append('<text x="20" y="400" class="s">Para “Temp. esq. +” (KS5 · KI1) o ESP32 acende só o LED do L5 e do C1 durante ~120 ms: KS5 → ponto comum → KI1, como um dedo.</text>')
     o.append('<text x="20" y="420" class="s">Em cada PC817: coletor (pino 4) do lado da linha KS, emissor (pino 3) do lado da coluna KI. LED: GPIO → 470 Ω → pino 1; pino 2 → GND.</text>')
     o.append('<text x="20" y="440" class="s">Com os LEDs apagados os PC817 ficam abertos: os botões físicos funcionam como sempre, e se o ESP32 falhar o painel fica como de fábrica.</text>')
     return ('<svg viewBox="0 0 1000 455" role="img" aria-labelledby="t-op"><title id="t-op">Escrita sem cortar: 8 PC817 na matriz de teclas</title>' + "".join(o) + "</svg>")
@@ -1062,7 +1062,7 @@ def svg_test_botao():
     o.append(f'<text x="722" y="341" class="h" style="fill:{KI_COL[1]}">ponto 50</text><text x="722" y="358" class="s">KI1 · coluna 1 (pad dourado)</text>')
     o.append('<rect x="670" y="40" width="310" height="340" rx="14" fill="none" stroke="#8C9590" stroke-dasharray="6 5"/>')
     o.append('<text x="966" y="62" class="s" text-anchor="end" style="fill:#5D666B">painel (lado dos chips)</text>')
-    o.append('<text x="20" y="420" class="s"><tspan font-weight="600">Funcionamento:</tspan> o ESP32 liga o GPIO16 e o GPIO21 durante 150 ms → os LEDs acendem → os transístores ligam o ponto 46 ao 50 → o painel vê a Recirculação.</text>')
+    o.append('<text x="20" y="420" class="s"><tspan font-weight="600">Funcionamento:</tspan> o ESP32 liga o GPIO16 e o GPIO21 durante 120 ms → os LEDs acendem → os transístores ligam o ponto 46 ao 50 → o painel vê a Recirculação.</text>')
     o.append('<text x="20" y="440" class="s">Na montagem de teste o GND do ESP32 já está ligado ao fio preto (B8), por isso não é preciso mais nenhum fio. O ponto preto em cada PC817 marca o pino 1.</text>')
     return ('<svg viewBox="0 0 1000 455" role="img" aria-labelledby="t-tb"><title id="t-tb">Teste de um botão: dois PC817 entre os pontos 46 e 50, acesos pelo GPIO16 e pelo GPIO21</title>' + "".join(o) + "</svg>")
 
@@ -1077,7 +1077,7 @@ def key_table():
     return ('<h3>Código de cada botão (lido no bus)</h3>'
             '<div class="tbl"><table><thead><tr><th>Botão</th><th>KD</th><th>Linha</th><th>Coluna</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
             '<p class="hint">KD = 5 × (KS − 1) + KI. Na leitura (endereço 0x43) as teclas soltas saem a 0 e a carregada a 1; o pedido repete-se a cada ~20 ms enquanto o botão está carregado. '
-            'A recirculação automática (13) ainda está por confirmar numa gravação.</p>')
+            'Os 16 foram confirmados a 6 de dezembro: cada toque pelos PC817 foi lido no bus e acendeu o LED certo.</p>')
 
 
 def leds_visor():

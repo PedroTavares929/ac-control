@@ -114,7 +114,7 @@ Os 16 botões usam só **8 fios**: 4 de grupo e 4 de coluna. Cada botão está n
 ### Onde soldar os 8 fios
 ![Lado dos chips com os pads certos dos botões, cada um com o seu número e o PC817 a que liga](analysis/crops/checklist/pontos_botoes.jpg)
 
-Pontos com a orientação certa do LC75854 (pino 1 no ponto). Com o módulo ligado, cada um dá ~5 V (46–49) ou ~0 V (50–53) contra o fio preto. O 53 ainda falta encontrar.
+Pontos com a orientação certa do LC75854 (pino 1 no ponto). Com o módulo ligado, cada um dá ~5 V (46–49) ou ~0 V (50–53) contra o fio preto.
 
 | Ponto | Fio | Liga a | Botões nesse fio |
 |---|---|---|---|
@@ -125,7 +125,7 @@ Pontos com a orientação certa do LC75854 (pino 1 no ponto). Com o módulo liga
 | 50 | KI1 · coluna 1 | PC817 C1 | Recirc., Ar ↑, T. esq. +, T. dir. + |
 | 51 | KI2 · coluna 2 | PC817 C2 | ECON, Ar →, T. esq. −, T. dir. − |
 | 52 | KI3 · coluna 3 | PC817 C3 | Recirc. auto, Ar ↓, Vent. −, Vent. + |
-| 53 | KI4 · coluna 4 | PC817 C4 | Desemb. frente e trás, AUTO esq. e dir. (ponto por encontrar) |
+| 53 | KI4 · coluna 4 | PC817 C4 | Desemb. frente e trás, AUTO esq. e dir. |
 
 ### Passar os fios: de onde para onde
 ![Setas de cada pad antigo (✕) para o pad certo (●) com o mesmo número](analysis/crops/checklist/pontos_botoes_mudar.jpg)

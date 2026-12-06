@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pontos dos botões com a orientação certa do LC75854 (pino 1 no ponto), marcados pelo utilizador a 6/12 às 16:02
 (Photos_extra6/screenshot_2026-12-06_16-02-27.png) e passados para a foto Photos_extra6/PXL_20261206_124926585.MACRO_FOCUS.jpg
-com uma homografia SIFT. O 53 ainda não foi encontrado.
+com uma homografia SIFT.
 
 Gera:
   analysis/crops/checklist/pontos_botoes.jpg        os pontos certos
@@ -20,11 +20,12 @@ KI = {1: (14, 140, 140), 2: (139, 90, 43), 3: (194, 24, 91), 4: (90, 110, 0)}
 NET = {46: ('KS3', KS[3], 'L3'), 47: ('KS4', KS[4], 'L4'), 48: ('KS5', KS[5], 'L5'), 49: ('KS6', KS[6], 'L6'),
        50: ('KI1', KI[1], 'C1'), 51: ('KI2', KI[2], 'C2'), 52: ('KI3', KI[3], 'C3'), 53: ('KI4', KI[4], 'C4')}
 # posição na foto (pixéis da foto original)
-NOVOS = {46: (1546, 1605), 47: (2917, 1051), 48: (906, 1046), 49: (3335, 1030), 50: (1468, 1770), 51: (1473, 952), 52: (2224, 1035)}
+NOVOS = {46: (1546, 1605), 47: (2917, 1051), 48: (906, 1046), 49: (3335, 1030), 50: (1468, 1770), 51: (1473, 952), 52: (2224, 1035),
+         53: (1401, 631)}   # 53 marcado às 16:13 (Photos_extra6/screenshot_2026-12-06_16-13-08.png)
 ANTIGOS = {46: (3562, 1210), 47: (3520, 1210), 48: (3480, 1204), 49: (3430, 1231), 50: (2568, 1278), 51: (1272, 1612),
            52: (1318, 1571), 53: (939, 1552)}
 # onde pôr a etiqueta de cada ponto novo (deslocamento em pixéis da imagem final)
-OFF = {48: (-30, -120), 51: (10, -150), 52: (0, -120), 47: (-60, -205), 49: (60, -110), 46: (80, -40), 50: (80, 70)}
+OFF = {53: (130, -40), 48: (-30, -120), 51: (150, 90), 52: (0, -120), 47: (-60, -205), 49: (60, -110), 46: (80, -40), 50: (80, 70)}
 
 X0, Y0, X1, Y1 = 150, 330, 3960, 2180
 K = 0.5
@@ -65,7 +66,7 @@ def tag(d, x, y, text, col, anchor='mm'):
 # ---------------------------------------------------------------- 1. os pontos certos
 cv, d = canvas('Onde soldar os fios dos botões (lado dos chips)',
                ['Pontos com a orientação certa do LC75854 (pino 1 no ponto). Cada um deve dar ~5 V (46–49) ou ~0 V (50–53) contra o fio preto.',
-                'O 53 (KI4, coluna 4: Desemb. frente e trás, AUTO esq. e dir.) ainda falta encontrar.'])
+                'Os 8 pontos estão marcados: 46–49 são os grupos (KS3–KS6) e 50–53 as colunas (KI1–KI4).'])
 for n, (x, y) in NOVOS.items():
     name, col, pc = NET[n]
     px, py = P(x, y); dx, dy = OFF[n]
@@ -80,7 +81,7 @@ print('pontos_botoes.jpg', cv.size)
 # ---------------------------------------------------------------- 2. de onde para onde
 cv, d = canvas('Passar os fios: de onde (✕ antigo) para onde (● novo)',
                ['Cada seta leva o fio do pad antigo (errado, linha do visor) para o pad certo. A cor é a mesma do fio no desenho final.',
-                'O 53 fica onde está até se encontrar o pad certo.'])
+                'Os 8 fios mudam de sítio.'])
 
 
 def arrow(d, a, b, col):

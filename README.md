@@ -18,10 +18,10 @@ Engenharia inversa do painel do ar condicionado para o ler e comandar a partir d
 
 ## 1. Montagem final
 
-O CD4050 lê o painel, 8 PC817 carregam nos botões e 2 LBA110L com um MCP4261 comandam os bancos aquecidos. O ESP32 é alimentado pelos 5 V do painel (C6) através de um díodo.
+5 divisores de resistências (os mesmos da montagem de teste) leem o painel, 8 PC817 carregam nos botões e 2 LBA110L com um MCP4261 comandam os bancos aquecidos. O ESP32 é alimentado pelos 5 V do painel (C6) através de um díodo.
 
 ### Ligação geral: leitura, alimentação e botões
-![ESP32 ligado ao CD4050 na leitura, alimentado pelo C6 com díodo, e 8 PC817 nos pontos 46 a 53](docs/img/final_geral.png)
+![ESP32 com 5 divisores de resistências na leitura, alimentado pelo C6 com díodo, e 8 PC817 nos pontos 46 a 53](docs/img/final_geral.png)
 
 As etiquetas coloridas continuam no desenho dos bancos, na etiqueta com o mesmo nome. O símbolo de terra é o GND do painel (B8).
 
@@ -37,7 +37,7 @@ As etiquetas coloridas continuam no desenho dos bancos, na etiqueta com o mesmo 
 - Antes de cortar, confirma com o apito: o ponto A apita para o pino central do potenciómetro e o B para o pad C5 (ou B5). Depois do corte, A e B não podem apitar entre si.
 
 ### Pinagem dos chips (vistos de cima)
-![Pinagem do CD4050BE, MCP4261, LBA110L e PC817](docs/img/final_pinagem.png)
+![Pinagem do MCP4261, LBA110L e PC817](docs/img/final_pinagem.png)
 
 ### Todos os pinos do ESP32
 
@@ -45,12 +45,11 @@ As etiquetas coloridas continuam no desenho dos bancos, na etiqueta com o mesmo 
 |---|---|
 | VIN | 5 V do painel (C6), através do díodo 1N5819 |
 | GND | GND do painel (B8) |
-| 3V3 | CD4050 pino 1 |
-| D25 | CD4050 pino 2 (DATA) |
-| D26 | CD4050 pino 4 (CLOCK) |
-| D27 | CD4050 pino 6 (CE) |
-| D32 | CD4050 pino 10 (DO) |
-| D33 | CD4050 pino 12 (STR) |
+| D25 | DATA (C3) por 1 kΩ, com 2 kΩ ao GND |
+| D26 | CLOCK (B3) por 1 kΩ, com 2 kΩ ao GND |
+| D27 | CE (B2) por 22 kΩ, com 47 kΩ ao GND |
+| D32 | DO (C2) por 22 kΩ, com 47 kΩ ao GND |
+| D33 | STR (B7) por 1 kΩ, com 2 kΩ ao GND |
 | RX2 (16) | 470 Ω → PC817 L3 → ponto 46 (KS3) |
 | TX2 (17) | 470 Ω → PC817 L4 → ponto 47 (KS4) |
 | D18 | 470 Ω → PC817 L5 → ponto 48 (KS5) |
@@ -74,16 +73,16 @@ As etiquetas coloridas continuam no desenho dos bancos, na etiqueta com o mesmo 
 |---|---|---|
 | MCP4261-103E/P (DIP-14) | 1 | os 2 potenciómetros digitais dos bancos |
 | LBA110L (DIP-8, 1 NA + 1 NF) | 2 | escolher entre o comando físico e o ESP32, um por banco |
-| CD4050BE (DIP-16) | 1 | baixar os 5 V do bus para 3,3 V na leitura |
 | 1N5819 | 1 | impedir que o USB alimente o painel |
-| Condensador 100 nF (FG18X7R1H104KNT06) | 2 | um junto ao MCP4261, outro junto ao CD4050 |
+| Condensador 100 nF (FG18X7R1H104KNT06) | 1 | junto ao MCP4261 |
 | Resistência 220 Ω (MF0207FTE52-220R) | 4 | uma por LED dos LBA110L |
 | Resistência 470 Ω (MF0207FTE52-470R) | 8 | uma por PC817 |
 | Resistência 47,5 kΩ (MF0207FTE52-47K5) | 4 | divisores dos comandos (a de 47 kΩ estava esgotada; duas iguais dividem da mesma maneira) |
 | PC817 | 8 | carregar nos botões (já tens) |
+| Resistências 1 kΩ, 2 kΩ, 22 kΩ e 47 kΩ | 3 + 3 + 2 + 2 | divisores de leitura, 5 V → 3,3 V (já tens, do kit) |
 
 ### Cuidados
-- O CD4050 é alimentado pelos 3,3 V do ESP32, nunca pelos 5 V; senão devolve 5 V ao ESP32.
+- Nunca ligues um fio do painel diretamente a um GPIO: o ESP32 aguenta no máximo 3,6 V e o painel trabalha a 5 V. Cada fio de leitura passa pelo seu divisor.
 - O díodo impede que o USB alimente o painel quando ligas o ESP32 ao computador. Sem o díodo, desliga o fio do C6 antes de ligar o USB.
 - As resistências dos LBA110L são de 220 Ω porque ele precisa de até 5 mA no LED para comutar. Com 470 Ω fica abaixo do que o datasheet garante.
 - O pino 13 (SDO) do MCP4261 fica desligado, porque dá 5 V. O WP vai a GND (protege a memória interna) e o SHDN a 5 V.
@@ -298,7 +297,7 @@ O microcontrolador envia primeiro um byte de endereço com o CE em baixo e depoi
 |---|---|---|
 | Ficha exterior do J255: D12 = 12 V permanente (borne 30), D13 = massa, C13 = 12 V com ignição (borne 75). O borne 75 cai durante o arranque do motor. | Na montagem final o ESP32 usa os 5 V do painel (C6) e não precisa destes fios. Confirma com um voltímetro antes de os usar. | [Audi, grupo 017](https://workshop-manuals.com/audi/a4_mk2/heating_ventilation_air_conditioning_system/air_conditioning/self_diagnosis_v.a.g_inspection_service/reading_measured_value_block/measured_value_blocks_from_display_group_quot%3B011_to_display_group_quot%3B020/display_group_quot%3B017/) |
 | O bus CCB envia os bits LSB primeiro, com o CE em baixo durante o byte de endereço. | Ao contrário, o endereço 0x43 aparece como 0xC2. | LC75854 p.7–8 |
-| Com o pull-up de 10 kΩ do DO, um divisor 10k/15k só daria 2,14 V ao ESP32. | Na montagem final a leitura passa pelo CD4050BE; os divisores de 22k/47k da montagem de teste funcionaram. | medições |
+| Com o pull-up de 10 kΩ do DO, um divisor 10k/15k só daria 2,14 V ao ESP32. | Na montagem final ficam os divisores de 22k/47k da montagem de teste, que funcionaram. | medições |
 | Diagnóstico pelo endereço 08 (K-line); grupos de medição 009–016 (temperatura interior G56 em 011.1, rotação da V42 em 011.2, evaporador em 010.1…). O J255 está no CAN de conforto a 100 kbit/s. | As temperaturas reais dos sensores estão na K-line, não no flat. | [Audi, grupos](https://workshop-manuals.com/audi/a4_mk2/heating_ventilation_air_conditioning_system/air_conditioning/self_diagnosis_v.a.g_inspection_service/reading_measured_value_block/list_of_available_measured_value_blocks_%28display_groups%29/) |
 
 ---
@@ -460,7 +459,7 @@ Só existe na montagem de teste; na montagem final o D13 comanda o relé do banc
 ### Proposta inicial
 ![Primeira proposta, com o SN74LVC245A na leitura](docs/img/esp_proposta.png)
 
-Na montagem final o SN74LVC245A foi substituído pelo CD4050BE e o ESP32 é alimentado pelo C6.
+Na montagem final o SN74LVC245A foi substituído pelos divisores de resistências da montagem de teste e o ESP32 é alimentado pelo C6.
 
 ---
 

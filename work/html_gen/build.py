@@ -713,37 +713,35 @@ def esp32_body(o, used_l, used_r, P=56, Y0=150, EX0=430, EX1=590):
 
 
 def svg_final_main():
-    """Figura 1: ESP32, leitura pelo CD4050, alimentação pelo C6 e 8 PC817 nos botões."""
+    """Figura 1: ESP32, leitura pelos 5 divisores de resistências, alimentação pelo C6 e 8 PC817 nos botões."""
     G = INK; o = []
     P = 56; Y0 = 150; EX0, EX1 = 430, 590
     used_l = {"D34", "D35", "D32", "D33", "D25", "D26", "D27", "D14", "D13", "GND", "VIN"}
-    used_r = {"D23", "D22", "D21", "D19", "D18", "D5", "TX2·17", "RX2·16", "D4", "D2", "D15", "3V3"}
+    used_r = {"D23", "D22", "D21", "D19", "D18", "D5", "TX2·17", "RX2·16", "D4", "D2", "D15"}
     yl, yr = esp32_body(o, used_l, used_r, P, Y0, EX0, EX1)
     H = Y0 + 15 * P + 40
 
-    # ---- leitura pelo CD4050
-    o.append('<text x="20" y="60" class="h">LER: flat → CD4050 → ESP32</text>')
-    bx0, bx1, by0, by1 = 232, 340, 392, 690
-    o.append(f'<rect x="{bx0}" y="{by0}" width="{bx1-bx0}" height="{by1-by0}" rx="5" fill="{CHIP}"/>')
-    o.append(f'<circle cx="{bx0+10}" cy="{by0+10}" r="3.5" fill="#777"/>')
-    o.append(chip_txt((bx0 + bx1) / 2, by0 + 24, "CD4050BE", "middle", size=13, weight=700))
-    reads = [("D32", "DO", "C2", "amarelo, lado 4 fios", 9, 10, "#C9A400"),
-             ("D33", "STR", "B7", "azul, lado 5 fios", 11, 12, "#2F5FC4"),
-             ("D25", "DATA", "C3", "verde, lado 4 fios", 3, 2, "#2E8B57"),
-             ("D26", "CLOCK", "B3", "verde, lado 5 fios", 5, 4, "#2E8B57"),
-             ("D27", "CE", "B2", "vermelho, lado 5 fios", 7, 6, "#C0392B")]
-    for pin, sig, pad, cor, pin_in, pin_out, col in reads:
+    # ---- leitura pelos divisores (os mesmos da montagem de teste)
+    o.append('<text x="20" y="60" class="h">LER: flat → divisores → ESP32</text>')
+    reads = [("D32", "DO", "C2", "amarelo, lado 4 fios", "22 kΩ", "47 kΩ", "#C9A400"),
+             ("D33", "STR", "B7", "azul, lado 5 fios", "1 kΩ", "2 kΩ", "#2F5FC4"),
+             ("D25", "DATA", "C3", "verde, lado 4 fios", "1 kΩ", "2 kΩ", "#2E8B57"),
+             ("D26", "CLOCK", "B3", "verde, lado 5 fios", "1 kΩ", "2 kΩ", "#2E8B57"),
+             ("D27", "CE", "B2", "vermelho, lado 5 fios", "22 kΩ", "47 kΩ", "#C0392B")]
+    NX = 300                                    # nó do divisor
+    for pin, sig, pad, cor, r_serie, r_gnd, col in reads:
         y = yl[pin]
         o.append(f'<text x="20" y="{y-4}" class="h">{sig} · {pad}</text><text x="20" y="{y+12}" class="s" style="fill:{MUTED}">{cor}</text>')
-        o.append(dot(190, y, col) + ln([(190, y), (bx0, y)], col, 3.5))
-        o.append(chip_txt(bx0 + 6, y + 4, str(pin_in), col=PINC))
-        o.append(f'<path d="M{bx0+34},{y-8} L{bx0+60},{y} L{bx0+34},{y+8} Z" fill="none" stroke="#bbb" stroke-width="1.6"/>')
-        o.append(ln([(bx0 + 26, y), (bx0 + 34, y)], "#bbb", 1.4) + ln([(bx0 + 60, y), (bx1 - 20, y)], "#bbb", 1.4))
-        o.append(chip_txt(bx1 - 6, y + 4, str(pin_out), "end", col=PINC))
-        o.append(ln([(bx1, y), (EX0, y)], G, 2.5))
-    o.append(f'<text x="20" y="752" class="s"><tspan font-weight="600">CD4050:</tspan> pino 1 → 3V3 do ESP32 (nunca 5 V).</text>')
-    o.append('<text x="20" y="770" class="s">Pinos 8 e 14 → GND. Pinos 13 e 16 ficam livres.</text>')
-    o.append('<text x="20" y="788" class="s">Condensador de 100 nF entre os pinos 1 e 8, encostado ao chip.</text>')
+        o.append(dot(190, y, col) + ln([(190, y), (220, y)], col, 3.5))
+        o.append(res_h(245, y, r_serie, scale=0.9))
+        o.append(ln([(270, y), (EX0, y)], G, 2.5) + dot(NX, y, G))
+        o.append(ln([(NX, y), (NX, y + 22), (318, y + 22)], G, 2))
+        o.append(res_h(342, y + 22, r_gnd, scale=0.8, label=False))
+        o.append(ln([(362, y + 22), (378, y + 22)], G, 2) + gsym(378, y + 22))
+        o.append(f'<text x="342" y="{y+44}" class="s" text-anchor="middle">{r_gnd}</text>')
+    o.append(f'<text x="20" y="752" class="s"><tspan font-weight="600">Divisores:</tspan> os mesmos da montagem de teste.</text>')
+    o.append('<text x="20" y="770" class="s">DATA, CLOCK e STR: 1 kΩ em série, 2 kΩ ao GND.</text>')
+    o.append('<text x="20" y="788" class="s">CE e DO: 22 kΩ e 47 kΩ (já têm pull-up de 10 kΩ na placa).</text>')
 
     # ---- alimentação
     yg, yv = yl["GND"], yl["VIN"]
@@ -796,13 +794,13 @@ def svg_final_main():
 
     # ---- etiquetas para a figura dos bancos (lado direito)
     for pin, txt, col in (("D5", "CS", CSPI), ("D2", "relé banco dir.", CREL), ("D15", "SDI do MCP4261", CSPI),
-                          ("3V3", "3V3 → CD4050 pino 1", C33)):
+                          ):
         y = yr[pin]
         o.append(ln([(EX1, y), (598, y)], col, 2.5) + tag(598, y, txt, col))
     o.append(f'<text x="20" y="{H-10}" class="s">PC817: 1 = LED + (vem do ESP32 pela resistência de 470 Ω), 2 = LED − (GND), 4 = coletor, 3 = emissor.</text>')
     o.append(f'<text x="20" y="{H+8}" class="s">As linhas que saltam por cima do “ponto comum” não lhe estão ligadas. O símbolo de terra é o GND do painel (B8).</text>')
     o.append(f'<text x="20" y="{H+26}" class="s">Etiquetas coloridas: continuam na figura dos bancos, na etiqueta com o mesmo nome.</text>')
-    return (f'<svg viewBox="0 0 1000 {H+40}" role="img" aria-labelledby="t-fin1"><title id="t-fin1">Ligação final: ESP32, CD4050 na leitura, alimentação pelo C6 com díodo e 8 PC817 nos botões</title>' + "".join(o) + "</svg>")
+    return (f'<svg viewBox="0 0 1000 {H+40}" role="img" aria-labelledby="t-fin1"><title id="t-fin1">Ligação final: ESP32, divisores de resistências na leitura, alimentação pelo C6 com díodo e 8 PC817 nos botões</title>' + "".join(o) + "</svg>")
 
 
 def svg_final_seats():
@@ -905,26 +903,21 @@ def dip(o, cx, top, n, labels, title, pitch=26, w=74):
 
 
 def svg_pinouts():
-    """Figura 3: pinagem dos 4 chips, vista de cima (ponto/meia-lua = pino 1)."""
+    """Figura 3: pinagem dos 3 chips, vista de cima (ponto/meia-lua = pino 1)."""
     G = INK; M = MUTED; o = []
-    cd = {1: ("3V3 do ESP32", C33), 2: ("saída → D25 (DATA)", G), 3: ("entrada ← DATA (C3)", G), 4: ("saída → D26 (CLOCK)", G), 5: ("entrada ← CLOCK (B3)", G),
-          6: ("saída → D27 (CE)", G), 7: ("entrada ← CE (B2)", G), 8: ("GND", G), 9: ("entrada ← DO (C2)", G), 10: ("saída → D32 (DO)", G), 11: ("entrada ← STR (B7)", G),
-          12: ("saída → D33 (STR)", G), 13: ("livre", M), 14: ("GND", G), 15: ("livre", M), 16: ("livre", M)}
     mcp = {1: ("CS ← D5", CSPI), 2: ("SCK ← D14", CSPI), 3: ("SDI ← D15", CSPI), 4: ("GND", G), 5: ("P1B: GND", G),
            6: ("P1W → LBA dir. 5", CSPI), 7: ("P1A: 5 V", C5V), 8: ("P0A: 5 V", C5V), 9: ("P0W → LBA esq. 5", CSPI),
            10: ("P0B: GND", G), 11: ("WP: GND", G), 12: ("SHDN: 5 V", C5V), 13: ("SDO: não ligar", RED), 14: ("VDD: 5 V (C6)", C5V)}
     lba = {1: ("+ LED NF ← 220 Ω ← GPIO", CREL), 2: ("− LED NF: GND", G), 3: ("+ LED NA ← 220 Ω ← GPIO", CREL), 4: ("− LED NA: GND", G),
            5: ("NA ← MCP4261 (wiper)", CSPI), 6: ("NA → B (centralina)", G), 7: ("NF → B (centralina)", G), 8: ("NF ← A (comando)", G)}
     pc = {1: ("+ LED ← 470 Ω ← GPIO", PCB), 2: ("− LED: GND", G), 3: ("emissor", G), 4: ("coletor", G)}
-    b1 = dip(o, 250, 50, 16, cd, "CD4050BE (leitura)")
-    b2 = dip(o, 750, 50, 14, mcp, "MCP4261-103E/P (bancos)")
-    top2 = max(b1, b2) + 60
-    b3 = dip(o, 250, top2, 8, lba, "LBA110L (1 por banco)")
-    b4 = dip(o, 750, top2, 4, pc, "PC817 (8, botões)")
-    H = max(b3, b4) + 60
+    b1 = dip(o, 250, 50, 14, mcp, "MCP4261-103E/P (bancos)")
+    b2 = dip(o, 750, 50, 8, lba, "LBA110L (1 por banco)")
+    b3 = dip(o, 750, b2 + 70, 4, pc, "PC817 (8, botões)")
+    H = max(b1, b3) + 60
     o.append(f'<text x="20" y="{H-28}" class="s" style="fill:{M}">Chip visto de cima, com as pernas para baixo. O pino 1 fica junto do ponto ou à esquerda da meia-lua.</text>')
     o.append(f'<text x="20" y="{H-10}" class="s" style="fill:{M}">A contagem desce pela esquerda e volta a subir pela direita.</text>')
-    return (f'<svg viewBox="0 0 1000 {H}" role="img" aria-labelledby="t-pin"><title id="t-pin">Pinagem vista de cima: CD4050BE, MCP4261, LBA110L e PC817</title>' + "".join(o) + "</svg>")
+    return (f'<svg viewBox="0 0 1000 {H}" role="img" aria-labelledby="t-pin"><title id="t-pin">Pinagem vista de cima: MCP4261, LBA110L e PC817</title>' + "".join(o) + "</svg>")
 
 
 

@@ -166,7 +166,7 @@ main > .tabs > .tp{padding-top:1.4rem}
 <div class="tabs">
 <div class="tp" id="final" data-title="Montagem final">
 <h2>Diagrama final: tudo ligado</h2>
-  <p class="lede">A montagem completa com as peças da encomenda: o CD4050 para ler o painel, 8 PC817 para carregar nos botões, e 2 LBA110L com um MCP4261 para os bancos. O ESP32 é alimentado pelos 5 V do painel.</p>
+  <p class="lede">A montagem completa com as peças da encomenda: 5 divisores de resistências para ler o painel (os mesmos da montagem de teste), 8 PC817 para carregar nos botões, e 2 LBA110L com um MCP4261 para os bancos. O ESP32 é alimentado pelos 5 V do painel.</p>
   <div class="tabs">
 <div class="tp" id="m-geral" data-title="Ligação geral">
 <figure>{{SVG_FINAL_MAIN}}<figcaption>1. ESP32, leitura, alimentação e botões. Desenhado para o ESP32 DevKit de 30 pinos; confirma pelos nomes impressos na tua placa. Pontos laranja = pinos usados.</figcaption></figure>
@@ -193,12 +193,11 @@ main > .tabs > .tp{padding-top:1.4rem}
       <div class="tbl"><table><thead><tr><th>ESP32</th><th>Liga a</th></tr></thead><tbody>
         <tr><td>VIN</td><td>5 V do painel (C6), através do díodo 1N5819</td></tr>
         <tr><td>GND</td><td>GND do painel (B8)</td></tr>
-        <tr><td>3V3</td><td>CD4050 pino 1</td></tr>
-        <tr><td>D25</td><td>CD4050 pino 2 (DATA)</td></tr>
-        <tr><td>D26</td><td>CD4050 pino 4 (CLOCK)</td></tr>
-        <tr><td>D27</td><td>CD4050 pino 6 (CE)</td></tr>
-        <tr><td>D32</td><td>CD4050 pino 10 (DO)</td></tr>
-        <tr><td>D33</td><td>CD4050 pino 12 (STR)</td></tr>
+        <tr><td>D25</td><td>DATA (C3) por 1 kΩ, com 2 kΩ ao GND</td></tr>
+        <tr><td>D26</td><td>CLOCK (B3) por 1 kΩ, com 2 kΩ ao GND</td></tr>
+        <tr><td>D27</td><td>CE (B2) por 22 kΩ, com 47 kΩ ao GND</td></tr>
+        <tr><td>D32</td><td>DO (C2) por 22 kΩ, com 47 kΩ ao GND</td></tr>
+        <tr><td>D33</td><td>STR (B7) por 1 kΩ, com 2 kΩ ao GND</td></tr>
         <tr><td>RX2 (16)</td><td>470 Ω → PC817 L3 (KS3)</td></tr>
         <tr><td>TX2 (17)</td><td>470 Ω → PC817 L4 (KS4)</td></tr>
         <tr><td>D18</td><td>470 Ω → PC817 L5 (KS5)</td></tr>
@@ -218,14 +217,14 @@ main > .tabs > .tp{padding-top:1.4rem}
       </tbody></table></div></div>
     <div><h3>Peças</h3>
       <h4>No carrinho da TME</h4>
-      <ul><li>1 × MCP4261-103E/P</li><li>2 × LBA110L</li><li>1 × CD4050BE</li><li>2 × condensador 100 nF (FG18X7R1H104KNT06)</li>
+      <ul><li>1 × MCP4261-103E/P</li><li>2 × LBA110L</li><li>1 × condensador 100 nF (FG18X7R1H104KNT06), junto ao MCP4261</li>
         <li>1 × díodo 1N5819</li><li>4 × 220 Ω (MF0207FTE52-220R), uma por LED dos LBA110L</li>
         <li>8 × 470 Ω (MF0207FTE52-470R), uma por PC817</li><li>4 × 47,5 kΩ (MF0207FTE52-47K5), duas por comando. A de 47 kΩ estava esgotada; como as duas são iguais, divide da mesma maneira.</li></ul>
       <h4>Já tens</h4>
-      <ul><li>ESP32 e 8 × PC817</li></ul>
+      <ul><li>ESP32 e 8 × PC817</li><li>As resistências dos divisores de leitura, do kit: 3 × 1 kΩ, 3 × 2 kΩ, 2 × 22 kΩ e 2 × 47 kΩ</li></ul>
       <h3>Cuidados</h3>
       <ul>
-        <li>O CD4050 é alimentado pelos 3,3 V do ESP32, nunca pelos 5 V; senão devolve 5 V ao ESP32.</li>
+        <li>Nunca ligues um fio do painel diretamente a um GPIO: o ESP32 aguenta no máximo 3,6 V e o painel trabalha a 5 V. Cada fio de leitura passa pelo seu divisor.</li>
         <li>O díodo impede que o USB alimente o painel quando ligas o ESP32 ao computador. Sem o díodo, desliga o fio do C6 antes de ligar o USB.</li>
         <li>As resistências dos LBA110L são de 220 Ω porque ele precisa de até 5 mA no LED para comutar. Com 470 Ω fica abaixo do que o datasheet garante.</li>
         <li>O pino 13 (SDO) do MCP4261 fica desligado, porque dá 5 V.</li>
@@ -273,7 +272,7 @@ main > .tabs > .tp{padding-top:1.4rem}
 </div>
 <div class="tp" id="ligacao" data-title="Ligação (divisores + PC817)">
   <h2>Montagem de teste (divisores + 8 PC817)</h2>
-  <p class="lede">A versão de bancada, com os 5 divisores na leitura e o ESP32 alimentado pelo USB. A montagem final, com o CD4050, os bancos e a alimentação pelo C6, está no <a href="#final">Diagrama final</a>.</p>
+  <p class="lede">A versão de bancada, com os 5 divisores na leitura e o ESP32 alimentado pelo USB. A montagem final, com os mesmos divisores, os bancos e a alimentação pelo C6, está no <a href="#final">Diagrama final</a>.</p>
   <figure>{{SVG_FULL}}<figcaption>Desenhado para o ESP32 DevKit de 30 pinos (o mais comum com o chip CP2102). Confirma pelos nomes impressos na tua placa (D25, D26, TX2, RX2…). Pontos laranja = pinos usados.</figcaption></figure>
   <div class="cols">
     <div><h3>Lista de ligações</h3>
@@ -424,7 +423,7 @@ main > .tabs > .tp{padding-top:1.4rem}
 <div class="tp" id="esp32" data-title="Proposta inicial">
   <h2>Proposta para o ESP32</h2>
   <p class="lede">Ler o estado pelo bus sem lhe tocar e enviar comandos como se fosse um dedo a carregar nos botões. Se o ESP32 falhar, o painel continua a funcionar como de fábrica.</p>
-  <p class="note">Proposta inicial. A escolha final, com o CD4050BE no lugar do SN74LVC245A e o ESP32 alimentado pelo C6, está no <a href="#final">Diagrama final</a>.</p>
+  <p class="note">Proposta inicial. A escolha final, com os divisores de resistências da montagem de teste no lugar do SN74LVC245A e o ESP32 alimentado pelo C6, está no <a href="#final">Diagrama final</a>.</p>
   <figure>
     {{SVG_ESP}}
     <figcaption>O SN74LVC245A a 3,3 V aceita os 5 V do bus, comuta em menos de 6,3 ns e não alimenta o ESP32 quando este está desligado (LVC p.4–6). Os optoacopladores ficam em paralelo com as teclas; o KI do LC75854 tem um pull-down de 50–250 kΩ (LC p.3).</figcaption>

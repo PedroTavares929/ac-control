@@ -1089,7 +1089,7 @@ def leds_visor():
             '<div class="cols"><div><h3>LEDs (HEF4894BT)</h3><p class="hint">Posição 1–12 pela ordem em que os bits chegam. Confirmado no carro a 5 de dezembro.</p>'
             '<div class="tbl"><table><thead><tr><th>Posição</th><th>LED</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>'
             '<div><h3>Visor (LC75854, endereço 0x42)</h3><ul>'
-            '<li><b>Temperatura esquerda:</b> pinos S19–S36. Valores LO, 16,0 a 28,0 (passos de 0,5) e HI. Os algarismos leem-se por tabela de padrões (<a href="analysis/visor_tabela.json">visor_tabela.json</a>), testada com 27 de 27 registos.</li>'
+            '<li><b>Temperatura esquerda:</b> pinos S19–S36. Valores LO, 16,0 a 28,0 °C (passos de 0,5) e HI; em Fahrenheit, 60 a 84 °F (passos de 1). Os algarismos leem-se por tabela de padrões (<a href="analysis/visor_tabela.json">visor_tabela.json</a>), testada com 163 de 163 registos (°C e °F, os dois lados). Indicador da unidade: D81 °F e D115 °C (esquerda), D9 °F e D43 °C (direita).</li>'
             '<li><b>Temperatura direita:</b> o mesmo desenho, 72 bits antes (S1–S18). Confirmada em 6 valores.</li>'
             '<li><b>Ventilação:</b> 12 barras. A 1.ª (D157) acende sempre com a ventilação ligada; as outras pela ordem D158, D159, D160, D156, D155, D154, D153, D149, D150, D151, D152. O D148 é o ícone da ventoinha.</li>'
             '<li><b>Por descodificar:</b> os ícones (setas da distribuição do ar, AUTO no visor).</li></ul>'

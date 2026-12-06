@@ -88,7 +88,7 @@ def build_tables():
         vals = sorted({v for v, _ in rows})
         if len(vals) < 2:
             continue
-        keys = sorted(rows[0][1])
+        keys = list(range(73, 145))      # só os pinos do visor esquerdo (S19–S36): o direito não interfere
         # bits que mudam com o valor, mas não entre registos com o mesmo valor
         noisy = set()
         for v in vals:
@@ -110,6 +110,9 @@ def build_tables():
                         'rows': [(v, tuple(sig[i] for i in keep)) for v, sig in new['left']['rows']]}
     tables = new
 
+
+# Valores em °C ("20.5") e em °F ("70F", 60 a 84 em passos de 1; LO e HI são iguais nas duas unidades).
+# Indicador da unidade no visor: esquerdo D81 = °F, D115 = °C; direito D9 = °F, D43 = °C.
 
 # Ventilação: 12 barras. A 1.ª (D157) está sempre acesa com a ventilação ligada; as outras 11 acendem
 # por esta ordem a cada toque no +. Nível = número de barras acesas (1 a 12).
@@ -787,7 +790,8 @@ function temp(el,v){
   el.classList.toggle('nada',!ok);
   if(!ok){el.textContent='—';el.title=v&&v.dist>0?'Leitura incerta':'';return}
   el.title='';
-  if(/^\d/.test(v.value)){el.innerHTML=v.value.replace('.',',')+'<sup>°C</sup>'}else el.textContent=v.value;
+  const f=/F$/.test(v.value);
+  if(/^\d/.test(v.value)){el.innerHTML=v.value.replace('F','').replace('.',',')+'<sup>'+(f?'°F':'°C')+'</sup>'}else el.textContent=v.value;
 }
 function render(){
   const d=S.decoded||{},stale=S.connected&&S.lastLed&&Date.now()-S.lastLed>4000;

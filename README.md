@@ -224,7 +224,7 @@ Posição 1–12 pela ordem em que os bits chegam, confirmada no carro.
 | 2 e 3 | sem uso |
 
 ### Visor (LC75854, endereço 0x42)
-- **Temperatura esquerda:** pinos S19–S36. Valores LO, 16,0 a 28,0 (passos de 0,5) e HI. Os algarismos leem-se por tabela de padrões ([`analysis/visor_tabela.json`](analysis/visor_tabela.json)), testada com 27 de 27 registos.
+- **Temperatura esquerda:** pinos S19–S36. Valores LO, 16,0 a 28,0 °C (passos de 0,5) e HI; em Fahrenheit, 60 a 84 °F (passos de 1). Os algarismos leem-se por tabela de padrões ([`analysis/visor_tabela.json`](analysis/visor_tabela.json)), testada com 163 de 163 registos (°C e °F, os dois lados). Indicador da unidade: D81 °F e D115 °C (esquerda), D9 °F e D43 °C (direita).
 - **Temperatura direita:** o mesmo desenho, 72 bits antes (S1–S18). Confirmada em 6 valores.
 - **Ventilação:** 12 barras. A 1.ª (D157) acende sempre com a ventilação ligada; as outras pela ordem D158, D159, D160, D156, D155, D154, D153, D149, D150, D151, D152. O D148 é o ícone da ventoinha.
 - **Por descodificar:** os ícones (setas da distribuição do ar, AUTO no visor).
@@ -579,6 +579,7 @@ A página `http://localhost:8765` (com `python3 work/esp32/painel_live.py` a cor
 ![Página de controlo: visor com as duas temperaturas e a ventilação, rodeado pelos 16 botões na disposição do painel](docs/img/controlo.png)
 
 - **Disposição:** a mesma da frente do painel do A4 B7: AUTO nos cantos de cima, temperatura (− +) nos cantos de baixo, recirculação, ECON, recirculação automática e desembaciador da frente à esquerda do visor, distribuição do ar e desembaciador de trás à direita, ventilação (− +) por baixo do visor. No telemóvel fica em duas colunas, com o visor em cima.
+- **°C ou °F:** a página lê as duas unidades (em °F, 60 a 84 em passos de 1; LO e HI iguais). A unidade muda-se no painel.
 - **O que aparece vem do painel:** as temperaturas e a ventilação são lidas do visor; um botão só acende quando o painel acende o LED dele. Se a leitura do visor não for certa aparece "—"; com o visor apagado aparece "Painel em repouso".
 - **Toque e manter:** um clique é um toque. Se o botão ficar carregado mais de 0,35 s, passa a ficar carregado no painel até o soltares, como no carro: o AUTO mantido ~3 s iguala os dois lados (testado: 20,5 / 19,5 → 20,5 / 20,5). O ESP32 larga sozinho ao fim de 5 s.
 - **Rapidez:** um toque a cada 0,28 s (120 ms carregado + 160 ms de pausa). Medido em rajadas de 32 toques na temperatura: 32/32 contados. Com 100 ms de toque perde-se 1 em 32, e com menos de ~150 ms de pausa o painel ignora o toque seguinte.

@@ -62,4 +62,7 @@ O pino de segmento Sn usa D(4n−3)…D(4n) (COM1–COM4).
 - **Ventilação:** 12 barras. A 1.ª (D157) está sempre acesa com a ventilação ligada; as outras acendem por esta ordem
   a cada toque no +: D158, D159, D160, D156, D155, D154, D153, D149, D150, D151, D152. Nível = barras acesas (1–12).
   D148 também fica sempre aceso (provavelmente o ícone da ventoinha).
+- **Fahrenheit** (2026-12-06): LO, 60 … 84 °F (passos de 1), HI, com os mesmos algarismos nas mesmas posições.
+  LO e HI são iguais nas duas unidades. Indicador da unidade: esquerda D81 = °F e D115 = °C; direita D9 = °F e D43 = °C.
+  Registos em `analysis/captures/visor_registos.jsonl`; a tabela lê 163/163 registos (°C e °F, os dois lados).
 - Por descodificar: ícones (setas de distribuição do ar, AUTO no visor, etc.).

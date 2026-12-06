@@ -17,8 +17,8 @@ KS = {3: (30, 90, 200), 4: (20, 140, 70), 5: (220, 110, 0), 6: (140, 50, 180)}
 KI = {1: (14, 140, 140), 2: (139, 90, 43), 3: (194, 24, 91), 4: (90, 110, 0)}
 # pino: (x, y na foto, nome, cor, PC817, botões, lado da etiqueta)
 PTS = [
-    (46, (3562, 1210), 'KS3 · grupo azul', KS[3], 'L3', 'Recirc., ECON, Recirc. auto, Desemb. frente', 'r'),
-    (47, (3480, 1204), 'KS4 · grupo verde', KS[4], 'L4', 'Ar ↑, Ar →, Ar ↓, Desemb. trás', 'r'),
+    (46, (3480, 1204), 'KS3 · grupo azul', KS[3], 'L3', 'Recirc., ECON, Recirc. auto, Desemb. frente', 'r'),
+    (47, (3562, 1210), 'KS4 · grupo verde', KS[4], 'L4', 'Ar ↑, Ar →, Ar ↓, Desemb. trás', 'r'),
     (48, (3520, 1210), 'KS5 · grupo laranja', KS[5], 'L5', 'AUTO esq., T. esq. ±, Vent. −', 'r'),
     (49, (3430, 1231), 'KS6 · grupo roxo', KS[6], 'L6', 'AUTO dir., T. dir. ±, Vent. +', 'r'),
     (50, (2568, 1278), 'KI1 · coluna 1', KI[1], 'C1', 'Recirc., Ar ↑, T. esq. +, T. dir. +', 'r'),

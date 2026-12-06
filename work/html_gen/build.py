@@ -1034,22 +1034,18 @@ def svg_button_zoom():
 
 
 def svg_test_botao():
-    """Teste mínimo de um botão (Recirculação) com 2 PC817, acesos à mão a partir do 3V3."""
+    """Teste mínimo de um botão (Recirculação) com 2 PC817, acesos pelo ESP32 (GPIO16 e GPIO21, os pinos da montagem final)."""
     G = INK; o = []
     BX0, BX1 = 300, 450
     rows = [(60, "PC817 do GRUPO", "faz de L3", KSCOL[3], "ponto 46", "KS3 · grupo azul"),
             (260, "PC817 da COLUNA", "faz de C1", KI_COL[1], "ponto 50", "KI1 · coluna 1")]
-    # 3V3 e o toque
-    o.append('<text x="20" y="182" class="h">3V3</text><text x="20" y="198" class="s">do ESP32</text>')
-    o.append(ln([(62, 185), (112, 185)], C33, 3) + f'<circle cx="118" cy="185" r="6" fill="#fff" stroke="{G}" stroke-width="2"/>')
-    o.append(f'<circle cx="150" cy="185" r="6" fill="#fff" stroke="{G}" stroke-width="2"/>' + ln([(156, 185), (190, 185)], C33, 3))
-    o.append(f'<path d="M114,168 Q134,150 154,168" fill="none" stroke="{RED}" stroke-width="2" stroke-dasharray="4 3"/>')
-    o.append(f'<text x="134" y="140" class="s" text-anchor="middle" style="fill:{RED}">o teu toque</text>')
-    o.append(f'<text x="134" y="218" class="s" text-anchor="middle">fio de teste</text><text x="134" y="234" class="s" text-anchor="middle">~0,5 s</text>')
-    o.append(dot(190, 185, C33) + ln([(190, 85), (190, 285)], C33, 3))
+    # cada PC817 com o seu GPIO (os mesmos da montagem final)
+    for y, pin, sub in ((85, "GPIO16", "pino RX2"), (285, "GPIO21", "pino D21")):
+        o.append(f'<text x="20" y="{y-4}" class="h" style="fill:{CREL}">{pin}</text><text x="20" y="{y+13}" class="s">{sub} do ESP32</text>')
+        o.append(ln([(130, y), (190, y)], CREL, 3))
     for y0, title, sub, col, pt, net in rows:
         y1, y2 = y0 + 25, y0 + 85
-        o.append(ln([(190, y1), (225, y1)], C33, 3) + res_h(250, y1, "470 Ω", label_dy=-13) + ln([(275, y1), (BX0, y1)], C33, 3))
+        o.append(ln([(190, y1), (225, y1)], CREL, 3) + res_h(250, y1, "470 Ω", label_dy=-13) + ln([(275, y1), (BX0, y1)], CREL, 3))
         o.append(f'<rect x="{BX0}" y="{y0}" width="{BX1-BX0}" height="110" rx="6" fill="{CHIP}"/><circle cx="{BX0+14}" cy="{y0+14}" r="5" fill="#bbb"/>')
         o.append(chip_txt((BX0 + BX1) / 2, y0 + 52, title, "middle", size=14, weight=700))
         o.append(chip_txt((BX0 + BX1) / 2, y0 + 70, sub, "middle", col="#ddd", size=12, weight=500))
@@ -1066,9 +1062,9 @@ def svg_test_botao():
     o.append(f'<text x="722" y="341" class="h" style="fill:{KI_COL[1]}">ponto 50</text><text x="722" y="358" class="s">KI1 · coluna 1 (pad dourado)</text>')
     o.append('<rect x="670" y="40" width="310" height="340" rx="14" fill="none" stroke="#8C9590" stroke-dasharray="6 5"/>')
     o.append('<text x="966" y="62" class="s" text-anchor="end" style="fill:#5D666B">painel (lado dos chips)</text>')
-    o.append('<text x="20" y="420" class="s"><tspan font-weight="600">Funcionamento:</tspan> encostas o fio ao 3V3 → os LEDs dos dois PC817 acendem → os transístores ligam o ponto 46 ao 50 → o painel vê a Recirculação.</text>')
+    o.append('<text x="20" y="420" class="s"><tspan font-weight="600">Funcionamento:</tspan> o ESP32 liga o GPIO16 e o GPIO21 durante 150 ms → os LEDs acendem → os transístores ligam o ponto 46 ao 50 → o painel vê a Recirculação.</text>')
     o.append('<text x="20" y="440" class="s">Na montagem de teste o GND do ESP32 já está ligado ao fio preto (B8), por isso não é preciso mais nenhum fio. O ponto preto em cada PC817 marca o pino 1.</text>')
-    return ('<svg viewBox="0 0 1000 455" role="img" aria-labelledby="t-tb"><title id="t-tb">Teste de um botão: dois PC817 entre os pontos 46 e 50, acesos à mão a partir do 3V3</title>' + "".join(o) + "</svg>")
+    return ('<svg viewBox="0 0 1000 455" role="img" aria-labelledby="t-tb"><title id="t-tb">Teste de um botão: dois PC817 entre os pontos 46 e 50, acesos pelo GPIO16 e pelo GPIO21</title>' + "".join(o) + "</svg>")
 
 
 # ---------------------------------------------------------------- blocos de texto da página

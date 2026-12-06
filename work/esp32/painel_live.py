@@ -370,10 +370,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if not (1 <= kd <= 30 and 1 <= reps <= 10) or not ser_ref:
                 self._json({'ok': False}, 400)
                 return
-            record(f'### TESTE: {label} (KD{kd} x{reps})')
-            add_log(f'{now()} ### TESTE: {label} (KD{kd} x{reps})')
-            with ser_lock:
-                ser_ref.write(f'k{kd}x{reps}\n'.encode())
+            method = 'pc817' if data.get('method') == 'pc817' else 'do'
+            if method == 'pc817':
+                record(f'### TESTE PC817: {label} (KD{kd})')
+                add_log(f'{now()} ### TESTE PC817: {label} (KD{kd})')
+                with ser_lock:
+                    ser_ref.write(f'p{kd}\n'.encode())
+            else:
+                record(f'### TESTE: {label} (KD{kd} x{reps})')
+                add_log(f'{now()} ### TESTE: {label} (KD{kd} x{reps})')
+                with ser_lock:
+                    ser_ref.write(f'k{kd}x{reps}\n'.encode())
             self._json({'ok': True})
         elif self.path == '/snap':
             entry = {k: str(data.get(k, '')).strip()[:20] for k in ('left', 'right', 'fan', 'note')}
@@ -464,9 +471,10 @@ input[type=text]{font:inherit;padding:6px 8px;border:1px solid #9aa39f;border-ra
 <option value="fan:1">Ventilação a subir</option><option value="fan:-1">Ventilação a descer</option></select>
 <span class="hint">depois de cada registo, o campo passa sozinho para o valor seguinte</span></div>
 <div class="row"><button id="snapbtn">Registar o que o visor mostra</button><span class="hint" id="snapinfo">0 registos</span></div></section>
-<section style="margin-top:16px;border-color:#C8281F"><h2>Testar botões (escrita pelo DO)</h2>
-<p class="hint">O ESP32 faz o pedido de tecla e responde à leitura do MCU com a tecla escolhida. Se o LC75854 continuar a puxar o DO, o MCU lê "nenhuma tecla" e nada acontece. Vê o resultado no registo (linha TECLAS e # INJ).</p>
+<section style="margin-top:16px;border-color:#C8281F"><h2>Testar botões</h2>
+<p class="hint"><b>PC817:</b> o ESP32 acende o PC817 do grupo e o da coluna dessa tecla durante 150 ms (GPIO 16–19 e 21, 22, 23, 4). No teste de 1 botão só a Recirculação (KD11) está ligada. <b>DO:</b> o método antigo, pelo BC817 no GPIO 13. Vê o resultado no registo (linha TECLAS e # PC817 / # INJ).</p>
 <div class="row"><label><input type="checkbox" id="arm"> <b>Ativar escrita</b></label>
+<label style="margin-left:12px">método <select id="meth"><option value="pc817">PC817</option><option value="do">DO (BC817)</option></select></label>
 <label style="margin-left:12px">repetições <select id="reps"><option>1</option><option>3</option><option>6</option></select></label></div>
 <div class="marks" id="press"></div></section>
 <section style="margin-top:16px"><h2>Marcas (para descodificar)</h2>
@@ -489,7 +497,7 @@ const KEYS=[["Recirculação",11],["ECON",12],["Recirc. automática (KD13?)",13]
 let S={display:{},leds:null,keys:null,bus:{},pins:{},counts:{}}, last=0, chg={}, ledchg=[];
 function post(u,b){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json())}
 KEYS.forEach(([n,kd])=>{const b=document.createElement('button');b.textContent=n+' · KD'+kd;b.disabled=true;
-  b.onclick=()=>post('/press',{kd:kd,reps:+$('reps').value,label:n});$('press').appendChild(b)});
+  b.onclick=()=>post('/press',{kd:kd,reps:+$('reps').value,label:n,method:$('meth').value});$('press').appendChild(b)});
 $('arm').onchange=()=>{document.querySelectorAll('#press button').forEach(b=>b.disabled=!$('arm').checked)};
 const FID={left:'sl',right:'sr',fan:'sf'};
 const SEQ=['LO'];for(let t=16;t<=28.001;t+=0.5)SEQ.push(t.toFixed(1));SEQ.push('HI');

@@ -926,6 +926,26 @@ def svg_pinouts():
     return (f'<svg viewBox="0 0 1000 {H}" role="img" aria-labelledby="t-pin"><title id="t-pin">Pinagem vista de cima: CD4050BE, MCP4261, LBA110L e PC817</title>' + "".join(o) + "</svg>")
 
 
+
+def svg_switch():
+    """Botão de pressão SMD visto do lado dos botões, com o nome de cada perna."""
+    G = INK; o = []
+    cx, cy, w, h = 200, 178, 150, 160
+    x0, y0 = cx - w / 2, cy - h / 2
+    for lx, ly, n in ((x0 + 22, y0 - 34, 1), (x0 + w - 52, y0 - 34, 2), (x0 + 22, y0 + h, 3), (x0 + w - 52, y0 + h, 4)):
+        o.append(f'<rect x="{lx}" y="{ly}" width="30" height="34" rx="3" fill="#C9CDD0" stroke="{G}" stroke-width="1.6"/>')
+        tx = lx + 15; ty = ly - 10 if ly < y0 else ly + 58
+        o.append(f'<circle cx="{tx}" cy="{ty-6}" r="15" fill="#FFD600" stroke="{G}" stroke-width="1.6"/><text x="{tx}" y="{ty}" text-anchor="middle" style="font:700 16px Barlow,sans-serif;fill:{G}">{n}</text>')
+    for sx in (x0 - 10, x0 + w):
+        o.append(f'<rect x="{sx}" y="{cy-30}" width="10" height="60" rx="2" fill="#E2C26B" stroke="#9A7A2A"/>')
+    o.append(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="8" fill="#B8B2AA" stroke="{G}" stroke-width="2"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="42" fill="#9C958C"/><circle cx="{cx}" cy="{cy}" r="34" fill="#E8B46A" stroke="#B07D35" stroke-width="2"/>')
+    o.append(f'<text x="{cx}" y="{y0-80}" text-anchor="middle" class="s">cima (lado do “TOP” da placa)</text>')
+    o.append(f'<text x="{x0-18}" y="{cy+4}" text-anchor="end" class="s" style="fill:{MUTED}">aba (ignorar)</text>')
+    o.append(f'<text x="{x0+w+18}" y="{cy+4}" class="s" style="fill:{MUTED}">aba (ignorar)</text>')
+    H = y0 + h + 80
+    return (f'<svg viewBox="0 0 400 {H:.0f}" role="img" aria-labelledby="t-sw"><title id="t-sw">Botão visto de cima: pernas 1 e 2 em cima, 3 e 4 em baixo</title>' + "".join(o) + "</svg>")
+
 # ---------------------------------------------------------------- blocos de texto da página
 def key_table():
     keys = [("Recirculação", 11, 3, 1), ("ECON", 12, 3, 2), ("Recirculação automática", "13?", 3, 3), ("Desembaciador frente", 14, 3, 4),
@@ -1015,7 +1035,7 @@ def datasheets_list():
 
 def main():
     tpl = open(os.path.join(os.path.dirname(__file__), "template.html"), encoding="utf-8").read()
-    html = tpl.replace("{{SVG_BUS}}", svg_bus()).replace("{{SVG_CCB}}", svg_ccb()).replace("{{SVG_ESP}}", svg_esp()).replace("{{SVG_TEST}}", svg_test()).replace("{{SVG_MATRIX}}", svg_matrix()).replace("{{SVG_OPTOS}}", svg_optos()).replace("{{SVG_PC817}}", svg_pc817()).replace("{{SVG_INSIDE}}", svg_pc817_inside()).replace("{{SVG_CUT}}", svg_cut()).replace("{{SVG_RIBBON}}", svg_ribbon()).replace("{{SVG_FULL}}", svg_full()).replace("{{SVG_BC817}}", svg_bc817()).replace("{{RES_KIT}}", res_kit_table()).replace("{{SVG_FINAL_MAIN}}", svg_final_main()).replace("{{SVG_FINAL_SEATS}}", svg_final_seats()).replace("{{SVG_PINOUTS}}", svg_pinouts()).replace("{{KEY_TABLE}}", key_table()).replace("{{LEDS_VISOR}}", leds_visor()).replace("{{OUTRAS_MEDICOES}}", outras_medicoes()).replace("{{GALLERY}}", gallery()).replace("{{DATASHEETS}}", datasheets_list())
+    html = tpl.replace("{{SVG_BUS}}", svg_bus()).replace("{{SVG_CCB}}", svg_ccb()).replace("{{SVG_ESP}}", svg_esp()).replace("{{SVG_TEST}}", svg_test()).replace("{{SVG_MATRIX}}", svg_matrix()).replace("{{SVG_OPTOS}}", svg_optos()).replace("{{SVG_PC817}}", svg_pc817()).replace("{{SVG_INSIDE}}", svg_pc817_inside()).replace("{{SVG_CUT}}", svg_cut()).replace("{{SVG_RIBBON}}", svg_ribbon()).replace("{{SVG_FULL}}", svg_full()).replace("{{SVG_BC817}}", svg_bc817()).replace("{{RES_KIT}}", res_kit_table()).replace("{{SVG_FINAL_MAIN}}", svg_final_main()).replace("{{SVG_FINAL_SEATS}}", svg_final_seats()).replace("{{SVG_PINOUTS}}", svg_pinouts()).replace("{{SVG_SWITCH}}", svg_switch()).replace("{{KEY_TABLE}}", key_table()).replace("{{LEDS_VISOR}}", leds_visor()).replace("{{OUTRAS_MEDICOES}}", outras_medicoes()).replace("{{GALLERY}}", gallery()).replace("{{DATASHEETS}}", datasheets_list())
     codex = os.path.join(os.path.dirname(__file__), "codex_section.html")
     html = html.replace("{{CODEX}}", open(codex, encoding="utf-8").read() if os.path.exists(codex) else
                         "<p>A revisão independente com o Codex (gpt-astra@xhigh) ainda está a correr. Esta secção é preenchida quando terminar.</p>")

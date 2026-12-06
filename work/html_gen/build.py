@@ -1103,7 +1103,7 @@ def outras_medicoes():
     rows = [
         ("LC75854: resistência de cada pino ao pad do flat",
          "64 → C3: 1,6 MΩ · 63 → B3: 71 kΩ · 62 → B2: 71,8 kΩ · 61 → C2: 67 kΩ · 59 → B8: 130 kΩ · 56 → C6: 23 kΩ · 55: sem pista",
-         "A numeração partiu da marca errada do chip, por isso os números dos pinos não são fiáveis. Não é precisa para o ESP32."),
+         "Medido com o pino 1 no ponto (a orientação certa), mas o 64 devia dar ~100 Ω ao C3: medição a repetir."),
         ("CE ao 5 V (C6)", "10,01 kΩ", "O CE também tem pull-up de 10 kΩ, como o DO."),
         ("Díodo SD 78A (placa principal)", "6,28 kΩ / OL em Ω · 0,522 V / OL em modo díodo", "Díodo bom."),
         ("Chip “M60” (placa principal)", "marcação 42712G / BH734", "Infineon TLE4271-2G, regulador de 5 V."),

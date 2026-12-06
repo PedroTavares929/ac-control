@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """analysis/crops/checklist/lc75854_botoes.jpg: pinos dos botões (46–53) e pinos de confirmação do LC75854, na orientação real da placa (foto E1).
 
-Orientação: pino 1 no canto do "anel". As medições de 5/12 com o pino 1 no "ponto" não bateram certo (o 64 não deu ~100 Ω ao C3),
-por isso fica o outro canto. Com o pino 1 no anel, numeração anti-horária vista de cima, no referencial rodado de lc_leads_all.json:
-lado esquerdo de cima para baixo = pinos 49 → 64; lado de cima da esquerda para a direita = pinos 48 → 33.
+Orientação: pino 1 no canto do "ponto", a mesma de lc75854_pinos.jpg, confirmada pelo utilizador a 6/12 nas pistas até à ficha do flat.
+(Uma versão anterior pôs o pino 1 no "anel" e levou a 8 pontos errados, que eram linhas do visor.)
+No referencial rodado de lc_leads_all.json: lado direito de cima para baixo = pinos 64 → 49; lado de baixo da esquerda para a direita = pinos 33 → 48.
 """
 import glob, json, math, os
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -33,10 +33,10 @@ CHK = {56: ('VDD: apita com C6', (200, 35, 30)), 59: ('VSS: apita com B8', (30, 
        61: ('DO: ~100 Ω ao C2', (30, 120, 70)), 62: ('CE: ~100 Ω ao B2', (30, 120, 70)),
        63: ('CL: ~100 Ω ao B3', (30, 120, 70)), 64: ('DI: ~100 Ω ao C3', (30, 120, 70))}
 pins = {}
-for i, p in enumerate(R['left']):      # de cima para baixo = 49..64
-    pins[49 + i] = (p, (-c45, -s45))
-for i, p in enumerate(R['top']):       # da esquerda para a direita = 48..33
-    pins[48 - i] = (p, (c45, -s45))
+for i, p in enumerate(R['right']):     # de cima para baixo = 64..49
+    pins[64 - i] = (p, (c45, s45))
+for i, p in enumerate(R['bottom']):    # da esquerda para a direita = 33..48
+    pins[33 + i] = (p, (-c45, s45))
 
 
 def pos(n):
@@ -63,28 +63,29 @@ def column(items, side):
 
 
 column([(49, 'KS6 (grupo roxo)', KS[49][1])] + [(n, KI[n] + ' (coluna ' + KI[n][-1] + ')', (90, 90, 90)) for n in KI] +
-       [(n, CHK[n][0], CHK[n][1]) for n in CHK], 'left')
-column([(n, KS[n][0] + {46: ' (grupo azul)', 47: ' (grupo verde)', 48: ' (grupo laranja)'}[n], KS[n][1]) for n in (46, 47, 48)], 'right')
+       [(n, CHK[n][0], CHK[n][1]) for n in CHK], 'right')
+column([(n, KS[n][0] + {46: ' (grupo azul)', 47: ' (grupo verde)', 48: ' (grupo laranja)'}[n], KS[n][1]) for n in (46, 47, 48)], 'left')
 
-for (x, y, t, col) in [(2643, 1785, 'anel = canto do pino 1', (0, 170, 200)), (2840, 1783, 'ponto', (230, 190, 0))]:
+for (x, y, t, col) in [(2643, 1785, 'anel', (0, 170, 200)), (2840, 1783, 'ponto = canto dos pinos 1 e 64', (230, 190, 0))]:
     X = (x - CX0) * 3 + M; Y = (y - CY0) * 3 + M + 40
     d.ellipse([X - 34, Y - 34, X + 34, Y + 34], outline=col, width=5)
     d.text((X, Y + 46), t, fill=col, font=fb, anchor='mt', stroke_width=4, stroke_fill='black')
 
-d.text((20, 14), 'LC75854: os pinos dos botões (lado dos chips, como na foto da placa)', fill='black', font=fb)
+d.text((20, 14), 'LC75854: pinos dos botões e de confirmação (pino 1 no canto do ponto)', fill='black', font=fb)
 d.text((20, 52), 'Cor = grupo do botão (KS). KI1–KI4 = coluna. Os outros pinos marcados servem para confirmar a orientação.', fill=(60, 60, 60), font=fs)
 
 # enquadramento: onde fica o chip na placa
-ctx = E.crop((600, 520, 3900, 2400)).resize((440, 251), Image.LANCZOS); dc = ImageDraw.Draw(ctx)
-sx, sy = 440 / 3300, 251 / 1880
+ctx = E.crop((600, 520, 3900, 2400)).resize((290, 165), Image.LANCZOS); dc = ImageDraw.Draw(ctx)
+sx, sy = 290 / 3300, 165 / 1880
 def P(x, y): return (x - 600) * sx, (y - 520) * sy
 for (x, y, w, h, t, col) in [(2742, 1780, 210, 210, 'LC75854', (255, 214, 0)), (1975, 975, 330, 120, 'ficha do flat', (255, 255, 255)),
                               (2730, 870, 190, 170, 'HEF4894BT', (255, 255, 255))]:
     x0, y0 = P(x - w / 2, y - h / 2); x1, y1 = P(x + w / 2, y + h / 2)
     dc.rectangle([x0, y0, x1, y1], outline=col, width=3)
-    dc.text((x0, y1 + 3), t, fill=col, font=ImageFont.truetype(B, 14), stroke_width=2, stroke_fill='black')
-cv.paste(ctx, (cv.width - 440 - 12, cv.height - 251 - 12))
-d.text((cv.width - 440 - 12, cv.height - 251 - 38), 'Onde fica o chip na placa:', fill='black', font=fs)
+    dc.text((x0, y1 + 2), t, fill=col, font=ImageFont.truetype(B, 11), stroke_width=2, stroke_fill='black')
+cv.paste(ctx, (6, 380))
+d.text((6, 352), 'Onde fica o chip:', fill='black', font=fs)
 top = cv.crop((0, 0, cv.width, 90)); rest = cv.crop((0, 320, cv.width, cv.height))
 out = Image.new('RGB', (cv.width, 90 + rest.height), 'white'); out.paste(top, (0, 0)); out.paste(rest, (0, 90))
+out = out.crop((0, 0, out.width, 1215))   # sem a margem branca de baixo
 out.save(os.path.join(ROOT, 'analysis/crops/checklist/lc75854_botoes.jpg'), quality=90); print('ok', out.size)

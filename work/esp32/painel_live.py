@@ -370,8 +370,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if not (1 <= kd <= 30 and 1 <= reps <= 10) or not ser_ref:
                 self._json({'ok': False}, 400)
                 return
-            method = 'pc817' if data.get('method') == 'pc817' else 'do'
-            if method == 'pc817':
+            method = data.get('method') if data.get('method') in ('pc817', 'hold', 'release') else 'do'
+            if method in ('hold', 'release'):
+                cmd = f'h{kd}' if method == 'hold' else 'h0'
+                record(f'### TESTE PC817 {method}: {label} (KD{kd})')
+                add_log(f'{now()} ### TESTE PC817 {method}: {label} (KD{kd})')
+                with ser_lock:
+                    ser_ref.write((cmd + '\n').encode())
+            elif method == 'pc817':
                 record(f'### TESTE PC817: {label} (KD{kd})')
                 add_log(f'{now()} ### TESTE PC817: {label} (KD{kd})')
                 with ser_lock:

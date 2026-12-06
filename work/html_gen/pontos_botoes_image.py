@@ -103,4 +103,11 @@ d.text((18, 66), 'Pads dourados encontrados a 6/12. Cada um fica depois da resis
                  'deve dar ~12 kΩ ao seu pino do LC75854 e ~0 Ω aos botões do seu fio.', fill=(60, 60, 60), font=Fs)
 d.text((18, 96), 'Cor azul/verde/laranja/roxo = grupo (KS, vai ao PC817 L3–L6). Outras cores = coluna (KI, vai ao PC817 C1–C4).',
        fill=(60, 60, 60), font=Fs)
-cv.save(os.path.join(ROOT, 'analysis/crops/checklist/pontos_botoes.jpg'), quality=90); print('ok', cv.size)
+# 6/12: estes pads afinal são linhas do visor (seguidos a partir do canto errado do LC75854). Faixa de aviso por cima.
+FB = ImageFont.truetype(B, 40)
+banner = Image.new('RGB', (cv.width, 130), (200, 35, 30)); db = ImageDraw.Draw(banner)
+db.text((24, 18), 'ERRADO: estes 8 pads são linhas do visor (~2,5 V). Não soldar.', fill='white', font=FB)
+db.text((24, 78), 'Foram seguidos a partir do canto errado do LC75854. A refazer com o pino 1 no canto do ponto.', fill='white', font=F)
+out = Image.new('RGB', (cv.width, cv.height + 130), 'white'); out.paste(banner, (0, 0)); out.paste(cv, (0, 130))
+ov = Image.new('RGBA', (crop.width, crop.height), (200, 35, 30, 60)); out.paste(Image.alpha_composite(out.crop((ML, MT + 130, ML + crop.width, MT + 130 + crop.height)).convert('RGBA'), ov).convert('RGB'), (ML, MT + 130))
+out.save(os.path.join(ROOT, 'analysis/crops/checklist/pontos_botoes.jpg'), quality=90); print('ok', out.size)

@@ -111,10 +111,10 @@ Os 16 botões usam só **8 fios**: 4 de grupo e 4 de coluna. Cada botão está n
 - Entre o grupo e a coluna do mesmo botão só apita enquanto carregas nele.
 - O LC75854 põe 5 V num grupo de cada vez e vê em que coluna esse sinal aparece. O PC817 faz o mesmo que o dedo: junta um fio de grupo a um fio de coluna.
 
-### Onde soldar os 8 fios
-![Lado dos chips com os 8 pads onde soldar os fios dos botões, com pormenores ampliados](analysis/crops/checklist/pontos_botoes.jpg)
+### Onde soldar os 8 fios (a refazer)
+![Os 8 pads marcados a 6/12, que afinal são linhas do visor](analysis/crops/checklist/pontos_botoes.jpg)
 
-São pads dourados redondos (pontos de teste da fábrica). Cada um fica **depois da resistência `123` (12 kΩ)**, do lado dos botões: o PC817 funciona igual a um botão e a resistência continua a proteger o chip. Em cada pad: ~12 kΩ ao seu pino do LC75854 e ~0 Ω a uma perna de um botão do mesmo fio.
+> **Estes 8 pads estão errados:** dão ~2,5 V e, ao juntar dois, o contraste do visor muda, por isso são linhas do visor. Foram seguidos a partir do canto errado do LC75854. A procura refaz-se com a imagem do LC75854 abaixo (pino 1 no ponto). A ligação de cada PC817 ao seu pino continua igual:
 
 | Ponto | Fio | Liga a | Botões nesse fio |
 |---|---|---|---|
@@ -130,9 +130,9 @@ São pads dourados redondos (pontos de teste da fábrica). Cada um fica **depois
 ### Como se encontram: pelo LC75854 (lado dos chips)
 ![LC75854 com os pinos 46 a 53 dos botões e os pinos de confirmação 56, 59 e 61 a 64](analysis/crops/checklist/lc75854_botoes.jpg)
 
-O pino 1 fica no canto do **anel**.
-1. **Confirmar a orientação** (módulo desligado, Ω): ponta vermelha no fio verde do C3 (DATA), preta no pino 64 (o mais perto do anel): ~100 Ω. O 59 apita com o fio preto (B8) e o 56 com o fio vermelho do C6.
-2. **Contar os pinos** a partir do 64, pela mesma fila, até ao 49 no canto de cima. O 48, o 47 e o 46 são os primeiros do outro lado desse canto.
+O pino 1 fica no canto do **ponto**, como na [`lc75854_pinos.jpg`](analysis/crops/checklist/lc75854_pinos.jpg).
+1. **Confirmar a orientação** (módulo desligado, Ω): ponta vermelha no fio verde do C3 (DATA), preta no pino 64 (o mais perto do ponto): ~100 Ω. O 59 apita com o fio preto (B8) e o 56 com o fio vermelho do C6.
+2. **Contar os pinos** a partir do 64, pela mesma fila, até ao 49 no canto de baixo. O 48, o 47 e o 46 são os primeiros do outro lado desse canto.
 3. **Seguir a pista** de cada pino até um ponto onde dê para soldar, depois da resistência de 12 kΩ.
 4. **Teste final, com o módulo ligado:** os pontos 46–49 dão ~5 V e os 50–53 ~0 V (contra o fio preto). Juntar por um instante o ponto 46 ao 50 é o mesmo que carregar na Recirculação: o LED dela muda.
 

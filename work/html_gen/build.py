@@ -717,15 +717,15 @@ def svg_final_main():
     """Figura 1: ESP32, leitura pelos 5 divisores de resistências, alimentação pelo C6 e 8 PC817 nos botões."""
     G = INK; o = []
     P = 56; Y0 = 150; EX0, EX1 = 430, 590
-    used_l = {"VP·36", "VN·39", "D34", "D35", "D32", "D33", "D25", "D26", "D27", "D14", "D13", "GND", "VIN"}
+    used_l = {"VP·36", "VN·39", "D34", "D32", "D33", "D25", "D26", "D27", "D14", "D12", "D13", "GND", "VIN"}
     used_r = {"D23", "D22", "D21", "D19", "D18", "D5", "TX2·17", "RX2·16", "D4", "D2", "D15", "3V3"}
     yl, yr = esp32_body(o, used_l, used_r, P, Y0, EX0, EX1)
     H = Y0 + 15 * P + 40
 
     # ---- leitura pelos divisores (os mesmos da montagem de teste)
     o.append('<text x="20" y="60" class="h">LER: flat → divisores → ESP32</text>')
-    reads = [("D34", "DO", "C2", "amarelo, lado 4 fios", "22 kΩ", "47 kΩ", "#C9A400"),
-             ("D35", "STR", "B7", "azul, lado 5 fios", "1 kΩ", "2 kΩ", "#2F5FC4"),
+    reads = [("D32", "DO", "C2", "amarelo, lado 4 fios", "22 kΩ", "47 kΩ", "#C9A400"),
+             ("D33", "STR", "B7", "azul, lado 5 fios", "1 kΩ", "2 kΩ", "#2F5FC4"),
              ("D25", "DATA", "C3", "verde, lado 4 fios", "1 kΩ", "2 kΩ", "#2E8B57"),
              ("D26", "CLOCK", "B3", "verde, lado 5 fios", "1 kΩ", "2 kΩ", "#2E8B57"),
              ("D27", "CE", "B2", "vermelho, lado 5 fios", "22 kΩ", "47 kΩ", "#C0392B")]
@@ -740,9 +740,6 @@ def svg_final_main():
         o.append(res_h(342, y + 22, r_gnd, scale=0.8, label=False))
         o.append(ln([(362, y + 22), (378, y + 22)], G, 2) + gsym(378, y + 22))
         o.append(f'<text x="390" y="{y+30}" class="s">{r_gnd}</text>')
-    o.append(f'<text x="20" y="752" class="s"><tspan font-weight="600">Divisores:</tspan> os mesmos da montagem de teste.</text>')
-    o.append('<text x="20" y="770" class="s">DATA, CLOCK e STR: 1 kΩ em série, 2 kΩ ao GND.</text>')
-    o.append('<text x="20" y="788" class="s">CE e DO: 22 kΩ e 47 kΩ (já têm pull-up de 10 kΩ na placa).</text>')
 
     # ---- alimentação
     yg, yv = yl["GND"], yl["VIN"]
@@ -756,23 +753,19 @@ def svg_final_main():
     o.append(f'<text x="196" y="{yv+28}" class="s" style="fill:{MUTED}">risca do díodo virada para o ESP32</text>')
 
     # ---- etiquetas para a figura dos bancos (lado esquerdo)
-    for pin, txt, col in (("VP·36", "lê comando esq.", CADC), ("VN·39", "lê comando dir.", CADC),
-                          ("D14", "SCK do MCP4261", CSPI), ("D13", "relé banco esq.", CREL)):
+    for pin, txt, col in (("VP·36", "lê comando esq.", CADC), ("VN·39", "lê comando dir.", CADC), ("D34", "CAN RX", CCAN),
+                          ("D14", "SCK do MCP4261", CSPI), ("D12", "relé banco esq.", CREL), ("D13", "CAN TX", CCAN)):
         y = yl[pin]
         o.append(tag(418, y, txt, col, "end") + ln([(418, y), (EX0, y)], col, 2.5))
-    # PC817 C1 e C2 saem do lado esquerdo (D32, D33): resistência de 470 Ω e etiqueta igual à do lado direito
-    for pin, txt in (("D32", "PC817 C1"), ("D33", "PC817 C2")):
-        y = yl[pin]
-        o.append(ln([(372, y), (EX0, y)], PCB, 2.5) + res_h(402, y, "470 Ω", scale=0.8, label=False) + tag(372, y, txt, G, "end"))
 
     # ---- escrita: 8 PC817
     o.append(f'<text x="{EX1+20}" y="60" class="h">ESCREVER: 8 PC817 → pontos 46 a 53</text>')
     ops = [("RX2·16", "L3", "row", "KS3", "Recirculação", "#1E5AC8"), ("TX2·17", "L4", "row", "KS4", "Ar ↑", "#148C46"),
            ("D18", "L5", "row", "KS5", "Temp. esq. +", "#DC6E00"), ("D19", "L6", "row", "KS6", "Temp. dir. +", "#8C32B4"),
-           ("TX0·1", "C1", "col", "KI1", "Recirculação", G), ("RX0·3", "C2", "col", "KI2", "ECON", G),
+           ("D21", "C1", "col", "KI1", "Recirculação", G), ("D22", "C2", "col", "KI2", "ECON", G),
            ("D23", "C3", "col", "KI3", "Ventilação −", G), ("D4", "C4", "col", "KI4", "Desemb. frente", G)]
     OX = 700; BUS = 860; GB = 686
-    VIA_TAG = {"TX0·1": "PC817 C1", "RX0·3": "PC817 C2"}    # vêm do D32/D33, do outro lado do ESP32
+    VIA_TAG = {}
     ys = sorted(yr[p] for p, *_ in ops)
     o.append(ln([(GB, min(ys) + 12), (GB, max(ys) + 24)], G, 2.5) + gsym(GB, max(ys) + 24))
     o.append(f'<line x1="{BUS}" y1="{min(ys)}" x2="{BUS}" y2="{max(ys)+12}" stroke="{G}" stroke-width="5"/>')
@@ -803,7 +796,7 @@ def svg_final_main():
 
     # ---- etiquetas para a figura dos bancos (lado direito)
     for pin, txt, col in (("D5", "CS", CSPI), ("D2", "relé banco dir.", CREL), ("D15", "SDI do MCP4261", CSPI),
-                          ("D21", "CAN TX", CCAN), ("D22", "CAN RX", CCAN), ("3V3", "VIO do MCP2562", CCAN)):
+                          ("3V3", "VIO do MCP2562", CCAN)):
         y = yr[pin]
         o.append(ln([(EX1, y), (598, y)], col, 2.5) + tag(598, y, txt, col))
     # MCP2562 (transceptor CAN), no canto de baixo
@@ -822,14 +815,15 @@ def svg_final_main():
     o.append(f'<text x="20" y="{H-10}" class="s">PC817: 1 = LED + (vem do ESP32 pela resistência de 470 Ω), 2 = LED − (GND), 4 = coletor, 3 = emissor.</text>')
     o.append(f'<text x="20" y="{H+8}" class="s">As linhas que saltam por cima do “ponto comum” não lhe estão ligadas. O símbolo de terra é o GND do painel (B8).</text>')
     o.append(f'<text x="20" y="{H+26}" class="s">Etiquetas coloridas: continuam na figura dos bancos, na etiqueta com o mesmo nome.</text>')
-    o.append(f'<text x="20" y="{H+44}" class="s">PC817 C1 e C2: ligam ao D32 e ao D33 pelas etiquetas pretas (o TX0 e o RX0 ficam livres, são do USB).</text>')
-    return (f'<svg viewBox="0 0 1000 {H+58}" role="img" aria-labelledby="t-fin1"><title id="t-fin1">Ligação final: ESP32, divisores de resistências na leitura, alimentação pelo C6 com díodo, 8 PC817 nos botões e MCP2562 no CAN</title>' + "".join(o) + "</svg>")
+    o.append(f'<text x="20" y="{H+44}" class="s"><tspan font-weight="600">Divisores:</tspan> os mesmos da montagem de teste. DATA, CLOCK e STR: 1 kΩ em série e 2 kΩ ao GND; CE e DO: 22 kΩ e 47 kΩ.</text>')
+    o.append(f'<text x="20" y="{H+62}" class="s"><tspan font-weight="600">D12 e D2</tspan> têm de estar em baixo no arranque: os LEDs dos relés (ao GND) garantem isso. O CAN TX fica no D13, que não mexe no arranque.</text>')
+    return (f'<svg viewBox="0 0 1000 {H+76}" role="img" aria-labelledby="t-fin1"><title id="t-fin1">Ligação final: ESP32, divisores de resistências na leitura, alimentação pelo C6 com díodo, 8 PC817 nos botões e MCP2562 no CAN</title>' + "".join(o) + "</svg>")
 
 
 def svg_final_seats():
     """Figura 2: bancos aquecidos com 2 × LBA110L e 1 × MCP4261."""
     G = INK; o = []
-    seats = [("esquerdo", 70, "D13", "C5", "VP·36", "9 (P0W)"), ("direito", 330, "D2", "B5", "VN·39", "6 (P1W)")]
+    seats = [("esquerdo", 70, "D12", "C5", "VP·36", "9 (P0W)"), ("direito", 330, "D2", "B5", "VN·39", "6 (P1W)")]
     for nome, y0, relay, pad, adc, mcp in seats:
         o.append(f'<text x="20" y="{y0}" class="h">Banco {nome} · comando ligado ao {pad}</text>')
         # LEDs do relé: um GPIO, duas resistências
@@ -934,7 +928,7 @@ def svg_pinouts():
     lba = {1: ("+ LED NF ← 220 Ω ← GPIO", CREL), 2: ("− LED NF: GND", G), 3: ("+ LED NA ← 220 Ω ← GPIO", CREL), 4: ("− LED NA: GND", G),
            5: ("NA ← MCP4261 (wiper)", CSPI), 6: ("NA → B (centralina)", G), 7: ("NF → B (centralina)", G), 8: ("NF ← A (comando)", G)}
     pc = {1: ("+ LED ← 470 Ω ← GPIO", PCB), 2: ("− LED: GND", G), 3: ("emissor", G), 4: ("coletor", G)}
-    can = {1: ("TXD ← D21 (CAN TX)", CCAN), 2: ("VSS: GND", G), 3: ("VDD: 5 V (C6)", C5V), 4: ("RXD → D22 (CAN RX)", CCAN),
+    can = {1: ("TXD ← D13 (CAN TX)", CCAN), 2: ("VSS: GND", G), 3: ("VDD: 5 V (C6)", C5V), 4: ("RXD → D34 (CAN RX)", CCAN),
            5: ("VIO ← 3V3 do ESP32", CCAN), 6: ("CANL → bus CAN", CCAN), 7: ("CANH → bus CAN", CCAN), 8: ("STBY: GND (sempre ativo)", G)}
     b1 = dip(o, 250, 50, 14, mcp, "MCP4261-103E/P (bancos)")
     b4 = dip(o, 250, b1 + 70, 8, can, "MCP2562-E/P (CAN)")

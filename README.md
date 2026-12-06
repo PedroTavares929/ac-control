@@ -48,29 +48,29 @@ As etiquetas coloridas continuam no desenho dos bancos, na etiqueta com o mesmo 
 | D25 | DATA (C3) por 1 kΩ, com 2 kΩ ao GND |
 | D26 | CLOCK (B3) por 1 kΩ, com 2 kΩ ao GND |
 | D27 | CE (B2) por 22 kΩ, com 47 kΩ ao GND |
-| D34 | DO (C2) por 22 kΩ, com 47 kΩ ao GND |
-| D35 | STR (B7) por 1 kΩ, com 2 kΩ ao GND |
+| D32 | DO (C2) por 22 kΩ, com 47 kΩ ao GND |
+| D33 | STR (B7) por 1 kΩ, com 2 kΩ ao GND |
 | RX2 (16) | 470 Ω → PC817 L3 → ponto 46 (KS3) |
 | TX2 (17) | 470 Ω → PC817 L4 → ponto 47 (KS4) |
 | D18 | 470 Ω → PC817 L5 → ponto 48 (KS5) |
 | D19 | 470 Ω → PC817 L6 → ponto 49 (KS6) |
-| D32 | 470 Ω → PC817 C1 → ponto 50 (KI1) |
-| D33 | 470 Ω → PC817 C2 → ponto 51 (KI2) |
-| D21 | CAN TX → MCP2562 pino 1 (TXD) |
-| D22 | CAN RX ← MCP2562 pino 4 (RXD) |
-| 3V3 | MCP2562 pino 5 (VIO) |
+| D21 | 470 Ω → PC817 C1 → ponto 50 (KI1) |
+| D22 | 470 Ω → PC817 C2 → ponto 51 (KI2) |
 | D23 | 470 Ω → PC817 C3 → ponto 52 (KI3) |
 | D4 | 470 Ω → PC817 C4 → ponto 53 (KI4) |
+| D13 | CAN TX → MCP2562 pino 1 (TXD) |
+| D34 | CAN RX ← MCP2562 pino 4 (RXD) |
+| 3V3 | MCP2562 pino 5 (VIO) |
 | D5 | MCP4261 pino 1 (CS) |
 | D14 | MCP4261 pino 2 (SCK) |
 | D15 | MCP4261 pino 3 (SDI) |
-| D13 | LBA110L esquerdo, pinos 1 e 3 (220 Ω em cada) |
+| D12 | LBA110L esquerdo, pinos 1 e 3 (220 Ω em cada) |
 | D2 | LBA110L direito, pinos 1 e 3 (220 Ω em cada) |
 | VP·36 | divisor 47,5 kΩ / 47,5 kΩ do comando esquerdo (ponto A) |
 | VN·39 | divisor 47,5 kΩ / 47,5 kΩ do comando direito (ponto A) |
-| livres | D12 (não ligar nada que o puxe a 3,3 V: o ESP32 deixa de arrancar), TX0 e RX0 (são do USB) |
+| livres | D35 (só entrada), TX0 e RX0 (são do USB) |
 
-O firmware atual (v7) ainda usa os pinos da montagem de teste: DO no D32, STR no D33, PC817 C1 no D21 e C2 no D22. Quando passares para esta montagem, muda-se no firmware (pinos de leitura e PIN_KI) e o CAN fica no D21/D22.
+Os pinos da leitura e dos 8 PC817 são os da montagem de teste e os que o firmware v7 já usa: não é preciso mudar nada. O CAN (D13 e D34) e os bancos ainda não estão no firmware. O D12 e o D2 são pinos de arranque: têm de estar em baixo quando o ESP32 liga (e o D2 também para gravar). Os LEDs dos relés, ligados ao GND, garantem isso, por isso não ponhas lá o CAN TX nem o CS do MCP4261, que puxam para cima.
 
 ### Peças
 

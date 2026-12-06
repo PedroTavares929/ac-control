@@ -196,29 +196,29 @@ main > .tabs > .tp{padding-top:1.4rem}
         <tr><td>D25</td><td>DATA (C3) por 1 kΩ, com 2 kΩ ao GND</td></tr>
         <tr><td>D26</td><td>CLOCK (B3) por 1 kΩ, com 2 kΩ ao GND</td></tr>
         <tr><td>D27</td><td>CE (B2) por 22 kΩ, com 47 kΩ ao GND</td></tr>
-        <tr><td>D34</td><td>DO (C2) por 22 kΩ, com 47 kΩ ao GND</td></tr>
-        <tr><td>D35</td><td>STR (B7) por 1 kΩ, com 2 kΩ ao GND</td></tr>
-        <tr><td>RX2 (16)</td><td>470 Ω → PC817 L3 (KS3)</td></tr>
-        <tr><td>TX2 (17)</td><td>470 Ω → PC817 L4 (KS4)</td></tr>
-        <tr><td>D18</td><td>470 Ω → PC817 L5 (KS5)</td></tr>
-        <tr><td>D19</td><td>470 Ω → PC817 L6 (KS6)</td></tr>
-        <tr><td>D32</td><td>470 Ω → PC817 C1 (KI1)</td></tr>
-        <tr><td>D33</td><td>470 Ω → PC817 C2 (KI2)</td></tr>
-        <tr><td>D21</td><td>CAN TX → MCP2562 pino 1 (TXD)</td></tr>
-        <tr><td>D22</td><td>CAN RX ← MCP2562 pino 4 (RXD)</td></tr>
+        <tr><td>D32</td><td>DO (C2) por 22 kΩ, com 47 kΩ ao GND</td></tr>
+        <tr><td>D33</td><td>STR (B7) por 1 kΩ, com 2 kΩ ao GND</td></tr>
+        <tr><td>RX2 (16)</td><td>470 Ω → PC817 L3 → ponto 46 (KS3)</td></tr>
+        <tr><td>TX2 (17)</td><td>470 Ω → PC817 L4 → ponto 47 (KS4)</td></tr>
+        <tr><td>D18</td><td>470 Ω → PC817 L5 → ponto 48 (KS5)</td></tr>
+        <tr><td>D19</td><td>470 Ω → PC817 L6 → ponto 49 (KS6)</td></tr>
+        <tr><td>D21</td><td>470 Ω → PC817 C1 → ponto 50 (KI1)</td></tr>
+        <tr><td>D22</td><td>470 Ω → PC817 C2 → ponto 51 (KI2)</td></tr>
+        <tr><td>D23</td><td>470 Ω → PC817 C3 → ponto 52 (KI3)</td></tr>
+        <tr><td>D4</td><td>470 Ω → PC817 C4 → ponto 53 (KI4)</td></tr>
+        <tr><td>D13</td><td>CAN TX → MCP2562 pino 1 (TXD)</td></tr>
+        <tr><td>D34</td><td>CAN RX ← MCP2562 pino 4 (RXD)</td></tr>
         <tr><td>3V3</td><td>MCP2562 pino 5 (VIO)</td></tr>
-        <tr><td>D23</td><td>470 Ω → PC817 C3 (KI3)</td></tr>
-        <tr><td>D4</td><td>470 Ω → PC817 C4 (KI4)</td></tr>
         <tr><td>D5</td><td>MCP4261 pino 1 (CS)</td></tr>
         <tr><td>D14</td><td>MCP4261 pino 2 (SCK)</td></tr>
         <tr><td>D15</td><td>MCP4261 pino 3 (SDI)</td></tr>
-        <tr><td>D13</td><td>LBA110L esquerdo, pinos 1 e 3 (220 Ω em cada)</td></tr>
+        <tr><td>D12</td><td>LBA110L esquerdo, pinos 1 e 3 (220 Ω em cada)</td></tr>
         <tr><td>D2</td><td>LBA110L direito, pinos 1 e 3 (220 Ω em cada)</td></tr>
         <tr><td>VP·36</td><td>divisor 47,5 kΩ / 47,5 kΩ do comando esquerdo (ponto A)</td></tr>
         <tr><td>VN·39</td><td>divisor 47,5 kΩ / 47,5 kΩ do comando direito (ponto A)</td></tr>
-        <tr><td>livres</td><td>D12 (não ligar nada que o puxe a 3,3 V: o ESP32 deixa de arrancar), TX0 e RX0 (são do USB)</td></tr>
+        <tr><td>livres</td><td>D35 (só entrada), TX0 e RX0 (são do USB)</td></tr>
       </tbody></table></div>
-      <p class="hint">O firmware atual (v7) ainda usa os pinos da montagem de teste: DO no D32, STR no D33, PC817 C1 no D21 e C2 no D22. Quando passares para esta montagem, muda-se no firmware (pinos de leitura e PIN_KI) e o CAN fica no D21/D22.</p></div>
+      <p class="hint">Os pinos da leitura e dos 8 PC817 são os da montagem de teste e os que o firmware v7 já usa: não é preciso mudar nada. O CAN (D13 e D34) e os bancos ainda não estão no firmware. O D12 e o D2 são pinos de arranque: têm de estar em baixo quando o ESP32 liga (e o D2 também para gravar). Os LEDs dos relés, ligados ao GND, garantem isso, por isso não ponhas lá o CAN TX nem o CS do MCP4261, que puxam para cima.</p></div>
     <div><h3>Peças</h3>
       <h4>No carrinho da TME</h4>
       <ul><li>1 × MCP4261-103E/P</li><li>2 × LBA110L</li><li>2 × condensador 100 nF (FG18X7R1H104KNT06), um junto ao MCP4261 e outro junto ao MCP2562</li><li>1 × MCP2562-E/P (DIP-8), por encomendar</li>

@@ -31,7 +31,7 @@ As etiquetas coloridas continuam no desenho dos bancos, na etiqueta com o mesmo 
 **Como funcionam**
 - **ESP32 parado ou desligado:** os LEDs do LBA110L ficam apagados. O contacto NF fica fechado e o comando físico manda; o NA fica aberto e o MCP4261 fica de fora. É o comportamento de fábrica.
 - **Pedido pela app:** o ESP32 põe o MCP4261 na tensão que o comando tem nesse momento e só depois acende os LEDs (o NF abre e o NA fecha), para a centralina não ver saltos. Depois passa para o nível pedido.
-- **Mexes no comando:** o ESP32 vê a mudança no D34 ou no D35, apaga os LEDs e o comando volta a mandar.
+- **Mexes no comando:** o ESP32 vê a mudança no VP·36 ou no VN·39, apaga os LEDs e o comando volta a mandar.
 - Cada banco tem o seu relé e o seu canal no MCP4261, por isso funcionam cada um por si.
 - O divisor de 47,5 kΩ + 47,5 kΩ fica sempre ligado ao comando e muda a tensão que a centralina vê em menos de 0,07 V. Cada degrau do comando tem 0,67 V.
 - Antes de cortar, confirma com o apito: o ponto A apita para o pino central do potenciómetro e o B para o pad C5 (ou B5). Depois do corte, A e B não podem apitar entre si.
@@ -48,14 +48,17 @@ As etiquetas coloridas continuam no desenho dos bancos, na etiqueta com o mesmo 
 | D25 | DATA (C3) por 1 kΩ, com 2 kΩ ao GND |
 | D26 | CLOCK (B3) por 1 kΩ, com 2 kΩ ao GND |
 | D27 | CE (B2) por 22 kΩ, com 47 kΩ ao GND |
-| D32 | DO (C2) por 22 kΩ, com 47 kΩ ao GND |
-| D33 | STR (B7) por 1 kΩ, com 2 kΩ ao GND |
+| D34 | DO (C2) por 22 kΩ, com 47 kΩ ao GND |
+| D35 | STR (B7) por 1 kΩ, com 2 kΩ ao GND |
 | RX2 (16) | 470 Ω → PC817 L3 → ponto 46 (KS3) |
 | TX2 (17) | 470 Ω → PC817 L4 → ponto 47 (KS4) |
 | D18 | 470 Ω → PC817 L5 → ponto 48 (KS5) |
 | D19 | 470 Ω → PC817 L6 → ponto 49 (KS6) |
-| D21 | 470 Ω → PC817 C1 → ponto 50 (KI1) |
-| D22 | 470 Ω → PC817 C2 → ponto 51 (KI2) |
+| D32 | 470 Ω → PC817 C1 → ponto 50 (KI1) |
+| D33 | 470 Ω → PC817 C2 → ponto 51 (KI2) |
+| D21 | CAN TX → MCP2562 pino 1 (TXD) |
+| D22 | CAN RX ← MCP2562 pino 4 (RXD) |
+| 3V3 | MCP2562 pino 5 (VIO) |
 | D23 | 470 Ω → PC817 C3 → ponto 52 (KI3) |
 | D4 | 470 Ω → PC817 C4 → ponto 53 (KI4) |
 | D5 | MCP4261 pino 1 (CS) |
@@ -63,9 +66,11 @@ As etiquetas coloridas continuam no desenho dos bancos, na etiqueta com o mesmo 
 | D15 | MCP4261 pino 3 (SDI) |
 | D13 | LBA110L esquerdo, pinos 1 e 3 (220 Ω em cada) |
 | D2 | LBA110L direito, pinos 1 e 3 (220 Ω em cada) |
-| D34 | divisor 47,5 kΩ / 47,5 kΩ do comando esquerdo (ponto A) |
-| D35 | divisor 47,5 kΩ / 47,5 kΩ do comando direito (ponto A) |
-| livres | D12 (não ligar nada que o puxe a 3,3 V: o ESP32 deixa de arrancar), VP·36, VN·39, TX0 e RX0 (são do USB) |
+| VP·36 | divisor 47,5 kΩ / 47,5 kΩ do comando esquerdo (ponto A) |
+| VN·39 | divisor 47,5 kΩ / 47,5 kΩ do comando direito (ponto A) |
+| livres | D12 (não ligar nada que o puxe a 3,3 V: o ESP32 deixa de arrancar), TX0 e RX0 (são do USB) |
+
+O firmware atual (v7) ainda usa os pinos da montagem de teste: DO no D32, STR no D33, PC817 C1 no D21 e C2 no D22. Quando passares para esta montagem, muda-se no firmware (pinos de leitura e PIN_KI) e o CAN fica no D21/D22.
 
 ### Peças
 
@@ -74,7 +79,8 @@ As etiquetas coloridas continuam no desenho dos bancos, na etiqueta com o mesmo 
 | MCP4261-103E/P (DIP-14) | 1 | os 2 potenciómetros digitais dos bancos |
 | LBA110L (DIP-8, 1 NA + 1 NF) | 2 | escolher entre o comando físico e o ESP32, um por banco |
 | 1N5819 | 1 | impedir que o USB alimente o painel |
-| Condensador 100 nF (FG18X7R1H104KNT06) | 1 | junto ao MCP4261 |
+| Condensador 100 nF (FG18X7R1H104KNT06) | 2 | um junto ao MCP4261, outro junto ao MCP2562 |
+| MCP2562-E/P (DIP-8) | 1 | transceptor CAN no D21/D22 (por encomendar) |
 | Resistência 220 Ω (MF0207FTE52-220R) | 4 | uma por LED dos LBA110L |
 | Resistência 470 Ω (MF0207FTE52-470R) | 8 | uma por PC817 |
 | Resistência 47,5 kΩ (MF0207FTE52-47K5) | 4 | divisores dos comandos (a de 47 kΩ estava esgotada; duas iguais dividem da mesma maneira) |
@@ -85,6 +91,7 @@ As etiquetas coloridas continuam no desenho dos bancos, na etiqueta com o mesmo 
 - Nunca ligues um fio do painel diretamente a um GPIO: o ESP32 aguenta no máximo 3,6 V e o painel trabalha a 5 V. Cada fio de leitura passa pelo seu divisor.
 - O díodo impede que o USB alimente o painel quando ligas o ESP32 ao computador. Sem o díodo, desliga o fio do C6 antes de ligar o USB.
 - As resistências dos LBA110L são de 220 Ω porque ele precisa de até 5 mA no LED para comutar. Com 470 Ω fica abaixo do que o datasheet garante.
+- MCP2562: VDD aos 5 V e VIO aos 3,3 V do ESP32, para o RXD dar 3,3 V; STBY ao GND (sempre ativo). No bus do carro não se põe a resistência de 120 Ω: o bus já está terminado.
 - O pino 13 (SDO) do MCP4261 fica desligado, porque dá 5 V. O WP vai a GND (protege a memória interna) e o SHDN a 5 V.
 - As entradas CS, SCK e SDI do MCP4261 têm puxadores internos fracos para 5 V (~16 kΩ). A corrente para o ESP32 fica em ~0,1 mA, o que não faz mal.
 - O D13 comanda o relé do banco esquerdo e não pode ter mais nada ligado (o BC817 da montagem de teste sai).

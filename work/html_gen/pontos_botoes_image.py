@@ -110,4 +110,4 @@ db.text((24, 18), 'ERRADO: estes 8 pads são linhas do visor (~2,5 V). Não sold
 db.text((24, 78), 'Foram seguidos a partir do canto errado do LC75854. A refazer com o pino 1 no canto do ponto.', fill='white', font=F)
 out = Image.new('RGB', (cv.width, cv.height + 130), 'white'); out.paste(banner, (0, 0)); out.paste(cv, (0, 130))
 ov = Image.new('RGBA', (crop.width, crop.height), (200, 35, 30, 60)); out.paste(Image.alpha_composite(out.crop((ML, MT + 130, ML + crop.width, MT + 130 + crop.height)).convert('RGBA'), ov).convert('RGB'), (ML, MT + 130))
-out.save(os.path.join(ROOT, 'analysis/crops/checklist/pontos_botoes.jpg'), quality=90); print('ok', out.size)
+out.save(os.path.join(ROOT, 'analysis/crops/checklist/pontos_botoes_antigos.jpg'), quality=90); print('ok', out.size)

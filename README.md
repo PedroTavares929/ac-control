@@ -111,10 +111,10 @@ Os 16 botões usam só **8 fios**: 4 de grupo e 4 de coluna. Cada botão está n
 - Entre o grupo e a coluna do mesmo botão só apita enquanto carregas nele.
 - O LC75854 põe 5 V num grupo de cada vez e vê em que coluna esse sinal aparece. O PC817 faz o mesmo que o dedo: junta um fio de grupo a um fio de coluna.
 
-### Onde soldar os 8 fios (a refazer)
-![Os 8 pads marcados a 6/12, que afinal são linhas do visor](analysis/crops/checklist/pontos_botoes.jpg)
+### Onde soldar os 8 fios
+![Lado dos chips com os pads certos dos botões, cada um com o seu número e o PC817 a que liga](analysis/crops/checklist/pontos_botoes.jpg)
 
-> **Estes 8 pads estão errados:** dão ~2,5 V e, ao juntar dois, o contraste do visor muda, por isso são linhas do visor. Foram seguidos a partir do canto errado do LC75854. A procura refaz-se com a imagem do LC75854 abaixo (pino 1 no ponto). A ligação de cada PC817 ao seu pino continua igual:
+Pontos com a orientação certa do LC75854 (pino 1 no ponto). Com o módulo ligado, cada um dá ~5 V (46–49) ou ~0 V (50–53) contra o fio preto. O 53 ainda falta encontrar.
 
 | Ponto | Fio | Liga a | Botões nesse fio |
 |---|---|---|---|
@@ -125,7 +125,15 @@ Os 16 botões usam só **8 fios**: 4 de grupo e 4 de coluna. Cada botão está n
 | 50 | KI1 · coluna 1 | PC817 C1 | Recirc., Ar ↑, T. esq. +, T. dir. + |
 | 51 | KI2 · coluna 2 | PC817 C2 | ECON, Ar →, T. esq. −, T. dir. − |
 | 52 | KI3 · coluna 3 | PC817 C3 | Recirc. auto, Ar ↓, Vent. −, Vent. + |
-| 53 | KI4 · coluna 4 | PC817 C4 | Desemb. frente e trás, AUTO esq. e dir. |
+| 53 | KI4 · coluna 4 | PC817 C4 | Desemb. frente e trás, AUTO esq. e dir. (ponto por encontrar) |
+
+### Passar os fios: de onde para onde
+![Setas de cada pad antigo (✕) para o pad certo (●) com o mesmo número](analysis/crops/checklist/pontos_botoes_mudar.jpg)
+
+### Pontos antigos (errados)
+Ficam aqui só até os fios estarem todos nos pontos certos. São linhas do visor (~2,5 V), seguidas a partir do canto errado do LC75854.
+
+![Os 8 pads antigos, que afinal são linhas do visor](analysis/crops/checklist/pontos_botoes_antigos.jpg)
 
 ### Como se encontram: pelo LC75854 (lado dos chips)
 ![LC75854 com os pinos 46 a 53 dos botões e os pinos de confirmação 56, 59 e 61 a 64](analysis/crops/checklist/lc75854_botoes.jpg)

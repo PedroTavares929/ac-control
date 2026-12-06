@@ -1089,7 +1089,7 @@ GALLERY = [("Photos", "P", "Fotos originais: as duas placas, dos dois lados"),
            ("Photos_extra4", "H", "Os fios soldados na ficha do flat"),
            ("Photos_extra5", "I", "O kit de resistências"),
            ("Photos_bancos", "K", "Comandos dos bancos aquecidos"),
-           ("Photos_extra6", "J", "Lado dos chips a 6/12: os pontos dos botões (foto e o teu desenho)")]
+           ("Photos_extra6", "J", "Lado dos chips: os pontos dos botões (foto e desenho)")]
 
 
 def gallery():

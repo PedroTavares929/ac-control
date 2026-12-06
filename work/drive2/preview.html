@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Управляю климатом Audi с ноутбука: ESP32 в блоке Climatronic</title>
+<style>body{margin:0;background:#eef0f2;font:17px/1.55 Georgia,"PT Serif",serif;color:#222}
+main{max-width:760px;margin:24px auto;background:#fff;padding:28px 36px 40px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.meta{font:14px system-ui,sans-serif;color:#8a8f94;margin-bottom:6px}
+h1{font:700 28px/1.25 system-ui,sans-serif;margin:0 0 22px}
+figure{margin:22px -36px}figure.desenho{margin:22px 0;border:1px solid #e3e6e8}img{display:block;width:100%}p{margin:0 0 16px}
+.aviso{max-width:760px;margin:16px auto 0;font:14px system-ui,sans-serif;color:#555}</style></head><body>
+<p class="aviso">Pré-visualização local do post para o drive2.ru (não publicado).</p>
+<main><div class="meta">Бортжурнал · Audi</div><h1>Управляю климатом Audi с ноутбука: ESP32 в блоке Climatronic</h1>
+<figure><img src="fotos/01_pagina_e_painel.jpg" alt=""></figure>
+<p>Большая цель — приложение на телефоне, из которого можно управлять всем в машине. Начал с климата: менять штатный Climatronic не хочется, поэтому решил подслушать его изнутри и нажимать кнопки за него. Пока управляю с ноутбука, следующий шаг — Bluetooth.</p>
+<p>Сразу извиняюсь: схемы и подписи на португальском. Я из Португалии, поэтому всё рисовал на родном языке и, возможно, не всё будет понятно. Если что-то неясно — спрашивайте в комментариях, переведу.</p>
+<figure><img src="fotos/03_desmontado.jpg" alt=""></figure>
+<p>Разобрал блок. Внутри две платы: на передней драйвер дисплея и кнопок LC75854 и HEF4894 для светодиодов, на задней процессор MC9S12. Между ними 18-контактный шлейф.</p>
+<figure class="desenho"><img src="fotos/d1_placas_e_flat.png" alt=""></figure>
+<figure><img src="fotos/04_flat_escuta.jpg" alt=""></figure>
+<p>Платы общаются по шине CCB (протокол Sanyo), примерно 75 кГц. Подпаялся к шлейфу и через делители 5 → 3,3 В завёл сигналы на ESP32. Он слушает шину и вытаскивает всё, что видно на панели: температуру слева и справа, скорость вентилятора (12 делений) и светодиоды кнопок. Заодно научил его понимать и °F :)</p>
+<figure class="desenho"><img src="fotos/d2_fios_do_flat.jpg" alt=""></figure>
+<figure class="desenho"><img src="fotos/d3_botoes_na_placa.jpg" alt=""></figure>
+<p>Кнопки — это матрица 4×4. Чтобы не лезть в схему, поставил 8 оптопар PC817: ESP32 зажигает две, и блок думает, что нажали кнопку. Родные кнопки работают как раньше.</p>
+<figure class="desenho"><img src="fotos/d4_pc817.png" alt=""></figure>
+<figure><img src="fotos/05_fios_botoes.jpg" alt=""></figure>
+<p>Без косяков не обошлось: перепутал, где у LC75854 первая нога (точка или кольцо), и подпаялся к линиям дисплея. Понял, когда при замыкании проводов потускнел дисплей :) Перепаял — заработали все 16 кнопок.</p>
+<figure><img src="fotos/06_bancada.jpg" alt=""></figure>
+<p>Это фото как раз с той первой попытки: общую идею показывает, но провода тут на неправильных точках, распиновка на нём неверная. Правильные точки — на картинках ниже.</p>
+<figure class="desenho"><img src="fotos/d5_lc75854_pino1.jpg" alt=""></figure>
+<figure class="desenho"><img src="fotos/d6_pontos_botoes.jpg" alt=""></figure>
+<p>Интересный момент: блок засчитывает нажатие, только если прочитает кнопку примерно 4 раза подряд (опрос каждые ~20 мс), а нажатие быстрее ~150 мс после предыдущего игнорирует. ESP32 видит эти опросы на шине и отпускает кнопку сразу после четвёртого. Итог — 64 нажатия из 64 без пропусков, почти 4 нажатия в секунду.</p>
+<figure><img src="fotos/07_pagina_controlo.png" alt=""></figure>
+<p>Страница повторяет панель: обе температуры, вентилятор, все кнопки с подсветкой, и всё берётся с настоящего дисплея. Удержание работает как в машине: долгое нажатие AUTO выравнивает обе стороны. Добавил кнопки «максимум тепла», «максимум холода» и выключение.</p>
+<figure><img src="fotos/02_no_carro.jpg" alt=""></figure>
+<p>Пока всё на макетке и проводах прямо в салоне. Выглядит страшно, но на самом деле всё не так сложно, как кажется.</p>
+<figure><img src="fotos/08_painel_aceso.jpg" alt=""></figure>
+<p>Дальше: Bluetooth и приложение на телефон, подогрев сидений через цифровой потенциометр (тоже с телефона) и нормальная плата, чтобы спрятать всё за панелью. Вот как это будет выглядеть целиком:</p>
+<figure class="desenho"><img src="fotos/d7_esquema_final.png" alt=""></figure>
+<p>Это первая часть: пока доделываю Climatronic, а дальше буду выкладывать посты про всё остальное, что подключаю к телефону.</p>
+<p>Кто-нибудь делал что-то похожее с Climatronic? Буду рад советам 🙂</p>
+</main></body></html>

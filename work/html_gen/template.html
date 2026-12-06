@@ -576,6 +576,21 @@ main > .tabs > .tp{padding-top:1.4rem}
 <div class="tp" id="pinout-botoes" data-title="Pinout dos botões">
 <h2>Pinout dos botões: onde ir buscar os 8 sinais</h2>
 <p class="lede">Os 8 PC817 precisam de 8 pontos: um de cada grupo (KS3, KS4, KS5, KS6) e um de cada coluna (KI1, KI2, KI3, KI4). Os 4 botões a amarelo dão os 8 de uma vez, porque cada um está num grupo e numa coluna diferentes. Os botões a tracejado servem de referência.</p>
+<h3>Primeiro: como estão ligados por trás</h3>
+<p>Cada botão tem <b>dois lados</b>, cada um com duas pernas (uma “dupla”). Um lado vai ao <b>fio do grupo</b> do botão, o outro ao <b>fio da coluna</b>. Carregar no botão junta os dois fios.</p>
+<figure>{{SVG_BTN_ZOOM}}</figure>
+<p>Estes são os fios que ligam os botões entre si, com os botões onde estão no módulo. Mostram <b>que botões estão ligados</b>, não o caminho real das pistas na placa.</p>
+<figure>{{SVG_NET_KS}}<figcaption>Grupos (KS): os botões da mesma cor partilham um fio, que vai a um pino do LC75854 (46 a 49). Os números 1 a 4 a amarelo são os botões a medir.</figcaption></figure>
+<figure>{{SVG_NET_KI}}<figcaption>Colunas (KI): cada fio junta um botão de cada grupo e vai a um pino do LC75854 (50 a 53).</figcaption></figure>
+<div class="note"><strong>O que isto quer dizer quando medes com o apito:</strong>
+<ul>
+  <li>As duas pernas da mesma dupla apitam sempre, porque estão juntas dentro do botão.</li>
+  <li>A dupla do grupo apita com a dupla do grupo de outro botão da mesma cor. Por exemplo, Recirculação e ECON estão no mesmo fio KS3: é por isso que o ECON serve de referência.</li>
+  <li>A dupla da coluna apita com a dupla da coluna de outro botão da mesma coluna. Por exemplo, Recirculação e Ar ↑ estão no mesmo fio KI1.</li>
+  <li>Entre a dupla do grupo e a dupla da coluna do mesmo botão só apita enquanto carregas nele.</li>
+  <li>O LC75854 põe 5 V num grupo de cada vez e vê em que coluna esse sinal aparece: Recirculação = KS3 com KI1. O PC817 vai fazer o mesmo que o teu dedo: juntar um fio de grupo a um fio de coluna.</li>
+</ul></div>
+<h3>Os 4 botões a medir</h3>
 <figure><a href="analysis/crops/checklist/pinout_botoes.jpg" target="_blank"><img src="analysis/crops/checklist/pinout_botoes.jpg" alt="Placa frontal do lado dos botões com os botões 1 a 4 a medir marcados a amarelo e os de referência a tracejado"></a><figcaption>Lado dos botões. 1 = Recirculação (KS3 · KI1), 2 = Ar → face (KS4 · KI2), 3 = Ventilação − (KS5 · KI3), 4 = AUTO dir. (KS6 · KI4).</figcaption></figure>
 <div class="cols">
   <figure>{{SVG_SWITCH}}<figcaption>Nome de cada perna, com a placa virada como na foto de cima. As abas douradas a meio dos lados são só de fixação: ignora-as.</figcaption></figure>

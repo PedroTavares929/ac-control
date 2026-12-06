@@ -946,6 +946,92 @@ def svg_switch():
     H = y0 + h + 80
     return (f'<svg viewBox="0 0 400 {H:.0f}" role="img" aria-labelledby="t-sw"><title id="t-sw">Botão visto de cima: pernas 1 e 2 em cima, 3 e 4 em baixo</title>' + "".join(o) + "</svg>")
 
+# ---------------------------------------------------------------- ligações dos botões, nas posições reais
+BTN_KD = {"S1": 24, "S2": 11, "S3": 12, "S6": 13, "S7": 14, "S4": 22, "S5": 21, "S8": 23, "S16": 28, "S9": 16,
+          "S10": 17, "S11": 18, "S12": 19, "S13": 29, "S14": 27, "S15": 26}
+BTN_SHORT = {"Ar ↑ (para-brisas)": "Ar ↑", "Ar → (face)": "Ar →", "Ar ↓ (pés)": "Ar ↓", "Temp. esq. −": "T. esq. −", "Temp. esq. +": "T. esq. +",
+             "Temp. dir. −": "T. dir. −", "Temp. dir. +": "T. dir. +", "Ventilação −": "Vent. −", "Ventilação +": "Vent. +", "Recirculação": "Recirc."}
+KI_COL = {1: "#0E8C8C", 2: "#8B5A2B", 3: "#C2185B", 4: "#5A6E00"}
+NETS = {"ks": {3: ["S2", "S3", "S6", "S7"], 4: ["S9", "S10", "S11", "S12"], 5: ["S1", "S4", "S5", "dip", "S8"], 6: ["S13", "S15", "S14", "dip", "S16"]},
+        "ki": {1: ["S5", "S2", "S9", "S15"], 2: ["S4", "S3", "S10", "S14"], 3: ["S6", "S8", "S16", "S11"], 4: ["S1", "S7", "S12", "S13"]}}
+MEASURE = {"S2": 1, "S10": 2, "S8": 3, "S13": 4}
+
+
+def btn_xy():
+    import json
+    B = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "buttons.json"), encoding="utf-8"))
+    return {s: (40 + (x - 340) * 920 / 3240, 70 + (y - 780) * 460 / 1500, name) for s, (x, y, name) in B.items()}
+
+
+def svg_buttons_net(kind):
+    """Os 16 botões nas posições reais (lado dos botões) e os 4 fios de grupo (KS) ou de coluna (KI) que os ligam."""
+    P = btn_xy(); o = []
+    o.append('<rect x="20" y="40" width="960" height="500" rx="18" fill="#E4EFE9" stroke="#8C9590" stroke-width="1.5"/>')
+    o.append('<text x="36" y="66" class="s" style="fill:#5D666B">Placa da frente, lado dos botões (como a vês com os botões virados para ti)</text>')
+    nets = NETS[kind]
+    for n, path in nets.items():
+        col = KSCOL[n] if kind == "ks" else KI_COL[n]
+        pts = []
+        for i, s in enumerate(path):
+            if s == "dip":
+                a, b = P[path[i - 1]], P[path[i + 1]]
+                pts += [(a[0], 424), (b[0], 424)]
+            else:
+                pts.append(P[s][:2])
+        o.append(ln(pts, col, 5))
+    for s, (x, y, name) in P.items():
+        kd = BTN_KD[s]; ks = (kd - 1) // 5 + 1; ki = (kd - 1) % 5 + 1
+        ring = KSCOL[ks] if kind == "ks" else KI_COL[ki]
+        o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="19" fill="#fff" stroke="{ring}" stroke-width="5"/><circle cx="{x:.0f}" cy="{y:.0f}" r="11" fill="#E8B46A"/>')
+        lab = BTN_SHORT.get(name, name)
+        sub = f"KS{ks}" if kind == "ks" else f"KI{ki}"
+        o.append(f'<text x="{x:.0f}" y="{y+36:.0f}" text-anchor="middle" style="font:600 12px Barlow,sans-serif;fill:#1C2226;paint-order:stroke;stroke:#E4EFE9;stroke-width:5px;stroke-linejoin:round;">{lab}</text>')
+        o.append(f'<text x="{x:.0f}" y="{y+50:.0f}" text-anchor="middle" style="font:600 11px Barlow,sans-serif;fill:{ring};paint-order:stroke;stroke:#E4EFE9;stroke-width:5px;stroke-linejoin:round;">{sub}</text>')
+        if s in MEASURE:
+            o.append(f'<circle cx="{x+20:.0f}" cy="{y-20:.0f}" r="11" fill="#FFD600" stroke="#1C2226" stroke-width="1.5"/>'
+                     f'<text x="{x+20:.0f}" y="{y-15:.0f}" text-anchor="middle" style="font:700 13px Barlow,sans-serif;fill:#1C2226">{MEASURE[s]}</text>')
+    # legenda
+    y = 572
+    title = "Os 4 fios dos GRUPOS (KS): cada um junta os botões do mesmo grupo" if kind == "ks" else "Os 4 fios das COLUNAS (KI): cada um junta um botão de cada grupo"
+    o.append(f'<text x="20" y="{y}" class="h">{title}</text>')
+    for k, (n, path) in enumerate(nets.items()):
+        col = KSCOL[n] if kind == "ks" else KI_COL[n]
+        names = ", ".join(BTN_SHORT.get(P[s][2], P[s][2]) for s in path if s != "dip")
+        pin = 46 + n - 3 if kind == "ks" else 49 + n
+        lx = 20 + (k % 2) * 490; ly = y + 30 + (k // 2) * 26
+        o.append(ln([(lx, ly - 4), (lx + 34, ly - 4)], col, 5))
+        o.append(f'<text x="{lx+44}" y="{ly}" class="s"><tspan font-weight="600" style="fill:{col}">{"KS" if kind == "ks" else "KI"}{n} → pino {pin}:</tspan> {names}</text>')
+    H = y + 90
+    return (f'<svg viewBox="0 0 1000 {H}" role="img" aria-labelledby="t-net-{kind}"><title id="t-net-{kind}">Ligações dos botões: fios dos {"grupos KS" if kind == "ks" else "colunas KI"}, com os botões nas posições reais</title>' + "".join(o) + "</svg>")
+
+
+def svg_button_zoom():
+    """Um botão por dentro: uma dupla vai ao fio do grupo, a outra ao fio da coluna."""
+    G = INK; o = []
+    cx, cy = 170, 150
+    o.append(f'<rect x="{cx-70}" y="{cy-75}" width="140" height="150" rx="8" fill="#B8B2AA" stroke="{G}" stroke-width="2"/>')
+    for lx, ly, n in ((cx - 50, cy - 105, 1), (cx + 20, cy - 105, 2), (cx - 50, cy + 75, 3), (cx + 20, cy + 75, 4)):
+        o.append(f'<rect x="{lx}" y="{ly}" width="30" height="30" rx="3" fill="#C9CDD0" stroke="{G}" stroke-width="1.6"/>')
+        o.append(f'<text x="{lx+15}" y="{ly+21}" text-anchor="middle" style="font:700 15px Barlow,sans-serif;fill:{G}">{n}</text>')
+    # contactos por dentro
+    o.append(ln([(cx - 35, cy - 75), (cx - 35, cy - 40), (cx + 35, cy - 40), (cx + 35, cy - 75)], KSCOL[3], 4))
+    o.append(ln([(cx - 35, cy + 75), (cx - 35, cy + 40), (cx + 35, cy + 40), (cx + 35, cy + 75)], KI_COL[1], 4))
+    o.append(f'<path d="M{cx-22},{cy+4} L{cx+22},{cy-14}" stroke="{G}" stroke-width="4" stroke-linecap="round"/><circle cx="{cx-22}" cy="{cy+4}" r="4" fill="{G}"/>')
+    o.append(f'<text x="{cx}" y="{cy+24}" text-anchor="middle" style="font:600 11px Barlow,sans-serif;fill:{G}">carregar = fechar</text>')
+    # fios para fora
+    o.append(ln([(cx + 35, cy - 105), (cx + 35, cy - 125), (430, cy - 125)], KSCOL[3], 5))
+    o.append(ln([(cx + 35, cy + 105), (cx + 35, cy + 125), (430, cy + 125)], KI_COL[1], 5))
+    o.append(f'<text x="440" y="{cy-129}" class="h" style="fill:{KSCOL[3]}">dupla do GRUPO → fio KS3</text>')
+    o.append(f'<text x="440" y="{cy-110}" class="s">vai aos outros botões do grupo (ECON, Recirc. auto, Desemb. frente) e ao pino 46</text>')
+    o.append(f'<text x="440" y="{cy+121}" class="h" style="fill:{KI_COL[1]}">dupla da COLUNA → fio KI1</text>')
+    o.append(f'<text x="440" y="{cy+140}" class="s">vai aos botões da coluna 1 (Ar ↑, Temp. esq. +, Temp. dir. +) e ao pino 50</text>')
+    o.append(f'<text x="440" y="{cy-30}" class="s">Exemplo: a Recirculação. As duas pernas de cima estão sempre ligadas</text>')
+    o.append(f'<text x="440" y="{cy-12}" class="s">entre si (uma dupla) e as duas de baixo também (a outra dupla).</text>')
+    o.append(f'<text x="440" y="{cy+12}" class="s">Aqui desenhei 1+2 e 3+4, mas na tua placa podem ser 1+3 e 2+4:</text>')
+    o.append(f'<text x="440" y="{cy+30}" class="s">é isso que o primeiro passo das medições descobre.</text>')
+    return (f'<svg viewBox="0 0 1000 300" role="img" aria-labelledby="t-zoom"><title id="t-zoom">Um botão por dentro: uma dupla de pernas vai ao fio do grupo e a outra ao fio da coluna</title>' + "".join(o) + "</svg>")
+
+
 # ---------------------------------------------------------------- blocos de texto da página
 def key_table():
     keys = [("Recirculação", 11, 3, 1), ("ECON", 12, 3, 2), ("Recirculação automática", "13?", 3, 3), ("Desembaciador frente", 14, 3, 4),
@@ -1035,7 +1121,7 @@ def datasheets_list():
 
 def main():
     tpl = open(os.path.join(os.path.dirname(__file__), "template.html"), encoding="utf-8").read()
-    html = tpl.replace("{{SVG_BUS}}", svg_bus()).replace("{{SVG_CCB}}", svg_ccb()).replace("{{SVG_ESP}}", svg_esp()).replace("{{SVG_TEST}}", svg_test()).replace("{{SVG_MATRIX}}", svg_matrix()).replace("{{SVG_OPTOS}}", svg_optos()).replace("{{SVG_PC817}}", svg_pc817()).replace("{{SVG_INSIDE}}", svg_pc817_inside()).replace("{{SVG_CUT}}", svg_cut()).replace("{{SVG_RIBBON}}", svg_ribbon()).replace("{{SVG_FULL}}", svg_full()).replace("{{SVG_BC817}}", svg_bc817()).replace("{{RES_KIT}}", res_kit_table()).replace("{{SVG_FINAL_MAIN}}", svg_final_main()).replace("{{SVG_FINAL_SEATS}}", svg_final_seats()).replace("{{SVG_PINOUTS}}", svg_pinouts()).replace("{{SVG_SWITCH}}", svg_switch()).replace("{{KEY_TABLE}}", key_table()).replace("{{LEDS_VISOR}}", leds_visor()).replace("{{OUTRAS_MEDICOES}}", outras_medicoes()).replace("{{GALLERY}}", gallery()).replace("{{DATASHEETS}}", datasheets_list())
+    html = tpl.replace("{{SVG_BUS}}", svg_bus()).replace("{{SVG_CCB}}", svg_ccb()).replace("{{SVG_ESP}}", svg_esp()).replace("{{SVG_TEST}}", svg_test()).replace("{{SVG_MATRIX}}", svg_matrix()).replace("{{SVG_OPTOS}}", svg_optos()).replace("{{SVG_PC817}}", svg_pc817()).replace("{{SVG_INSIDE}}", svg_pc817_inside()).replace("{{SVG_CUT}}", svg_cut()).replace("{{SVG_RIBBON}}", svg_ribbon()).replace("{{SVG_FULL}}", svg_full()).replace("{{SVG_BC817}}", svg_bc817()).replace("{{RES_KIT}}", res_kit_table()).replace("{{SVG_FINAL_MAIN}}", svg_final_main()).replace("{{SVG_FINAL_SEATS}}", svg_final_seats()).replace("{{SVG_PINOUTS}}", svg_pinouts()).replace("{{SVG_SWITCH}}", svg_switch()).replace("{{SVG_BTN_ZOOM}}", svg_button_zoom()).replace("{{SVG_NET_KS}}", svg_buttons_net("ks")).replace("{{SVG_NET_KI}}", svg_buttons_net("ki")).replace("{{KEY_TABLE}}", key_table()).replace("{{LEDS_VISOR}}", leds_visor()).replace("{{OUTRAS_MEDICOES}}", outras_medicoes()).replace("{{GALLERY}}", gallery()).replace("{{DATASHEETS}}", datasheets_list())
     codex = os.path.join(os.path.dirname(__file__), "codex_section.html")
     html = html.replace("{{CODEX}}", open(codex, encoding="utf-8").read() if os.path.exists(codex) else
                         "<p>A revisão independente com o Codex (gpt-astra@xhigh) ainda está a correr. Esta secção é preenchida quando terminar.</p>")

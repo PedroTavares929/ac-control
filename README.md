@@ -403,17 +403,18 @@ Leitura pelos 5 divisores e o ESP32 alimentado pelo USB do portátil.
 O CE e o DO têm um pull-up de 10 kΩ na placa, por isso usam resistências maiores. Não ligues os fios do painel diretamente ao ESP32: ele aguenta no máximo 3,6 V e o painel trabalha a 5 V.
 
 **Software**
-- Firmware: [`work/esp32/ccb_sniffer/`](work/esp32/ccb_sniffer) (v6). Descodifica as escritas no visor (0x42), as leituras de teclas (0x43), os LEDs (HEF + STR) e a velocidade do relógio, e carrega nas teclas pelos PC817 (GPIO 16–19 e 21, 22, 23, 4). Comandos na série:
+- Firmware: [`work/esp32/ccb_sniffer/`](work/esp32/ccb_sniffer) (v7). Descodifica as escritas no visor (0x42), as leituras de teclas (0x43), os LEDs (HEF + STR) e a velocidade do relógio, e carrega nas teclas pelos PC817 (GPIO 16–19 e 21, 22, 23, 4). Comandos na série:
 
   | Comando | O que faz |
   |---|---|
-  | `p11` ou `p11,120` | toque na tecla KD11 (120 ms por omissão, 30–1000 ms) |
+  | `p11` | toque na tecla KD11: o ESP32 larga quando vê o painel ler a tecla 4 vezes (60–400 ms) |
+  | `p11,120` | toque de duração fixa (30–1000 ms), para testes |
   | `h11` ou `h11,60000` | mantém a KD11 carregada até `h0` (no máximo 5 s, ou o tempo dado, até 60 s) |
   | `h0` | larga a tecla mantida pedida antes deste `h0` |
   | `g160` | pausa depois de cada toque, em ms |
   | `k11x1` | tecla KD11 pelo DO (BC817, GPIO 13; não funciona sem cortar o DO) |
 
-  Os toques entram numa fila de 16 e o próprio ESP32 impõe o ritmo, porque a série para o PC chega a atrasar-se 300–400 ms quando o visor muda.
+  Os toques entram numa fila de 16 e o próprio ESP32 impõe o ritmo, porque a série para o PC chega a atrasar-se 300–400 ms quando o visor muda. O `largado` diz quanto tempo a tecla esteve carregada e quantas vezes o painel a leu.
 - Gravar no ESP32: `bash work/esp32/gravar_esp32.sh`.
 - Página ao vivo: `python3 work/esp32/painel_live.py`. Abrir `http://localhost:8765` para o [controlo](#10-controlo) e `http://localhost:8765/debug` para os bits do visor, LEDs, teclas, bus e gravação.
 - Captura em texto: `python3 work/esp32/capture.py` (guarda em `analysis/captures/`).
@@ -584,5 +585,5 @@ A página `http://localhost:8765` (com `python3 work/esp32/painel_live.py` a cor
 - **Toque e manter:** um clique é um toque. Se o botão ficar carregado mais de 0,35 s, passa a ficar carregado no painel até o soltares, como no carro: o AUTO mantido ~3 s iguala os dois lados (testado: 20,5 / 19,5 → 20,5 / 20,5). O ESP32 larga sozinho ao fim de 5 s.
 - **Máximo de calor / de frio:** põe os dois lados em HI ou LO, um toque de cada vez em cada lado, até o visor confirmar (~14 s a partir de 19,5 °C). Em AUTO o painel sobe a ventilação sozinho.
 - **Desligado:** o visor fica igual com o Climatronic desligado (só os LEDs apagam), por isso a página deduz o estado pelas teclas, também as carregadas à mão: ventilação − no nível 1 desliga; ventilação + e AUTO ligam.
-- **Rapidez:** um toque a cada 0,28 s (120 ms carregado + 160 ms de pausa). Medido em rajadas de 32 toques na temperatura: 32/32 contados. Com 100 ms de toque perde-se 1 em 32, e com menos de ~150 ms de pausa o painel ignora o toque seguinte.
+- **Rapidez e fiabilidade:** o painel só conta uma tecla quando a lê ~4 vezes seguidas (a cada ~20 ms) e ignora um toque que chegue menos de ~150 ms depois do anterior. Com um tempo fixo de 120 ms às vezes só lia 2 vezes (quando estava ocupado a escrever o visor) e o toque perdia-se. Por isso o ESP32 mantém a tecla até ver as 4 leituras (80–120 ms na prática) e espera 160 ms antes da seguinte: ~0,26 s por toque, 64/64 contados em rajadas de 8 para cima e 8 para baixo.
 

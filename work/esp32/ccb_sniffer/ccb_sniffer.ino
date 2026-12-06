@@ -22,6 +22,9 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #define DEC_PRINTF Serial.printf
+// Leituras de tecla feitas pelo MCU do painel: um toque só conta com ~4 leituras seguidas da mesma tecla.
+static volatile int curKD = 0, keyReads = 0;
+#define DEC_KEYREAD(d, n, i) do { int kd_ = curKD; if (kd_ > 0 && kd_ < (n) && (d)[kd_] != (i)) keyReads = keyReads + 1; } while (0)
 #include "ccb_decode.h"
 
 static const int PIN_DATA = 25, PIN_CLK = 26, PIN_CE = 27, PIN_DO = 32, PIN_STR = 33, PIN_WRITE = 13;
@@ -182,20 +185,26 @@ static QueueHandle_t qPress;
 static volatile uint32_t releaseSeq = 0;   // 'h0' soma 1: larga o "manter" que estava à espera desse largar
 static volatile int gapMs = 200;           // pausa depois de largar (g<ms> muda)
 static const int HOLD_MIN = 120;           // um "manter" largado cedo ainda conta como toque
+static const int READS_OK = 4;             // toque normal: largar depois de o painel ler a tecla 4 vezes...
+static const int TAP_MIN = 60, TAP_MAX = 400;   // ...mas nunca menos de 60 ms nem mais de 400 ms
 
 static void pressTask(void *) {
   Press p;
   for (;;) {
     xQueueReceive(qPress, &p, portMAX_DELAY);
     int ks = (p.kd - 1) / 5 + 1, ki = (p.kd - 1) % 5 + 1;
+    keyReads = 0; curKD = p.kd;
     digitalWrite(PIN_KS[ks], HIGH); digitalWrite(PIN_KI[ki], HIGH);   // acende os dois LEDs: a tecla fica "carregada"
     int t = 0;
-    for (; t < p.ms; t += 10) {
+    int lim = p.ms > 0 ? p.ms : TAP_MAX;          // ms = 0: toque que dura até o painel ler a tecla READS_OK vezes
+    for (; t < lim; t += 10) {
       if (p.hold && t >= HOLD_MIN && releaseSeq != p.rel) break;
+      if (!p.hold && p.ms == 0 && t >= TAP_MIN && keyReads >= READS_OK) break;
       vTaskDelay(pdMS_TO_TICKS(10));
     }
     digitalWrite(PIN_KS[ks], LOW); digitalWrite(PIN_KI[ki], LOW);
-    Serial.printf("# PC817 KD%d: largado ao fim de %d ms [%lu ms]\n", p.kd, t, (unsigned long)millis());
+    int reads = keyReads; curKD = 0;
+    Serial.printf("# PC817 KD%d: largado ao fim de %d ms, %d leituras [%lu ms]\n", p.kd, t, reads, (unsigned long)millis());
     vTaskDelay(pdMS_TO_TICKS(gapMs));
   }
 }
@@ -227,10 +236,10 @@ static void handleCommand(const char *c) {
     queuePress(kd, constrain(ms, HOLD_MIN, 60000), true);
     return;
   }
-  if (c[0] == 'p') {                       // p11 ou p11,120: carregar na tecla KD11 pelos PC817 durante 120 ms
-    int kd = 0, ms = 120;
+  if (c[0] == 'p') {                       // p11: toque até o painel ler a tecla 4 vezes; p11,120: toque de 120 ms
+    int kd = 0, ms = 0;
     if (sscanf(c + 1, "%d,%d", &kd, &ms) < 1) return;
-    if (ms < 30 || ms > 1000) { Serial.printf("# PC817 pedido invalido: %s\n", c); return; }
+    if (ms != 0 && (ms < 30 || ms > 1000)) { Serial.printf("# PC817 pedido invalido: %s\n", c); return; }
     queuePress(kd, ms, false);
     return;
   }
@@ -250,7 +259,7 @@ static void decoderTask(void *) {
   Serial.begin(921600);
   vTaskDelay(pdMS_TO_TICKS(300));
   Serial.println();
-  Serial.println("# ccb_sniffer v6 - escuta + teste de teclas pelo DO (GPIO13) e pelos PC817");
+  Serial.println("# ccb_sniffer v7 - escuta + teste de teclas pelo DO (GPIO13) e pelos PC817");
   Serial.println("# DATA=25 CLK=26 CE=27 DO=32 STR=33 | 'r' RAW, 's' contadores, 'k11x1' tecla KD11 pelo DO, 'p11' tecla KD11 pelos PC817, 'h11' mantem, 'h0' larga");
   uint8_t s0 = sample();
   Serial.printf("# estado agora: DATA=%d CLK=%d CE=%d DO=%d STR=%d\n", s0 & 1, (s0 >> 1) & 1, (s0 >> 2) & 1, (s0 >> 3) & 1, (s0 >> 4) & 1);

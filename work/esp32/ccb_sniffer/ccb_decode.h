@@ -109,6 +109,9 @@ struct CcbDecoder {
       DEC_PRINTF("[%lu ms]   repouso=%d -> diferente: %s%s\n", (unsigned long)ms, idle, j ? keys : "nenhuma",
                  j ? (idle ? "  (tecla aparece a 0 V)" : "  (tecla aparece a 5 V)") : "");
       strcpy(lastKeys, s); haveKeys = true;
+#ifdef DEC_KEYREAD
+      DEC_KEYREAD(dout, nData, idle);    // o sketch conta as leituras da tecla que está a carregar
+#endif
     } else {
       framesOther++;
       bitsStr(di, nData, s);

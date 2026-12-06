@@ -582,5 +582,7 @@ A página `http://localhost:8765` (com `python3 work/esp32/painel_live.py` a cor
 - **°C ou °F:** a página lê as duas unidades (em °F, 60 a 84 em passos de 1; LO e HI iguais). A unidade muda-se no painel.
 - **O que aparece vem do painel:** as temperaturas e a ventilação são lidas do visor; um botão só acende quando o painel acende o LED dele. Se a leitura do visor não for certa aparece "—"; com o visor apagado aparece "Painel em repouso".
 - **Toque e manter:** um clique é um toque. Se o botão ficar carregado mais de 0,35 s, passa a ficar carregado no painel até o soltares, como no carro: o AUTO mantido ~3 s iguala os dois lados (testado: 20,5 / 19,5 → 20,5 / 20,5). O ESP32 larga sozinho ao fim de 5 s.
+- **Máximo de calor / de frio:** põe os dois lados em HI ou LO, um toque de cada vez em cada lado, até o visor confirmar (~14 s a partir de 19,5 °C). Em AUTO o painel sobe a ventilação sozinho.
+- **Desligado:** o visor fica igual com o Climatronic desligado (só os LEDs apagam), por isso a página deduz o estado pelas teclas, também as carregadas à mão: ventilação − no nível 1 desliga; ventilação + e AUTO ligam.
 - **Rapidez:** um toque a cada 0,28 s (120 ms carregado + 160 ms de pausa). Medido em rajadas de 32 toques na temperatura: 32/32 contados. Com 100 ms de toque perde-se 1 em 32, e com menos de ~150 ms de pausa o painel ignora o toque seguinte.
 

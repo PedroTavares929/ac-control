@@ -29,6 +29,7 @@ state = {
     'connected': False, 'port': None, 'banner': [], 'display': {}, 'display_changed': {}, 'leds': None,
     'leds_changed': [], 'keys': None, 'keys_ms': None, 'do_events': 0, 'bus': {}, 'pins': {}, 'counts': {},
     'recording': None, 'last_rx': 0, 'log': [], 'snaps': 0, 'last_snap': None, 'blank': None,
+    'power': None, 'macro': None,
 }
 
 # Os 16 botões (KD = 5 × (KS − 1) + KI), confirmados pelos PC817 a 2026-12-06.
@@ -44,6 +45,8 @@ BUTTONS = {11: 'Recirculação', 12: 'ECON', 13: 'Recirc. automática', 14: 'Des
 TOQUE = 120          # ms: o painel só conta a tecla com ~4 leituras seguidas
 PAUSA = 160          # ms depois de largar, antes do toque seguinte
 holds = set()        # ids de "manter" em curso
+last_key = (None, 0.0)   # (KD, hora) da última leitura de tecla, para separar toques
+macro_lock = threading.Lock()
 early = set()        # ids largados antes de o pedido de manter chegar
 lock = threading.Lock()
 listeners = []
@@ -217,6 +220,8 @@ def handle(line):
             changed = [i for i in range(12) if old and old[i] != bits[i]]
             state['leds'] = bits
         push('leds', {'bits': bits, 'changed': changed})
+        if '1' in bits:
+            set_power(True)
         if changed:
             add_log(f'{now()} LEDs: mudaram as posicoes {",".join(str(c + 1) for c in changed)} -> {bits}')
         return
@@ -227,6 +232,13 @@ def handle(line):
         return
     m = RE_DIF.search(body)
     if m:
+        k = re.search(r'KD(\d+)', m.group(2))
+        if k:
+            global last_key
+            kd, t = int(k.group(1)), time.time()
+            if kd != last_key[0] or t - last_key[1] > 0.1:
+                on_key_press(kd)
+            last_key = (kd, t)
         with lock:
             k = state['keys'] or {'bits': ''}
             k['diff'] = m.group(2)
@@ -328,6 +340,49 @@ def serial_loop(port_arg):
             time.sleep(1)
 
 
+def set_power(on):
+    with lock:
+        was, state['power'] = state['power'], on
+    if was != on:
+        push('power', {'on': on})
+        add_log(f'{now()} CLIMATRONIC: {"ligado" if on else "desligado"}')
+
+
+def on_key_press(kd):
+    # O visor não mostra se o Climatronic está desligado: deduz-se das teclas. Ventilação − no nível 1 desliga;
+    # ventilação + e AUTO ligam (visto a 2026-12-06: ao desligar, os LEDs apagam e o visor fica igual).
+    with lock:
+        fan = (state.get('decoded') or {}).get('fan', {}).get('value')
+    if kd == 23 and fan == '1':
+        set_power(False)
+    elif kd in (24, 28, 29):
+        set_power(True)
+
+
+def macro(alvo):
+    # Máximo de calor (HI) ou de frio (LO) nos dois lados: um toque de cada vez em cada lado que ainda não lá está,
+    # até o visor confirmar. Passar do HI ou do LO não faz nada, por isso um toque a mais não faz mal.
+    try:
+        for _ in range(70):
+            with lock:
+                d = state.get('decoded') or {}
+            teclas = []
+            for lado, mais, menos in (('left', 21, 22), ('right', 26, 27)):
+                v = d.get(lado, {})
+                if not (v.get('dist') == 0 and v.get('value') == alvo):
+                    teclas.append(mais if alvo == 'HI' else menos)
+            if not teclas or not (state['connected'] and ser_ref):
+                break
+            for kd in teclas:
+                send(f'p{kd},{TOQUE}')
+                time.sleep((TOQUE + PAUSA) / 1000 + 0.02)
+    finally:
+        with lock:
+            state['macro'] = None
+        push('macro', {'nome': None})
+        macro_lock.release()
+
+
 def send(cmd):
     with ser_lock:
         ser_ref.write((cmd + '\n').encode())
@@ -417,6 +472,24 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 tipo = 'toque'
             record(f'### CONTROLO: {BUTTONS[kd]} (KD{kd}) {tipo}')
             add_log(f'{now()} ### CONTROLO: {BUTTONS[kd]} (KD{kd}) {tipo}')
+            self._json({'ok': True})
+        elif self.path == '/maximo':
+            alvo = {'quente': 'HI', 'frio': 'LO'}.get(str(data.get('nome')))
+            if not alvo:
+                self._json({'ok': False, 'erro': 'pedido desconhecido'}, 400)
+                return
+            if not (state['connected'] and ser_ref):
+                self._json({'ok': False, 'erro': 'ESP32 desligado'}, 503)
+                return
+            if not macro_lock.acquire(blocking=False):
+                self._json({'ok': False, 'erro': 'já está a mudar a temperatura'}, 409)
+                return
+            with lock:
+                state['macro'] = data.get('nome')
+            push('macro', {'nome': data.get('nome')})
+            record(f'### CONTROLO: máximo de {"calor" if alvo == "HI" else "frio"}')
+            add_log(f'{now()} ### CONTROLO: máximo de {"calor" if alvo == "HI" else "frio"}')
+            threading.Thread(target=macro, args=(alvo,), daemon=True).start()
             self._json({'ok': True})
         elif self.path == '/largar':
             tid = str(data.get('id', ''))[:40]
@@ -667,6 +740,7 @@ CONTROL = r'''<!DOCTYPE html>
   --luz:#FF4D2E;       /* iluminação vermelha do Audi: LEDs e algarismos */
   --vidro:#170E0C;     /* janela do visor */
   --fantasma:#3B201B;  /* segmentos apagados do visor */
+  --frio:#5EA8FF;      /* só no atalho do máximo de frio */
 }
 *{box-sizing:border-box}
 html{background:var(--sala)}
@@ -738,6 +812,16 @@ a{color:var(--apagado)}a:hover{color:var(--legenda)}
 .tecla.enviada::after{content:"";position:absolute;inset:-3px;border-radius:9px;border:1px solid rgba(218,221,224,.35);
   animation:enviada .6s ease-out forwards}
 @keyframes enviada{to{opacity:0;inset:-8px}}
+.atalhos{width:100%;max-width:980px;display:flex;gap:14px;margin-top:16px}
+.atalho{flex:1;min-height:52px;border:0;border-radius:10px;cursor:pointer;font:inherit;font-size:17px;font-weight:600;
+  color:var(--legenda);background:var(--plastico);box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 6px 14px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;gap:10px}
+.atalho i{display:block;width:12px;height:12px;border-radius:50%}
+.atalho.quente i{background:var(--luz);box-shadow:0 0 8px rgba(255,77,46,.7)}
+.atalho.frio i{background:var(--frio);box-shadow:0 0 8px rgba(94,168,255,.7)}
+.atalho:focus-visible{outline:2px solid var(--legenda);outline-offset:3px}
+.atalho:disabled{cursor:not-allowed;color:#6B7378}
+.atalho.ativo{color:#fff}
 .nota{max-width:980px;width:100%;margin:14px 4px 0;font-size:15px;color:var(--apagado)}
 
 @media (max-width:760px){
@@ -776,12 +860,16 @@ a{color:var(--apagado)}a:hover{color:var(--legenda)}
   <div class="balanco a-vent"><button class="tecla" data-kd="23" title="Menos ventilação" aria-label="Menos ventilação"><svg class="pequena" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><g><path d="M12 10.4c-.6-3.6 1.4-6.6 4-6.4 1.8.2 1.6 3.4-1.8 5.8"/></g><path transform="rotate(120 12 12)" d="M12 10.4c-.6-3.6 1.4-6.6 4-6.4 1.8.2 1.6 3.4-1.8 5.8"/><path transform="rotate(240 12 12)" d="M12 10.4c-.6-3.6 1.4-6.6 4-6.4 1.8.2 1.6 3.4-1.8 5.8"/></svg></button><button class="tecla" data-kd="28" title="Mais ventilação" aria-label="Mais ventilação"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><g><path d="M12 10.4c-.6-3.6 1.4-6.6 4-6.4 1.8.2 1.6 3.4-1.8 5.8"/></g><path transform="rotate(120 12 12)" d="M12 10.4c-.6-3.6 1.4-6.6 4-6.4 1.8.2 1.6 3.4-1.8 5.8"/><path transform="rotate(240 12 12)" d="M12 10.4c-.6-3.6 1.4-6.6 4-6.4 1.8.2 1.6 3.4-1.8 5.8"/></svg></button></div>
   <div class="balanco a-tempD"><button class="tecla" data-kd="27" title="Baixar a temperatura do passageiro" aria-label="Baixar a temperatura do passageiro"><span class="sinal">−</span></button><button class="tecla" data-kd="26" title="Subir a temperatura do passageiro" aria-label="Subir a temperatura do passageiro"><span class="sinal">+</span></button></div>
 </div></main>
-<p class="nota">Os botões funcionam como no carro: carregar e manter mantém (por exemplo, o AUTO mantido iguala os dois lados). Os valores e as luzes vêm do próprio painel.</p>
+<div class="atalhos">
+  <button class="atalho quente" id="max-quente" data-nome="quente"><i></i>Máximo de calor</button>
+  <button class="atalho frio" id="max-frio" data-nome="frio"><i></i>Máximo de frio</button>
+</div>
+<p class="nota">Os botões funcionam como no carro: carregar e manter mantém (por exemplo, o AUTO mantido iguala os dois lados). Os valores e as luzes vêm do próprio painel. Máximo de calor e de frio põem os dois lados em HI ou LO.</p>
 
 <script>
 const $=id=>document.getElementById(id);
 const LED={1:'auto',4:'auto',5:'tras',6:'pes',7:'face',8:'para',9:'frente',10:'rauto',11:'econ',12:'recirc'};
-const S={connected:false,leds:null,decoded:null,blank:null,lastLed:0};
+const S={connected:false,leds:null,decoded:null,blank:null,lastLed:0,power:null,macro:null};
 const keys=[...document.querySelectorAll('.tecla')];
 for(let i=0;i<12;i++)$('barras').appendChild(Object.assign(document.createElement('i'),{style:'height:'+(22+i*78/11)+'%'}));
 
@@ -799,13 +887,18 @@ function render(){
   if(!S.connected){cls='mal';txt='ESP32 desligado. Liga o cabo USB.'}
   else if(stale){cls='mal';txt='Sem dados do painel há '+Math.round((Date.now()-S.lastLed)/1000)+' s.'}
   else if(S.blank){txt='Painel em repouso (carro trancado ou sem 5 V).'}
+  else if(S.power===false){txt='<b>Climatronic desligado.</b> Liga com ventilação + ou AUTO.'}
   else{cls='ok';txt='<b>Painel ligado</b>'}
+  if(S.macro)txt+=' &nbsp;A pôr no máximo de '+(S.macro==='quente'?'calor':'frio')+'…';
   $('estado-txt').className=cls;$('estado-txt').innerHTML='<span class="ponto"></span>'+txt;
 
   temp($('t-esq'),d.left);temp($('t-dir'),d.right);
   const f=d.fan,showFan=f&&!S.blank&&S.connected,n=showFan?parseInt(f.value)||0:0;
   [...$('barras').children].forEach((b,i)=>b.classList.toggle('on',i<n));
-  $('v-txt').textContent=!showFan?'Ventilação':f.dist>0?'Ventilação: leitura incerta':n===0?'Ventilação desligada':'Ventilação '+n+' de 12';
+  const off=S.power===false&&showFan;
+  if(off)[...$('barras').children].forEach(b=>b.classList.remove('on'));
+  $('v-txt').textContent=!showFan?'Ventilação':off?'Desligado':f.dist>0?'Ventilação: leitura incerta':n===0?'Ventilação desligada':'Ventilação '+n+' de 12';
+  for(const b of document.querySelectorAll('.atalho')){b.disabled=!S.connected||!!S.macro;b.classList.toggle('ativo',S.macro===b.dataset.nome)}
 
   const lit=new Set();if(S.leds&&!S.blank)[...S.leds].forEach((b,i)=>{if(b==='1'&&LED[i+1])lit.add(LED[i+1])});
   keys.forEach(k=>{k.disabled=!S.connected;if(k.dataset.led)k.classList.toggle('on',lit.has(k.dataset.led))});
@@ -836,14 +929,18 @@ keys.forEach(k=>{
   k.addEventListener('blur',()=>largar(k));
   k.addEventListener('contextmenu',e=>e.preventDefault());
 });
+for(const b of document.querySelectorAll('.atalho'))b.addEventListener('click',()=>
+  post('/maximo',{nome:b.dataset.nome}).then(r=>{if(!r.ok)erro('Não deu: '+r.erro+'.')}).catch(()=>erro('Sem ligação ao servidor.')));
 addEventListener('pagehide',()=>keys.forEach(k=>{if(k._id)largar(k)}));
-fetch('/state').then(r=>r.json()).then(st=>{Object.assign(S,{connected:st.connected,leds:st.leds,decoded:st.decoded,blank:st.blank});
+fetch('/state').then(r=>r.json()).then(st=>{Object.assign(S,{connected:st.connected,leds:st.leds,decoded:st.decoded,blank:st.blank,power:st.power,macro:st.macro});
   if(st.leds)S.lastLed=Date.now();render()});
 const es=new EventSource('/events');
 es.onmessage=e=>{const m=JSON.parse(e.data),d=m.data;
   if(m.kind==='leds'){S.leds=d.bits;S.lastLed=Date.now()}
   else if(m.kind==='decoded')S.decoded=d;
   else if(m.kind==='panel')S.blank=d.blank;
+  else if(m.kind==='power')S.power=d.on;
+  else if(m.kind==='macro')S.macro=d.nome;
   else if(m.kind==='status')S.connected=d.connected;
   else return;
   render()};

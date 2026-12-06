@@ -436,14 +436,14 @@ main > .tabs > .tp{padding-top:1.4rem}
   <div class="tbl"><table>
     <thead><tr><th>PC817</th><th>Pino 1 (ânodo)</th><th>Pino 2 (cátodo)</th><th>Pino 4 (coletor)</th><th>Pino 3 (emissor)</th></tr></thead>
     <tbody>
-      <tr><td>L3 (KS3)</td><td>470 Ω → GPIO 16</td><td>GND</td><td>pata KS do grupo azul</td><td>ponto comum</td></tr>
-      <tr><td>L4 (KS4)</td><td>470 Ω → GPIO 17</td><td>GND</td><td>pata KS do grupo verde</td><td>ponto comum</td></tr>
-      <tr><td>L5 (KS5)</td><td>470 Ω → GPIO 18</td><td>GND</td><td>pata KS do grupo laranja</td><td>ponto comum</td></tr>
-      <tr><td>L6 (KS6)</td><td>470 Ω → GPIO 19</td><td>GND</td><td>pata KS do grupo roxo</td><td>ponto comum</td></tr>
-      <tr><td>C1 (KI1)</td><td>470 Ω → GPIO 21</td><td>GND</td><td>ponto comum</td><td>pata KI da coluna 1</td></tr>
-      <tr><td>C2 (KI2)</td><td>470 Ω → GPIO 22</td><td>GND</td><td>ponto comum</td><td>pata KI da coluna 2</td></tr>
-      <tr><td>C3 (KI3)</td><td>470 Ω → GPIO 23</td><td>GND</td><td>ponto comum</td><td>pata KI da coluna 3</td></tr>
-      <tr><td>C4 (KI4)</td><td>470 Ω → GPIO 4</td><td>GND</td><td>ponto comum</td><td>pata KI da coluna 4</td></tr>
+      <tr><td>L3 (KS3)</td><td>470 Ω → GPIO 16</td><td>GND</td><td>ponto 46 (KS3, grupo azul)</td><td>ponto comum</td></tr>
+      <tr><td>L4 (KS4)</td><td>470 Ω → GPIO 17</td><td>GND</td><td>ponto 47 (KS4, grupo verde)</td><td>ponto comum</td></tr>
+      <tr><td>L5 (KS5)</td><td>470 Ω → GPIO 18</td><td>GND</td><td>ponto 48 (KS5, grupo laranja)</td><td>ponto comum</td></tr>
+      <tr><td>L6 (KS6)</td><td>470 Ω → GPIO 19</td><td>GND</td><td>ponto 49 (KS6, grupo roxo)</td><td>ponto comum</td></tr>
+      <tr><td>C1 (KI1)</td><td>470 Ω → GPIO 21</td><td>GND</td><td>ponto comum</td><td>ponto 50 (KI1, coluna 1)</td></tr>
+      <tr><td>C2 (KI2)</td><td>470 Ω → GPIO 22</td><td>GND</td><td>ponto comum</td><td>ponto 51 (KI2, coluna 2)</td></tr>
+      <tr><td>C3 (KI3)</td><td>470 Ω → GPIO 23</td><td>GND</td><td>ponto comum</td><td>ponto 52 (KI3, coluna 3)</td></tr>
+      <tr><td>C4 (KI4)</td><td>470 Ω → GPIO 4</td><td>GND</td><td>ponto comum</td><td>ponto 53 (KI4, coluna 4)</td></tr>
     </tbody>
   </table></div>
   <p class="hint">GPIO escolhidos para não chocar com os da leitura (25, 26, 27, 32, 33) nem com os pinos de arranque do ESP32 (0, 2, 5, 12, 15). Cada LED gasta ~4,5 mA; nunca há mais de 2 acesos.</p>
@@ -576,6 +576,10 @@ main > .tabs > .tp{padding-top:1.4rem}
 <div class="tp" id="pinout-botoes" data-title="Pinout dos botões">
 <h2>Pinout dos botões: onde ir buscar os 8 sinais</h2>
 <p class="lede">Os 8 PC817 precisam de 8 pontos: um de cada grupo (KS3, KS4, KS5, KS6) e um de cada coluna (KI1, KI2, KI3, KI4). Os 4 botões a amarelo dão os 8 de uma vez, porque cada um está num grupo e numa coluna diferentes. Os botões a tracejado servem de referência.</p>
+<h3>Pontos encontrados a 6 de dezembro</h3>
+<p>Os 8 pontos onde soldar, encontrados por ti do lado dos chips. São pads dourados redondos, ótimos para soldar. Cada um fica <b>depois da resistência <code>123</code> (12 kΩ)</b>, do lado dos botões, como deve ser.</p>
+<figure><a href="analysis/crops/checklist/pontos_botoes.jpg" target="_blank"><img src="analysis/crops/checklist/pontos_botoes.jpg" alt="Lado dos chips com os 8 pads onde soldar os fios dos botões: 46 a 49 à direita, 50 ao centro e 51 a 53 à esquerda, com pormenores ampliados"></a><figcaption>Clica para ampliar. Os números são os pinos do LC75854 de onde vem cada fio. Antes de soldar, confirma em cada pad: ~12 kΩ ao seu pino do LC75854 e ~0 Ω a uma perna de um botão do mesmo fio.</figcaption></figure>
+<div class="tbl"><table><thead><tr><th>Ponto</th><th>Fio</th><th>Liga a</th><th>Botões nesse fio</th></tr></thead><tbody><tr><td class="num"><b>46</b></td><td>KS3 · grupo azul</td><td>PC817 L3</td><td>Recirc., ECON, Recirc. auto, Desemb. frente</td></tr><tr><td class="num"><b>47</b></td><td>KS4 · grupo verde</td><td>PC817 L4</td><td>Ar ↑, Ar →, Ar ↓, Desemb. trás</td></tr><tr><td class="num"><b>48</b></td><td>KS5 · grupo laranja</td><td>PC817 L5</td><td>AUTO esq., T. esq. ±, Vent. −</td></tr><tr><td class="num"><b>49</b></td><td>KS6 · grupo roxo</td><td>PC817 L6</td><td>AUTO dir., T. dir. ±, Vent. +</td></tr><tr><td class="num"><b>50</b></td><td>KI1 · coluna 1</td><td>PC817 C1</td><td>Recirc., Ar ↑, T. esq. +, T. dir. +</td></tr><tr><td class="num"><b>51</b></td><td>KI2 · coluna 2</td><td>PC817 C2</td><td>ECON, Ar →, T. esq. −, T. dir. −</td></tr><tr><td class="num"><b>52</b></td><td>KI3 · coluna 3</td><td>PC817 C3</td><td>Recirc. auto, Ar ↓, Vent. −, Vent. +</td></tr><tr><td class="num"><b>53</b></td><td>KI4 · coluna 4</td><td>PC817 C4</td><td>Desemb. frente e trás, AUTO esq. e dir.</td></tr></tbody></table></div>
 <h3>Primeiro: como estão ligados por trás</h3>
 <p>Cada botão tem <b>dois lados</b>, cada um com duas pernas (uma “dupla”). Um lado vai ao <b>fio do grupo</b> do botão, o outro ao <b>fio da coluna</b>. Carregar no botão junta os dois fios.</p>
 <figure>{{SVG_BTN_ZOOM}}</figure>

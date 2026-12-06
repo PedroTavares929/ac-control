@@ -3,6 +3,7 @@
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PINOF = {"KS3": 46, "KS4": 47, "KS5": 48, "KS6": 49, "KI1": 50, "KI2": 51, "KI3": 52, "KI4": 53}  # ponto onde soldar = pino do LC75854
 INK = "#1C2226"; MUTED = "#5D666B"; PCB = "#1E6A4C"; GOLD = "#9A6B12"; RED = "#C8281F"; LINE = "#B9C1BD"
 
 
@@ -653,11 +654,11 @@ def svg_full():
         if kind == "row":
             o.append(f'<path d="M{OX+90},{y} H{BUS-8} a8,8 0 0 1 16,0 H{tx}" fill="none" stroke="{col}" stroke-width="3"/>')
             o.append(f'<path d="M{OX+90},{y+24} H{BUS}" stroke="{G}" stroke-width="2"/><circle cx="{BUS}" cy="{y+24}" r="4" fill="{G}"/>')
-            o.append(f'<text x="{tx+4}" y="{y+4}" class="h" fill="{col}">pata {line}</text><text x="{tx+4}" y="{y+20}" class="s">({btn})</text>')
+            o.append(f'<text x="{tx+4}" y="{y+4}" class="h" fill="{col}">ponto {PINOF[line]} · {line}</text><text x="{tx+4}" y="{y+20}" class="s">({btn})</text>')
         else:
             o.append(f'<path d="M{OX+90},{y} H{BUS}" stroke="{G}" stroke-width="2"/><circle cx="{BUS}" cy="{y}" r="4" fill="{G}"/>')
             o.append(f'<path d="M{OX+90},{y+24} H{BUS-8} a8,8 0 0 1 16,0 H{tx}" fill="none" stroke="{G}" stroke-width="3"/>')
-            o.append(f'<text x="{tx+4}" y="{y+28}" class="h">pata {line}</text><text x="{tx+4}" y="{y+44}" class="s">({btn})</text>')
+            o.append(f'<text x="{tx+4}" y="{y+28}" class="h">ponto {PINOF[line]} · {line}</text><text x="{tx+4}" y="{y+44}" class="s">({btn})</text>')
     o.append(f'<text x="20" y="{H-14}" class="s">PC817: 1 = LED + (vem do ESP32 pela resistência de 470 Ω: amarelo · violeta · preto · preto · castanho), 2 = LED − (GND), 4 = coletor, 3 = emissor.</text>')
     o.append(f'<text x="20" y="{H+6}" class="s">As linhas que saltam por cima do “ponto comum” não lhe estão ligadas; os pontos pretos são ligações.</text>')
     o.append(f'<text x="20" y="{H+26}" class="s">O BC817 no DO e o GPIO 13 deixam de ser precisos nesta opção: podes retirá-lo (ou deixá-lo; o firmware mantém-no desligado).</text>')
@@ -762,7 +763,7 @@ def svg_final_main():
         o.append(tag(418, y, txt, col, "end") + ln([(418, y), (EX0, y)], col, 2.5))
 
     # ---- escrita: 8 PC817
-    o.append(f'<text x="{EX1+20}" y="60" class="h">ESCREVER: 8 PC817 → patas dos botões</text>')
+    o.append(f'<text x="{EX1+20}" y="60" class="h">ESCREVER: 8 PC817 → pontos 46 a 53</text>')
     ops = [("RX2·16", "L3", "row", "KS3", "Recirculação", "#1E5AC8"), ("TX2·17", "L4", "row", "KS4", "Ar ↑", "#148C46"),
            ("D18", "L5", "row", "KS5", "Temp. esq. +", "#DC6E00"), ("D19", "L6", "row", "KS6", "Temp. dir. +", "#8C32B4"),
            ("D21", "C1", "col", "KI1", "Recirculação", G), ("D22", "C2", "col", "KI2", "ECON", G),
@@ -787,11 +788,11 @@ def svg_final_main():
         if kind == "row":
             o.append(f'<path d="M{OX+90},{y} H{BUS-8} a8,8 0 0 1 16,0 H{tx}" fill="none" stroke="{col}" stroke-width="3"/>')
             o.append(f'<path d="M{OX+90},{y+24} H{BUS}" stroke="{G}" stroke-width="2"/>' + dot(BUS, y + 24, G))
-            o.append(f'<text x="{tx+4}" y="{y+4}" class="h" style="fill:{col}">pata {line}</text><text x="{tx+4}" y="{y+20}" class="s">({btn})</text>')
+            o.append(f'<text x="{tx+4}" y="{y+4}" class="h" style="fill:{col}">ponto {PINOF[line]} · {line}</text><text x="{tx+4}" y="{y+20}" class="s">({btn})</text>')
         else:
             o.append(f'<path d="M{OX+90},{y} H{BUS}" stroke="{G}" stroke-width="2"/>' + dot(BUS, y, G))
             o.append(f'<path d="M{OX+90},{y+24} H{BUS-8} a8,8 0 0 1 16,0 H{tx}" fill="none" stroke="{G}" stroke-width="3"/>')
-            o.append(f'<text x="{tx+4}" y="{y+28}" class="h">pata {line}</text><text x="{tx+4}" y="{y+44}" class="s">({btn})</text>')
+            o.append(f'<text x="{tx+4}" y="{y+28}" class="h">ponto {PINOF[line]} · {line}</text><text x="{tx+4}" y="{y+44}" class="s">({btn})</text>')
 
     # ---- etiquetas para a figura dos bancos (lado direito)
     for pin, txt, col in (("D5", "CS", CSPI), ("D2", "relé banco dir.", CREL), ("D15", "SDI do MCP4261", CSPI),
@@ -1087,7 +1088,8 @@ GALLERY = [("Photos", "P", "Fotos originais: as duas placas, dos dois lados"),
            ("Photos_extra3", "G", "Chips da placa principal ao pormenor"),
            ("Photos_extra4", "H", "Os fios soldados na ficha do flat"),
            ("Photos_extra5", "I", "O kit de resistências"),
-           ("Photos_bancos", "K", "Comandos dos bancos aquecidos")]
+           ("Photos_bancos", "K", "Comandos dos bancos aquecidos"),
+           ("Photos_extra6", "J", "Lado dos chips a 6/12: os pontos dos botões (foto e o teu desenho)")]
 
 
 def gallery():

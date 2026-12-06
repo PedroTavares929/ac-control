@@ -3,7 +3,7 @@
 
 Pontos marcados pelo utilizador a 6/12 (Photos_extra6/screenshot_2026-12-06_13-02-40.png) e passados para a foto
 Photos_extra6/PXL_20261206_124926585.MACRO_FOCUS.jpg com uma homografia SIFT. Cada ponto fica depois da resistência
-123 (12 kΩ), do lado dos botões.
+123 (12 kΩ), do lado dos botões. O 51 e o 52 foram trocados a pedido do utilizador (o desenho em Paint tinha-os ao contrário).
 """
 import glob, os
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -22,8 +22,8 @@ PTS = [
     (48, (3520, 1210), 'KS5 · grupo laranja', KS[5], 'L5', 'AUTO esq., T. esq. ±, Vent. −', 'r'),
     (49, (3430, 1231), 'KS6 · grupo roxo', KS[6], 'L6', 'AUTO dir., T. dir. ±, Vent. +', 'r'),
     (50, (2568, 1278), 'KI1 · coluna 1', KI[1], 'C1', 'Recirc., Ar ↑, T. esq. +, T. dir. +', 'r'),
-    (51, (1272, 1612), 'KI2 · coluna 2', KI[2], 'C2', 'ECON, Ar →, T. esq. −, T. dir. −', 'l'),
-    (52, (1318, 1571), 'KI3 · coluna 3', KI[3], 'C3', 'Recirc. auto, Ar ↓, Vent. −, Vent. +', 'l'),
+    (51, (1318, 1571), 'KI2 · coluna 2', KI[2], 'C2', 'ECON, Ar →, T. esq. −, T. dir. −', 'l'),
+    (52, (1272, 1612), 'KI3 · coluna 3', KI[3], 'C3', 'Recirc. auto, Ar ↓, Vent. −, Vent. +', 'l'),
     (53, (939, 1552), 'KI4 · coluna 4', KI[4], 'C4', 'Desemb. frente e trás, AUTO esq. e dir.', 'l'),
 ]
 X0, Y0, X1, Y1 = 150, 330, 3960, 2180          # recorte da foto (só a placa)

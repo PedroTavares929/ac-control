@@ -559,7 +559,9 @@ def can_publisher():
         if not (can_tx and ser_ref and state['connected']):
             continue
         fr = can_frame()
-        if fr != last or time.time() - t_last >= 1.0:
+        dt = time.time() - t_last
+        # 1 por segundo, ou logo que mude, mas nunca mais de 5 por segundo (~0,1–0,7 % da rede de 100 kbit/s)
+        if (fr != last and dt >= 0.2) or dt >= 1.0:
             can_seq = (can_seq + 1) & 0xFF
             try:
                 send(f'ct{CAN_ID_ESTADO:03X},' + (fr + bytes([can_seq, 0, 0])).hex().upper())

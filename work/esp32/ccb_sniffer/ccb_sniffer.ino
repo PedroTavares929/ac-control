@@ -22,10 +22,20 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include <ESP32-TWAI-CAN.hpp>
+#include <BLEDevice.h>
+#include <BLEServer.h>
+#include <BLE2902.h>
 #define DEC_PRINTF Serial.printf
 // Leituras de tecla feitas pelo MCU do painel: um toque só conta com ~4 leituras seguidas da mesma tecla.
 static volatile int curKD = 0, keyReads = 0;
 #define DEC_KEYREAD(d, n, i) do { int kd_ = curKD; if (kd_ > 0 && kd_ < (n) && (d)[kd_] != (i)) keyReads = keyReads + 1; } while (0)
+// Estado do clima decifrado no próprio ESP32 (temperaturas, ventilação, LEDs, ligado). Só a decoderTask lhe mexe;
+// as outras tarefas leem os 8 bytes do 0x6E1 em estadoAtual (ver atualizarEstado).
+#include "clima_estado.h"
+static ClimaEstado clima;
+#define DEC_VISOR(dd, bits, n) clima.visor((dd), (bits), (n), ms)
+#define DEC_LEDS(bits12) clima.leds((bits12), ms)
+#define DEC_KEYS(kd) clima.tecla((kd), ms)
 #include "ccb_decode.h"
 
 static const int PIN_DATA = 25, PIN_CLK = 26, PIN_CE = 27, PIN_DO = 32, PIN_STR = 33;
@@ -35,7 +45,7 @@ static const uint32_t CPU_HZ = 240000000UL;
 static const uint32_t MS_CYC = CPU_HZ / 1000UL;
 static const uint32_t IDLE_END_CYC = MS_CYC * 3UL;    // 3 ms sem mudanças = fim do bloco
 static const uint32_t MAX_BURST_CYC = MS_CYC * 60UL;  // bloco nunca passa de 60 ms
-static const int N = 8192;
+static const int N = 4096;   // transições por bloco; o maior visto em 4806 blocos (2026-12-05/06) teve 743
 
 // A escrita pelo DO (BC817 no GPIO13) foi abandonada: o GPIO13 é agora o CAN TX e nunca pode ir a 0 V fora do CAN.
 #define WR_PULL()    do {} while (0)
@@ -212,6 +222,8 @@ static void pressTask(void *) {
   }
 }
 
+static bool teclasACaminho() { return curKD != 0 || (qPress && uxQueueMessagesWaiting(qPress) > 0); }
+
 static void queuePress(int kd, int ms, bool hold) {
   int ks = (kd - 1) / 5 + 1, ki = (kd - 1) % 5 + 1;
   if (kd < 1 || ks < 3 || ks > 6 || ki < 1 || ki > 4) { Serial.printf("# PC817 pedido invalido: KD%d\n", kd); return; }
@@ -221,6 +233,38 @@ static void queuePress(int kd, int ms, bool hold) {
                 ms, ks, PIN_KS[ks], ki, PIN_KI[ki], (unsigned long)millis());
 }
 
+// Comando de tecla, igual no CAN (0x6E2) e no BLE: acao 0 = toque, 1 = manter (até largar ou 5 s), 2 = largar.
+static void comandoTecla(int kd, int acao) {
+  if (acao == 2) releaseSeq++;
+  else if (acao == 0 || acao == 1) queuePress(kd, acao == 1 ? 5000 : 0, acao == 1);
+}
+
+// Os 8 bytes do 0x6E1 (B5, o contador, é posto por quem envia). Escritos só pela decoderTask.
+static uint8_t estadoAtual[8] = {255, 255, 0, 0, 0, 0, 0, 0};
+static SemaphoreHandle_t estadoMx;
+
+static void atualizarEstado() {
+  uint8_t e[8];
+  clima.can6E1(e, teclasACaminho(), 0);
+  xSemaphoreTake(estadoMx, portMAX_DELAY);
+  memcpy(estadoAtual, e, 8);
+  xSemaphoreGive(estadoMx);
+}
+
+static void lerEstado(uint8_t e[8]) {
+  xSemaphoreTake(estadoMx, portMAX_DELAY);
+  memcpy(e, estadoAtual, 8);
+  xSemaphoreGive(estadoMx);
+}
+
+static void mostrarEstado() {
+  uint8_t e[8];
+  lerEstado(e);
+  Serial.printf("# ESTADO esq=%u dir=%u fan=%u leds=%03X ligado=%d repouso=%d F=%d teclas=%d | 0x6E1 %02X %02X %02X %02X %02X\n",
+                clima.esq, clima.dir, clima.fan, clima.leds12, clima.ligado, clima.repouso, clima.fahr, teclasACaminho(),
+                e[0], e[1], e[2], e[3], e[4]);
+}
+
 static char cmd[32];
 static int cmdLen = 0;
 
@@ -228,7 +272,8 @@ static int cmdLen = 0;
 // Arranca só a ouvir (não envia nem dá ACK). 'cn' passa a normal (envia), 'cl' volta a só ouvir.
 // 0x6E2 recebido = comando: B0 = KD da tecla, B1 = 0 toque, 1 manter (até largar ou 5 s), 2 largar.
 // 'ct6E1,0102…' envia uma trama (só em modo normal). 'cs' mostra o estado.
-static const uint32_t CAN_ID_CMD = 0x6E2;
+// Em modo normal o firmware envia o estado do clima no 0x6E1: logo que muda (>= 200 ms depois do anterior) ou a cada 1 s.
+static const uint32_t CAN_ID_CMD = 0x6E2, CAN_ID_ESTADO = 0x6E1;
 static volatile bool canNormal = false, canUp = false;
 static volatile bool canPause = false, canIdle = true, canTaskOn = false;   // mudar de modo só com a canTask parada
 static volatile uint32_t canRx = 0, canTxOk = 0, canTxFail = 0, canCmd = 0;
@@ -264,6 +309,20 @@ static void canStatus() {
   Serial.println(l);
 }
 
+static void canPublicaEstado() {
+  static uint8_t ultimo[5]; static uint32_t ultimoMs = 0; static uint8_t contador = 0;
+  if (!canNormal) return;
+  uint8_t e[8];
+  lerEstado(e);
+  uint32_t dt = millis() - ultimoMs;
+  if (!((memcmp(e, ultimo, 5) && dt >= 200) || dt >= 1000)) return;   // no máximo 5 tramas por segundo
+  CanFrame f = {}; f.identifier = CAN_ID_ESTADO; f.extd = 0; f.data_length_code = 8;
+  memcpy(f.data, e, 8);
+  f.data[5] = ++contador;
+  if (ESP32Can.writeFrame(f, 5)) canTxOk = canTxOk + 1; else canTxFail = canTxFail + 1;
+  memcpy(ultimo, e, 5); ultimoMs = millis();
+}
+
 static void canTask(void *) {
   uint32_t lastSum = millis();
   canTaskOn = true;
@@ -272,8 +331,7 @@ static void canTask(void *) {
     if (!canUp || canPause) { canIdle = true; vTaskDelay(pdMS_TO_TICKS(10)); continue; }
     CanFrame f;
     bool got = ESP32Can.readFrame(f, 50);
-    canIdle = true;
-    if (canPause) continue;
+    if (canPause) { canIdle = true; continue; }
     if (got) {
       canRx = canRx + 1;
       xSemaphoreTake(canMx, portMAX_DELAY);
@@ -286,10 +344,11 @@ static void canTask(void *) {
         canCmd = canCmd + 1;
         int kd = f.data[0], act = f.data_length_code >= 2 ? f.data[1] : 0;
         Serial.printf("# CAN comando 6E2: KD%d acao %d\n", kd, act);
-        if (act == 2) { releaseSeq++; }
-        else queuePress(kd, act == 1 ? 5000 : 0, act == 1);
+        comandoTecla(kd, act);
       }
     }
+    canPublicaEstado();
+    canIdle = true;                                // o driver só pode ser reinstalado fora daqui (canStart)
     if (millis() - lastSum > 10000) {             // resumo a cada 10 s
       lastSum = millis();
       twai_status_info_t st = {};
@@ -312,6 +371,7 @@ static void canSend(const char *arg) {          // "6E1,0102030405060708"
 }
 
 static void handleCommand(const char *c) {
+  if (c[0] == 'e' && c[1] == 0) { mostrarEstado(); return; }
   if (c[0] == 'k') { Serial.println("# INJ pelo DO removido (o GPIO13 e agora o CAN TX)"); return; }
   if (c[0] == 'c') {
     if (c[1] == 'n') canStart(true);
@@ -341,6 +401,68 @@ static void handleCommand(const char *c) {
   }
 }
 
+// ------------------------------------------------------------------ BLE: o mesmo que o CAN (docs/protocolo-ble.md)
+// estado (ler e avisar) = os 8 bytes do 0x6E1; comando (escrever) = os bytes do 0x6E2, [KD, acao]. Aberto, sem PIN.
+static const char *BLE_NOME = "Climatronic A4";
+static const char *BLE_SERVICO = "ed530001-f1ff-4df1-8bca-b6c42a874431";
+static const char *BLE_ESTADO = "ed530002-f1ff-4df1-8bca-b6c42a874431";
+static const char *BLE_COMANDO = "ed530003-f1ff-4df1-8bca-b6c42a874431";
+static BLECharacteristic *bleEstado = nullptr;
+static volatile bool bleLigado = false;
+
+class BleServidor : public BLEServerCallbacks {
+  void onConnect(BLEServer *) override { bleLigado = true; Serial.println("# BLE ligado"); }
+  void onDisconnect(BLEServer *srv) override {
+    bleLigado = false;
+    releaseSeq++;                                  // o telemóvel foi-se: larga um "manter" que esteja a decorrer
+    Serial.println("# BLE desligado");
+    srv->startAdvertising();
+  }
+};
+
+class BleComando : public BLECharacteristicCallbacks {
+  void onWrite(BLECharacteristic *c) override {
+    String v = c->getValue();
+    if (v.length() < 1) return;
+    int kd = (uint8_t)v[0], acao = v.length() >= 2 ? (uint8_t)v[1] : 0;
+    Serial.printf("# BLE comando: KD%d acao %d\n", kd, acao);
+    comandoTecla(kd, acao);
+  }
+};
+
+static void bleInicio() {
+  BLEDevice::init(BLE_NOME);
+  BLEServer *srv = BLEDevice::createServer();
+  srv->setCallbacks(new BleServidor());
+  BLEService *svc = srv->createService(BLE_SERVICO);
+  bleEstado = svc->createCharacteristic(BLE_ESTADO, BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);
+  bleEstado->addDescriptor(new BLE2902());
+  uint8_t e[8];
+  lerEstado(e);
+  bleEstado->setValue(e, 8);
+  BLECharacteristic *cmd = svc->createCharacteristic(BLE_COMANDO, BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR);
+  cmd->setCallbacks(new BleComando());
+  svc->start();
+  BLEAdvertising *adv = BLEDevice::getAdvertising();
+  adv->addServiceUUID(BLE_SERVICO);
+  adv->setScanResponse(true);                      // o nome não cabe com o UUID de 128 bits: vai na resposta
+  BLEDevice::startAdvertising();
+  Serial.printf("# BLE a anunciar '%s', heap livre %lu bytes\n", BLE_NOME, (unsigned long)ESP.getFreeHeap());
+}
+
+// Avisa o telemóvel quando B0–B4 mudam, no máximo a cada 50 ms. B5 conta os avisos.
+static void bleAvisaEstado() {
+  static uint8_t ultimo[5] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF}; static uint32_t ultimoMs = 0; static uint8_t contador = 0;
+  if (!bleEstado) return;
+  uint8_t e[8];
+  lerEstado(e);
+  if (!memcmp(e, ultimo, 5) || millis() - ultimoMs < 50) return;
+  e[5] = ++contador;
+  bleEstado->setValue(e, 8);
+  if (bleLigado) bleEstado->notify();
+  memcpy(ultimo, e, 5); ultimoMs = millis();
+}
+
 static void samplerTask(void *);
 
 static void decoderTask(void *) {
@@ -350,11 +472,13 @@ static void decoderTask(void *) {
   Serial.begin(921600);
   vTaskDelay(pdMS_TO_TICKS(300));
   Serial.println();
-  Serial.println("# ccb_sniffer v8 - escuta do painel, teclas pelos PC817 e CAN (MCP2562)");
-  Serial.println("# DATA=25 CLK=26 CE=27 DO=32 STR=33 CAN TX=13 RX=34 | 'r' RAW, 's' contadores, 'p11' tecla KD11, 'h11' mantem, 'h0' larga, 'cs' CAN estado, 'cn' CAN envia, 'cl' CAN so ouve, 'ct6E1,..' envia trama");
+  Serial.println("# ccb_sniffer v9 - escuta do painel, estado do clima, teclas pelos PC817 e CAN (MCP2562)");
+  Serial.println("# DATA=25 CLK=26 CE=27 DO=32 STR=33 CAN TX=13 RX=34 | 'r' RAW, 's' contadores, 'e' estado, 'p11' tecla KD11, 'h11' mantem, 'h0' larga, 'cs' CAN estado, 'cn' CAN envia, 'cl' CAN so ouve, 'ct6E1,..' envia trama");
   uint8_t s0 = sample();
   Serial.printf("# estado agora: DATA=%d CLK=%d CE=%d DO=%d STR=%d\n", s0 & 1, (s0 >> 1) & 1, (s0 >> 2) & 1, (s0 >> 3) & 1, (s0 >> 4) & 1);
-  // O CAN arranca aqui (núcleo 0) e antes da amostragem: a samplerTask ocupa o núcleo 1 a 100 % e o setup() nunca mais corre.
+  // O BLE e o CAN arrancam aqui (núcleo 0) e antes da amostragem: a samplerTask ocupa o núcleo 1 a 100 % e desliga as
+  // interrupções desse núcleo até 60 ms; o Bluetooth está fixo no núcleo 0 (sdkconfig).
+  bleInicio();
   canStart(false);                               // começa só a ouvir
   xTaskCreatePinnedToCore(canTask, "can", 4096, nullptr, 1, nullptr, 0);
   xTaskCreatePinnedToCore(samplerTask, "smp", 4096, nullptr, configMAX_PRIORITIES - 1, nullptr, 1);
@@ -370,6 +494,8 @@ static void decoderTask(void *) {
       if (c == '\n' || c == '\r') { if (cmdLen) { cmd[cmdLen] = 0; handleCommand(cmd); cmdLen = 0; } continue; }
       if (cmdLen < (int)sizeof cmd - 1) cmd[cmdLen++] = (char)c;
     }
+    atualizarEstado();                       // também sem blocos: o bit "teclas a caminho" muda sem o bus mexer
+    bleAvisaEstado();
     int idx;
     if (xQueueReceive(qFull, &idx, pdMS_TO_TICKS(200)) != pdTRUE) continue;
     Burst &B = bufs[idx];
@@ -395,6 +521,7 @@ void setup() {
   qFree = xQueueCreate(2, sizeof(int));
   for (int i = 0; i < 2; i++) xQueueSend(qFree, &i, 0);
   canMx = xSemaphoreCreateMutex();
+  estadoMx = xSemaphoreCreateMutex();
   disableCore1WDT();
   xTaskCreatePinnedToCore(decoderTask, "dec", 8192, nullptr, 2, nullptr, 0);
   xTaskCreatePinnedToCore(pressTask, "prs", 3072, nullptr, 1, nullptr, 0);

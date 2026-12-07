@@ -2,3 +2,4 @@
 __pycache__/
 *.pyc
 work/esp32/ccb_sniffer/build/
+work/esp32/.venv/

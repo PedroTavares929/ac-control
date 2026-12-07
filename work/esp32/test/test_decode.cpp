@@ -15,6 +15,12 @@ static int capture_printf(const char *fmt, ...) {
   return n;
 }
 #define DEC_PRINTF capture_printf
+// Ganchos que o firmware usa para o estado (clima_estado.h): aqui só guardam o que receberam.
+static int visorBloco = -1, visorN = 0, visorBit2 = -1, teclaKd = -1;
+static std::vector<int> ledsVistos;
+#define DEC_VISOR(dd, bits, n) do { visorBloco = (dd); visorN = (n); visorBit2 = (bits)[2]; } while (0)
+#define DEC_LEDS(bits12) ledsVistos.push_back(bits12)
+#define DEC_KEYS(kd) teclaKd = (kd)
 #include "ccb_decode.h"
 
 struct Gen {
@@ -73,6 +79,9 @@ int main() {
   assert(has("diferente: KD12  (tecla aparece a 0 V)"));
   assert(has("CLOCK min alto 2000 ns"));
   assert(d.frames42 == 2 && d.frames43 == 1 && d.hefWrites == 2);
+  assert(visorBloco == 0 && visorN == 56 && visorBit2 == 1);
+  assert(ledsVistos.size() == 2 && ledsVistos[0] == 0x801 && ledsVistos[1] == 0x841);   // bit i = posição i+1
+  assert(teclaKd == 12);
   printf("\nTESTE OK\n");
   return 0;
 }

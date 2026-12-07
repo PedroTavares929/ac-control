@@ -409,10 +409,11 @@ Leitura pelos 5 divisores e o ESP32 alimentado pelo USB do portátil.
 O CE e o DO têm um pull-up de 10 kΩ na placa, por isso usam resistências maiores. Não ligues os fios do painel diretamente ao ESP32: ele aguenta no máximo 3,6 V e o painel trabalha a 5 V.
 
 **Software**
-- Firmware: [`work/esp32/ccb_sniffer/`](work/esp32/ccb_sniffer) (v8, com CAN; usa a biblioteca ESP32-TWAI-CAN 1.0.1). Descodifica as escritas no visor (0x42), as leituras de teclas (0x43), os LEDs (HEF + STR) e a velocidade do relógio, e carrega nas teclas pelos PC817 (GPIO 16–19 e 21, 22, 23, 4). Comandos na série:
+- Firmware: [`work/esp32/ccb_sniffer/`](work/esp32/ccb_sniffer) (v9, com CAN e Bluetooth; usa a biblioteca ESP32-TWAI-CAN 1.0.1 e a BLE do core). Descodifica as escritas no visor (0x42), as leituras de teclas (0x43), os LEDs (HEF + STR) e a velocidade do relógio, e carrega nas teclas pelos PC817 (GPIO 16–19 e 21, 22, 23, 4). Desde a v9 também decifra sozinho o estado do clima ([`clima_estado.h`](work/esp32/ccb_sniffer/clima_estado.h)): temperaturas, ventilação, LEDs, °C/°F e ligado. A tabela das temperaturas é gerada a partir dos registos do visor por `python3 -I work/esp32/gerar_tabela_visor.py`. Comandos na série:
 
   | Comando | O que faz |
   |---|---|
+  | `e` | estado do clima decifrado no ESP32 e os bytes do 0x6E1 |
   | `p11` | toque na tecla KD11: o ESP32 larga quando vê o painel ler a tecla 4 vezes (60–400 ms) |
   | `p11,120` | toque de duração fixa (30–1000 ms), para testes |
   | `h11` ou `h11,60000` | mantém a KD11 carregada até `h0` (no máximo 5 s, ou o tempo dado, até 60 s) |
@@ -422,7 +423,8 @@ O CE e o DO têm um pull-up de 10 kΩ na placa, por isso usam resistências maio
   | `ct6E1,0102…` | envia uma trama CAN (só em modo normal) |
 
   Os toques entram numa fila de 16 e o próprio ESP32 impõe o ritmo, porque a série para o PC chega a atrasar-se 300–400 ms quando o visor muda. O `largado` diz quanto tempo a tecla esteve carregada e quantas vezes o painel a leu.
-- Gravar no ESP32: `bash work/esp32/gravar_esp32.sh`.
+- Gravar no ESP32: `bash work/esp32/gravar_esp32.sh /dev/ttyUSB0`. O script só aceita `ttyUSB`: o `ttyACM` é o Teensy de outro projeto.
+- Testes no PC: `g++ -std=c++17 -I work/esp32/ccb_sniffer work/esp32/test/test_estado.cpp -o /tmp/t && /tmp/t` (estado contra os registos do visor) e o mesmo com `test_decode.cpp` (descodificador).
 - Página ao vivo: `python3 work/esp32/painel_live.py`. Abrir `http://localhost:8765` para o [controlo](#10-controlo) e `http://localhost:8765/debug` para os bits do visor, LEDs, teclas, bus e gravação.
 - Captura em texto: `python3 work/esp32/capture.py` (guarda em `analysis/captures/`).
 
@@ -600,12 +602,17 @@ O ESP32 está na rede de conforto do carro pelo MCP2562 (TX = G13, RX = G34, 100
 
 | ID | Quem envia | Conteúdo |
 |---|---|---|
-| 0x6E1 | ESP32 (1 vez por segundo e quando o painel muda) | B0/B1 temperatura esq./dir. em meios graus da unidade do painel (0 = LO, 254 = HI, 255 = sem leitura); B2 ventilação (0 = desligado); B3 LEDs (bit 0 AUTO, 1 desemb. trás, 2 ar aos pés, 3 ar à cara, 4 ar ao para-brisas, 5 desemb. frente, 6 recirc. auto, 7 ECON); B4 bit 0 recirculação, 1 ligado, 2 visor em repouso, 3 °F, 4 a sincronizar; B5 contador |
+| 0x6E1 | ESP32 (1 vez por segundo e quando o painel muda) | B0/B1 temperatura esq./dir. em meios graus da unidade do painel (0 = LO, 254 = HI, 255 = sem leitura); B2 ventilação (0 = desligado); B3 LEDs (bit 0 AUTO, 1 desemb. trás, 2 ar aos pés, 3 ar à cara, 4 ar ao para-brisas, 5 desemb. frente, 6 recirc. auto, 7 ECON); B4 bit 0 recirculação, 1 ligado, 2 visor em repouso, 3 °F, 4 teclas a caminho; B5 contador |
 | 0x6E2 | quem comanda (ex.: o Teensy) | B0 código da tecla (KD 11–29); B1 0 = toque, 1 = manter (até largar ou 5 s), 2 = largar |
 
 - Os dois IDs não aparecem em nenhuma das 7 gravações da rede de conforto nem na escuta ao vivo. Ficam na família do clima (xEx) e longe dos de diagnóstico (0x7xx).
-- O estado é montado pelo servidor (`painel_live.py`, a partir do visor) e enviado pelo ESP32. Os comandos do 0x6E2 são tratados no próprio firmware, por isso funcionam sem o servidor.
+- Desde o firmware v9 o estado é montado e enviado pelo próprio ESP32, a partir do visor, por isso funciona sem o PC. Os comandos do 0x6E2 também são tratados no firmware.
 - Ligar o envio: `POST /can {"acao": "normal"}` (ou `ouvir` / `estado`).
 - No visualizador do Teensy (projeto AUDI-A4-B6-DASHBOARD) os sinais estão em [`work/can/sinais_climatronic_esp32.json`](work/can/sinais_climatronic_esp32.json): importar com `python3 -I tools/canb.py signals …`. Aparecem na área «Clima», com um botão por tecla e «manter AUTO» para igualar os lados.
 - Ao arrancar o visualizador, usar `CANB_WLED_PORT=/dev/esp32-wled-nao-ligado npm run dev`: sem isso o `tools/wled_serial.py` dele apanha o `/dev/ttyUSB0`, que é este ESP32.
 
+## 12. Bluetooth (BLE)
+O telemóvel fala com o ESP32 por BLE com **os mesmos bytes do CAN**: o estado são os 8 bytes do 0x6E1 (avisos quando muda) e os comandos são os 2 bytes do 0x6E2 (`[KD, ação]`). O nome anunciado é `Climatronic A4`, aberto, sem PIN. O protocolo completo, para a app, está em [`docs/protocolo-ble.md`](docs/protocolo-ble.md).
+
+- O Bluetooth corre no núcleo 0 e a escuta do bus no núcleo 1. Para caber com o Bluetooth, cada bloco da escuta guarda até 4096 transições; o maior bloco visto foi de 743.
+- Teste a partir do PC: `python3 -m venv work/esp32/.venv && work/esp32/.venv/bin/pip install bleak`, depois `work/esp32/.venv/bin/python -I work/esp32/ble_teste.py estado` (ou `toque 28`, `rajada 28 17`, `manter 24 3`).

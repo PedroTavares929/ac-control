@@ -516,58 +516,8 @@ def atalho(nome):
         macro_lock.release()
 
 
-# ------------------------------------------------------------------ CAN: estado do clima no 0x6E1 (pelo ESP32)
-# B0/B1 temperatura esq./dir. em meios graus da unidade do painel (°C ×2, °F ×2), 0 = LO, 254 = HI, 255 = sem leitura;
-# B2 ventilação (0 = desligado); B3 LEDs: 0 AUTO, 1 desemb. trás, 2 ar aos pés, 3 ar à cara, 4 ar ao para-brisas,
-# 5 desemb. frente, 6 recirc. auto, 7 ECON; B4: 0 recirculação, 1 ligado, 2 visor em repouso, 3 °F, 4 a sincronizar;
-# B5 contador. Só sai com o CAN do ESP32 em modo normal ('cn').
-CAN_ID_ESTADO = 0x6E1
-can_tx = False
-can_seq = 0
-
-
-def can_frame():
-    with lock:
-        d = state.get('decoded') or {}
-        leds = state.get('leds') or '0' * 12
-        power, blank = state.get('power'), state.get('blank')
-        alvos = dict(state.get('alvos') or {})
-
-    def temp(v):
-        if not v or v.get('dist') != 0:
-            return 255
-        x = v['value']
-        if x == 'LO':
-            return 0
-        if x == 'HI':
-            return 254
-        return int(round(float(x.rstrip('F')) * 2))
-    fan = (d.get('fan') or {}).get('value')
-    fanv = 0 if power is False else (int(fan) if fan and str(fan).isdigit() else 0)
-    L = lambda i: leds[i - 1] == '1' if len(leds) >= i else False
-    b3 = ((L(1) or L(4)) << 0) | (L(5) << 1) | (L(6) << 2) | (L(7) << 3) | (L(8) << 4) | (L(9) << 5) | (L(10) << 6) | (L(11) << 7)
-    f = str((d.get('left') or {}).get('value', '')).endswith('F') or str((d.get('right') or {}).get('value', '')).endswith('F')
-    b4 = (L(12) << 0) | ((power is not False) << 1) | (bool(blank) << 2) | (f << 3) | (bool(alvos) << 4)
-    return bytes([temp(d.get('left')), temp(d.get('right')), fanv, b3, b4])
-
-
-def can_publisher():
-    global can_seq
-    last, t_last = None, 0.0
-    while True:
-        time.sleep(0.05)
-        if not (can_tx and ser_ref and state['connected']):
-            continue
-        fr = can_frame()
-        dt = time.time() - t_last
-        # 1 por segundo, ou logo que mude, mas nunca mais de 5 por segundo (~0,1–0,7 % da rede de 100 kbit/s)
-        if (fr != last and dt >= 0.2) or dt >= 1.0:
-            can_seq = (can_seq + 1) & 0xFF
-            try:
-                send(f'ct{CAN_ID_ESTADO:03X},' + (fr + bytes([can_seq, 0, 0])).hex().upper())
-            except Exception:
-                pass
-            last, t_last = fr, time.time()
+# CAN: o estado do clima no 0x6E1 é montado e enviado pelo próprio firmware (v9), com o CAN em modo normal ('cn').
+# Este servidor só reencaminha os comandos do CAN.
 
 
 def send(cmd):
@@ -919,15 +869,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     early.clear()
             self._json({'ok': True})
         elif self.path == '/can':
-            # comandos do CAN no ESP32 (firmware v8): estado, ouvir, normal
-            global can_tx
+            # comandos do CAN no ESP32: estado, ouvir, normal
             cmd = {'estado': 'cs', 'ouvir': 'cl', 'normal': 'cn'}.get(str(data.get('acao')))
             if not cmd or not ser_ref:
                 self._json({'ok': False}, 400)
                 return
             send(cmd)
-            if cmd in ('cn', 'cl'):
-                can_tx = cmd == 'cn'      # o estado só sai no 0x6E1 com o CAN em modo normal
             add_log(f'{now()} ### CAN: {data.get("acao")}')
             self._json({'ok': True})
         elif self.path == '/afinar':
@@ -1440,7 +1387,6 @@ def main():
     port = sys.argv[1] if len(sys.argv) > 1 else None
     build_tables()
     threading.Thread(target=serial_loop, args=(port,), daemon=True).start()
-    threading.Thread(target=can_publisher, daemon=True).start()
     threading.Thread(target=sincronizar, daemon=True).start()
     srv = Server(('127.0.0.1', PORT_HTTP), Handler)
     print(f'Controlo em http://localhost:{PORT_HTTP}  ·  depuração em http://localhost:{PORT_HTTP}/debug  (Ctrl+C para sair)', flush=True)

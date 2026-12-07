@@ -15,6 +15,19 @@
 #ifndef DEC_PRINTF
 #define DEC_PRINTF printf
 #endif
+// Ganchos para quem quer o conteúdo das tramas (o firmware usa-os para o estado, ver clima_estado.h):
+//   DEC_VISOR(bloco, bits, n): escrita 0x42 no visor; bits 0/1 pela ordem do bus.
+//   DEC_LEDS(bits12): os 12 LEDs do HEF4894B; bit i = LED na posição i+1.
+//   DEC_KEYS(kd): leitura 0x43 com a tecla kd carregada (a primeira diferente do repouso).
+#ifndef DEC_VISOR
+#define DEC_VISOR(dd, bits, n) do {} while (0)
+#endif
+#ifndef DEC_LEDS
+#define DEC_LEDS(bits12) do {} while (0)
+#endif
+#ifndef DEC_KEYS
+#define DEC_KEYS(kd) do {} while (0)
+#endif
 
 enum { B_DATA = 0x01, B_CLK = 0x02, B_CE = 0x04, B_DO = 0x08, B_STR = 0x10 };
 
@@ -95,6 +108,7 @@ struct CcbDecoder {
         if (strcmp(dl, "nenhum")) DEC_PRINTF("[%lu ms]   bits mudados no bloco %d: %s\n", (unsigned long)ms, dd, dl);
       }
       strcpy(last42[dd], s); have42[dd] = true;
+      DEC_VISOR(dd, di, nData);
     } else if (addr == 0x43) {
       frames43++;
       bitsStr(dout, nData, s);
@@ -102,9 +116,13 @@ struct CcbDecoder {
       for (int i = 1; i < nData; i++) ones += dout[i];
       int rest = nData > 1 ? nData - 1 : 0;
       int idle = ones * 2 > rest ? 1 : 0;   // valor da maioria = tecla não carregada
-      char keys[200]; int j = 0; keys[0] = 0;
+      char keys[200]; int j = 0, kd = 0; keys[0] = 0;
       for (int i = 1; i < nData && j < 180; i++)
-        if (dout[i] != idle) j += snprintf(keys + j, sizeof keys - j, "%s%s%d", j ? "," : "", i <= 30 ? "KD" : "bit", i);
+        if (dout[i] != idle) {
+          j += snprintf(keys + j, sizeof keys - j, "%s%s%d", j ? "," : "", i <= 30 ? "KD" : "bit", i);
+          if (!kd && i <= 30) kd = i;
+        }
+      if (kd) DEC_KEYS(kd);
       DEC_PRINTF("[%lu ms] TECLAS 0x43 (%d bits) DO: %s\n", (unsigned long)ms, nData, s);
       DEC_PRINTF("[%lu ms]   repouso=%d -> diferente: %s%s\n", (unsigned long)ms, idle, j ? keys : "nenhuma",
                  j ? (idle ? "  (tecla aparece a 0 V)" : "  (tecla aparece a 5 V)") : "");
@@ -133,6 +151,9 @@ struct CcbDecoder {
       if (strcmp(dl, "nenhum")) DEC_PRINTF("[%lu ms]   LEDs mudados (posicao 1-12): %s\n", (unsigned long)ms, dl);
     }
     strcpy(lastHef, s); haveHef = true;
+    uint16_t bits12 = 0;
+    for (int i = 0; i < 12; i++) bits12 |= (uint16_t)(s[i] == '1') << i;
+    DEC_LEDS(bits12);
   }
 
   void feed(uint32_t t, uint8_t v) {

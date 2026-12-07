@@ -1,0 +1,560 @@
+{
+ "format": "canb-signals",
+ "version": 1,
+ "source": "Climatronic do projeto ac-control: o ESP32 publica o estado do painel no 0x6E1 (1 Hz e quando muda) e aceita teclas no 0x6E2. IDs livres na rede de conforto (bus 2) em 7 gravações e no ESP32 ao vivo.",
+ "signals": [
+  {
+   "name": "Climatronic (ESP32): temperatura do condutor",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 0,
+   "length": 8,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 0.5,
+   "offset": 0,
+   "unit": "°",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     0,
+     "LO"
+    ],
+    [
+     254,
+     "HI"
+    ],
+    [
+     255,
+     "sem leitura"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): temperatura do passageiro",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 8,
+   "length": 8,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 0.5,
+   "offset": 0,
+   "unit": "°",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     0,
+     "LO"
+    ],
+    [
+     254,
+     "HI"
+    ],
+    [
+     255,
+     "sem leitura"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): ventilação",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 16,
+   "length": 8,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     0,
+     "desligada"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): AUTO",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 24,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     1,
+     "aceso"
+    ],
+    [
+     0,
+     "apagado"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): desembaciador de trás",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 25,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     1,
+     "aceso"
+    ],
+    [
+     0,
+     "apagado"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): ar aos pés",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 26,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     1,
+     "aceso"
+    ],
+    [
+     0,
+     "apagado"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): ar à cara",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 27,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     1,
+     "aceso"
+    ],
+    [
+     0,
+     "apagado"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): ar ao para-brisas",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 28,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     1,
+     "aceso"
+    ],
+    [
+     0,
+     "apagado"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): desembaciador da frente",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 29,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     1,
+     "aceso"
+    ],
+    [
+     0,
+     "apagado"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): recirculação automática",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 30,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     1,
+     "aceso"
+    ],
+    [
+     0,
+     "apagado"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): ECON",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 31,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     1,
+     "aceso"
+    ],
+    [
+     0,
+     "apagado"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): recirculação",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 32,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     1,
+     "aceso"
+    ],
+    [
+     0,
+     "apagado"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): estado",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 33,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     1,
+     "ligado"
+    ],
+    [
+     0,
+     "desligado"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): visor em repouso",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 34,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     1,
+     "sim"
+    ],
+    [
+     0,
+     "não"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): unidade",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 35,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     0,
+     "°C"
+    ],
+    [
+     1,
+     "°F"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): a sincronizar",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 36,
+   "length": 1,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "values": [
+    [
+     1,
+     "sim"
+    ],
+    [
+     0,
+     "não"
+    ]
+   ],
+   "dlc": 8
+  },
+  {
+   "name": "Climatronic (ESP32): contador",
+   "bus": 2,
+   "id": "6E1",
+   "startBit": 40,
+   "length": 8,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "dlc": 8,
+   "note": "Sobe a cada trama enviada pelo ESP32 (1 por segundo, ou quando o painel muda)."
+  },
+  {
+   "name": "Climatronic (ESP32): carregar",
+   "bus": 2,
+   "id": "6E2",
+   "startBit": 0,
+   "length": 8,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "command": true,
+   "dlc": 2,
+   "values": [
+    [
+     21,
+     "Temp. esq. +"
+    ],
+    [
+     22,
+     "Temp. esq. −"
+    ],
+    [
+     26,
+     "Temp. dir. +"
+    ],
+    [
+     27,
+     "Temp. dir. −"
+    ],
+    [
+     28,
+     "Ventilação +"
+    ],
+    [
+     23,
+     "Ventilação −"
+    ],
+    [
+     24,
+     "AUTO esq."
+    ],
+    [
+     29,
+     "AUTO dir."
+    ],
+    [
+     11,
+     "Recirculação"
+    ],
+    [
+     13,
+     "Recirc. auto"
+    ],
+    [
+     12,
+     "ECON"
+    ],
+    [
+     14,
+     "Desemb. frente"
+    ],
+    [
+     19,
+     "Desemb. trás"
+    ],
+    [
+     16,
+     "Ar ao para-brisas"
+    ],
+    [
+     17,
+     "Ar à cara"
+    ],
+    [
+     18,
+     "Ar aos pés"
+    ]
+   ],
+   "note": "Um toque na tecla do painel, dado pelo ESP32 (B0 = código da tecla, B1 = 0). Precisa do TX armado no bus 2."
+  },
+  {
+   "name": "Climatronic (ESP32): manter",
+   "bus": 2,
+   "id": "6E2",
+   "startBit": 0,
+   "length": 16,
+   "byteOrder": "le",
+   "signed": false,
+   "factor": 1,
+   "offset": 0,
+   "unit": "",
+   "status": "confirmed",
+   "area": "Clima",
+   "part": "Climatronic (ESP32)",
+   "command": true,
+   "dlc": 2,
+   "values": [
+    [
+     280,
+     "manter AUTO esq. (iguala os lados)"
+    ],
+    [
+     285,
+     "manter AUTO dir. (iguala os lados)"
+    ],
+    [
+     512,
+     "largar"
+    ]
+   ],
+   "note": "Mantém a tecla carregada até «largar» ou 5 s (B1 = 1 manter, 2 largar). Manter AUTO ~3 s iguala os dois lados."
+  }
+ ]
+}

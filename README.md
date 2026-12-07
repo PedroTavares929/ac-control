@@ -409,7 +409,7 @@ Leitura pelos 5 divisores e o ESP32 alimentado pelo USB do portátil.
 O CE e o DO têm um pull-up de 10 kΩ na placa, por isso usam resistências maiores. Não ligues os fios do painel diretamente ao ESP32: ele aguenta no máximo 3,6 V e o painel trabalha a 5 V.
 
 **Software**
-- Firmware: [`work/esp32/ccb_sniffer/`](work/esp32/ccb_sniffer) (v7). Descodifica as escritas no visor (0x42), as leituras de teclas (0x43), os LEDs (HEF + STR) e a velocidade do relógio, e carrega nas teclas pelos PC817 (GPIO 16–19 e 21, 22, 23, 4). Comandos na série:
+- Firmware: [`work/esp32/ccb_sniffer/`](work/esp32/ccb_sniffer) (v8, com CAN; usa a biblioteca ESP32-TWAI-CAN 1.0.1). Descodifica as escritas no visor (0x42), as leituras de teclas (0x43), os LEDs (HEF + STR) e a velocidade do relógio, e carrega nas teclas pelos PC817 (GPIO 16–19 e 21, 22, 23, 4). Comandos na série:
 
   | Comando | O que faz |
   |---|---|
@@ -418,7 +418,8 @@ O CE e o DO têm um pull-up de 10 kΩ na placa, por isso usam resistências maio
   | `h11` ou `h11,60000` | mantém a KD11 carregada até `h0` (no máximo 5 s, ou o tempo dado, até 60 s) |
   | `h0` | larga a tecla mantida pedida antes deste `h0` |
   | `g160` | pausa depois de cada toque, em ms |
-  | `k11x1` | tecla KD11 pelo DO (BC817, GPIO 13; não funciona sem cortar o DO) |
+  | `cs` / `cn` / `cl` | CAN: estado / modo normal (envia) / só a ouvir (arranca assim) |
+  | `ct6E1,0102…` | envia uma trama CAN (só em modo normal) |
 
   Os toques entram numa fila de 16 e o próprio ESP32 impõe o ritmo, porque a série para o PC chega a atrasar-se 300–400 ms quando o visor muda. O `largado` diz quanto tempo a tecla esteve carregada e quantas vezes o painel a leu.
 - Gravar no ESP32: `bash work/esp32/gravar_esp32.sh`.
@@ -593,4 +594,18 @@ A página `http://localhost:8765` (com `python3 work/esp32/painel_live.py` a cor
 - **Máximo de calor / de frio:** põe os dois lados em HI ou LO, um toque de cada vez em cada lado, até o visor confirmar (~14 s a partir de 19,5 °C). Em AUTO o painel sobe a ventilação sozinho.
 - **Desligado:** o visor fica igual com o Climatronic desligado (só os LEDs apagam), por isso a página deduz o estado pelas teclas, também as carregadas à mão: ventilação − no nível 1 desliga; ventilação + e AUTO ligam.
 - **Rapidez e fiabilidade:** o painel só conta uma tecla quando a lê ~4 vezes seguidas (a cada ~20 ms) e ignora um toque que chegue menos de ~150 ms depois do anterior. Com um tempo fixo de 120 ms às vezes só lia 2 vezes (quando estava ocupado a escrever o visor) e o toque perdia-se. Por isso o ESP32 mantém a tecla até ver as 4 leituras (80–120 ms na prática) e espera 160 ms antes da seguinte: ~0,26 s por toque, 64/64 contados em rajadas de 8 para cima e 8 para baixo.
+
+## 11. CAN (rede de conforto)
+O ESP32 está na rede de conforto do carro pelo MCP2562 (TX = G13, RX = G34, 100 kbit/s). Arranca **só a ouvir**: não envia nem confirma tramas até receber `cn`. Na primeira escuta recebeu 2689 tramas de 38 IDs em 12 s, sem erros.
+
+| ID | Quem envia | Conteúdo |
+|---|---|---|
+| 0x6E1 | ESP32 (1 vez por segundo e quando o painel muda) | B0/B1 temperatura esq./dir. em meios graus da unidade do painel (0 = LO, 254 = HI, 255 = sem leitura); B2 ventilação (0 = desligado); B3 LEDs (bit 0 AUTO, 1 desemb. trás, 2 ar aos pés, 3 ar à cara, 4 ar ao para-brisas, 5 desemb. frente, 6 recirc. auto, 7 ECON); B4 bit 0 recirculação, 1 ligado, 2 visor em repouso, 3 °F, 4 a sincronizar; B5 contador |
+| 0x6E2 | quem comanda (ex.: o Teensy) | B0 código da tecla (KD 11–29); B1 0 = toque, 1 = manter (até largar ou 5 s), 2 = largar |
+
+- Os dois IDs não aparecem em nenhuma das 7 gravações da rede de conforto nem na escuta ao vivo. Ficam na família do clima (xEx) e longe dos de diagnóstico (0x7xx).
+- O estado é montado pelo servidor (`painel_live.py`, a partir do visor) e enviado pelo ESP32. Os comandos do 0x6E2 são tratados no próprio firmware, por isso funcionam sem o servidor.
+- Ligar o envio: `POST /can {"acao": "normal"}` (ou `ouvir` / `estado`).
+- No visualizador do Teensy (projeto AUDI-A4-B6-DASHBOARD) os sinais estão em [`work/can/sinais_climatronic_esp32.json`](work/can/sinais_climatronic_esp32.json): importar com `python3 -I tools/canb.py signals …`. Aparecem na área «Clima», com um botão por tecla e «manter AUTO» para igualar os lados.
+- Ao arrancar o visualizador, usar `CANB_WLED_PORT=/dev/esp32-wled-nao-ligado npm run dev`: sem isso o `tools/wled_serial.py` dele apanha o `/dev/ttyUSB0`, que é este ESP32.
 

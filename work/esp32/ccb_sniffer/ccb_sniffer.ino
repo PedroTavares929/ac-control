@@ -21,13 +21,15 @@
 #include "esp_cpu.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
+#include <ESP32-TWAI-CAN.hpp>
 #define DEC_PRINTF Serial.printf
 // Leituras de tecla feitas pelo MCU do painel: um toque só conta com ~4 leituras seguidas da mesma tecla.
 static volatile int curKD = 0, keyReads = 0;
 #define DEC_KEYREAD(d, n, i) do { int kd_ = curKD; if (kd_ > 0 && kd_ < (n) && (d)[kd_] != (i)) keyReads = keyReads + 1; } while (0)
 #include "ccb_decode.h"
 
-static const int PIN_DATA = 25, PIN_CLK = 26, PIN_CE = 27, PIN_DO = 32, PIN_STR = 33, PIN_WRITE = 13;
+static const int PIN_DATA = 25, PIN_CLK = 26, PIN_CE = 27, PIN_DO = 32, PIN_STR = 33;
+static const int PIN_CAN_TX = 13, PIN_CAN_RX = 34;   // MCP2562: TXD (pino 1) e RXD (pino 4)
 
 static const uint32_t CPU_HZ = 240000000UL;
 static const uint32_t MS_CYC = CPU_HZ / 1000UL;
@@ -35,8 +37,9 @@ static const uint32_t IDLE_END_CYC = MS_CYC * 3UL;    // 3 ms sem mudanças = fi
 static const uint32_t MAX_BURST_CYC = MS_CYC * 60UL;  // bloco nunca passa de 60 ms
 static const int N = 8192;
 
-#define WR_PULL()    REG_WRITE(GPIO_OUT_W1TS_REG, 1u << PIN_WRITE)   // transístor ligado: DO a 0 V
-#define WR_RELEASE() REG_WRITE(GPIO_OUT_W1TC_REG, 1u << PIN_WRITE)   // transístor desligado
+// A escrita pelo DO (BC817 no GPIO13) foi abandonada: o GPIO13 é agora o CAN TX e nunca pode ir a 0 V fora do CAN.
+#define WR_PULL()    do {} while (0)
+#define WR_RELEASE() do {} while (0)
 
 struct Burst {
   uint32_t t[N];
@@ -221,13 +224,101 @@ static void queuePress(int kd, int ms, bool hold) {
 static char cmd[32];
 static int cmdLen = 0;
 
+// ------------------------------------------------------------------ CAN (MCP2562, rede de conforto a 100 kbit/s)
+// Arranca só a ouvir (não envia nem dá ACK). 'cn' passa a normal (envia), 'cl' volta a só ouvir.
+// 0x6E2 recebido = comando: B0 = KD da tecla, B1 = 0 toque, 1 manter (até largar ou 5 s), 2 largar.
+// 'ct6E1,0102…' envia uma trama (só em modo normal). 'cs' mostra o estado.
+static const uint32_t CAN_ID_CMD = 0x6E2;
+static volatile bool canNormal = false, canUp = false;
+static volatile bool canPause = false, canIdle = true, canTaskOn = false;   // mudar de modo só com a canTask parada
+static volatile uint32_t canRx = 0, canTxOk = 0, canTxFail = 0, canCmd = 0;
+static uint16_t canIds[96]; static uint32_t canIdCnt[96]; static int nCanIds = 0;
+static SemaphoreHandle_t canMx;
+
+static bool canStart(bool normal) {
+  // A canTask não pode estar dentro do twai_receive quando o driver é desinstalado (Guru Meditation).
+  canPause = true;
+  for (int i = 0; canTaskOn && !canIdle && i < 50; i++) vTaskDelay(pdMS_TO_TICKS(10));
+  twai_general_config_t g = TWAI_GENERAL_CONFIG_DEFAULT((gpio_num_t)PIN_CAN_TX, (gpio_num_t)PIN_CAN_RX,
+                                                        normal ? TWAI_MODE_NORMAL : TWAI_MODE_LISTEN_ONLY);
+  g.rx_queue_len = 64; g.tx_queue_len = 8;
+  bool ok = ESP32Can.begin(TWAI_SPEED_100KBPS, PIN_CAN_TX, PIN_CAN_RX, 0xFFFF, 0xFFFF, nullptr, &g, nullptr);
+  canNormal = normal && ok; canUp = ok;
+  canPause = false;
+  Serial.printf("# CAN %s a 100 kbit/s (TX=%d RX=%d): %s\n", normal ? "normal (envia)" : "so a ouvir", PIN_CAN_TX, PIN_CAN_RX, ok ? "ok" : "FALHOU");
+  return ok;
+}
+
+static void canStatus() {
+  twai_status_info_t st = {};
+  twai_get_status_info(&st);
+  const char *estado[] = {"parado", "a correr", "bus-off", "a recuperar"};
+  Serial.printf("# CAN estado: %s, %s, rx=%lu tx_ok=%lu tx_falhou=%lu comandos=%lu, erros RX=%lu TX=%lu, perdidas=%lu, IDs=%d\n",
+                canUp ? estado[st.state & 3] : "desligado", canNormal ? "normal" : "so a ouvir",
+                (unsigned long)canRx, (unsigned long)canTxOk, (unsigned long)canTxFail, (unsigned long)canCmd,
+                (unsigned long)st.rx_error_counter, (unsigned long)st.tx_error_counter, (unsigned long)st.rx_missed_count, nCanIds);
+  xSemaphoreTake(canMx, portMAX_DELAY);
+  String l = "# CAN IDs:";
+  for (int i = 0; i < nCanIds; i++) { char b[24]; snprintf(b, sizeof b, " %03X:%lu", canIds[i], (unsigned long)canIdCnt[i]); l += b; }
+  xSemaphoreGive(canMx);
+  Serial.println(l);
+}
+
+static void canTask(void *) {
+  uint32_t lastSum = millis();
+  canTaskOn = true;
+  for (;;) {
+    canIdle = false;                               // ocupada primeiro, depois vê se tem de parar (sem janela de corrida)
+    if (!canUp || canPause) { canIdle = true; vTaskDelay(pdMS_TO_TICKS(10)); continue; }
+    CanFrame f;
+    bool got = ESP32Can.readFrame(f, 50);
+    canIdle = true;
+    if (canPause) continue;
+    if (got) {
+      canRx = canRx + 1;
+      xSemaphoreTake(canMx, portMAX_DELAY);
+      int i = 0;
+      while (i < nCanIds && canIds[i] != f.identifier) i++;
+      if (i == nCanIds && nCanIds < 96) { canIds[nCanIds] = f.identifier; canIdCnt[nCanIds] = 0; nCanIds++; }
+      if (i < 96) canIdCnt[i]++;
+      xSemaphoreGive(canMx);
+      if (f.identifier == CAN_ID_CMD && f.data_length_code >= 1 && !f.rtr) {
+        canCmd = canCmd + 1;
+        int kd = f.data[0], act = f.data_length_code >= 2 ? f.data[1] : 0;
+        Serial.printf("# CAN comando 6E2: KD%d acao %d\n", kd, act);
+        if (act == 2) { releaseSeq++; }
+        else queuePress(kd, act == 1 ? 5000 : 0, act == 1);
+      }
+    }
+    if (millis() - lastSum > 10000) {             // resumo a cada 10 s
+      lastSum = millis();
+      twai_status_info_t st = {};
+      twai_get_status_info(&st);
+      Serial.printf("# CAN 10s: rx=%lu IDs=%d erros RX=%lu TX=%lu %s\n", (unsigned long)canRx, nCanIds,
+                    (unsigned long)st.rx_error_counter, (unsigned long)st.tx_error_counter, canNormal ? "normal" : "so a ouvir");
+    }
+  }
+}
+
+static void canSend(const char *arg) {          // "6E1,0102030405060708"
+  if (!canNormal) { Serial.println("# CAN envio recusado: esta so a ouvir ('cn' para enviar)"); return; }
+  unsigned id = 0; char hex[40] = {0};
+  if (sscanf(arg, "%x,%32s", &id, hex) < 2 || id > 0x7FF) { Serial.printf("# CAN envio invalido: %s\n", arg); return; }
+  CanFrame f = {}; f.identifier = id; f.extd = 0;
+  int n = strlen(hex) / 2; if (n > 8) n = 8;
+  for (int i = 0; i < n; i++) { unsigned b; sscanf(hex + 2 * i, "%2x", &b); f.data[i] = (uint8_t)b; }
+  f.data_length_code = n;
+  if (ESP32Can.writeFrame(f, 5)) canTxOk = canTxOk + 1; else canTxFail = canTxFail + 1;
+}
+
 static void handleCommand(const char *c) {
-  if (c[0] == 'k') {
-    int kd = 0, reps = 1;
-    if (sscanf(c + 1, "%dx%d", &kd, &reps) < 1) return;
-    if (kd < 1 || kd > 30 || reps < 1 || reps > 10) { Serial.printf("# INJ pedido invalido: %s\n", c); return; }
-    injKD = kd; injReps = reps;
-    Serial.printf("# INJ pedido: KD%d x%d\n", kd, reps);
+  if (c[0] == 'k') { Serial.println("# INJ pelo DO removido (o GPIO13 e agora o CAN TX)"); return; }
+  if (c[0] == 'c') {
+    if (c[1] == 'n') canStart(true);
+    else if (c[1] == 'l') canStart(false);
+    else if (c[1] == 's') canStatus();
+    else if (c[1] == 't') canSend(c + 2);
+    return;
   }
   if (c[0] == 'h') {                       // h11[,ms]: manter KD11 até 'h0' (no máximo 5 s, ou ms até 60 s); h0: largar
     int kd = 0, ms = 5000;
@@ -259,10 +350,13 @@ static void decoderTask(void *) {
   Serial.begin(921600);
   vTaskDelay(pdMS_TO_TICKS(300));
   Serial.println();
-  Serial.println("# ccb_sniffer v7 - escuta + teste de teclas pelo DO (GPIO13) e pelos PC817");
-  Serial.println("# DATA=25 CLK=26 CE=27 DO=32 STR=33 | 'r' RAW, 's' contadores, 'k11x1' tecla KD11 pelo DO, 'p11' tecla KD11 pelos PC817, 'h11' mantem, 'h0' larga");
+  Serial.println("# ccb_sniffer v8 - escuta do painel, teclas pelos PC817 e CAN (MCP2562)");
+  Serial.println("# DATA=25 CLK=26 CE=27 DO=32 STR=33 CAN TX=13 RX=34 | 'r' RAW, 's' contadores, 'p11' tecla KD11, 'h11' mantem, 'h0' larga, 'cs' CAN estado, 'cn' CAN envia, 'cl' CAN so ouve, 'ct6E1,..' envia trama");
   uint8_t s0 = sample();
   Serial.printf("# estado agora: DATA=%d CLK=%d CE=%d DO=%d STR=%d\n", s0 & 1, (s0 >> 1) & 1, (s0 >> 2) & 1, (s0 >> 3) & 1, (s0 >> 4) & 1);
+  // O CAN arranca aqui (núcleo 0) e antes da amostragem: a samplerTask ocupa o núcleo 1 a 100 % e o setup() nunca mais corre.
+  canStart(false);                               // começa só a ouvir
+  xTaskCreatePinnedToCore(canTask, "can", 4096, nullptr, 1, nullptr, 0);
   xTaskCreatePinnedToCore(samplerTask, "smp", 4096, nullptr, configMAX_PRIORITIES - 1, nullptr, 1);
   for (;;) {
     while (Serial.available()) {
@@ -291,8 +385,7 @@ static void decoderTask(void *) {
 }
 
 void setup() {
-  pinMode(PIN_WRITE, OUTPUT);
-  digitalWrite(PIN_WRITE, LOW);          // BC817 desligado
+  // GPIO13 (CAN TX) fica como está até o driver CAN o configurar: o pull-up do TXD do MCP2562 mantém-no recessivo.
   pinMode(PIN_DATA, INPUT); pinMode(PIN_CLK, INPUT); pinMode(PIN_CE, INPUT);
   pinMode(PIN_DO, INPUT); pinMode(PIN_STR, INPUT);
   for (int i = 3; i <= 6; i++) { pinMode(PIN_KS[i], OUTPUT); digitalWrite(PIN_KS[i], LOW); }   // PC817 apagados
@@ -301,6 +394,7 @@ void setup() {
   qFull = xQueueCreate(2, sizeof(int));
   qFree = xQueueCreate(2, sizeof(int));
   for (int i = 0; i < 2; i++) xQueueSend(qFree, &i, 0);
+  canMx = xSemaphoreCreateMutex();
   disableCore1WDT();
   xTaskCreatePinnedToCore(decoderTask, "dec", 8192, nullptr, 2, nullptr, 0);
   xTaskCreatePinnedToCore(pressTask, "prs", 3072, nullptr, 1, nullptr, 0);

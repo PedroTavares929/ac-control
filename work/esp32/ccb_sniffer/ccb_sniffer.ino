@@ -44,6 +44,7 @@ static ClimaEstado clima;
 // Configuração ao ligar o motor (arranque.h) e automações com a CAN de conforto (automacoes.h).
 #include "arranque.h"
 #include "automacoes.h"
+#include "fecho.h"
 static MaquinaArranque arranque;
 static GestorAutomacoes autom(arranque);   // corre o arranque e as automações; mexe-se só com o arrMx
 static SemaphoreHandle_t arrMx;
@@ -257,10 +258,13 @@ static void queuePress(int kd, int ms, bool hold, uint32_t gen = 0) {
 }
 
 // Comando de tecla, igual no CAN (0x6E2) e no BLE: acao 0 = toque, 1 = manter (até largar ou 5 s), 2 = largar.
-static void arranqueCancelar(const char *porque);
+// [0, 3] tranca e [0, 4] destranca as portas (fecho central, 0x291): não são teclas do painel, não cancelam nada.
+static void arranqueCancelar(const char *porque, int kd = 0);
+static void pedirFecho(bool trancar);
 
 static void comandoTecla(int kd, int acao) {
-  arranqueCancelar("comando da app ou do CAN");
+  if (kd == 0 && (acao == 3 || acao == 4)) { pedirFecho(acao == 3); return; }
+  arranqueCancelar("comando da app ou do CAN", acao == 2 ? 0 : kd);
   if (acao == 2) releaseSeq++;
   else if (acao == 0 || acao == 1) queuePress(kd, acao == 1 ? 5000 : 0, acao == 1);
 }
@@ -336,11 +340,12 @@ static void arranqueGuardar(const uint8_t b[8], const char *quem) {
   else Serial.printf("# ARRANQUE ERRO a gravar (%s): fica o que estava\n", quem);
 }
 
-// Pára o arranque e todas as automações até o motor ser desligado e ligado outra vez.
-static void arranqueCancelar(const char *porque) {
+// Pára o arranque e todas as automações até o motor ser desligado e ligado outra vez. kd = a tecla (12 = ECON), ou 0.
+// A geração viva continua a ser a do gestor: a reposição do ECON depois de uma tecla à mão não pára.
+static void arranqueCancelar(const char *porque, int kd) {
   xSemaphoreTake(arrMx, portMAX_DELAY);
-  autom.cancelar(porque);
-  arrGerViva = 0;
+  autom.cancelar(porque, kd);
+  arrGerViva = autom.geracaoViva();
   xSemaphoreGive(arrMx);
 }
 
@@ -350,11 +355,11 @@ static void verTeclasAMao(const uint8_t *d, int n, int idle) {
   static int seguidas = 0;
   int kd = curKD, larg = ultimoKdLargado;
   bool recente = millis() - largadoMs < 300;
-  bool outra = false;
+  int outra = 0;                                  // a tecla carregada à mão (0 = nenhuma)
   for (int i = 11; i <= 29 && i < n && !outra; i++)
-    if (i % 5 && d[i] != idle && i != kd && !(recente && i == larg)) outra = true;
+    if (i % 5 && d[i] != idle && i != kd && !(recente && i == larg)) outra = i;
   seguidas = outra ? seguidas + 1 : 0;
-  if (seguidas == 3) arranqueCancelar("tecla carregada no painel");
+  if (seguidas == 3) arranqueCancelar("tecla carregada no painel", outra);
 }
 
 static void arranqueMostrar() {
@@ -424,6 +429,7 @@ static void automacoesMostrar() {
   oitoLer(OITO_AUTOM, a); oitoLer(OITO_FRIO, fr); oitoLer(OITO_QUENTE, qu);
   xSemaphoreTake(arrMx, portMAX_DELAY);
   int fase = autom.fase; bool bloq = autom.bloqueado, motor = autom.motorLigado; uint8_t corre = autom.aCorrer();
+  int pausas = autom.pausas; bool marca = autom.marca, retomar = autom.retomar;
   xSemaphoreGive(arrMx);
   Serial.printf("# AUTO config %02X %02X %02X %02X %02X %02X %02X %02X: aquecimento %s (agua %u C), desembaciador %s (< %d C, %u min), "
                 "compressor %s (%u s), favorito %s (frio < %d C, quente > %d C), arejar %s (> %d C)\n",
@@ -436,6 +442,8 @@ static void automacoesMostrar() {
   Serial.printf("# AUTO estado: %s%s, motor %s, a correr %02X (0 arranque, 1 aquecimento, 2 desembaciador, 3 compressor, 4 arejar)\n",
                 FASES[fase & 3], bloq ? ", PARADO por tecla/comando ate desligar o motor" : "", motor ? "a trabalhar" : "parado/sem CAN",
                 corre);
+  Serial.printf("# AUTO compressor: %d pausa(s) neste arranque, marca do ECON (NVS) %s%s\n", pausas, marca ? "sim" : "nao",
+                retomar ? ", a repor o ECON" : "");
   SinaisCarro s;
   lerSinais(s);
   uint32_t t = millis();
@@ -451,10 +459,11 @@ static void automacoesMostrar() {
       Serial.printf("# AUTO porta %03lX (%s): sem dados\n", (unsigned long)SinaisCarro::ID_PORTA[k], PORTAS[k]);
       continue;
     }
-    Serial.printf("# AUTO porta %03lX (%s): B0=%02X B2=%02X B3=%02X -> porta %s, vidro %s (A CONFIRMAR: aberta = B0 bit 0; "
-                  "vidro aberto = B2 > %u, B2 x0,5 %%)\n", (unsigned long)SinaisCarro::ID_PORTA[k], PORTAS[k], s.porta[k][0],
-                  s.porta[k][1], s.porta[k][2], s.porta[k][0] & 1 ? "aberta" : "fechada",
-                  s.porta[k][1] > SinaisCarro::VIDRO_ABERTO ? "aberto" : "fechado", SinaisCarro::VIDRO_ABERTO);
+    Serial.printf("# AUTO porta %03lX (%s): B0=%02X B2=%u (%.1f %%) B3=%02X -> porta %s, vidro %s (A CONFIRMAR: aberta = "
+                  "B0 bit 0; vidro aberto com B2 > %u, fechado com B2 <= %u, entre os dois fica)\n",
+                  (unsigned long)SinaisCarro::ID_PORTA[k], PORTAS[k], s.porta[k][0], s.porta[k][1], s.porta[k][1] * 0.5f,
+                  s.porta[k][2], s.porta[k][0] & 1 ? "aberta" : "fechada", s.vidro[k] ? "aberto" : "fechado",
+                  SinaisCarro::VIDRO_ABRE, SinaisCarro::VIDRO_FECHA);
   }
 }
 
@@ -471,11 +480,14 @@ static const uint32_t CAN_ID_ARRANQUE = 0x6E3, CAN_ID_ARRANQUE_RESP = 0x6E4;   /
 static const uint32_t CAN_ID_AUTOM = 0x6E5, CAN_ID_AUTOM_RESP = 0x6E6;         // automações: o mesmo esquema
 static volatile bool canNormal = false, canUp = false;
 static volatile bool canPause = false, canIdle = true, canTaskOn = false;   // mudar de modo só com a canTask parada
+static volatile bool canSoFecho = false;   // normal só para o fecho central: não publica o 0x6E1 nem responde
+static SemaphoreHandle_t canModoMx;        // uma mudança de modo de cada vez ('cn'/'cl' e o fecho)
 static volatile uint32_t canRx = 0, canTxOk = 0, canTxFail = 0, canCmd = 0;
 static uint16_t canIds[96]; static uint32_t canIdCnt[96]; static int nCanIds = 0;
 static SemaphoreHandle_t canMx;
 
-static bool canStart(bool normal) {
+// Sem o canModoMx (quem chama tem-no).
+static bool canMudarModo(bool normal) {
   // A canTask não pode estar dentro do twai_receive quando o driver é desinstalado (Guru Meditation).
   canPause = true;
   for (int i = 0; canTaskOn && !canIdle && i < 50; i++) vTaskDelay(pdMS_TO_TICKS(10));
@@ -486,6 +498,13 @@ static bool canStart(bool normal) {
   canNormal = normal && ok; canUp = ok;
   canPause = false;
   Serial.printf("# CAN %s a 100 kbit/s (TX=%d RX=%d): %s\n", normal ? "normal (envia)" : "so a ouvir", PIN_CAN_TX, PIN_CAN_RX, ok ? "ok" : "FALHOU");
+  return ok;
+}
+
+static bool canStart(bool normal) {
+  xSemaphoreTake(canModoMx, portMAX_DELAY);
+  bool ok = canMudarModo(normal);
+  xSemaphoreGive(canModoMx);
   return ok;
 }
 
@@ -506,7 +525,7 @@ static void canStatus() {
 
 static void canPublicaEstado() {
   static uint8_t ultimo[5]; static uint32_t ultimoMs = 0; static uint8_t contador = 0;
-  if (!canNormal) return;
+  if (!canNormal || canSoFecho) return;
   uint8_t e[8];
   lerEstado(e);
   uint32_t dt = millis() - ultimoMs;
@@ -548,7 +567,7 @@ static void canTask(void *) {
       }
       if (f.identifier == CAN_ID_ARRANQUE && !f.rtr) {
         if (f.data_length_code == 8) arranqueGuardar(f.data, "CAN 6E3");
-        if (canNormal) {                           // só a ouvir não se responde
+        if (canNormal && !canSoFecho) {            // só a ouvir não se responde
           CanFrame r = {}; r.identifier = CAN_ID_ARRANQUE_RESP; r.extd = 0; r.data_length_code = 8;
           arranqueLer(r.data);
           if (ESP32Can.writeFrame(r, 5)) canTxOk = canTxOk + 1; else canTxFail = canTxFail + 1;
@@ -556,7 +575,7 @@ static void canTask(void *) {
       }
       if (f.identifier == CAN_ID_AUTOM && !f.rtr) {
         if (f.data_length_code == 8) oitoGuardar(OITO_AUTOM, f.data, "CAN 6E5");
-        if (canNormal) {                           // só a ouvir não se responde
+        if (canNormal && !canSoFecho) {            // só a ouvir não se responde
           CanFrame r = {}; r.identifier = CAN_ID_AUTOM_RESP; r.extd = 0; r.data_length_code = 8;
           oitoLer(OITO_AUTOM, r.data);
           if (ESP32Can.writeFrame(r, 5)) canTxOk = canTxOk + 1; else canTxFail = canTxFail + 1;
@@ -572,6 +591,67 @@ static void canTask(void *) {
       Serial.printf("# CAN 10s: rx=%lu IDs=%d erros RX=%lu TX=%lu %s\n", (unsigned long)canRx, nCanIds,
                     (unsigned long)st.rx_error_counter, (unsigned long)st.tx_error_counter, canNormal ? "normal" : "so a ouvir");
     }
+  }
+}
+
+// ------------------------------------------------------------------ fecho central (0x291): trancar e destrancar
+// Pedido pelo comando [0, 3] / [0, 4] (BLE ed530003 ou CAN 0x6E2). Um de cada vez: o mais recente substitui o que
+// estiver a meio. O CAN passa a normal só durante a rajada e volta ao modo em que estava.
+static QueueHandle_t qFecho;                     // um lugar: o pedido mais recente (xQueueOverwrite)
+
+static void pedirFecho(bool trancar) {
+  uint8_t v = trancar;
+  xQueueOverwrite(qFecho, &v);
+  Serial.printf("# FECHO pedido: %s [%lu ms]\n", trancar ? "trancar" : "destrancar", (unsigned long)millis());
+}
+
+static void fechoTask(void *) {
+  SequenciaFecho seq;
+  for (;;) {
+    uint8_t pedido;
+    xQueueReceive(qFecho, &pedido, portMAX_DELAY);
+    xSemaphoreTake(canModoMx, portMAX_DELAY);
+    bool eraNormal = canNormal;
+    if (!eraNormal) {
+      canSoFecho = true;
+      if (!canMudarModo(true)) {
+        Serial.printf("# FECHO %s: ERRO, o CAN nao passou a normal: 0 tramas enviadas\n", pedido ? "trancar" : "destrancar");
+        canMudarModo(false);
+        canSoFecho = false;
+        xSemaphoreGive(canModoMx);
+        continue;
+      }
+    }
+    twai_status_info_t st0 = {};
+    twai_get_status_info(&st0);
+    seq.pedir(pedido);
+    int ok = 0, recusadas = 0;
+    while (seq.ativa) {
+      uint8_t novo;
+      if (xQueueReceive(qFecho, &novo, pdMS_TO_TICKS(seq.falta(millis()))) == pdTRUE) {
+        int antes = seq.pedir(novo);
+        Serial.printf("# FECHO %s: substituido por %s ao fim de %d tramas\n", pedido ? "trancar" : "destrancar",
+                      novo ? "trancar" : "destrancar", antes);
+        pedido = novo; ok = recusadas = 0;
+        continue;
+      }
+      uint8_t d[4];
+      if (!seq.proxima(millis(), d)) continue;
+      CanFrame f = {}; f.identifier = SequenciaFecho::ID; f.extd = 0; f.data_length_code = 4;
+      memcpy(f.data, d, 4);
+      if (ESP32Can.writeFrame(f, 5)) { ok++; canTxOk = canTxOk + 1; } else { recusadas++; canTxFail = canTxFail + 1; }
+    }
+    // writeFrame só põe na fila: espera que saia tudo antes de mudar de modo (no máximo 200 ms).
+    twai_status_info_t st = {};
+    for (int i = 0; i < 20 && twai_get_status_info(&st) == ESP_OK && st.msgs_to_tx > 0; i++) vTaskDelay(pdMS_TO_TICKS(10));
+    twai_get_status_info(&st);
+    unsigned long falhadas = st.tx_failed_count - st0.tx_failed_count;
+    if (!eraNormal) { canMudarModo(false); canSoFecho = false; }
+    xSemaphoreGive(canModoMx);
+    Serial.printf("# FECHO %s: %d tramas enviadas", pedido ? "trancar" : "destrancar", ok);
+    if (recusadas || falhadas || st.msgs_to_tx)
+      Serial.printf(" (ERROS: %d recusadas, %lu falhadas no bus, %lu por sair)", recusadas, falhadas, (unsigned long)st.msgs_to_tx);
+    Serial.printf(" [%lu ms]\n", (unsigned long)millis());
   }
 }
 
@@ -601,6 +681,7 @@ static void handleCommand(const char *c) {
   if (c[0] == 'h') {                       // h11[,ms]: manter KD11 até 'h0' (no máximo 5 s, ou ms até 60 s); h0: largar
     int kd = 0, ms = 5000;
     if (sscanf(c + 1, "%d,%d", &kd, &ms) < 1) return;
+    arranqueCancelar("comando da serie", kd);   // como os comandos da app e do CAN
     if (kd == 0) { releaseSeq++; Serial.println("# PC817 a largar"); return; }
     queuePress(kd, constrain(ms, HOLD_MIN, 60000), true);
     return;
@@ -609,6 +690,7 @@ static void handleCommand(const char *c) {
     int kd = 0, ms = 0;
     if (sscanf(c + 1, "%d,%d", &kd, &ms) < 1) return;
     if (ms != 0 && (ms < 30 || ms > 1000)) { Serial.printf("# PC817 pedido invalido: %s\n", c); return; }
+    arranqueCancelar("comando da serie", kd);   // como os comandos da app e do CAN
     queuePress(kd, ms, false);
     return;
   }
@@ -760,6 +842,7 @@ static void bleAvisaCarro() {
 }
 
 static void samplerTask(void *);
+static bool marcaNvs = false;              // a marca "ECON aceso pela pausa do compressor" tal como está na memória
 
 static void decoderTask(void *) {
   // A série é iniciada aqui (núcleo 0) para a interrupção da UART ficar fora do núcleo que amostra.
@@ -774,9 +857,11 @@ static void decoderTask(void *) {
   Serial.printf("# estado agora: DATA=%d CLK=%d CE=%d DO=%d STR=%d\n", s0 & 1, (s0 >> 1) & 1, (s0 >> 2) & 1, (s0 >> 3) & 1, (s0 >> 4) & 1);
   // O BLE e o CAN arrancam aqui (núcleo 0) e antes da amostragem: a samplerTask ocupa o núcleo 1 a 100 % e desliga as
   // interrupções desse núcleo até 60 ms; o Bluetooth está fixo no núcleo 0 (sdkconfig).
+  if (marcaNvs) Serial.println("# AUTO marca do ECON na memoria: repoe-o no proximo arranque do motor, antes do resto");
   bleInicio();
   canStart(false);                               // começa só a ouvir
   xTaskCreatePinnedToCore(canTask, "can", 4096, nullptr, 1, nullptr, 0);
+  xTaskCreatePinnedToCore(fechoTask, "fecho", 3072, nullptr, 2, nullptr, 0);
   xTaskCreatePinnedToCore(samplerTask, "smp", 4096, nullptr, configMAX_PRIORITIES - 1, nullptr, 1);
   for (;;) {
     while (Serial.available()) {
@@ -798,7 +883,15 @@ static void decoderTask(void *) {
     int kdArr = autom.passo(clima, agora, !teclasACaminho(), s);
     arrGerViva = autom.geracaoViva();
     if (kdArr) queuePress(kdArr, 0, false, arrGerViva);
+    bool marca = autom.marca;
     xSemaphoreGive(arrMx);
+    if (marca != marcaNvs) {                 // fora do arrMx (o guardarMx vem sempre antes dele)
+      xSemaphoreTake(guardarMx, portMAX_DELAY);
+      bool ok = prefs.putBool("pausaEcon", marca) == 1;
+      xSemaphoreGive(guardarMx);
+      marcaNvs = marca;
+      Serial.printf("# AUTO marca do ECON %s%s\n", marca ? "gravada" : "apagada", ok ? "" : ": ERRO a gravar");
+    }
     atualizarEstado();                       // também sem blocos: o bit "teclas a caminho" muda sem o bus mexer
     bleAvisaEstado();
     bleAvisaCarro();
@@ -831,6 +924,8 @@ void setup() {
   arrMx = xSemaphoreCreateMutex();
   guardarMx = xSemaphoreCreateMutex();
   carroMx = xSemaphoreCreateMutex();
+  canModoMx = xSemaphoreCreateMutex();
+  qFecho = xQueueCreate(1, sizeof(uint8_t));
   arranque.log = arranqueLog;
   autom.log = autoLog;
   autom.apl.log = autoAplLog;
@@ -844,6 +939,9 @@ void setup() {
     if (q == OITO_AUTOM) memcpy(oitoBytes(q), ConfigAutomacoes::normalizar(a).b, 8);
     else memcpy(oitoBytes(q), ConfigArranque::normalizar(a).b, 8);
   }
+  // O ECON ficou aceso pela pausa do compressor e não se viu apagado: repõe-se no próximo arranque do motor.
+  marcaNvs = prefs.isKey("pausaEcon") && prefs.getBool("pausaEcon", false);
+  if (marcaNvs) autom.marcaGravada();
   disableCore1WDT();
   xTaskCreatePinnedToCore(decoderTask, "dec", 8192, nullptr, 2, nullptr, 0);
   xTaskCreatePinnedToCore(pressTask, "prs", 3072, nullptr, 1, nullptr, 0);

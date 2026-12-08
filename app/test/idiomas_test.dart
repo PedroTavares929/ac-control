@@ -16,12 +16,13 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Fontes verdadeiras (a de teste mede tudo em quadrados): Archivo e, para o cirílico, a Roboto do Flutter.
 Future<void> carregarFontes() async {
   Future<ByteData> ler(String p) async => ByteData.sublistView(await File(p).readAsBytes());
   await (FontLoader('Archivo')..addFont(ler('assets/fonts/Archivo.ttf'))).load();
-  final raiz = Platform.environment['FLUTTER_ROOT'] ?? File(Platform.resolvedExecutable).parent.parent.parent.parent.parent.path;
+  final raiz = Platform.environment['FLUTTER_ROOT']!;
   final roboto = FontLoader('Roboto');
   for (final n in ['Regular', 'Medium', 'Bold']) {
     roboto.addFont(ler('$raiz/bin/cache/artifacts/material_fonts/Roboto-$n.ttf'));
@@ -169,6 +170,72 @@ void main() {
       }, timeout: limite);
     });
   }
+
+  group('a app inteira', () {
+    Future<SharedPreferences> abrir(WidgetTester tester, Locale doTelemovel) async {
+      tester.view.physicalSize = const Size(412, 915);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      tester.platformDispatcher.localesTestValue = [doTelemovel];
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(App(prefs: prefs));
+      await tester.pump(const Duration(seconds: 3));
+      return prefs;
+    }
+
+    /// Meio segundo, em passos (as folhas animam-se em vários frames).
+    Future<void> passar(WidgetTester tester) async {
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    Future<void> fechar(WidgetTester tester) async {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 15));
+    }
+
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    final ru = lookupAppLocalizations(const Locale('ru'));
+
+    testWidgets('telemóvel em alemão: inglês', (tester) async {
+      await abrir(tester, const Locale('de', 'DE'));
+      expect(find.text(en.ligarIntro), findsOneWidget);
+      await fechar(tester);
+    });
+
+    testWidgets('telemóvel em russo; a engrenagem muda a língua e grava-a', (tester) async {
+      final prefs = await abrir(tester, const Locale('ru', 'RU'));
+      expect(find.text(ru.ligarIntro), findsOneWidget);
+      // Engrenagem do ecrã de ligação → Português.
+      await tester.tap(find.byTooltip(ru.definicoes));
+      await passar(tester);
+      await tester.tap(find.text('Português'));
+      await passar(tester);
+      expect(find.text(pt.ligarIntro), findsOneWidget);
+      expect(prefs.getString('idioma'), 'pt');
+      // Liga ao simulado: o registo sai em português.
+      await tester.tap(find.text(pt.carroSimulado));
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.text(pt.navClima), findsOneWidget);
+      await tester.tap(find.text(pt.navRegisto));
+      await passar(tester);
+      expect(find.textContaining(pt.regLigadoAoCarro), findsOneWidget);
+      // Engrenagem do clima → Automático: volta ao russo e apaga a escolha.
+      await tester.tap(find.text(pt.navClima));
+      await passar(tester);
+      await tester.tap(find.byTooltip(pt.definicoes));
+      await passar(tester);
+      await tester.tap(find.text(pt.idiomaAutomatico));
+      await passar(tester);
+      expect(find.text(ru.navClima), findsOneWidget);
+      expect(prefs.getString('idioma'), isNull);
+      await fechar(tester);
+    });
+  });
 
   test('o registo e os avisos saem na língua dos textos', () async {
     final sim = PainelSimulado(random: Random(1), probFalha: 0);

@@ -100,6 +100,11 @@ class BarraEstado extends StatelessWidget {
               ),
             ),
             if (c.ligacao == EstadoLigacao.ligado) Sinal(rssi: rssi),
+            IconButton(
+              tooltip: t.definicoes,
+              onPressed: () => mostrarIdioma(context, c),
+              icon: const Icon(Icons.settings_outlined, color: Cor.nevoa),
+            ),
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_vert, color: Cor.nevoa),
               color: Cor.consolaAlta,

@@ -206,5 +206,6 @@
   "faltaVentManual": "manual fan",
   "faltaVent": "fan ({v})",
   "faltaBanco": "{lado, select, esq{driver's} other{passenger's}} seat",
-  "avisoNaoConfirmou": "The car didn't confirm the choice. It will be sent again on the next connection."
+  "avisoNaoConfirmou": "The car didn't confirm the choice. It will be sent again on the next connection.",
+  "definicoes": "Settings"
 }

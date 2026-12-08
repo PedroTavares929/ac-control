@@ -822,4 +822,7 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get avisoNaoConfirmou =>
       'O carro não confirmou a escolha. Vai outra vez na próxima ligação.';
+
+  @override
+  String get definicoes => 'Definições';
 }

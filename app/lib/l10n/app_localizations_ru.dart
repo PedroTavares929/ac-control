@@ -825,4 +825,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get avisoNaoConfirmou =>
       'Машина не подтвердила выбор. Повторная отправка — при следующем подключении.';
+
+  @override
+  String get definicoes => 'Настройки';
 }

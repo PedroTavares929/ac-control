@@ -595,5 +595,6 @@
       }
     }
   },
-  "avisoNaoConfirmou": "O carro não confirmou a escolha. Vai outra vez na próxima ligação."
+  "avisoNaoConfirmou": "O carro não confirmou a escolha. Vai outra vez na próxima ligação.",
+  "definicoes": "Definições"
 }

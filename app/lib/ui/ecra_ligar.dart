@@ -27,6 +27,14 @@ class EcraLigar extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Align(
+                alignment: Alignment.topRight,
+                child: IconButton(
+                  tooltip: t.definicoes,
+                  onPressed: () => mostrarIdioma(context, c),
+                  icon: const Icon(Icons.settings_outlined, color: Cor.nevoa),
+                ),
+              ),
               const Spacer(),
               Center(child: CustomPaint(size: const Size(150, 260), painter: CarroPainter())),
               const SizedBox(height: 36),

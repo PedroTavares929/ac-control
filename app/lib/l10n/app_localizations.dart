@@ -1338,6 +1338,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'O carro não confirmou a escolha. Vai outra vez na próxima ligação.'**
   String get avisoNaoConfirmou;
+
+  /// No description provided for @definicoes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Definições'**
+  String get definicoes;
 }
 
 class _AppLocalizationsDelegate

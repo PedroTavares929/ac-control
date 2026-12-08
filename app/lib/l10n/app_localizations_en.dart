@@ -818,4 +818,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get avisoNaoConfirmou =>
       'The car didn\'t confirm the choice. It will be sent again on the next connection.';
+
+  @override
+  String get definicoes => 'Settings';
 }

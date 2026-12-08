@@ -184,16 +184,17 @@ class CabecalhoAr extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final nota = c.aDesembaciar ? t.arNotaDesembaciar : (c.emAuto ? t.arNotaAuto : dica);
+    // O título nunca se corta: se a nota não couber ao lado, passa para a linha de baixo.
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.end,
+        spacing: 8,
+        runSpacing: 2,
         children: [
-          Expanded(
-            child: Text(t.arTitulo, maxLines: 1, overflow: TextOverflow.ellipsis, style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
-          ),
-          const SizedBox(width: 8),
-          Flexible(child: Text(nota, textAlign: TextAlign.end, style: archivo(13, largura: 90, cor: Cor.nevoa))),
+          Text(t.arTitulo, style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
+          Text(nota, style: archivo(13, largura: 90, cor: Cor.nevoa)),
         ],
       ),
     );

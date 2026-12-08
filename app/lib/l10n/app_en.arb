@@ -348,5 +348,18 @@
   "regPortasTrancar": "Lock the doors",
   "regPortasDestrancar": "Unlock the doors",
   "simPortasTrancadas": "Doors locked from the app (alarm armed).",
-  "simPortasDestrancadas": "Doors unlocked."
+  "simPortasDestrancadas": "Doors unlocked.",
+  "aparenciaTitulo": "Appearance",
+  "aparenciaNota": "Where the air goes: {modo}",
+  "aparenciaSeccaoAr": "Where the air goes",
+  "aparenciaSeccaoArNota": "Only changes the drawing at the top; air intake, A/C and defrost stay the same.",
+  "aparenciaModoCorte": "Side view",
+  "aparenciaModoCorteNota": "The cabin seen from the side, with air flowing to the glass, face and feet.",
+  "aparenciaModoCorrentes": "Three streams",
+  "aparenciaModoCorrentesNota": "Three wide bands, top to bottom: glass, face, feet.",
+  "aparenciaModoCondutor": "Driver's seat",
+  "aparenciaModoCondutorNota": "The dashboard seen from the seat, with air blowing towards you.",
+  "aparenciaModoArrumado": "Tidy",
+  "aparenciaModoArrumadoNota": "A single three-part bar. Compact, little illustration.",
+  "aparenciaEscolhido": "Selected"
 }

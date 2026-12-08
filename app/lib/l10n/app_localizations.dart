@@ -2190,6 +2190,84 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Portas destrancadas.'**
   String get simPortasDestrancadas;
+
+  /// No description provided for @aparenciaTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aparência'**
+  String get aparenciaTitulo;
+
+  /// No description provided for @aparenciaNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para onde vai o ar: {modo}'**
+  String aparenciaNota(String modo);
+
+  /// No description provided for @aparenciaSeccaoAr.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para onde vai o ar'**
+  String get aparenciaSeccaoAr;
+
+  /// No description provided for @aparenciaSeccaoArNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só muda o desenho de cima; a entrada de ar, o A/C e o desembaciar ficam iguais.'**
+  String get aparenciaSeccaoArNota;
+
+  /// No description provided for @aparenciaModoCorte.
+  ///
+  /// In pt, this message translates to:
+  /// **'Corte lateral'**
+  String get aparenciaModoCorte;
+
+  /// No description provided for @aparenciaModoCorteNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'O habitáculo visto de lado, com o ar a correr até ao vidro, à cara e aos pés.'**
+  String get aparenciaModoCorteNota;
+
+  /// No description provided for @aparenciaModoCorrentes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Três correntes'**
+  String get aparenciaModoCorrentes;
+
+  /// No description provided for @aparenciaModoCorrentesNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Três faixas largas, de cima para baixo: vidro, cara, pés.'**
+  String get aparenciaModoCorrentesNota;
+
+  /// No description provided for @aparenciaModoCondutor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Do lugar do condutor'**
+  String get aparenciaModoCondutor;
+
+  /// No description provided for @aparenciaModoCondutorNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'O tablier visto do banco, com o ar a soprar na tua direção.'**
+  String get aparenciaModoCondutorNota;
+
+  /// No description provided for @aparenciaModoArrumado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arrumado'**
+  String get aparenciaModoArrumado;
+
+  /// No description provided for @aparenciaModoArrumadoNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Uma só barra de três partes. Compacto, pouca ilustração.'**
+  String get aparenciaModoArrumadoNota;
+
+  /// No description provided for @aparenciaEscolhido.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolhido'**
+  String get aparenciaEscolhido;
 }
 
 class _AppLocalizationsDelegate

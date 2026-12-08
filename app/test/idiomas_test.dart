@@ -7,6 +7,9 @@ import 'package:climatronic/l10n/textos.dart';
 import 'package:climatronic/main.dart';
 import 'package:climatronic/painel/modelo.dart';
 import 'package:climatronic/painel/simulado.dart';
+import 'package:climatronic/controlo/regras_ar.dart';
+import 'package:climatronic/ui/ar/zona_ar.dart';
+import 'package:climatronic/ui/ecra_aparencia.dart';
 import 'package:climatronic/ui/ecra_automacoes.dart';
 import 'package:climatronic/ui/ecra_clima.dart';
 import 'package:climatronic/ui/ecra_favoritos.dart';
@@ -214,6 +217,59 @@ void main() {
         m.fechar();
         await tester.pump(const Duration(seconds: 10));
       }, timeout: limite);
+
+      testWidgets('Mais → Aparência cabe', (tester) async {
+        final m = await montar(tester, lingua);
+        final t = lookupAppLocalizations(Locale(lingua));
+        Future<void> passar() async {
+          for (var i = 0; i < 8; i++) {
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+        }
+
+        await tester.tap(find.text(t.navMais));
+        await passar();
+        expect(cortados(tester, m), isEmpty);
+        await tester.tap(find.text(t.aparenciaTitulo));
+        await passar();
+        expect(find.text(t.aparenciaSeccaoArNota), findsOneWidget);
+        expect(cortados(tester, m), isEmpty);
+        await tester.drag(find.descendant(of: find.byType(EcraAparencia), matching: find.byType(ListView)), const Offset(0, -3000));
+        await tester.pump();
+        expect(find.text(t.aparenciaModoArrumado), findsOneWidget);
+        expect(cortados(tester, m), isEmpty);
+        m.fechar();
+        await tester.pump(const Duration(seconds: 10));
+      }, timeout: limite);
+
+      for (final modo in ModoAr.values) {
+        testWidgets('"Para onde vai o ar" (${modo.name}) cabe: cara + pés, AUTO e a desembaciar', (tester) async {
+          final m = await montar(tester, lingua);
+          await m.c.mudarModoAr(modo);
+          Future<void> verificar(String estado) async {
+            await tester.pump(const Duration(seconds: 2));
+            await tester.ensureVisible(find.byType(ZonaAr));
+            await tester.pump(const Duration(milliseconds: 300));
+            expect(find.descendant(of: find.byType(ZonaAr), matching: find.byType(DistribuicaoAr)), findsOneWidget);
+            expect(cortados(tester, m), isEmpty, reason: estado);
+          }
+
+          m.c.tocarSaida(SaidaAr.cara);
+          await tester.pump(const Duration(seconds: 2));
+          m.c.tocarSaida(SaidaAr.pes);
+          await verificar('cara + pés');
+          expect(m.c.estadoSaida(SaidaAr.cara), EstadoSaida.aberta);
+          expect(m.c.estadoSaida(SaidaAr.pes), EstadoSaida.aberta);
+          m.c.tecla(Kd.autoEsq);
+          await verificar('AUTO');
+          expect(m.c.emAuto, isTrue);
+          m.c.tecla(Kd.desembFrente);
+          await verificar('a desembaciar');
+          expect(m.c.aDesembaciar, isTrue);
+          m.fechar();
+          await tester.pump(const Duration(seconds: 10));
+        }, timeout: limite);
+      }
     });
   }
 

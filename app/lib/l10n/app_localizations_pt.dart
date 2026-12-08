@@ -1341,4 +1341,50 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get simPortasDestrancadas => 'Portas destrancadas.';
+
+  @override
+  String get aparenciaTitulo => 'Aparência';
+
+  @override
+  String aparenciaNota(String modo) {
+    return 'Para onde vai o ar: $modo';
+  }
+
+  @override
+  String get aparenciaSeccaoAr => 'Para onde vai o ar';
+
+  @override
+  String get aparenciaSeccaoArNota =>
+      'Só muda o desenho de cima; a entrada de ar, o A/C e o desembaciar ficam iguais.';
+
+  @override
+  String get aparenciaModoCorte => 'Corte lateral';
+
+  @override
+  String get aparenciaModoCorteNota =>
+      'O habitáculo visto de lado, com o ar a correr até ao vidro, à cara e aos pés.';
+
+  @override
+  String get aparenciaModoCorrentes => 'Três correntes';
+
+  @override
+  String get aparenciaModoCorrentesNota =>
+      'Três faixas largas, de cima para baixo: vidro, cara, pés.';
+
+  @override
+  String get aparenciaModoCondutor => 'Do lugar do condutor';
+
+  @override
+  String get aparenciaModoCondutorNota =>
+      'O tablier visto do banco, com o ar a soprar na tua direção.';
+
+  @override
+  String get aparenciaModoArrumado => 'Arrumado';
+
+  @override
+  String get aparenciaModoArrumadoNota =>
+      'Uma só barra de três partes. Compacto, pouca ilustração.';
+
+  @override
+  String get aparenciaEscolhido => 'Escolhido';
 }

@@ -955,5 +955,25 @@
   "regPortasTrancar": "Trancar as portas",
   "regPortasDestrancar": "Destrancar as portas",
   "simPortasTrancadas": "Portas trancadas pela app (alarme armado).",
-  "simPortasDestrancadas": "Portas destrancadas."
+  "simPortasDestrancadas": "Portas destrancadas.",
+  "aparenciaTitulo": "Aparência",
+  "aparenciaNota": "Para onde vai o ar: {modo}",
+  "aparenciaSeccaoAr": "Para onde vai o ar",
+  "aparenciaSeccaoArNota": "Só muda o desenho de cima; a entrada de ar, o A/C e o desembaciar ficam iguais.",
+  "aparenciaModoCorte": "Corte lateral",
+  "aparenciaModoCorteNota": "O habitáculo visto de lado, com o ar a correr até ao vidro, à cara e aos pés.",
+  "aparenciaModoCorrentes": "Três correntes",
+  "aparenciaModoCorrentesNota": "Três faixas largas, de cima para baixo: vidro, cara, pés.",
+  "aparenciaModoCondutor": "Do lugar do condutor",
+  "aparenciaModoCondutorNota": "O tablier visto do banco, com o ar a soprar na tua direção.",
+  "aparenciaModoArrumado": "Arrumado",
+  "aparenciaModoArrumadoNota": "Uma só barra de três partes. Compacto, pouca ilustração.",
+  "aparenciaEscolhido": "Escolhido",
+  "@aparenciaNota": {
+    "placeholders": {
+      "modo": {
+        "type": "String"
+      }
+    }
+  }
 }

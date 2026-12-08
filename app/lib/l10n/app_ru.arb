@@ -348,5 +348,18 @@
   "regPortasTrancar": "Запереть двери",
   "regPortasDestrancar": "Отпереть двери",
   "simPortasTrancadas": "Двери заперты через приложение (сигнализация включена).",
-  "simPortasDestrancadas": "Двери отперты."
+  "simPortasDestrancadas": "Двери отперты.",
+  "aparenciaTitulo": "Оформление",
+  "aparenciaNota": "Куда идёт воздух: {modo}",
+  "aparenciaSeccaoAr": "Куда идёт воздух",
+  "aparenciaSeccaoArNota": "Меняется только рисунок сверху; забор воздуха, кондиционер и обдув стекла остаются как есть.",
+  "aparenciaModoCorte": "В разрезе",
+  "aparenciaModoCorteNota": "Салон сбоку: воздух идёт к стеклу, к лицу и к ногам.",
+  "aparenciaModoCorrentes": "Три потока",
+  "aparenciaModoCorrentesNota": "Три широкие полосы сверху вниз: стекло, лицо, ноги.",
+  "aparenciaModoCondutor": "С места водителя",
+  "aparenciaModoCondutorNota": "Торпедо с водительского места, воздух дует на тебя.",
+  "aparenciaModoArrumado": "Компактно",
+  "aparenciaModoArrumadoNota": "Одна полоса из трёх частей. Компактно, почти без рисунка.",
+  "aparenciaEscolhido": "Выбрано"
 }

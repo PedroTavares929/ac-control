@@ -1346,4 +1346,50 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get simPortasDestrancadas => 'Двери отперты.';
+
+  @override
+  String get aparenciaTitulo => 'Оформление';
+
+  @override
+  String aparenciaNota(String modo) {
+    return 'Куда идёт воздух: $modo';
+  }
+
+  @override
+  String get aparenciaSeccaoAr => 'Куда идёт воздух';
+
+  @override
+  String get aparenciaSeccaoArNota =>
+      'Меняется только рисунок сверху; забор воздуха, кондиционер и обдув стекла остаются как есть.';
+
+  @override
+  String get aparenciaModoCorte => 'В разрезе';
+
+  @override
+  String get aparenciaModoCorteNota =>
+      'Салон сбоку: воздух идёт к стеклу, к лицу и к ногам.';
+
+  @override
+  String get aparenciaModoCorrentes => 'Три потока';
+
+  @override
+  String get aparenciaModoCorrentesNota =>
+      'Три широкие полосы сверху вниз: стекло, лицо, ноги.';
+
+  @override
+  String get aparenciaModoCondutor => 'С места водителя';
+
+  @override
+  String get aparenciaModoCondutorNota =>
+      'Торпедо с водительского места, воздух дует на тебя.';
+
+  @override
+  String get aparenciaModoArrumado => 'Компактно';
+
+  @override
+  String get aparenciaModoArrumadoNota =>
+      'Одна полоса из трёх частей. Компактно, почти без рисунка.';
+
+  @override
+  String get aparenciaEscolhido => 'Выбрано';
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../controlo/controlador.dart';
 import '../l10n/textos.dart';
 import '../painel/simulado.dart';
+import 'ecra_aparencia.dart';
 import 'ecra_clima.dart';
 import 'ecra_estatisticas.dart';
 import 'ecra_registo.dart';
@@ -62,6 +63,15 @@ class EcraMais extends StatelessWidget {
           titulo: t.maisCarro,
           nota: '${sim == null ? t.carro : t.carroSimulado} · $estado',
           aoTocar: () => _abrir(context, EcraCarro(c: c, simulado: sim != null)),
+        ),
+        ValueListenableBuilder(
+          valueListenable: c.modoAr,
+          builder: (context, modo, _) => _Entrada(
+            icone: Icons.palette_outlined,
+            titulo: t.aparenciaTitulo,
+            nota: t.aparenciaNota(nomeModoAr(t, modo)),
+            aoTocar: () => _abrir(context, EcraAparencia(c: c)),
+          ),
         ),
         _Entrada(icone: Icons.translate, titulo: t.menuIdioma, nota: idioma, aoTocar: () => mostrarIdioma(context, c)),
         if (sim case final sim?)
@@ -167,8 +177,8 @@ class _Interior extends StatelessWidget {
 }
 
 /// Um ecrã de texto aberto a partir de "Mais": voltar, título e o conteúdo.
-class _Pagina extends StatelessWidget {
-  const _Pagina({required this.titulo, required this.children});
+class PaginaMais extends StatelessWidget {
+  const PaginaMais({super.key, required this.titulo, required this.children});
 
   final String titulo;
   final List<Widget> children;
@@ -209,7 +219,7 @@ class EcraCarro extends StatelessWidget {
     final t = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: c,
-      builder: (context, _) => _Pagina(
+      builder: (context, _) => PaginaMais(
         titulo: t.maisCarro,
         children: [
           Container(
@@ -374,7 +384,7 @@ class EcraSobre extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    return _Pagina(
+    return PaginaMais(
       titulo: t.maisSobre,
       children: [
         Text(t.carro, style: archivo(20, largura: 105, peso: 650)),

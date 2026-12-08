@@ -24,6 +24,25 @@ enum EstadoLigacao { semCarro, aProcurar, aLigar, ligado, trancado }
 
 enum TipoRegisto { app, painel, aviso, ligacao }
 
+/// Como se desenha a distribuição de "Para onde vai o ar" no ecrã do clima (escolhido em Mais → Aparência).
+/// Só muda a parte de cima (vidro, cara, pés); a de baixo é sempre a mesma (`ControlosArComuns`).
+enum ModoAr {
+  /// A: o habitáculo visto de lado, com o ar a correr pelos caminhos.
+  corte,
+
+  /// B: três faixas (vidro, cara, pés) com o ar a correr na que está aberta.
+  correntes,
+
+  /// C: o tablier visto do banco do condutor (para-brisas, saídas, pés).
+  condutor,
+
+  /// D: uma barra de três partes e o resto em linhas com nome.
+  arrumado;
+
+  /// O modo guardado; qualquer outra coisa (nada, um modo que já não existe) dá o corte.
+  static ModoAr ler(String? nome) => values.where((m) => m.name == nome).firstOrNull ?? corte;
+}
+
 class EntradaRegisto {
   const EntradaRegisto(this.hora, this.tipo, this.texto);
   final DateTime hora;
@@ -78,6 +97,7 @@ class Controlador extends ChangeNotifier {
     if (bytes != null) arranqueNoCarro = Arranque.deBytes([for (final x in bytes.split(',')) int.tryParse(x) ?? 0]);
     final i = arquivo.ler(_kIdioma);
     idioma.value = idiomas.contains(i) ? i : null;
+    modoAr.value = ModoAr.ler(arquivo.ler(_kModoAr));
     unawaited(arquivo.escrever('favorito_ao_ligar', null)); // substituído pelo arranque no ESP32
     auto = Automatismos._(this);
     _subs.add(link.carro.listen(auto._noCarro));
@@ -96,6 +116,7 @@ class Controlador extends ChangeNotifier {
   static const _kArranquePorEnviar = 'arranque_por_enviar'; // o id do carro a que se destina (null = nada por enviar)
   static const _kArranqueCarro = 'arranque_carro';         // os 8 bytes que o carro tem (para "outra configuração")
   static const _kIdioma = 'idioma';
+  static const _kModoAr = 'modo_ar';
 
   /// A configuração guardada no carro não é nenhum dos favoritos.
   static const arranqueOutro = '__outro__';
@@ -136,6 +157,14 @@ class Controlador extends ChangeNotifier {
   Future<void> mudarIdioma(String? codigo) async {
     idioma.value = idiomas.contains(codigo) ? codigo : null;
     await arquivo.escrever(_kIdioma, idioma.value);
+  }
+
+  /// Como se desenha "Para onde vai o ar"; guardado no telemóvel, lido ao abrir a app.
+  final modoAr = ValueNotifier<ModoAr>(ModoAr.corte);
+
+  Future<void> mudarModoAr(ModoAr m) async {
+    modoAr.value = m;
+    await arquivo.escrever(_kModoAr, m.name);
   }
 
   // Configuração ao ligar o motor (guardada no ESP32).
@@ -1052,6 +1081,7 @@ class Controlador extends ChangeNotifier {
     auto._fechar();
     _avisos.close();
     idioma.dispose();
+    modoAr.dispose();
     super.dispose();
   }
 }

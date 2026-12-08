@@ -13,7 +13,6 @@ import 'package:climatronic/ui/animacao/entrada_nova.dart';
 import 'package:climatronic/ui/animacao/numero_rolante.dart';
 import 'package:climatronic/ui/ecra_ligar.dart';
 import 'package:climatronic/ui/tema.dart';
-import 'package:climatronic/ui/ventilacao.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -75,13 +74,6 @@ Future<void> fechar(WidgetTester tester, Controlador c, PainelSimulado sim) asyn
   await tester.pump(const Duration(seconds: 10));
 }
 
-/// A risca de luz do botão com este nome.
-Color corDaRisca(WidgetTester tester, String nome) {
-  final led = find.descendant(of: find.widgetWithText(InkWell, nome), matching: find.byType(LuzLed));
-  final caixa = find.descendant(of: led, matching: find.byType(Container));
-  return ((tester.widget<Container>(caixa.first).decoration as BoxDecoration?)?.color)!;
-}
-
 void main() {
   setUpAll(carregarFontes);
   final t = lookupAppLocalizations(const Locale('pt'));
@@ -93,10 +85,12 @@ void main() {
     await tester.pump();
     final condutor = find.byType(NumeroRolante).first;
     expect(find.descendant(of: condutor, matching: find.text(t.temp(antes + 1, Unidade.c))), findsOneWidget);
-    // A risca do LED também chega logo ao fim.
-    await tester.tap(find.text('ECON'));
+    // O A/C também muda logo.
+    await tester.ensureVisible(find.text(t.arAC));
     await tester.pump();
-    expect(corDaRisca(tester, 'ECON'), Cor.tinta);
+    await tester.tap(find.text(t.arAC));
+    await tester.pump();
+    expect(find.text(t.arACDesligado), findsOneWidget);
     // Em repouso (o painel já respondeu), nada pede frames: a ventoinha está parada.
     await tester.pump(const Duration(seconds: 8));
     expect(tester.binding.transientCallbackCount, 0);
@@ -209,7 +203,8 @@ void main() {
     c.definir(Campo.ventilacao, 3);
     await tester.pump(const Duration(seconds: 3));
     c.definir(Campo.ventilacao, 10);
-    await tester.tap(find.text('ECON'));
+    await tester.ensureVisible(find.text(t.arAC));
+    await tester.tap(find.text(t.arAC));
     await filme('5_vent', passos);
     await tester.pump(const Duration(seconds: 3));
 

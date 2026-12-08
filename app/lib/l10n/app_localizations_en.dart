@@ -442,6 +442,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arTitulo => 'Air distribution';
 
   @override
+  String get arSaidaVidro => 'Windscreen';
+
+  @override
+  String get arSaidaCara => 'Face';
+
+  @override
+  String get arSaidaPes => 'Feet';
+
+  @override
+  String get arADica => 'tap a zone';
+
+  @override
+  String get arEtiquetaAuto => 'auto';
+
+  @override
+  String get arNotaDesembaciar => 'defrosting';
+
+  @override
+  String get arNotaAuto => 'chosen by AUTO';
+
+  @override
+  String get arCDica => 'tap the glass, dash or floor';
+
+  @override
+  String get arDDica => 'pick several';
+
+  @override
+  String get arUltimaSaida => 'One vent always stays open';
+
+  @override
+  String get arEntrada => 'Air intake';
+
+  @override
+  String get arEntradaFora => 'outside air';
+
+  @override
+  String get arEntradaAuto => 'auto';
+
+  @override
+  String get arEntradaRecircular => 'recirculate';
+
+  @override
+  String get arAC => 'A/C';
+
+  @override
+  String get arACLigado => 'on';
+
+  @override
+  String get arACDesligado => 'off (ECON)';
+
+  @override
+  String get arDesembFrente => 'Front';
+
+  @override
+  String get arDesembFrenteNota => 'defrost';
+
+  @override
+  String get arDesembTras => 'Rear';
+
+  @override
+  String get arDesembTrasNota => 'window';
+
+  @override
+  String get arBDica => 'tap a strip';
+
+  @override
+  String get arBAberta => 'open';
+
+  @override
+  String get arBFechada => 'closed';
+
+  @override
+  String get arBAuto => 'opened by AUTO';
+
+  @override
   String get botaoParaBrisas => 'Windscreen';
 
   @override
@@ -1262,4 +1337,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get simPortasDestrancadas => 'Doors unlocked.';
+
+  @override
+  String get aparenciaTitulo => 'Appearance';
+
+  @override
+  String aparenciaNota(String modo) {
+    return 'Where the air goes: $modo';
+  }
+
+  @override
+  String get aparenciaSeccaoAr => 'Air distribution';
+
+  @override
+  String get aparenciaSeccaoArNota =>
+      'Only changes the drawing at the top; air intake, A/C and defrost stay the same.';
+
+  @override
+  String get aparenciaModoCorte => 'Side view';
+
+  @override
+  String get aparenciaModoCorteNota =>
+      'The cabin seen from the side, with air flowing to the glass, face and feet.';
+
+  @override
+  String get aparenciaModoCorrentes => 'Three streams';
+
+  @override
+  String get aparenciaModoCorrentesNota =>
+      'Three wide bands, top to bottom: glass, face, feet.';
+
+  @override
+  String get aparenciaModoCondutor => 'Driver\'s seat';
+
+  @override
+  String get aparenciaModoCondutorNota =>
+      'The dashboard seen from the seat, with air blowing towards you.';
+
+  @override
+  String get aparenciaModoArrumado => 'Tidy';
+
+  @override
+  String get aparenciaModoArrumadoNota =>
+      'A single three-part bar. Compact, little illustration.';
+
+  @override
+  String get aparenciaEscolhido => 'Selected';
 }

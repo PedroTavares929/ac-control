@@ -823,6 +823,156 @@ abstract class AppLocalizations {
   /// **'Para onde vai o ar'**
   String get arTitulo;
 
+  /// No description provided for @arSaidaVidro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vidro'**
+  String get arSaidaVidro;
+
+  /// No description provided for @arSaidaCara.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cara'**
+  String get arSaidaCara;
+
+  /// No description provided for @arSaidaPes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pés'**
+  String get arSaidaPes;
+
+  /// No description provided for @arADica.
+  ///
+  /// In pt, this message translates to:
+  /// **'toca numa zona'**
+  String get arADica;
+
+  /// No description provided for @arEtiquetaAuto.
+  ///
+  /// In pt, this message translates to:
+  /// **'auto'**
+  String get arEtiquetaAuto;
+
+  /// No description provided for @arNotaDesembaciar.
+  ///
+  /// In pt, this message translates to:
+  /// **'a desembaciar'**
+  String get arNotaDesembaciar;
+
+  /// No description provided for @arNotaAuto.
+  ///
+  /// In pt, this message translates to:
+  /// **'escolhido pelo AUTO'**
+  String get arNotaAuto;
+
+  /// No description provided for @arCDica.
+  ///
+  /// In pt, this message translates to:
+  /// **'toca no vidro, no tablier ou nos pés'**
+  String get arCDica;
+
+  /// No description provided for @arDDica.
+  ///
+  /// In pt, this message translates to:
+  /// **'podes juntar várias'**
+  String get arDDica;
+
+  /// No description provided for @arUltimaSaida.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fica sempre uma saída aberta'**
+  String get arUltimaSaida;
+
+  /// No description provided for @arEntrada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrada de ar'**
+  String get arEntrada;
+
+  /// No description provided for @arEntradaFora.
+  ///
+  /// In pt, this message translates to:
+  /// **'ar de fora'**
+  String get arEntradaFora;
+
+  /// No description provided for @arEntradaAuto.
+  ///
+  /// In pt, this message translates to:
+  /// **'auto'**
+  String get arEntradaAuto;
+
+  /// No description provided for @arEntradaRecircular.
+  ///
+  /// In pt, this message translates to:
+  /// **'recircular'**
+  String get arEntradaRecircular;
+
+  /// No description provided for @arAC.
+  ///
+  /// In pt, this message translates to:
+  /// **'A/C'**
+  String get arAC;
+
+  /// No description provided for @arACLigado.
+  ///
+  /// In pt, this message translates to:
+  /// **'ligado'**
+  String get arACLigado;
+
+  /// No description provided for @arACDesligado.
+  ///
+  /// In pt, this message translates to:
+  /// **'desligado (ECON)'**
+  String get arACDesligado;
+
+  /// No description provided for @arDesembFrente.
+  ///
+  /// In pt, this message translates to:
+  /// **'Frente'**
+  String get arDesembFrente;
+
+  /// No description provided for @arDesembFrenteNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'desembaciar'**
+  String get arDesembFrenteNota;
+
+  /// No description provided for @arDesembTras.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trás'**
+  String get arDesembTras;
+
+  /// No description provided for @arDesembTrasNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'óculo'**
+  String get arDesembTrasNota;
+
+  /// No description provided for @arBDica.
+  ///
+  /// In pt, this message translates to:
+  /// **'toca numa faixa'**
+  String get arBDica;
+
+  /// No description provided for @arBAberta.
+  ///
+  /// In pt, this message translates to:
+  /// **'aberto'**
+  String get arBAberta;
+
+  /// No description provided for @arBFechada.
+  ///
+  /// In pt, this message translates to:
+  /// **'fechado'**
+  String get arBFechada;
+
+  /// No description provided for @arBAuto.
+  ///
+  /// In pt, this message translates to:
+  /// **'aberto pelo AUTO'**
+  String get arBAuto;
+
   /// No description provided for @botaoParaBrisas.
   ///
   /// In pt, this message translates to:
@@ -2040,6 +2190,84 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Portas destrancadas.'**
   String get simPortasDestrancadas;
+
+  /// No description provided for @aparenciaTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aparência'**
+  String get aparenciaTitulo;
+
+  /// No description provided for @aparenciaNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para onde vai o ar: {modo}'**
+  String aparenciaNota(String modo);
+
+  /// No description provided for @aparenciaSeccaoAr.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para onde vai o ar'**
+  String get aparenciaSeccaoAr;
+
+  /// No description provided for @aparenciaSeccaoArNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só muda o desenho de cima; a entrada de ar, o A/C e o desembaciar ficam iguais.'**
+  String get aparenciaSeccaoArNota;
+
+  /// No description provided for @aparenciaModoCorte.
+  ///
+  /// In pt, this message translates to:
+  /// **'Corte lateral'**
+  String get aparenciaModoCorte;
+
+  /// No description provided for @aparenciaModoCorteNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'O habitáculo visto de lado, com o ar a correr até ao vidro, à cara e aos pés.'**
+  String get aparenciaModoCorteNota;
+
+  /// No description provided for @aparenciaModoCorrentes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Três correntes'**
+  String get aparenciaModoCorrentes;
+
+  /// No description provided for @aparenciaModoCorrentesNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Três faixas largas, de cima para baixo: vidro, cara, pés.'**
+  String get aparenciaModoCorrentesNota;
+
+  /// No description provided for @aparenciaModoCondutor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Do lugar do condutor'**
+  String get aparenciaModoCondutor;
+
+  /// No description provided for @aparenciaModoCondutorNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'O tablier visto do banco, com o ar a soprar na tua direção.'**
+  String get aparenciaModoCondutorNota;
+
+  /// No description provided for @aparenciaModoArrumado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arrumado'**
+  String get aparenciaModoArrumado;
+
+  /// No description provided for @aparenciaModoArrumadoNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Uma só barra de três partes. Compacto, pouca ilustração.'**
+  String get aparenciaModoArrumadoNota;
+
+  /// No description provided for @aparenciaEscolhido.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolhido'**
+  String get aparenciaEscolhido;
 }
 
 class _AppLocalizationsDelegate

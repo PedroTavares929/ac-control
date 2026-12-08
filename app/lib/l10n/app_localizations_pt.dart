@@ -443,6 +443,81 @@ class AppLocalizationsPt extends AppLocalizations {
   String get arTitulo => 'Para onde vai o ar';
 
   @override
+  String get arSaidaVidro => 'Vidro';
+
+  @override
+  String get arSaidaCara => 'Cara';
+
+  @override
+  String get arSaidaPes => 'Pés';
+
+  @override
+  String get arADica => 'toca numa zona';
+
+  @override
+  String get arEtiquetaAuto => 'auto';
+
+  @override
+  String get arNotaDesembaciar => 'a desembaciar';
+
+  @override
+  String get arNotaAuto => 'escolhido pelo AUTO';
+
+  @override
+  String get arCDica => 'toca no vidro, no tablier ou nos pés';
+
+  @override
+  String get arDDica => 'podes juntar várias';
+
+  @override
+  String get arUltimaSaida => 'Fica sempre uma saída aberta';
+
+  @override
+  String get arEntrada => 'Entrada de ar';
+
+  @override
+  String get arEntradaFora => 'ar de fora';
+
+  @override
+  String get arEntradaAuto => 'auto';
+
+  @override
+  String get arEntradaRecircular => 'recircular';
+
+  @override
+  String get arAC => 'A/C';
+
+  @override
+  String get arACLigado => 'ligado';
+
+  @override
+  String get arACDesligado => 'desligado (ECON)';
+
+  @override
+  String get arDesembFrente => 'Frente';
+
+  @override
+  String get arDesembFrenteNota => 'desembaciar';
+
+  @override
+  String get arDesembTras => 'Trás';
+
+  @override
+  String get arDesembTrasNota => 'óculo';
+
+  @override
+  String get arBDica => 'toca numa faixa';
+
+  @override
+  String get arBAberta => 'aberto';
+
+  @override
+  String get arBFechada => 'fechado';
+
+  @override
+  String get arBAuto => 'aberto pelo AUTO';
+
+  @override
   String get botaoParaBrisas => 'Para-brisas';
 
   @override
@@ -1266,4 +1341,50 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get simPortasDestrancadas => 'Portas destrancadas.';
+
+  @override
+  String get aparenciaTitulo => 'Aparência';
+
+  @override
+  String aparenciaNota(String modo) {
+    return 'Para onde vai o ar: $modo';
+  }
+
+  @override
+  String get aparenciaSeccaoAr => 'Para onde vai o ar';
+
+  @override
+  String get aparenciaSeccaoArNota =>
+      'Só muda o desenho de cima; a entrada de ar, o A/C e o desembaciar ficam iguais.';
+
+  @override
+  String get aparenciaModoCorte => 'Corte lateral';
+
+  @override
+  String get aparenciaModoCorteNota =>
+      'O habitáculo visto de lado, com o ar a correr até ao vidro, à cara e aos pés.';
+
+  @override
+  String get aparenciaModoCorrentes => 'Três correntes';
+
+  @override
+  String get aparenciaModoCorrentesNota =>
+      'Três faixas largas, de cima para baixo: vidro, cara, pés.';
+
+  @override
+  String get aparenciaModoCondutor => 'Do lugar do condutor';
+
+  @override
+  String get aparenciaModoCondutorNota =>
+      'O tablier visto do banco, com o ar a soprar na tua direção.';
+
+  @override
+  String get aparenciaModoArrumado => 'Arrumado';
+
+  @override
+  String get aparenciaModoArrumadoNota =>
+      'Uma só barra de três partes. Compacto, pouca ilustração.';
+
+  @override
+  String get aparenciaEscolhido => 'Escolhido';
 }

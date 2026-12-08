@@ -444,6 +444,81 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arTitulo => 'Распределение воздуха';
 
   @override
+  String get arSaidaVidro => 'Стекло';
+
+  @override
+  String get arSaidaCara => 'Лицо';
+
+  @override
+  String get arSaidaPes => 'Ноги';
+
+  @override
+  String get arADica => 'нажми на зону';
+
+  @override
+  String get arEtiquetaAuto => 'авто';
+
+  @override
+  String get arNotaDesembaciar => 'обдув стекла';
+
+  @override
+  String get arNotaAuto => 'выбирает AUTO';
+
+  @override
+  String get arCDica => 'коснись нужной зоны';
+
+  @override
+  String get arDDica => 'можно несколько';
+
+  @override
+  String get arUltimaSaida => 'Хотя бы одна зона всегда открыта';
+
+  @override
+  String get arEntrada => 'Забор воздуха';
+
+  @override
+  String get arEntradaFora => 'снаружи';
+
+  @override
+  String get arEntradaAuto => 'авто';
+
+  @override
+  String get arEntradaRecircular => 'по кругу';
+
+  @override
+  String get arAC => 'A/C';
+
+  @override
+  String get arACLigado => 'включён';
+
+  @override
+  String get arACDesligado => 'выкл. (ECON)';
+
+  @override
+  String get arDesembFrente => 'Лобовое';
+
+  @override
+  String get arDesembFrenteNota => 'обдув';
+
+  @override
+  String get arDesembTras => 'Заднее';
+
+  @override
+  String get arDesembTrasNota => 'обогрев';
+
+  @override
+  String get arBDica => 'нажми на полосу';
+
+  @override
+  String get arBAberta => 'открыто';
+
+  @override
+  String get arBFechada => 'закрыто';
+
+  @override
+  String get arBAuto => 'открыто AUTO';
+
+  @override
   String get botaoParaBrisas => 'На стекло';
 
   @override
@@ -1271,4 +1346,50 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get simPortasDestrancadas => 'Двери отперты.';
+
+  @override
+  String get aparenciaTitulo => 'Оформление';
+
+  @override
+  String aparenciaNota(String modo) {
+    return 'Куда идёт воздух: $modo';
+  }
+
+  @override
+  String get aparenciaSeccaoAr => 'Распределение воздуха';
+
+  @override
+  String get aparenciaSeccaoArNota =>
+      'Меняется только рисунок сверху; забор воздуха, кондиционер и обдув стекла остаются как есть.';
+
+  @override
+  String get aparenciaModoCorte => 'В разрезе';
+
+  @override
+  String get aparenciaModoCorteNota =>
+      'Салон сбоку: воздух идёт к стеклу, к лицу и к ногам.';
+
+  @override
+  String get aparenciaModoCorrentes => 'Три потока';
+
+  @override
+  String get aparenciaModoCorrentesNota =>
+      'Три широкие полосы сверху вниз: стекло, лицо, ноги.';
+
+  @override
+  String get aparenciaModoCondutor => 'С места водителя';
+
+  @override
+  String get aparenciaModoCondutorNota =>
+      'Торпедо с водительского места, воздух дует на тебя.';
+
+  @override
+  String get aparenciaModoArrumado => 'Компактно';
+
+  @override
+  String get aparenciaModoArrumadoNota =>
+      'Одна полоса из трёх частей. Компактно, почти без рисунка.';
+
+  @override
+  String get aparenciaEscolhido => 'Выбрано';
 }

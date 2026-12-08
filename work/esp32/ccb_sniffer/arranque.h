@@ -46,18 +46,22 @@ struct ConfigArranque {
 // Ventilação: Vent. − carregados que o visor ainda não mostrou. O painel real pode estar esse número abaixo do visor,
 // por isso só se carrega no Vent. − se, mesmo assim, ficar no 2 ou acima. É partilhada pelo arranque e pelas automações
 // (automacoes.h): um Vent. − por mostrar passa de uma conta para a outra no mesmo arranque do motor. Esquece-se com o
-// motor parado 3 s (esquecer(), na MaquinaArranque) ou com o visor 10 s sem mudar depois do último Vent. −: um toque
-// perdido não passa para a viagem seguinte.
+// motor parado 3 s (esquecer(), na MaquinaArranque) ou quando chega um visor (blocos 0x42, c.visorMs) escrito 10 s ou
+// mais depois do último Vent. − e da última mudança, ainda com a mesma ventilação: um toque perdido não passa para a
+// viagem seguinte. Os LEDs não contam: com o visor calado e os LEDs a falar, não se sabe o que o painel mostra.
 struct GuardaVent {
   static constexpr uint32_t ESQUECER_MS = 10000;
   int porConfirmar = 0; uint8_t visto = 0;
   uint32_t ultimoMenos = 0; bool houveMenos = false;
   uint32_t mudouMs = 0;                           // a última vez que o visor mudou de ventilação
 
-  // A cada passo, com o visor a falar: conta os Vent. − que o visor já mostrou.
+  // A cada passo, com o painel a falar: conta os Vent. − que o visor já mostrou.
   void ver(const ClimaEstado &c, uint32_t ms) {
     if (c.fan == visto) {
-      if (porConfirmar > 0 && ms - mudouMs >= ESQUECER_MS && ms - ultimoMenos >= ESQUECER_MS) porConfirmar = 0;
+      // Diferenças com sinal: um visor mais antigo do que o Vent. − ou a mudança dá negativo e não esquece.
+      if (porConfirmar > 0 && c.visorMs != 0 && (int32_t)(c.visorMs - mudouMs) >= (int32_t)ESQUECER_MS &&
+          (int32_t)(c.visorMs - ultimoMenos) >= (int32_t)ESQUECER_MS)
+        porConfirmar = 0;
       return;
     }
     if (c.fan < visto) {
@@ -121,6 +125,7 @@ struct MaquinaArranque {
   bool segurar = false;                 // não disparar ainda (a arejar, ou outra máquina a carregar)
   const ConfigArranque *escolha = nullptr;   // o favorito a usar no disparo (frio/quente); nullptr = cfg
   bool soAplicar = false;               // nunca dispara com o motor: só aplica o que lhe mandam (aplicarJa)
+  bool semLigar = false;                // este alvo nunca liga o Climatronic: desligado, acaba (aplicarJa)
 
   uint8_t tent[12] = {0};  // 0 ligar, 1 AUTO, 2–10 LEDs (índice + 1), 11 sair do AUTO
   int toques = 0;
@@ -213,10 +218,12 @@ struct MaquinaArranque {
     return kd;
   }
 
-  // Automações: aplica já este alvo (sem esperar pelo motor). Cancela o que estiver a correr.
-  void aplicarJa(const ConfigArranque &alvo, uint32_t ms) {
+  // Automações: aplica já este alvo (sem esperar pelo motor). Cancela o que estiver a correr. semLigar: com o
+  // Climatronic desligado não carrega em "ligar" e acaba (quem o desligou foi quem conduz).
+  void aplicarJa(const ConfigArranque &alvo, uint32_t ms, bool semLigar_ = false) {
     parar("outro alvo");
     run = alvo;
+    semLigar = semLigar_;
     geracao++;
     comecar(ms);
   }
@@ -276,6 +283,7 @@ struct MaquinaArranque {
     bool ventManual = b[3] >= 1 && b[3] <= 12;
     bool algo = b[1] != 255 || b[2] != 255 || b[3] != 255 || b[4] || (b[6] & 1);
 
+    if (c.ligado == 0 && semLigar) return 0;      // desligado por quem conduz: não se liga, acaba aqui
     if (c.ligado == 0 && algo && tent[0] < TENTATIVAS) {
       tent[0]++;
       return espera(querAuto ? 24 : 28, E_LIGAR, ESPERA_LED_MS, lim);

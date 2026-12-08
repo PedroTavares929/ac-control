@@ -61,6 +61,10 @@ struct SinaisCarro {
   static bool tempAbaixo(uint8_t raw, int c) { return raw < 2 * (c + 50); }   // × 0,5 − 50 < c
   static bool tempAcima(uint8_t raw, int c) { return raw > 2 * (c + 50); }
 
+  // Porta do condutor trancada: 0x381 B0 bit 1 (sinais-2026-11-06.json, "Porta do condutor trancada", confirmado).
+  // Sem trama recente do 0x381: false (o bit "há CAN" do "carro" diz se se pode confiar).
+  bool trancado(uint32_t ms) const { return fresco(portaMs[0], ms, FRESCO_MS) && (porta[0][0] & 2); }
+
   // Portas (vidros = false) ou vidros (true): 1 alguma aberta, 0 todas fechadas, −1 não se sabe (falta uma trama).
   // Para mostrar, chega uma aberta; para agir, é preciso saber das quatro.
   int abertas(uint32_t ms, bool vidros, bool paraMostrar = false) const {
@@ -75,13 +79,14 @@ struct SinaisCarro {
 
 // ------------------------------------------------------------------ configuração (BLE ed530006, CAN 0x6E5/0x6E6)
 //   B0 ligadas, por bit: 0 aquecimento à espera do motor, 1 desembaciador automático, 2 pausar o compressor com
-//      porta/vidro aberto, 3 favorito pela temperatura, 4 arejar
+//      porta/vidro aberto, 3 favorito pela temperatura, 4 arejar, 5 permitir trancar e destrancar pela app e pelo CAN
+//      (o .ino recusa [0, 3] / [0, 4] com ele a 0; não é uma automação, o gestor não lhe mexe)
 //   B1 aquecimento: água a partir da qual liberta, °C          B2 desembaciador: exterior abaixo disto, °C + 50
 //   B3 desembaciador: duração em min (1–30)                     B4 porta/vidro: segundos aberta até pausar (3–60)
 //   B5 interior abaixo disto: favorito "frio", °C + 50          B6 interior acima disto: favorito "quente", °C + 50
 //   B7 arejar: interior acima disto, °C + 50
 struct ConfigAutomacoes {
-  enum : uint8_t { AQUECIMENTO = 1, DESEMBACIADOR = 2, COMPRESSOR = 4, FAVORITO = 8, AREJAR = 16 };
+  enum : uint8_t { AQUECIMENTO = 1, DESEMBACIADOR = 2, COMPRESSOR = 4, FAVORITO = 8, AREJAR = 16, FECHO = 32 };
   uint8_t b[8] = {0, 60, 55, 10, 10, 62, 78, 85};
 
   bool liga(uint8_t bit) const { return b[0] & bit; }
@@ -91,7 +96,7 @@ struct ConfigAutomacoes {
   static ConfigAutomacoes normalizar(const uint8_t in[8]) {
     auto lim = [](int v, int a, int z) { return (uint8_t)(v < a ? a : v > z ? z : v); };
     ConfigAutomacoes c;
-    c.b[0] = in[0] & 0x1F;
+    c.b[0] = in[0] & 0x3F;
     c.b[1] = lim(in[1], 20, 110);
     c.b[2] = lim(in[2], 0, 100);
     c.b[3] = lim(in[3], 1, 30);
@@ -115,6 +120,12 @@ struct ConfigAutomacoes {
 // com tudo fechado, sem dados das portas, ao fim de 15 min, com o motor parado, ou uma vez depois de uma tecla à mão.
 // A "marca" diz que o ECON ficou aceso por nós e ainda não se viu apagado: o .ino grava-a em NVS e, no arranque do
 // motor seguinte (mesmo depois de o ESP32 perder a energia), repõe-se o ECON antes de tudo o resto.
+// Segunda revisão (2026-12-08):
+//   - só se pausa com as rotações de agora acima de RPM_LIGADO e o ECON conhecido (painel acordado, Climatronic ligado,
+//     LEDs acesos) e apagado;
+//   - uma pausa interrompida (tecla à mão, motor parado) fica com a marca, por precaução;
+//   - "ECON apagado" só vale com os LEDs de depois do último toque no ECON (ESPERA_LED_MS desde esse toque);
+//   - a pausa e a reposição nunca carregam em "ligar": com o Climatronic desligado, a reposição desiste (a marca fica).
 struct GestorAutomacoes {
   static constexpr uint32_t AREJAR_MS = 90000;            // arejar no máximo 90 s
   static constexpr uint16_t AREJAR_VEL = 2000;            // ...ou até passar de 20 km/h (× 0,01) com os vidros fechados
@@ -160,6 +171,7 @@ struct GestorAutomacoes {
   bool marca = false;                   // ECON aceso por nós e ainda não visto apagado (o .ino grava-a em NVS)
   bool marcaArranque = false;           // no próximo arranque do motor, com a marca: repor o ECON antes do resto
   bool acordado = false; uint32_t acordadoDesde = 0, agora = 0;
+  bool houveToqueEcon = false; uint32_t toqueEconMs = 0;   // o último toque no ECON (nosso ou à mão)
   uint32_t geracao = 1; uint8_t vivaQuem = 0; uint32_t vivaGer = 0;
 
   explicit GestorAutomacoes(MaquinaArranque &a) : arr(a) {
@@ -195,10 +207,11 @@ struct GestorAutomacoes {
     if (!bloqueado && (fase != ESPERA_MOTOR || aCorrer())) escrever("tudo parado até desligar o motor: %s", porque);
     bloqueado = true;
     if (!manter) {
-      if (tarefa == T_PAUSA) pausouEu = true;    // o ECON pode ter acendido: o LED decide
+      if (tarefa == T_PAUSA) pausaInterrompida();
       tarefa = NENHUMA;
     }
     limpar();
+    if (kd == KD_ECON) tocouEcon(agora);
     if (kd == KD_ECON && (pausouEu || marca)) {
       if (pausouEu) escrever("compressor: ECON carregado à mão, deixa de mexer");
       marca = false;
@@ -230,7 +243,7 @@ struct GestorAutomacoes {
       fase = ESPERA_MOTOR; bloqueado = false;
       // O que as automações estavam a aplicar acaba aqui, menos a reposição do ECON.
       if (apl.emCurso() && tarefa != T_RETOMA) {
-        if (tarefa == T_PAUSA) pausouEu = true;  // o ECON pode ter acendido: o LED decide
+        if (tarefa == T_PAUSA) pausaInterrompida();
         apl.cancelar("motor desligado");
       }
       if (tarefa != T_RETOMA) tarefa = NENHUMA;
@@ -260,9 +273,10 @@ struct GestorAutomacoes {
     }
     int kd2 = apl.passo(c, ms, filaVazia, rpm);
     if (!kd) kd = kd2;
+    if (kd == KD_ECON) tocouEcon(ms);
     if (tarefa != NENHUMA && !apl.emCurso()) concluir(c, ms);
     vigiarEcon(c, ms);
-    if (!bloqueado && fase == DEPOIS) depois(c, ms, s);
+    if (!bloqueado && fase == DEPOIS) depois(c, ms, s, rpm);
     return kd;
   }
 
@@ -273,6 +287,23 @@ struct GestorAutomacoes {
   // ignição desligada o painel pode apagar os LEDs todos com o visor aceso: isso não quer dizer "ECON apagado").
   bool econConhecido(const ClimaEstado &c, uint32_t ms) const {
     return acordado && ms - acordadoDesde >= ACORDADO_MS && c.ligado != 0 && c.leds12 != 0;
+  }
+
+  // Os LEDs já são de depois do último toque no ECON (são reescritos a cada ~1 s; o toque sai da fila logo a seguir).
+  bool ledsDepoisDoToque(uint32_t ms) const { return !houveToqueEcon || ms - toqueEconMs >= MaquinaArranque::ESPERA_LED_MS; }
+
+  // O ECON visto apagado de verdade: conhecido, com o LED apagado e LEDs de depois do último toque nele.
+  bool econApagado(const ClimaEstado &c, uint32_t ms) const {
+    return econConhecido(c, ms) && !led(c, LED_ECON) && ledsDepoisDoToque(ms);
+  }
+
+  void tocouEcon(uint32_t ms) { houveToqueEcon = true; toqueEconMs = ms; }
+
+  // A pausa foi interrompida a meio (tecla à mão ou motor parado): o ECON pode ter acendido. Fica dono dele e com a
+  // marca, por precaução; o LED (de depois do toque) decide se é preciso repor.
+  void pausaInterrompida() {
+    if (!pausouEu) tPausa = agora;
+    pausouEu = true; marca = true;
   }
 
   void limpar() {
@@ -294,8 +325,8 @@ struct GestorAutomacoes {
   // A cada passo, em qualquer fase: o ECON visto apagado larga a marca; com uma reposição pedida, carrega no ECON.
   void vigiarEcon(const ClimaEstado &c, uint32_t ms) {
     if (tarefa != NENHUMA || apl.emCurso() || arr.emCurso()) return;
-    bool conhecido = econConhecido(c, ms);
-    if (conhecido && !led(c, LED_ECON)) {
+    if (econConhecido(c, ms) && !led(c, LED_ECON)) {
+      if (!ledsDepoisDoToque(ms)) return;         // o LED ainda pode ser de antes do toque: espera
       if (pausouEu) { escrever("compressor: o ECON está apagado, deixa de mexer"); }
       marca = false;
       if (pausouEu) largar();
@@ -303,14 +334,19 @@ struct GestorAutomacoes {
     }
     if (!retomar) return;
     if (!acordado || ms - acordadoDesde < ACORDADO_MS) return;   // painel apagado ou calado: espera
-    if (c.ligado == 0 || c.leds12 == 0) {         // não se vê o ECON: não se espera para sempre (segura o arranque)
+    if (c.ligado == 0) {                          // quem conduz desligou o Climatronic: não se liga para repor
+      escrever("compressor: Climatronic desligado, não o liga: repõe o ECON no próximo arranque");
+      largar();                                   // a marca fica
+      return;
+    }
+    if (c.leds12 == 0) {                          // não se vê o ECON: não se espera para sempre (segura o arranque)
       if (ms - tRetoma >= RETOMA_ESPERA_MS) {
-        escrever("compressor: LEDs apagados ou Climatronic desligado, repõe o ECON no próximo arranque");
+        escrever("compressor: LEDs apagados, repõe o ECON no próximo arranque");
         largar();                                 // a marca fica
       }
       return;
     }
-    if (ms - tRetoma < esperaRetoma) return;
+    if (ms - tRetoma < esperaRetoma || !ledsDepoisDoToque(ms)) return;
     int max = retomaFinal ? 1 : RETOMA_TENTATIVAS;
     if (tentRetoma >= max) {
       escrever("compressor: o ECON continua aceso ao fim de %d tentativa(s), desiste até ao próximo arranque", max);
@@ -331,9 +367,10 @@ struct GestorAutomacoes {
 
   static constexpr uint8_t RETOMA[8] = {1, 255, 255, 255, 0x80, 0x00, 0, 10};
 
+  // A pausa e a reposição do ECON nunca ligam o Climatronic (semLigar): com ele desligado, a máquina acaba.
   void comecar(Tarefa t, const uint8_t b[8], uint32_t ms) {
     tarefa = t;
-    apl.aplicarJa(ConfigArranque::normalizar(b), ms);
+    apl.aplicarJa(ConfigArranque::normalizar(b), ms, t == T_PAUSA || t == T_RETOMA);
   }
 
   void avancar(const ClimaEstado &c, uint32_t ms, const SinaisCarro &s, bool ligado) {
@@ -386,14 +423,13 @@ struct GestorAutomacoes {
     }
   }
 
-  void depois(const ClimaEstado &c, uint32_t ms, const SinaisCarro &s) {
+  void depois(const ClimaEstado &c, uint32_t ms, const SinaisCarro &s, int rpm) {
     // Portas e vidros (para o compressor): os tempos contam sempre, mesmo com a outra máquina ocupada.
     int p = s.abertas(ms, false), v = s.abertas(ms, true);
     int a = p < 0 || v < 0 ? -1 : p || v;
     if (a == 1) { if (!aberto) { aberto = true; abertoDesde = ms; } } else aberto = false;
     if (a == 0) { if (!fechado) { fechado = true; fechadoDesde = ms; } } else fechado = false;
     if (a < 0) { if (!semPortas) { semPortas = true; semPortasDesde = ms; } } else semPortas = false;
-    bool econ = led(c, LED_ECON);
     if (apl.emCurso() || arr.emCurso()) return;
 
     static const uint8_t DESEMB_LIGA[8] = {1, 255, 255, 255, 1 << 1, 1 << 1, 0, 10};
@@ -441,9 +477,11 @@ struct GestorAutomacoes {
       desemb = 0;
     }
 
-    // Compressor: com o Climatronic ligado e o ECON apagado, porta ou vidro aberto mais de B4 s → ECON (no máximo
-    // PAUSAS_MAX vezes por arranque do motor). A reposição (vigiarEcon) é pedida com tudo fechado há 5 s, sem dados
-    // das portas há 5 s (na dúvida, o compressor fica ligado) ou ao fim de 15 min (e não pausa mais neste arranque).
+    // Compressor: com o motor a trabalhar agora (não só nos 3 s até contar como parado) e o ECON visto apagado (painel
+    // acordado, Climatronic ligado, LEDs acesos e de depois do último toque no ECON), porta ou vidro aberto mais de
+    // B4 s → ECON (no máximo PAUSAS_MAX vezes por arranque do motor). A reposição (vigiarEcon) é pedida com tudo
+    // fechado há 5 s, sem dados das portas há 5 s (na dúvida, o compressor fica ligado) ou ao fim de 15 min (e não
+    // pausa mais neste arranque).
     if (pausouEu) {
       if (retomar) return;
       if (fechado && ms - fechadoDesde >= FECHADO_MS) pedirRetoma("tudo fechado há 5 s, volta a ligar", ms, 0, false);
@@ -455,8 +493,8 @@ struct GestorAutomacoes {
       }
       return;
     }
-    if (cfg.liga(ConfigAutomacoes::COMPRESSOR) && motorLigado && !pausaDesistiu && c.ligado != 0 && !econ && aberto &&
-        ms - abertoDesde > (uint32_t)cfg.b[4] * 1000u) {
+    if (cfg.liga(ConfigAutomacoes::COMPRESSOR) && motorLigado && rpm >= MaquinaArranque::RPM_LIGADO && !pausaDesistiu &&
+        econApagado(c, ms) && aberto && ms - abertoDesde > (uint32_t)cfg.b[4] * 1000u) {
       if (pausas >= PAUSAS_MAX) {
         pausaDesistiu = true;
         escrever("compressor: já pausou %d vezes neste arranque, não pausa mais", PAUSAS_MAX);
@@ -483,14 +521,27 @@ struct GestorAutomacoes {
       case T_AQUECER: aquec = 2; break;
       case T_AQUECER_AUTO: aquec = 0; break;
       case T_PAUSA:
-        if (led(c, LED_ECON)) { pausouEu = true; marca = true; tPausa = ms; }
-        else { pausaDesistiu = true; escrever("compressor: o ECON não acendeu, desiste até ao próximo arranque"); }
+        if (econConhecido(c, ms) && led(c, LED_ECON)) { pausouEu = true; marca = true; tPausa = ms; }
+        else if (econApagado(c, ms)) {
+          pausaDesistiu = true;
+          escrever("compressor: o ECON não acendeu, desiste até ao próximo arranque");
+        } else {                                  // não se vê o ECON (Climatronic desligado, LEDs apagados)
+          pausaInterrompida();
+          pausaDesistiu = true;
+          escrever("compressor: não se vê o ECON depois da pausa: fica com a marca, por precaução");
+        }
         break;
       case T_RETOMA:
-        if (econConhecido(c, ms) && !led(c, LED_ECON)) {
+        if (c.ligado == 0) {
+          escrever("compressor: Climatronic desligado, não o liga: repõe o ECON no próximo arranque");
+          largar();                               // a marca fica
+        } else if (econConhecido(c, ms) && !led(c, LED_ECON) && (apl.toques > 0 || ledsDepoisDoToque(ms))) {
+          // Só se começa com o LED aceso e de depois do último toque: apagado depois de carregar é o efeito do toque.
           escrever("compressor: ECON apagado, compressor ligado");
           marca = false;
           largar();
+        } else if (econConhecido(c, ms) && !led(c, LED_ECON)) {
+          tRetoma = ms; esperaRetoma = RETOMA_ESPERA_MS;   // LED de antes do toque: vigiarEcon confirma daqui a pouco
         } else {
           escrever("compressor: o ECON continua aceso");   // vigiarEcon tenta outra vez daqui a RETOMA_ESPERA_MS
           tRetoma = ms; esperaRetoma = RETOMA_ESPERA_MS;
@@ -510,9 +561,24 @@ struct GestorAutomacoes {
   }
 };
 
+// A marca do ECON tal como está na memória (NVS). Só muda depois de gravada com sucesso; com erro, o .ino volta a
+// tentar ao fim de REPETIR_MS (não martela a memória a cada passo).
+struct MarcaNvs {
+  static constexpr uint32_t REPETIR_MS = 5000;
+  bool gravada = false;
+  bool falhou = false; uint32_t falhouMs = 0;
+
+  bool porGravar(bool marca, uint32_t ms) const { return marca != gravada && (!falhou || ms - falhouMs >= REPETIR_MS); }
+  void resultado(bool marca, bool ok, uint32_t ms) {
+    if (ok) { gravada = marca; falhou = false; }
+    else { falhou = true; falhouMs = ms; }
+  }
+};
+
 // Os 8 bytes do "carro" (BLE ed530005). B7, o contador, é posto por quem envia.
 //   B0 exterior em bruto (× 0,5 − 50 °C)   B1 interior em bruto   B2 água em °C + 40   B3 velocidade em km/h (até 254)
-//   B4 bancos (0x3E3 B3)   B5 bits: 0 motor a trabalhar, 1 porta aberta, 2 vidro aberto, 3 há CAN
+//   B4 bancos (0x3E3 B3)   B5 bits: 0 motor a trabalhar, 1 porta aberta, 2 vidro aberto, 3 há CAN, 4 porta do
+//   condutor trancada (0x381 B0 bit 1; 0 sem dados)
 //   B6 automações a correr (GestorAutomacoes::aCorrer)   255 = sem dados
 inline void codificarCarro(uint8_t out[8], const SinaisCarro &s, uint32_t ms, bool motorLigado, uint8_t aCorrer,
                            uint8_t contador) {
@@ -523,7 +589,7 @@ inline void codificarCarro(uint8_t out[8], const SinaisCarro &s, uint32_t ms, bo
   out[3] = !s.temVel(ms) ? 255 : s.vel / 100 > 254 ? 254 : (uint8_t)(s.vel / 100);
   out[4] = s.temInt(ms) ? s.bancos : 255;
   out[5] = (motorLigado ? 1 : 0) | (s.abertas(ms, false, true) == 1) << 1 | (s.abertas(ms, true, true) == 1) << 2 |
-           s.haCan(ms) << 3;
+           s.haCan(ms) << 3 | s.trancado(ms) << 4;
   out[6] = aCorrer;
   out[7] = contador;
 }

@@ -9,20 +9,16 @@ import 'animacao/entrada_nova.dart';
 import 'animacao/progresso_ficha.dart';
 import 'cabine.dart';
 import 'distribuicao.dart';
-import 'ecra_automacoes.dart';
-import 'ecra_estatisticas.dart';
 import 'folha_banco.dart';
 import 'linha_carro.dart';
 import 'tema.dart';
 import 'ventilacao.dart';
 
 class EcraClima extends StatelessWidget {
-  const EcraClima({super.key, required this.c, required this.abrirSimulador, required this.editarFavorito});
+  const EcraClima({super.key, required this.c, required this.simulado, required this.editarFavorito});
 
   final Controlador c;
-
-  /// Só no modo simulado.
-  final VoidCallback? abrirSimulador;
+  final bool simulado;
   final void Function(Favorito? f) editarFavorito;
 
   @override
@@ -31,7 +27,7 @@ class EcraClima extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
       children: [
-        BarraEstado(c: c, abrirSimulador: abrirSimulador),
+        BarraEstado(c: c, simulado: simulado),
         const SizedBox(height: 10),
         AvisoAnimado(child: trancado ? const _AvisoTrancado() : null),
         AvisoAnimado(child: c.progresso == null ? null : _BarraProgresso(p: c.progresso!)),
@@ -64,34 +60,31 @@ class EcraClima extends StatelessWidget {
   }
 }
 
-/// Estado da ligação. Toque longo abre o simulador (só nesta versão).
-class BarraEstado extends StatelessWidget {
-  const BarraEstado({super.key, required this.c, required this.abrirSimulador});
-
-  final Controlador c;
-  final VoidCallback? abrirSimulador;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-    final (texto, cor) = switch (c.ligacao) {
+/// Texto e cor do estado da ligação.
+(String, Color) estadoLigacao(AppLocalizations t, Controlador c) => switch (c.ligacao) {
       EstadoLigacao.ligado => (c.painel?.repouso ?? false ? t.estadoLigadoRepouso : t.estadoLigado, Cor.gelo),
       EstadoLigacao.aLigar => (t.estadoALigar, Cor.nevoa),
       EstadoLigacao.aProcurar => (t.estadoAProcurar, Cor.nevoa),
       EstadoLigacao.trancado => (t.estadoTrancado, Cor.brasa),
       EstadoLigacao.semCarro => (t.estadoSemCarro, Cor.nevoa),
     };
+
+/// Só o estado: o carro, se está ligado ou à procura, e o sinal.
+class BarraEstado extends StatelessWidget {
+  const BarraEstado({super.key, required this.c, required this.simulado});
+
+  final Controlador c;
+  final bool simulado;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final (texto, cor) = estadoLigacao(t, c);
     final rssi = c.dispositivos.where((d) => d.id == c.ultimoId).firstOrNull?.rssi ?? -60;
-    return GestureDetector(
-      onLongPress: abrirSimulador == null
-          ? null
-          : () {
-              HapticFeedback.heavyImpact();
-              abrirSimulador!();
-            },
-      child: Container(
-        color: Colors.transparent,
-        padding: const EdgeInsets.fromLTRB(4, 4, 0, 4),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 56),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
         child: Row(
           children: [
             Container(width: 9, height: 9, decoration: BoxDecoration(color: cor, shape: BoxShape.circle)),
@@ -100,36 +93,13 @@ class BarraEstado extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(abrirSimulador == null ? t.carro : t.carroSimulado,
+                  Text(simulado ? t.carroSimulado : t.carro,
                       maxLines: 1, overflow: TextOverflow.ellipsis, style: archivo(17, largura: 100, peso: 650)),
                   Text(texto, maxLines: 1, overflow: TextOverflow.ellipsis, style: archivo(13, largura: 90, cor: Cor.nevoa)),
                 ],
               ),
             ),
             if (c.ligacao == EstadoLigacao.ligado) Sinal(rssi: rssi),
-            IconButton(
-              tooltip: t.definicoes,
-              onPressed: () => mostrarIdioma(context, c),
-              icon: const Icon(Icons.settings_outlined, color: Cor.nevoa),
-            ),
-            PopupMenuButton<String>(
-              icon: const Icon(Icons.more_vert, color: Cor.nevoa),
-              color: Cor.consolaAlta,
-              onSelected: (v) {
-                if (v == 'sim') abrirSimulador?.call();
-                if (v == 'esquecer') c.esquecer();
-                if (v == 'idioma') mostrarIdioma(context, c);
-                if (v == 'automacoes') abrirAutomacoes(context, c);
-                if (v == 'estatisticas') abrirEstatisticas(context, c);
-              },
-              itemBuilder: (_) => [
-                if (automacoesVisiveis(c)) PopupMenuItem(value: 'automacoes', child: Text(t.menuAutomacoes, style: archivo(15))),
-                PopupMenuItem(value: 'estatisticas', child: Text(t.menuEstatisticas, style: archivo(15))),
-                if (abrirSimulador != null) PopupMenuItem(value: 'sim', child: Text(t.menuSimulador, style: archivo(15))),
-                PopupMenuItem(value: 'esquecer', child: Text(t.menuMudarCarro, style: archivo(15))),
-                PopupMenuItem(value: 'idioma', child: Text(t.menuIdioma, style: archivo(15))),
-              ],
-            ),
           ],
         ),
       ),

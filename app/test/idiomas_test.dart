@@ -208,29 +208,32 @@ void main() {
       await fechar(tester);
     });
 
-    testWidgets('telemóvel em russo; a engrenagem muda a língua e grava-a', (tester) async {
+    testWidgets('telemóvel em russo; "Idioma" muda a língua e grava-a', (tester) async {
       final prefs = await abrir(tester, const Locale('ru', 'RU'));
       expect(find.text(ru.ligarIntro), findsOneWidget);
-      // Engrenagem do ecrã de ligação → Português.
-      await tester.tap(find.byTooltip(ru.definicoes));
+      // "Idioma" no canto do ecrã de ligação → Português.
+      await tester.tap(find.text(ru.menuIdioma));
       await passar(tester);
       await tester.tap(find.text('Português'));
       await passar(tester);
       expect(find.text(pt.ligarIntro), findsOneWidget);
       expect(prefs.getString('idioma'), 'pt');
-      // Liga ao simulado: o registo sai em português.
+      // Liga ao simulado: o registo (em "Mais") sai em português.
       await tester.tap(find.text(pt.carroSimulado));
       await tester.pump(const Duration(seconds: 3));
       expect(find.text(pt.navClima), findsOneWidget);
-      await tester.tap(find.text(pt.navRegisto));
+      await tester.tap(find.text(pt.navMais));
+      await passar(tester);
+      await tester.tap(find.text(pt.registoTitulo));
       await passar(tester);
       expect(find.textContaining(pt.regLigadoAoCarro), findsOneWidget);
-      // Engrenagem do clima → Automático: volta ao russo e apaga a escolha.
-      await tester.tap(find.text(pt.navClima));
+      await tester.tap(find.byIcon(Icons.arrow_back));
       await passar(tester);
-      await tester.tap(find.byTooltip(pt.definicoes));
       await passar(tester);
-      await tester.tap(find.text(pt.idiomaAutomatico));
+      // "Mais" → Idioma → Automático: volta ao russo e apaga a escolha.
+      await tester.tap(find.text(pt.menuIdioma));
+      await passar(tester);
+      await tester.tap(find.text(pt.idiomaAutomatico).last);
       await passar(tester);
       expect(find.text(ru.navClima), findsOneWidget);
       expect(prefs.getString('idioma'), isNull);

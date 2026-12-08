@@ -115,11 +115,17 @@ abstract class AppLocalizations {
   /// **'Favoritos'**
   String get navFavoritos;
 
-  /// No description provided for @navRegisto.
+  /// No description provided for @navAutomacoes.
   ///
   /// In pt, this message translates to:
-  /// **'Registo'**
-  String get navRegisto;
+  /// **'Automações'**
+  String get navAutomacoes;
+
+  /// No description provided for @navMais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais'**
+  String get navMais;
 
   /// No description provided for @carro.
   ///
@@ -1339,12 +1345,6 @@ abstract class AppLocalizations {
   /// **'O carro não confirmou a escolha. Vai outra vez na próxima ligação.'**
   String get avisoNaoConfirmou;
 
-  /// No description provided for @definicoes.
-  ///
-  /// In pt, this message translates to:
-  /// **'Definições'**
-  String get definicoes;
-
   /// No description provided for @autoNaoTem.
   ///
   /// In pt, this message translates to:
@@ -1477,12 +1477,6 @@ abstract class AppLocalizations {
   /// **'no carro'**
   String get bancoDoCarroCurto;
 
-  /// No description provided for @menuAutomacoes.
-  ///
-  /// In pt, this message translates to:
-  /// **'Automações'**
-  String get menuAutomacoes;
-
   /// No description provided for @menuEstatisticas.
   ///
   /// In pt, this message translates to:
@@ -1522,7 +1516,7 @@ abstract class AppLocalizations {
   /// No description provided for @autoSemFirmware.
   ///
   /// In pt, this message translates to:
-  /// **'O ESP32 ligado ainda não tem automações: precisa de firmware novo.'**
+  /// **'O ESP32 precisa do firmware v12 para as automações.'**
   String get autoSemFirmware;
 
   /// No description provided for @autoSeccaoAoLigar.
@@ -1902,6 +1896,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Sinais do carro (CAN)'**
   String get simSinais;
+
+  /// No description provided for @maisEstatisticasNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'As tuas viagens, o compressor e a recirculação.'**
+  String get maisEstatisticasNota;
+
+  /// No description provided for @maisRegistoNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que a app pediu e o que o painel fez.'**
+  String get maisRegistoNota;
+
+  /// No description provided for @maisCarro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Carro'**
+  String get maisCarro;
+
+  /// No description provided for @maisSimuladorNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Finge o que acontece no carro.'**
+  String get maisSimuladorNota;
+
+  /// No description provided for @maisSobre.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobre'**
+  String get maisSobre;
+
+  /// No description provided for @carroMudarNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'A app esquece este carro e volta a procurar.'**
+  String get carroMudarNota;
+
+  /// No description provided for @sobreVersao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versão {versao}'**
+  String sobreVersao(String versao);
+
+  /// No description provided for @sobreFrase.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comanda o Climatronic do Audi A4 a partir do telemóvel, através de um ESP32 no carro.'**
+  String get sobreFrase;
+
+  /// No description provided for @sobreFontesTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fontes'**
+  String get sobreFontesTitulo;
+
+  /// No description provided for @sobreFontes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Archivo e Golos Text, com a licença SIL Open Font License 1.1.'**
+  String get sobreFontes;
 }
 
 class _AppLocalizationsDelegate

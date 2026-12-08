@@ -19,7 +19,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navFavoritos => 'Favoritos';
 
   @override
-  String get navRegisto => 'Registo';
+  String get navAutomacoes => 'Automações';
+
+  @override
+  String get navMais => 'Mais';
 
   @override
   String get carro => 'Climatronic A4';
@@ -824,9 +827,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'O carro não confirmou a escolha. Vai outra vez na próxima ligação.';
 
   @override
-  String get definicoes => 'Definições';
-
-  @override
   String get autoNaoTem =>
       'O ESP32 ainda não tem as automações: precisa de firmware novo.';
 
@@ -919,9 +919,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get bancoDoCarroCurto => 'no carro';
 
   @override
-  String get menuAutomacoes => 'Automações';
-
-  @override
   String get menuEstatisticas => 'Estatísticas';
 
   @override
@@ -943,7 +940,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get autoSemFirmware =>
-      'O ESP32 ligado ainda não tem automações: precisa de firmware novo.';
+      'O ESP32 precisa do firmware v12 para as automações.';
 
   @override
   String get autoSeccaoAoLigar => 'Ao ligar o motor, por esta ordem';
@@ -1191,4 +1188,39 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get simSinais => 'Sinais do carro (CAN)';
+
+  @override
+  String get maisEstatisticasNota =>
+      'As tuas viagens, o compressor e a recirculação.';
+
+  @override
+  String get maisRegistoNota => 'O que a app pediu e o que o painel fez.';
+
+  @override
+  String get maisCarro => 'Carro';
+
+  @override
+  String get maisSimuladorNota => 'Finge o que acontece no carro.';
+
+  @override
+  String get maisSobre => 'Sobre';
+
+  @override
+  String get carroMudarNota => 'A app esquece este carro e volta a procurar.';
+
+  @override
+  String sobreVersao(String versao) {
+    return 'Versão $versao';
+  }
+
+  @override
+  String get sobreFrase =>
+      'Comanda o Climatronic do Audi A4 a partir do telemóvel, através de um ESP32 no carro.';
+
+  @override
+  String get sobreFontesTitulo => 'Fontes';
+
+  @override
+  String get sobreFontes =>
+      'Archivo e Golos Text, com a licença SIL Open Font License 1.1.';
 }

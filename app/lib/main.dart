@@ -10,11 +10,11 @@ import 'painel/ble.dart';
 import 'painel/misto.dart';
 import 'painel/simulado.dart';
 import 'ui/animacao/entrada_cabine.dart';
+import 'ui/ecra_automacoes.dart';
 import 'ui/ecra_clima.dart';
 import 'ui/ecra_favoritos.dart';
 import 'ui/ecra_ligar.dart';
-import 'ui/ecra_registo.dart';
-import 'ui/folha_simulador.dart';
+import 'ui/ecra_mais.dart';
 import 'ui/tema.dart';
 
 Future<void> main() async {
@@ -139,13 +139,10 @@ class _CasaState extends State<Casa> {
         child: IndexedStack(
           index: _separador,
           children: [
-            EcraClima(
-              c: c,
-              abrirSimulador: widget.sim == null ? null : () => mostrarSimulador(context, c, widget.sim!),
-              editarFavorito: _editar,
-            ),
+            EcraClima(c: c, simulado: widget.sim != null, editarFavorito: _editar),
             EcraFavoritos(c: c, editar: _editar),
-            EcraRegisto(c: c),
+            EcraAutomacoes(c: c),
+            EcraMais(c: c, sim: widget.sim),
           ],
         ),
       ),
@@ -164,9 +161,12 @@ class _CasaState extends State<Casa> {
             label: t.navFavoritos,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.receipt_long_outlined),
-            selectedIcon: const Icon(Icons.receipt_long),
-            label: t.navRegisto,
+            icon: const Icon(Icons.auto_mode),
+            label: t.navAutomacoes,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.more_horiz),
+            label: t.navMais,
           ),
         ],
       ),

@@ -129,7 +129,12 @@ class _MetadeState extends State<_Metade> {
               temp: i,
               ventilacao: p.ventilacao,
               ativo: ligado && c.ligado,
-              banco: p.temBancos ? p.bancos[widget.lado]?.nivel : c.auto.carro?.bancos?[widget.lado]?.clamp(0, Escala.bancoMax),
+              // Sem ligação (carro trancado) o nível é velho: não se anima.
+              banco: !c.ligado
+                  ? null
+                  : p.temBancos
+                      ? p.bancos[widget.lado]?.nivel
+                      : c.auto.carro?.bancos?[widget.lado]?.clamp(0, Escala.bancoMax),
             ),
             Column(
               children: [

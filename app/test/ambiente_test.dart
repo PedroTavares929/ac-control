@@ -4,6 +4,7 @@ import 'dart:ui' show ImageByteFormat;
 
 import 'package:climatronic/l10n/textos.dart';
 import 'package:climatronic/painel/modelo.dart';
+import 'package:climatronic/painel/simulado.dart';
 import 'package:climatronic/ui/animacao/ambiente.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,6 +77,7 @@ void main() {
     await tester.pump(const Duration(seconds: 8));
     expect(find.byType(AmbienteMetade), findsNWidgets(2));
     expect(find.descendant(of: find.byType(AmbienteMetade), matching: find.byType(CustomPaint)), findsNothing);
+    expect(tester.stateList<AmbienteMetadeState>(find.byType(AmbienteMetade)).any((s) => s.animando), isFalse);
     expect(tester.binding.transientCallbackCount, 0);
     await fechar(tester, c, sim);
   });
@@ -85,7 +87,7 @@ void main() {
     c.definir(Campo.esq, Escala.hi);
     c.definir(Campo.dir, Escala.hi);
     await tester.pump(const Duration(seconds: 8));
-    expect(tester.binding.transientCallbackCount, greaterThan(0));
+    expect(tester.stateList<AmbienteMetadeState>(find.byType(AmbienteMetade)).every((s) => s.animando), isTrue);
     c.desligarClima();
     for (var k = 0; k < 600 && c.painel!.ligado; k++) {
       await tester.pump(const Duration(milliseconds: 50));
@@ -94,6 +96,29 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
     expect(tester.binding.transientCallbackCount, 0);
+    await fechar(tester, c, sim);
+  });
+
+  testWidgets('ESP32 sem bancos: o calor do banco vem do nível da CAN; trancado, tudo pára', (tester) async {
+    final (c, sim) = await montar(tester);
+    c.definir(Campo.esq, 13);
+    c.definir(Campo.dir, 13);
+    sim.mudarBancosNoEsp(false);
+    sim.mexerComando(Lado.esq, 3);
+    await tester.pump(const Duration(seconds: 3));
+    expect(c.painel!.temBancos, isFalse);
+    final metades = tester.widgetList<AmbienteMetade>(find.byType(AmbienteMetade)).toList();
+    expect(metades.first.banco, 3);
+    expect(tester.binding.transientCallbackCount, greaterThan(0));
+    sim.trancar();
+    for (var k = 0; k < 120; k++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(tester.widgetList<AmbienteMetade>(find.byType(AmbienteMetade)).every((m) => m.banco == null && !m.ativo), isTrue);
+    // (O ponto de "a ligar" da barra de estado continua a pulsar; o ar não.)
+    expect(tester.stateList<AmbienteMetadeState>(find.byType(AmbienteMetade)).any((s) => s.animando), isFalse);
+    sim.destrancar();
+    await tester.pump(const Duration(minutes: 11));
     await fechar(tester, c, sim);
   });
 

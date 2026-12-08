@@ -34,13 +34,17 @@ class AmbienteMetade extends StatefulWidget {
   final double alturaBotoes;
 
   @override
-  State<AmbienteMetade> createState() => _AmbienteMetadeState();
+  State<AmbienteMetade> createState() => AmbienteMetadeState();
 }
 
-class _AmbienteMetadeState extends State<AmbienteMetade> with SingleTickerProviderStateMixin {
+class AmbienteMetadeState extends State<AmbienteMetade> with SingleTickerProviderStateMixin {
   final _sim = Ambiente();
   late final _ticker = createTicker(_tique);
   Duration _antes = Duration.zero;
+
+  /// Para os testes: o ticker desta metade está a pedir frames.
+  @visibleForTesting
+  bool get animando => _ticker.isActive;
 
   @override
   void initState() {
@@ -55,9 +59,10 @@ class _AmbienteMetadeState extends State<AmbienteMetade> with SingleTickerProvid
   }
 
   @override
-  void didUpdateWidget(AmbienteMetade old) {
-    super.didUpdateWidget(old);
-    if (old.temp != widget.temp && widget.ativo && old.ativo) _sim.pulsar(widget.temp > old.temp ? 1 : -1);
+  void didUpdateWidget(AmbienteMetade oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final antes = oldWidget;
+    if (antes.temp != widget.temp && widget.ativo && antes.ativo) _sim.pulsar(widget.temp > antes.temp ? 1 : -1);
     _aplicar();
     _acertar();
   }
@@ -346,7 +351,7 @@ class Ambiente extends ChangeNotifier {
   }
 
   /// Onde estão o nome, o número e a linha "painel em": o efeito fica abaixo de ~35 % de opacidade.
-  static double _banda(double y) => 1 - 0.42 * (_suave(6, 20, y) * (1 - _suave(140, 156, y)));
+  static double _banda(double y) => 1 - 0.55 * (_suave(6, 20, y) * (1 - _suave(140, 156, y)));
 
   void _poe(int k, int sprite, double x, double y, double raio, double rot, int rgb, double alfa) {
     final a = (alfa.clamp(0.0, 1.0) * 255).round();

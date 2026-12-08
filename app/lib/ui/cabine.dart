@@ -280,7 +280,7 @@ class BancoDoCarro extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(n == 0 ? 'off' : '$n', style: archivo(14, largura: 100, peso: 650, altura: 1.05)),
+                Text(n == 0 ? AppLocalizations.of(context).bancoOffCurto : '$n', style: archivo(14, largura: 100, peso: 650, altura: 1.05)),
                 Text(AppLocalizations.of(context).bancoDoCarroCurto, style: archivo(10.5, largura: 85, cor: Cor.tinta.withValues(alpha: 0.6), altura: 1.05)),
               ],
             ),

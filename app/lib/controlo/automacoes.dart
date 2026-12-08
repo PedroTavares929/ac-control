@@ -13,17 +13,13 @@ enum Automacao {
   final int bit;
 }
 
-/// Um valor de um byte: limites que a app aceita e o valor por omissão (em unidades do ecrã:
-/// °C, min ou s). [desvio] passa do ecrã para o byte (°C + 50).
+/// Os limites que o ecrã oferece para um valor (°C, min ou s) e o valor por omissão. São mais estreitos
+/// que os do firmware ([Automacoes.normalizarBytes]): o que vier de fora deles (gravado pela CAN) mostra-se na mesma.
 class Faixa {
-  const Faixa(this.min, this.max, this.omissao, {this.desvio = 0});
+  const Faixa(this.min, this.max, this.omissao);
   final int min;
   final int max;
   final int omissao;
-  final int desvio;
-
-  /// O byte normalizado: 0 e 255 valem o valor por omissão; o resto fica dentro dos limites.
-  int normalizar(int byte) => byte == 0 || byte == 255 ? omissao : (byte - desvio).clamp(min, max);
 }
 
 /// Configuração das automações: os 8 bytes de `ed530006`, guardados no ESP32.
@@ -42,12 +38,30 @@ class Automacoes {
   });
 
   static const fAgua = Faixa(40, 80, 60); // B1: °C
-  static const fDesembAbaixo = Faixa(-10, 15, 5, desvio: 50); // B2: °C + 50
+  static const fDesembAbaixo = Faixa(-10, 15, 5); // B2: °C (+ 50 no byte)
   static const fDesembMin = Faixa(1, 30, 10); // B3: min
   static const fPortaSeg = Faixa(3, 60, 10); // B4: s
-  static const fFrio = Faixa(0, 20, 12, desvio: 50); // B5: °C + 50
-  static const fQuente = Faixa(18, 40, 28, desvio: 50); // B6: °C + 50
-  static const fArejar = Faixa(25, 50, 35, desvio: 50); // B7: °C + 50
+  static const fFrio = Faixa(0, 20, 12); // B5: °C (+ 50)
+  static const fQuente = Faixa(18, 40, 28); // B6: °C (+ 50)
+  static const fArejar = Faixa(25, 50, 35); // B7: °C (+ 50)
+
+  /// A forma canónica, igual ao `ConfigAutomacoes::normalizar` do firmware (automacoes.h, v12): bits
+  /// desconhecidos fora; água 20–110 °C; temperaturas em bruto 0–100 (−50 a +50 °C); B3 1–30; B4 3–60;
+  /// o "quente" nunca abaixo do "frio".
+  static List<int> normalizarBytes(List<int> b) {
+    int lim(int v, int a, int z) => v < a ? a : (v > z ? z : v);
+    final frio = lim(b[5], 0, 100);
+    return [
+      b[0] & 0x1F,
+      lim(b[1], 20, 110),
+      lim(b[2], 0, 100),
+      lim(b[3], 1, 30),
+      lim(b[4], 3, 60),
+      frio,
+      lim(b[6], frio, 100),
+      lim(b[7], 0, 100),
+    ];
+  }
 
   final Set<Automacao> ligadas;
 
@@ -70,31 +84,31 @@ class Automacoes {
 
   bool ligada(Automacao a) => ligadas.contains(a);
 
-  List<int> bytes() => [
+  /// Os 8 bytes, já na forma canónica (o que o ESP32 guarda e devolve).
+  List<int> bytes() => normalizarBytes([
         ligadas.fold(0, (v, a) => v | (1 << a.bit)),
-        aguaLiberta.clamp(fAgua.min, fAgua.max),
-        desembAbaixo.clamp(fDesembAbaixo.min, fDesembAbaixo.max) + 50,
-        desembMin.clamp(fDesembMin.min, fDesembMin.max),
-        portaSeg.clamp(fPortaSeg.min, fPortaSeg.max),
-        frioAbaixo.clamp(fFrio.min, fFrio.max) + 50,
-        quenteAcima.clamp(fQuente.min, fQuente.max) + 50,
-        arejarAcima.clamp(fArejar.min, fArejar.max) + 50,
-      ];
+        aguaLiberta.clamp(0, 255),
+        (desembAbaixo + 50).clamp(0, 255),
+        desembMin.clamp(0, 255),
+        portaSeg.clamp(0, 255),
+        (frioAbaixo + 50).clamp(0, 255),
+        (quenteAcima + 50).clamp(0, 255),
+        (arejarAcima + 50).clamp(0, 255),
+      ]);
 
-  /// Lê os 8 bytes e normaliza cada valor (bits desconhecidos fora, 0/255 = por omissão, resto nos limites).
-  static Automacoes? deBytes(List<int> b) {
-    if (b.length != 8) return null;
-    var frio = fFrio.normalizar(b[5]), quente = fQuente.normalizar(b[6]);
-    if (frio >= quente) (frio, quente) = (fFrio.omissao, fQuente.omissao);
+  /// Lê os 8 bytes, normalizados como no firmware.
+  static Automacoes? deBytes(List<int> entrada) {
+    if (entrada.length != 8) return null;
+    final b = normalizarBytes(entrada);
     return Automacoes(
       ligadas: {for (final a in Automacao.values) if (b[0] & (1 << a.bit) != 0) a},
-      aguaLiberta: fAgua.normalizar(b[1]),
-      desembAbaixo: fDesembAbaixo.normalizar(b[2]),
-      desembMin: fDesembMin.normalizar(b[3]),
-      portaSeg: fPortaSeg.normalizar(b[4]),
-      frioAbaixo: frio,
-      quenteAcima: quente,
-      arejarAcima: fArejar.normalizar(b[7]),
+      aguaLiberta: b[1],
+      desembAbaixo: b[2] - 50,
+      desembMin: b[3],
+      portaSeg: b[4],
+      frioAbaixo: b[5] - 50,
+      quenteAcima: b[6] - 50,
+      arejarAcima: b[7] - 50,
     );
   }
 

@@ -80,22 +80,24 @@ void main() {
       expect(de.arejarAcima, 40);
     });
 
-    test('normaliza: 0 e 255 valem o valor por omissão, bits desconhecidos fora, resto nos limites', () {
+    test('normaliza como o firmware: bits desconhecidos fora e cada byte nos seus limites', () {
       final a = Automacoes.deBytes([0xFF, 0, 255, 0, 255, 0, 255, 0])!;
       expect(a.ligadas, Automacao.values.toSet());
-      expect(a.bytes(), [31, 60, 55, 10, 10, 62, 78, 85]);
+      expect(a.bytes(), [31, 20, 100, 1, 60, 0, 100, 0]);
       final b = Automacoes.deBytes([0, 200, 250, 99, 1, 120, 51, 60])!;
+      expect(b.aguaLiberta, 110);
+      expect(b.desembAbaixo, 50);
       expect(b.desembMin, 30);
       expect(b.portaSeg, 3);
-      expect(b.aguaLiberta, 80);
-      expect(b.desembAbaixo, 15);
-      expect(b.arejarAcima, 25);
+      expect(b.frioAbaixo, 50);
+      expect(b.quenteAcima, 50); // nunca abaixo do frio
+      expect(b.arejarAcima, 10);
     });
 
-    test('frio igual ou acima do quente: os dois voltam ao valor por omissão', () {
-      final a = Automacoes.deBytes([0, 60, 55, 10, 10, 70, 70, 85])!;
-      expect(a.frioAbaixo, 12);
-      expect(a.quenteAcima, 28);
+    test('quente abaixo do frio: fica igual ao frio', () {
+      final a = Automacoes.deBytes([0, 60, 55, 10, 10, 70, 65, 85])!;
+      expect(a.frioAbaixo, 20);
+      expect(a.quenteAcima, 20);
     });
 
     test('bytes errados', () {
@@ -103,8 +105,9 @@ void main() {
     });
 
     test('a normalizada é o que o ESP32 devolve', () {
-      const a = Automacoes(desembMin: 90);
+      const a = Automacoes(desembMin: 90, aguaLiberta: 5);
       expect(a.normalizada.desembMin, 30);
+      expect(a.normalizada.aguaLiberta, 20);
       expect(a, a.normalizada); // os bytes já vão dentro dos limites
     });
   });

@@ -185,8 +185,9 @@ class Automatismos {
 
   Future<void> mudar(Automacoes a) async {
     config = a.normalizada;
+    final envio = _sAuto.marcar(); // a revisão sobe já: uma leitura a meio não apaga esta escolha
     await _c.arquivo.escrever(_kConfig, config.bytes().join(','));
-    await _sAuto.marcar();
+    await envio;
   }
 
   // ------------------------------------------------------------------ favoritos frio e quente
@@ -203,8 +204,9 @@ class Automatismos {
 
   Future<void> escolherTemp(ArranqueTemp t, String? id) async {
     _temp[t] = id;
+    final envio = _sTemp[t]!.marcar();
     await _c.arquivo.escrever(_kTemp(t), id ?? '');
-    await _sTemp[t]!.marcar();
+    await envio;
   }
 
   Arranque _arranqueDe(ArranqueTemp t) {
@@ -293,7 +295,8 @@ class Automatismos {
   /// As viagens do carro simulado ficam à parte, para não estragarem as do carro verdadeiro.
   String get chaveViagens => _c.ultimoId == PainelSimulado.id ? 'viagens_sim' : 'viagens';
 
-  List<Viagem> viagens() => Estatisticas.ler(_c.arquivo, chaveViagens);
+  /// As viagens guardadas, já sem as de há mais de 12 meses.
+  List<Viagem> viagens() => Estatisticas.podar(Estatisticas.ler(_c.arquivo, chaveViagens), clock.now());
 
   Future<void> apagarViagens() async {
     await _c.arquivo.escrever(chaveViagens, null);

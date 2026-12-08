@@ -65,6 +65,41 @@ void main() {
     });
   });
 
+  test('com o telemóvel lento a guardar, a escolha nova também não é apagada pela leitura', () {
+    // A escolha cai em vários momentos da sincronização ao ligar.
+    for (var ms = 1000; ms <= 3000; ms += 25) {
+      fakeAsync((a) {
+        final s = PainelSimulado(random: Random(1), probFalha: 0);
+        final c = Controlador(link: s, arquivo: _ArquivoLento());
+        c.procurar();
+        a.elapse(const Duration(seconds: 2));
+        c.ligar(c.dispositivos.first);
+        a.elapse(Duration(milliseconds: ms));
+        c.auto.ligar(Automacao.arejar, true);
+        c.auto.escolherTemp(ArranqueTemp.quente, 'dia-de-calor');
+        a.elapse(const Duration(seconds: 5));
+        expect(c.auto.ligada(Automacao.arejar), isTrue, reason: '$ms ms');
+        expect(s.automacoesGuardadas.ligadas, {Automacao.arejar}, reason: '$ms ms');
+        expect(c.auto.temp(ArranqueTemp.quente), 'dia-de-calor', reason: '$ms ms');
+        expect(s.arranqueTempGuardado(ArranqueTemp.quente).ativo, isTrue, reason: '$ms ms');
+      });
+    }
+  });
+
+  test('as viagens com mais de 12 meses não aparecem', () {
+    fakeAsync((a) {
+      final arq = ArquivoMemoria();
+      final (c, _) = montar(a, arquivo: arq);
+      final agora = DateTime.now();
+      Estatisticas.guardar(arq, 'viagens_sim', [
+        Viagem(inicio: agora.subtract(const Duration(days: 400)), duracao: const Duration(minutes: 10)),
+        Viagem(inicio: agora.subtract(const Duration(days: 3)), duracao: const Duration(minutes: 10)),
+      ]);
+      a.flushMicrotasks();
+      expect(c.auto.viagens().length, 1);
+    });
+  });
+
   test('escolha sem ligação vai na ligação seguinte, só para esse carro', () {
     fakeAsync((a) {
       final arq = ArquivoMemoria();
@@ -214,4 +249,13 @@ class _SimSemAutomacoes extends PainelSimulado {
   Future<Arranque?> lerArranqueTemp(ArranqueTemp t) async => null;
   @override
   Future<bool> guardarArranqueTemp(ArranqueTemp t, Arranque a) async => false;
+}
+
+/// Como o shared_preferences: guardar leva tempo.
+class _ArquivoLento extends ArquivoMemoria {
+  @override
+  Future<void> escrever(String chave, String? valor) async {
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await super.escrever(chave, valor);
+  }
 }

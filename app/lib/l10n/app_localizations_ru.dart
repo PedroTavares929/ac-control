@@ -828,4 +828,372 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get definicoes => 'Настройки';
+
+  @override
+  String get autoNaoTem => 'В ESP32 ещё нет автоматики: нужна новая прошивка.';
+
+  @override
+  String get autoNaoConfirmou =>
+      'Машина не подтвердила автоматику. Отправлю снова при следующем подключении.';
+
+  @override
+  String get autoNaoConfirmouTemp =>
+      'Машина не подтвердила избранное для холода или жары. Отправлю снова при следующем подключении.';
+
+  @override
+  String regAutomacoes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n включено',
+      few: '$n включены',
+      one: '$n включена',
+      zero: 'всё выключено',
+    );
+    return 'Автоматика: $_temp0';
+  }
+
+  @override
+  String regAutoFrio(String nome) {
+    return 'Избранное для холода: $nome';
+  }
+
+  @override
+  String regAutoQuente(String nome) {
+    return 'Избранное для жары: $nome';
+  }
+
+  @override
+  String regACorrerComecou(String nome) {
+    return 'Машина начала: $nome';
+  }
+
+  @override
+  String regACorrerAcabou(String nome) {
+    return 'Машина закончила: $nome';
+  }
+
+  @override
+  String get aCorrerNomeArranque => 'запуск';
+
+  @override
+  String get aCorrerNomeAquecimento => 'прогрев до тёплого мотора';
+
+  @override
+  String get aCorrerNomeDesemb => 'автообогрев стекла';
+
+  @override
+  String get aCorrerNomeCompressor => 'компрессор на паузе';
+
+  @override
+  String get aCorrerNomeArejar => 'проветривание';
+
+  @override
+  String get aCorrerAquecimento =>
+      'Машина ждёт, пока прогреется мотор. Нажми любую кнопку, чтобы остановить.';
+
+  @override
+  String get aCorrerDesemb =>
+      'Машина греет заднее стекло. Нажми любую кнопку, чтобы остановить.';
+
+  @override
+  String get aCorrerCompressor =>
+      'Машина выключила компрессор (открыта дверь или окно). Нажми любую кнопку, чтобы остановить.';
+
+  @override
+  String get avisoAbreVidros =>
+      'Открой окна на минуту, чтобы вышел горячий воздух.';
+
+  @override
+  String get carroLaFora => 'снаружи';
+
+  @override
+  String get carroDentro => 'внутри';
+
+  @override
+  String get carroAgua => 'ОЖ';
+
+  @override
+  String bancoDoCarro(String nivel) {
+    return 'Подогрев сиденья, уровень от машины: $nivel';
+  }
+
+  @override
+  String get bancoDoCarroCurto => 'в машине';
+
+  @override
+  String get menuAutomacoes => 'Автоматика';
+
+  @override
+  String get menuEstatisticas => 'Статистика';
+
+  @override
+  String get autoTitulo => 'Автоматика';
+
+  @override
+  String get autoIntro =>
+      'Машина делает это сама, даже без телефона, по сигналам шины CAN. Без CAN ничего не делает. Нажмёшь кнопку или что-то в приложении — всё остановится до следующего запуска мотора.';
+
+  @override
+  String get autoGuardadas => 'Сохранено в машине.';
+
+  @override
+  String get autoPorEnviar => 'Отправлю в машину при следующем подключении.';
+
+  @override
+  String get autoSemLigacao =>
+      'Подключись к машине, чтобы увидеть, что в ней сохранено.';
+
+  @override
+  String get autoSemFirmware =>
+      'В этом ESP32 ещё нет автоматики: нужна новая прошивка.';
+
+  @override
+  String get autoSeccaoAoLigar => 'При запуске мотора, по порядку';
+
+  @override
+  String get autoSeccaoSempre => 'Пока работает мотор';
+
+  @override
+  String get autoNomeArejar => 'Проветрить горячую машину';
+
+  @override
+  String get autoNomeFavoritoTemp => 'Избранное по температуре';
+
+  @override
+  String get autoNomeAquecimento => 'Прогрев до тёплого мотора';
+
+  @override
+  String get autoNomeDesemb => 'Автообогрев заднего стекла';
+
+  @override
+  String get autoNomeCompressor => 'Открыта дверь или окно';
+
+  @override
+  String autoFraseArejar(String t) {
+    return 'При запуске, если внутри больше $t °C, ставит вентилятор на 12, без рециркуляции и с компрессором — до 90 с или пока не поедешь с закрытыми окнами. Потом применяется настройка запуска.';
+  }
+
+  @override
+  String autoFraseFavoritoTemp(String frio, String quente) {
+    return 'При запуске: если внутри меньше $frio °C — избранное для холода, больше $quente °C — для жары, а между ними — из «Когда заводишь мотор».';
+  }
+
+  @override
+  String autoFraseAquecimento(String agua) {
+    return 'Если мотор холодный (ОЖ ниже $agua °C) и снаружи меньше 15 °C, ставит вентилятор на 2 и воздух в ноги. Когда ОЖ дойдёт до $agua °C, нажимает AUTO. Сдаётся через 20 мин.';
+  }
+
+  @override
+  String autoFraseDesemb(String t, String min) {
+    return 'Если снаружи меньше $t °C, при запуске включает обогрев заднего стекла и выключает через $min мин.';
+  }
+
+  @override
+  String autoFraseCompressor(String s) {
+    return 'Если дверь или окно открыты дольше $s с, нажимает ECON. Включает компрессор обратно через 5 с после того, как всё закроешь.';
+  }
+
+  @override
+  String get autoZonaFrio => 'холод';
+
+  @override
+  String get autoZonaNormal => 'норма';
+
+  @override
+  String get autoZonaQuente => 'жара';
+
+  @override
+  String get autoValArejar => 'Внутри выше';
+
+  @override
+  String get autoValFrio => 'Холод ниже';
+
+  @override
+  String get autoValQuente => 'Жара выше';
+
+  @override
+  String get autoValAgua => 'ОЖ готова при';
+
+  @override
+  String get autoValDesembAbaixo => 'Снаружи ниже';
+
+  @override
+  String get autoValDesembMin => 'Выключить через';
+
+  @override
+  String get autoValPortaSeg => 'Открыта дольше';
+
+  @override
+  String get unidadeMin => 'мин';
+
+  @override
+  String get unidadeSeg => 'с';
+
+  @override
+  String autoBaixar(String nome) {
+    return 'Меньше: $nome';
+  }
+
+  @override
+  String autoSubir(String nome) {
+    return 'Больше: $nome';
+  }
+
+  @override
+  String get autoFavFrio => 'Для холода';
+
+  @override
+  String get autoFavQuente => 'Для жары';
+
+  @override
+  String autoEntreOsDois(String nome) {
+    return 'Между ними: $nome (в Избранном).';
+  }
+
+  @override
+  String get autoNada => 'ничего не делать';
+
+  @override
+  String get estTitulo => 'Статистика';
+
+  @override
+  String get estIntro =>
+      'Поездка — это время, пока приложение было подключено к машине. Хранится только на этом телефоне: последние 300 поездок, не старше 12 месяцев.';
+
+  @override
+  String get estSemViagens =>
+      'Поездок пока нет. Считаются от 2 минут с подключённым приложением.';
+
+  @override
+  String estViagens(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'поездок',
+      few: 'поездки',
+      one: 'поездка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get estTempoTotal => 'за рулём';
+
+  @override
+  String get estCompressor => 'с компрессором';
+
+  @override
+  String get estRecirculacao => 'с рециркуляцией';
+
+  @override
+  String get estPorFaixa => 'По температуре снаружи';
+
+  @override
+  String get estUltimas => 'Последние поездки';
+
+  @override
+  String get estApagar => 'Удалить статистику';
+
+  @override
+  String get estApagarPergunta => 'Удалить все поездки этой машины?';
+
+  @override
+  String get estApagarSim => 'Удалить';
+
+  @override
+  String get estCancelar => 'Отмена';
+
+  @override
+  String estFaixaAbaixo(String ate) {
+    return 'ниже $ate °C';
+  }
+
+  @override
+  String estFaixaAcima(String de) {
+    return '$de °C и выше';
+  }
+
+  @override
+  String estFaixaEntre(String de, String ate) {
+    return 'от $de до $ate °C';
+  }
+
+  @override
+  String estNViagens(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n поездок',
+      few: '$n поездки',
+      one: '$n поездка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String estAquecer(String m) {
+    return '$m мин до прогрева';
+  }
+
+  @override
+  String get estMotorQuente => 'мотор уже тёплый';
+
+  @override
+  String estDentro(String de, String ate) {
+    return 'внутри $de → $ate';
+  }
+
+  @override
+  String estCompressorDe(String p) {
+    return '$p компрессор';
+  }
+
+  @override
+  String estPercent(String p) {
+    return '$p %';
+  }
+
+  @override
+  String estMinutos(String m) {
+    return '$m мин';
+  }
+
+  @override
+  String estHoras(String h, String m) {
+    return '$h ч $m';
+  }
+
+  @override
+  String simExterior(String t) {
+    return 'Снаружи: $t °C';
+  }
+
+  @override
+  String simInterior(String t) {
+    return 'Внутри: $t °C';
+  }
+
+  @override
+  String simAgua(String t) {
+    return 'ОЖ мотора: $t °C';
+  }
+
+  @override
+  String get simPorta => 'Дверь открыта';
+
+  @override
+  String get simVidro => 'Окно открыто';
+
+  @override
+  String get simAndar => 'Едем 50 км/ч';
+
+  @override
+  String get simBancosEsp => 'ESP32 с подогревом сидений';
+
+  @override
+  String get simViagens => 'Придумать 40 поездок (статистика)';
+
+  @override
+  String get simSinais => 'Сигналы машины (CAN)';
 }

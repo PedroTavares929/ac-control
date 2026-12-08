@@ -596,5 +596,309 @@
     }
   },
   "avisoNaoConfirmou": "O carro não confirmou a escolha. Vai outra vez na próxima ligação.",
-  "definicoes": "Definições"
+  "definicoes": "Definições",
+  "autoNaoTem": "O ESP32 ainda não tem as automações: precisa de firmware novo.",
+  "autoNaoConfirmou": "O carro não confirmou as automações. Vão outra vez na próxima ligação.",
+  "autoNaoConfirmouTemp": "O carro não confirmou o favorito frio ou quente. Vai outra vez na próxima ligação.",
+  "regAutomacoes": "Automações: {n, plural, =0{todas desligadas} =1{1 ligada} other{{n} ligadas}}",
+  "@regAutomacoes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "regAutoFrio": "Favorito frio: {nome}",
+  "@regAutoFrio": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "regAutoQuente": "Favorito quente: {nome}",
+  "@regAutoQuente": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "regACorrerComecou": "O carro começou: {nome}",
+  "@regACorrerComecou": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "regACorrerAcabou": "O carro acabou: {nome}",
+  "@regACorrerAcabou": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "aCorrerNomeArranque": "arranque",
+  "aCorrerNomeAquecimento": "aquecimento à espera do motor",
+  "aCorrerNomeDesemb": "desembaciador automático",
+  "aCorrerNomeCompressor": "compressor pausado",
+  "aCorrerNomeArejar": "arejar",
+  "aCorrerAquecimento": "O carro está a aquecer à espera do motor. Mexer num botão pára.",
+  "aCorrerDesemb": "O carro está a desembaciar o vidro de trás. Mexer num botão pára.",
+  "aCorrerCompressor": "O carro está a poupar o compressor (porta ou vidro aberto). Mexer num botão pára.",
+  "avisoAbreVidros": "Abre os vidros um minuto para sair o ar quente.",
+  "carroLaFora": "lá fora",
+  "carroDentro": "dentro",
+  "carroAgua": "água",
+  "bancoDoCarro": "Banco aquecido, nível que vem do carro: {nivel}",
+  "@bancoDoCarro": {
+    "placeholders": {
+      "nivel": {
+        "type": "String"
+      }
+    }
+  },
+  "bancoDoCarroCurto": "no carro",
+  "menuAutomacoes": "Automações",
+  "menuEstatisticas": "Estatísticas",
+  "autoTitulo": "Automações",
+  "autoIntro": "O carro faz isto sozinho, mesmo sem o telemóvel, com os sinais da rede CAN. Sem CAN, não faz nada. Mexer num botão ou na app pára tudo até voltares a ligar o motor.",
+  "autoGuardadas": "Guardadas no carro.",
+  "autoPorEnviar": "Vão para o carro na próxima vez que a app ligar.",
+  "autoSemLigacao": "Liga ao carro para ver o que ele tem guardado.",
+  "autoSemFirmware": "O ESP32 ligado ainda não tem automações: precisa de firmware novo.",
+  "autoSeccaoAoLigar": "Ao ligar o motor, por esta ordem",
+  "autoSeccaoSempre": "Com o motor a trabalhar",
+  "autoNomeArejar": "Arejar o carro quente",
+  "autoNomeFavoritoTemp": "Favorito pela temperatura",
+  "autoNomeAquecimento": "Aquecimento à espera do motor",
+  "autoNomeDesemb": "Desembaciador automático",
+  "autoNomeCompressor": "Porta ou vidro aberto",
+  "autoFraseArejar": "Ao ligar o motor com mais de {t} °C dentro, põe a ventilação no 12, sem recirculação e com o compressor, até 90 s ou até andares com os vidros fechados. Depois segue o arranque.",
+  "@autoFraseArejar": {
+    "placeholders": {
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "autoFraseFavoritoTemp": "Ao ligar o motor, com menos de {frio} °C dentro usa o favorito frio, com mais de {quente} °C o quente, e entre os dois o de «Quando ligas o motor».",
+  "@autoFraseFavoritoTemp": {
+    "placeholders": {
+      "frio": {
+        "type": "String"
+      },
+      "quente": {
+        "type": "String"
+      }
+    }
+  },
+  "autoFraseAquecimento": "Com o motor frio (água abaixo de {agua} °C) e menos de 15 °C lá fora, põe a ventilação no 2 e o ar aos pés. Quando a água chega aos {agua} °C, carrega no AUTO. Desiste aos 20 min.",
+  "@autoFraseAquecimento": {
+    "placeholders": {
+      "agua": {
+        "type": "String"
+      }
+    }
+  },
+  "autoFraseDesemb": "Com menos de {t} °C lá fora, liga o desembaciador de trás ao ligar o motor e desliga-o {min} min depois.",
+  "@autoFraseDesemb": {
+    "placeholders": {
+      "t": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "autoFraseCompressor": "Com uma porta ou um vidro aberto mais de {s} s, carrega no ECON. Volta a ligar o compressor 5 s depois de fechares tudo.",
+  "@autoFraseCompressor": {
+    "placeholders": {
+      "s": {
+        "type": "String"
+      }
+    }
+  },
+  "autoZonaFrio": "frio",
+  "autoZonaNormal": "normal",
+  "autoZonaQuente": "quente",
+  "autoValArejar": "Dentro acima de",
+  "autoValFrio": "Frio abaixo de",
+  "autoValQuente": "Quente acima de",
+  "autoValAgua": "Água liberta aos",
+  "autoValDesembAbaixo": "Lá fora abaixo de",
+  "autoValDesembMin": "Desligar ao fim de",
+  "autoValPortaSeg": "Aberta durante",
+  "unidadeMin": "min",
+  "unidadeSeg": "s",
+  "autoBaixar": "Baixar: {nome}",
+  "@autoBaixar": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "autoSubir": "Subir: {nome}",
+  "@autoSubir": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "autoFavFrio": "Favorito frio",
+  "autoFavQuente": "Favorito quente",
+  "autoEntreOsDois": "Entre os dois: {nome} (em Favoritos).",
+  "@autoEntreOsDois": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "autoNada": "não fazer nada",
+  "estTitulo": "Estatísticas",
+  "estIntro": "Cada viagem é o tempo em que a app esteve ligada ao carro. Fica só neste telemóvel: as últimas 300 viagens, no máximo de 12 meses.",
+  "estSemViagens": "Ainda não há viagens. Contam a partir de 2 minutos com a app ligada ao carro.",
+  "estViagens": "{n, plural, =1{viagem} other{viagens}}",
+  "@estViagens": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "estTempoTotal": "ao volante",
+  "estCompressor": "com o compressor",
+  "estRecirculacao": "com recirculação",
+  "estPorFaixa": "Pela temperatura lá fora",
+  "estUltimas": "Últimas viagens",
+  "estApagar": "Apagar as estatísticas",
+  "estApagarPergunta": "Apagar todas as viagens deste carro?",
+  "estApagarSim": "Apagar",
+  "estCancelar": "Cancelar",
+  "estFaixaAbaixo": "abaixo de {ate} °C",
+  "@estFaixaAbaixo": {
+    "placeholders": {
+      "ate": {
+        "type": "String"
+      }
+    }
+  },
+  "estFaixaAcima": "{de} °C ou mais",
+  "@estFaixaAcima": {
+    "placeholders": {
+      "de": {
+        "type": "String"
+      }
+    }
+  },
+  "estFaixaEntre": "{de} a {ate} °C",
+  "@estFaixaEntre": {
+    "placeholders": {
+      "de": {
+        "type": "String"
+      },
+      "ate": {
+        "type": "String"
+      }
+    }
+  },
+  "estNViagens": "{n, plural, =1{1 viagem} other{{n} viagens}}",
+  "@estNViagens": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "estAquecer": "{m} min a aquecer",
+  "@estAquecer": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "estMotorQuente": "motor já quente",
+  "estDentro": "dentro {de} → {ate}",
+  "@estDentro": {
+    "placeholders": {
+      "de": {
+        "type": "String"
+      },
+      "ate": {
+        "type": "String"
+      }
+    }
+  },
+  "estCompressorDe": "{p} compressor",
+  "@estCompressorDe": {
+    "placeholders": {
+      "p": {
+        "type": "String"
+      }
+    }
+  },
+  "estPercent": "{p} %",
+  "@estPercent": {
+    "placeholders": {
+      "p": {
+        "type": "String"
+      }
+    }
+  },
+  "estMinutos": "{m} min",
+  "@estMinutos": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "estHoras": "{h} h {m}",
+  "@estHoras": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "simExterior": "Lá fora: {t} °C",
+  "@simExterior": {
+    "placeholders": {
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "simInterior": "Dentro: {t} °C",
+  "@simInterior": {
+    "placeholders": {
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "simAgua": "Água do motor: {t} °C",
+  "@simAgua": {
+    "placeholders": {
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "simPorta": "Porta aberta",
+  "simVidro": "Vidro aberto",
+  "simAndar": "A andar a 50 km/h",
+  "simBancosEsp": "ESP32 com os bancos",
+  "simViagens": "Inventar 40 viagens (estatísticas)",
+  "simSinais": "Sinais do carro (CAN)"
 }

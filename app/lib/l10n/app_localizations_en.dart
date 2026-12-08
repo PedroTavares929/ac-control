@@ -821,4 +821,369 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get definicoes => 'Settings';
+
+  @override
+  String get autoNaoTem =>
+      'The ESP32 has no automations yet: it needs newer firmware.';
+
+  @override
+  String get autoNaoConfirmou =>
+      'The car didn\'t confirm the automations. They\'ll be sent again next time.';
+
+  @override
+  String get autoNaoConfirmouTemp =>
+      'The car didn\'t confirm the cold or hot favourite. It\'ll be sent again next time.';
+
+  @override
+  String regAutomacoes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n on',
+      zero: 'all off',
+    );
+    return 'Automations: $_temp0';
+  }
+
+  @override
+  String regAutoFrio(String nome) {
+    return 'Cold favourite: $nome';
+  }
+
+  @override
+  String regAutoQuente(String nome) {
+    return 'Hot favourite: $nome';
+  }
+
+  @override
+  String regACorrerComecou(String nome) {
+    return 'The car started: $nome';
+  }
+
+  @override
+  String regACorrerAcabou(String nome) {
+    return 'The car finished: $nome';
+  }
+
+  @override
+  String get aCorrerNomeArranque => 'start-up';
+
+  @override
+  String get aCorrerNomeAquecimento => 'warm-up wait';
+
+  @override
+  String get aCorrerNomeDesemb => 'automatic demister';
+
+  @override
+  String get aCorrerNomeCompressor => 'compressor paused';
+
+  @override
+  String get aCorrerNomeArejar => 'airing out';
+
+  @override
+  String get aCorrerAquecimento =>
+      'The car is waiting for the engine to warm up. Touching a button stops it.';
+
+  @override
+  String get aCorrerDesemb =>
+      'The car is demisting the rear window. Touching a button stops it.';
+
+  @override
+  String get aCorrerCompressor =>
+      'The car is resting the compressor (door or window open). Touching a button stops it.';
+
+  @override
+  String get avisoAbreVidros =>
+      'Open the windows for a minute to let the hot air out.';
+
+  @override
+  String get carroLaFora => 'outside';
+
+  @override
+  String get carroDentro => 'inside';
+
+  @override
+  String get carroAgua => 'coolant';
+
+  @override
+  String bancoDoCarro(String nivel) {
+    return 'Heated seat, level from the car: $nivel';
+  }
+
+  @override
+  String get bancoDoCarroCurto => 'in car';
+
+  @override
+  String get menuAutomacoes => 'Automations';
+
+  @override
+  String get menuEstatisticas => 'Statistics';
+
+  @override
+  String get autoTitulo => 'Automations';
+
+  @override
+  String get autoIntro =>
+      'The car does this on its own, even without the phone, using the CAN bus signals. Without CAN it does nothing. Touching a button or the app stops everything until you start the engine again.';
+
+  @override
+  String get autoGuardadas => 'Saved in the car.';
+
+  @override
+  String get autoPorEnviar =>
+      'They\'ll go to the car the next time the app connects.';
+
+  @override
+  String get autoSemLigacao => 'Connect to the car to see what it has saved.';
+
+  @override
+  String get autoSemFirmware =>
+      'This ESP32 has no automations yet: it needs newer firmware.';
+
+  @override
+  String get autoSeccaoAoLigar => 'When the engine starts, in this order';
+
+  @override
+  String get autoSeccaoSempre => 'While the engine runs';
+
+  @override
+  String get autoNomeArejar => 'Air out a hot car';
+
+  @override
+  String get autoNomeFavoritoTemp => 'Favourite by temperature';
+
+  @override
+  String get autoNomeAquecimento => 'Wait for a warm engine';
+
+  @override
+  String get autoNomeDesemb => 'Automatic demister';
+
+  @override
+  String get autoNomeCompressor => 'Door or window open';
+
+  @override
+  String autoFraseArejar(String t) {
+    return 'On start-up above $t °C inside, sets fan 12, fresh air and compressor on, for up to 90 s or until you drive with the windows closed. Then the start-up setting runs.';
+  }
+
+  @override
+  String autoFraseFavoritoTemp(String frio, String quente) {
+    return 'On start-up, below $frio °C inside it uses the cold favourite, above $quente °C the hot one, and in between the one from “When you start the engine”.';
+  }
+
+  @override
+  String autoFraseAquecimento(String agua) {
+    return 'With a cold engine (coolant below $agua °C) and under 15 °C outside, sets fan 2 and air to the feet. When the coolant reaches $agua °C, presses AUTO. Gives up after 20 min.';
+  }
+
+  @override
+  String autoFraseDesemb(String t, String min) {
+    return 'Below $t °C outside, turns the rear demister on at start-up and off $min min later.';
+  }
+
+  @override
+  String autoFraseCompressor(String s) {
+    return 'With a door or window open for more than $s s, presses ECON. Turns the compressor back on 5 s after everything is closed.';
+  }
+
+  @override
+  String get autoZonaFrio => 'cold';
+
+  @override
+  String get autoZonaNormal => 'normal';
+
+  @override
+  String get autoZonaQuente => 'hot';
+
+  @override
+  String get autoValArejar => 'Inside above';
+
+  @override
+  String get autoValFrio => 'Cold below';
+
+  @override
+  String get autoValQuente => 'Hot above';
+
+  @override
+  String get autoValAgua => 'Coolant ready at';
+
+  @override
+  String get autoValDesembAbaixo => 'Outside below';
+
+  @override
+  String get autoValDesembMin => 'Turn off after';
+
+  @override
+  String get autoValPortaSeg => 'Open for';
+
+  @override
+  String get unidadeMin => 'min';
+
+  @override
+  String get unidadeSeg => 's';
+
+  @override
+  String autoBaixar(String nome) {
+    return 'Lower: $nome';
+  }
+
+  @override
+  String autoSubir(String nome) {
+    return 'Raise: $nome';
+  }
+
+  @override
+  String get autoFavFrio => 'Cold favourite';
+
+  @override
+  String get autoFavQuente => 'Hot favourite';
+
+  @override
+  String autoEntreOsDois(String nome) {
+    return 'In between: $nome (in Favourites).';
+  }
+
+  @override
+  String get autoNada => 'do nothing';
+
+  @override
+  String get estTitulo => 'Statistics';
+
+  @override
+  String get estIntro =>
+      'A trip is the time the app was connected to the car. Kept only on this phone: the last 300 trips, up to 12 months.';
+
+  @override
+  String get estSemViagens =>
+      'No trips yet. They count from 2 minutes with the app connected to the car.';
+
+  @override
+  String estViagens(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'trips',
+      one: 'trip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get estTempoTotal => 'driving';
+
+  @override
+  String get estCompressor => 'compressor on';
+
+  @override
+  String get estRecirculacao => 'recirculation';
+
+  @override
+  String get estPorFaixa => 'By outside temperature';
+
+  @override
+  String get estUltimas => 'Recent trips';
+
+  @override
+  String get estApagar => 'Delete statistics';
+
+  @override
+  String get estApagarPergunta => 'Delete all trips for this car?';
+
+  @override
+  String get estApagarSim => 'Delete';
+
+  @override
+  String get estCancelar => 'Cancel';
+
+  @override
+  String estFaixaAbaixo(String ate) {
+    return 'below $ate °C';
+  }
+
+  @override
+  String estFaixaAcima(String de) {
+    return '$de °C or more';
+  }
+
+  @override
+  String estFaixaEntre(String de, String ate) {
+    return '$de to $ate °C';
+  }
+
+  @override
+  String estNViagens(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n trips',
+      one: '1 trip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String estAquecer(String m) {
+    return '$m min to warm up';
+  }
+
+  @override
+  String get estMotorQuente => 'engine already warm';
+
+  @override
+  String estDentro(String de, String ate) {
+    return 'inside $de → $ate';
+  }
+
+  @override
+  String estCompressorDe(String p) {
+    return '$p compressor';
+  }
+
+  @override
+  String estPercent(String p) {
+    return '$p%';
+  }
+
+  @override
+  String estMinutos(String m) {
+    return '$m min';
+  }
+
+  @override
+  String estHoras(String h, String m) {
+    return '$h h $m';
+  }
+
+  @override
+  String simExterior(String t) {
+    return 'Outside: $t °C';
+  }
+
+  @override
+  String simInterior(String t) {
+    return 'Inside: $t °C';
+  }
+
+  @override
+  String simAgua(String t) {
+    return 'Coolant: $t °C';
+  }
+
+  @override
+  String get simPorta => 'Door open';
+
+  @override
+  String get simVidro => 'Window open';
+
+  @override
+  String get simAndar => 'Driving at 50 km/h';
+
+  @override
+  String get simBancosEsp => 'ESP32 with seat control';
+
+  @override
+  String get simViagens => 'Make up 40 trips (statistics)';
+
+  @override
+  String get simSinais => 'Car signals (CAN)';
 }

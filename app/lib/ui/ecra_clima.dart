@@ -9,7 +9,10 @@ import 'animacao/entrada_nova.dart';
 import 'animacao/progresso_ficha.dart';
 import 'cabine.dart';
 import 'distribuicao.dart';
+import 'ecra_automacoes.dart';
+import 'ecra_estatisticas.dart';
 import 'folha_banco.dart';
+import 'linha_carro.dart';
 import 'tema.dart';
 import 'ventilacao.dart';
 
@@ -33,6 +36,7 @@ class EcraClima extends StatelessWidget {
         AvisoAnimado(child: trancado ? const _AvisoTrancado() : null),
         AvisoAnimado(child: c.progresso == null ? null : _BarraProgresso(p: c.progresso!)),
         AvisoAnimado(child: !trancado && (c.painel?.arranque ?? false) ? _AvisoArranque(nome: c.nomeArranque) : null),
+        if (!trancado) AvisosAutomacoes(c: c),
         AnimatedOpacity(
           duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 250),
           opacity: trancado ? 0.4 : 1,
@@ -40,6 +44,7 @@ class EcraClima extends StatelessWidget {
             ignoring: trancado,
             child: Column(
               children: [
+                LinhaCarro(c: c),
                 Cabine(c: c, aoTocarBanco: (l) => mostrarFolhaBanco(context, c, l)),
                 const SizedBox(height: 12),
                 FaixaVentilacao(c: c),
@@ -114,8 +119,12 @@ class BarraEstado extends StatelessWidget {
                 if (v == 'sim') abrirSimulador?.call();
                 if (v == 'esquecer') c.esquecer();
                 if (v == 'idioma') mostrarIdioma(context, c);
+                if (v == 'automacoes') abrirAutomacoes(context, c);
+                if (v == 'estatisticas') abrirEstatisticas(context, c);
               },
               itemBuilder: (_) => [
+                if (automacoesVisiveis(c)) PopupMenuItem(value: 'automacoes', child: Text(t.menuAutomacoes, style: archivo(15))),
+                PopupMenuItem(value: 'estatisticas', child: Text(t.menuEstatisticas, style: archivo(15))),
                 if (abrirSimulador != null) PopupMenuItem(value: 'sim', child: Text(t.menuSimulador, style: archivo(15))),
                 PopupMenuItem(value: 'esquecer', child: Text(t.menuMudarCarro, style: archivo(15))),
                 PopupMenuItem(value: 'idioma', child: Text(t.menuIdioma, style: archivo(15))),

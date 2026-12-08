@@ -1344,6 +1344,564 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Definições'**
   String get definicoes;
+
+  /// No description provided for @autoNaoTem.
+  ///
+  /// In pt, this message translates to:
+  /// **'O ESP32 ainda não tem as automações: precisa de firmware novo.'**
+  String get autoNaoTem;
+
+  /// No description provided for @autoNaoConfirmou.
+  ///
+  /// In pt, this message translates to:
+  /// **'O carro não confirmou as automações. Vão outra vez na próxima ligação.'**
+  String get autoNaoConfirmou;
+
+  /// No description provided for @autoNaoConfirmouTemp.
+  ///
+  /// In pt, this message translates to:
+  /// **'O carro não confirmou o favorito frio ou quente. Vai outra vez na próxima ligação.'**
+  String get autoNaoConfirmouTemp;
+
+  /// No description provided for @regAutomacoes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Automações: {n, plural, =0{todas desligadas} =1{1 ligada} other{{n} ligadas}}'**
+  String regAutomacoes(int n);
+
+  /// No description provided for @regAutoFrio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Favorito frio: {nome}'**
+  String regAutoFrio(String nome);
+
+  /// No description provided for @regAutoQuente.
+  ///
+  /// In pt, this message translates to:
+  /// **'Favorito quente: {nome}'**
+  String regAutoQuente(String nome);
+
+  /// No description provided for @regACorrerComecou.
+  ///
+  /// In pt, this message translates to:
+  /// **'O carro começou: {nome}'**
+  String regACorrerComecou(String nome);
+
+  /// No description provided for @regACorrerAcabou.
+  ///
+  /// In pt, this message translates to:
+  /// **'O carro acabou: {nome}'**
+  String regACorrerAcabou(String nome);
+
+  /// No description provided for @aCorrerNomeArranque.
+  ///
+  /// In pt, this message translates to:
+  /// **'arranque'**
+  String get aCorrerNomeArranque;
+
+  /// No description provided for @aCorrerNomeAquecimento.
+  ///
+  /// In pt, this message translates to:
+  /// **'aquecimento à espera do motor'**
+  String get aCorrerNomeAquecimento;
+
+  /// No description provided for @aCorrerNomeDesemb.
+  ///
+  /// In pt, this message translates to:
+  /// **'desembaciador automático'**
+  String get aCorrerNomeDesemb;
+
+  /// No description provided for @aCorrerNomeCompressor.
+  ///
+  /// In pt, this message translates to:
+  /// **'compressor pausado'**
+  String get aCorrerNomeCompressor;
+
+  /// No description provided for @aCorrerNomeArejar.
+  ///
+  /// In pt, this message translates to:
+  /// **'arejar'**
+  String get aCorrerNomeArejar;
+
+  /// No description provided for @aCorrerAquecimento.
+  ///
+  /// In pt, this message translates to:
+  /// **'O carro está a aquecer à espera do motor. Mexer num botão pára.'**
+  String get aCorrerAquecimento;
+
+  /// No description provided for @aCorrerDesemb.
+  ///
+  /// In pt, this message translates to:
+  /// **'O carro está a desembaciar o vidro de trás. Mexer num botão pára.'**
+  String get aCorrerDesemb;
+
+  /// No description provided for @aCorrerCompressor.
+  ///
+  /// In pt, this message translates to:
+  /// **'O carro está a poupar o compressor (porta ou vidro aberto). Mexer num botão pára.'**
+  String get aCorrerCompressor;
+
+  /// No description provided for @avisoAbreVidros.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abre os vidros um minuto para sair o ar quente.'**
+  String get avisoAbreVidros;
+
+  /// No description provided for @carroLaFora.
+  ///
+  /// In pt, this message translates to:
+  /// **'lá fora'**
+  String get carroLaFora;
+
+  /// No description provided for @carroDentro.
+  ///
+  /// In pt, this message translates to:
+  /// **'dentro'**
+  String get carroDentro;
+
+  /// No description provided for @carroAgua.
+  ///
+  /// In pt, this message translates to:
+  /// **'água'**
+  String get carroAgua;
+
+  /// No description provided for @bancoDoCarro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Banco aquecido, nível que vem do carro: {nivel}'**
+  String bancoDoCarro(String nivel);
+
+  /// No description provided for @bancoDoCarroCurto.
+  ///
+  /// In pt, this message translates to:
+  /// **'no carro'**
+  String get bancoDoCarroCurto;
+
+  /// No description provided for @menuAutomacoes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Automações'**
+  String get menuAutomacoes;
+
+  /// No description provided for @menuEstatisticas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estatísticas'**
+  String get menuEstatisticas;
+
+  /// No description provided for @autoTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Automações'**
+  String get autoTitulo;
+
+  /// No description provided for @autoIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'O carro faz isto sozinho, mesmo sem o telemóvel, com os sinais da rede CAN. Sem CAN, não faz nada. Mexer num botão ou na app pára tudo até voltares a ligar o motor.'**
+  String get autoIntro;
+
+  /// No description provided for @autoGuardadas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guardadas no carro.'**
+  String get autoGuardadas;
+
+  /// No description provided for @autoPorEnviar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vão para o carro na próxima vez que a app ligar.'**
+  String get autoPorEnviar;
+
+  /// No description provided for @autoSemLigacao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Liga ao carro para ver o que ele tem guardado.'**
+  String get autoSemLigacao;
+
+  /// No description provided for @autoSemFirmware.
+  ///
+  /// In pt, this message translates to:
+  /// **'O ESP32 ligado ainda não tem automações: precisa de firmware novo.'**
+  String get autoSemFirmware;
+
+  /// No description provided for @autoSeccaoAoLigar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao ligar o motor, por esta ordem'**
+  String get autoSeccaoAoLigar;
+
+  /// No description provided for @autoSeccaoSempre.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com o motor a trabalhar'**
+  String get autoSeccaoSempre;
+
+  /// No description provided for @autoNomeArejar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arejar o carro quente'**
+  String get autoNomeArejar;
+
+  /// No description provided for @autoNomeFavoritoTemp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Favorito pela temperatura'**
+  String get autoNomeFavoritoTemp;
+
+  /// No description provided for @autoNomeAquecimento.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aquecimento à espera do motor'**
+  String get autoNomeAquecimento;
+
+  /// No description provided for @autoNomeDesemb.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desembaciador automático'**
+  String get autoNomeDesemb;
+
+  /// No description provided for @autoNomeCompressor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Porta ou vidro aberto'**
+  String get autoNomeCompressor;
+
+  /// No description provided for @autoFraseArejar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao ligar o motor com mais de {t} °C dentro, põe a ventilação no 12, sem recirculação e com o compressor, até 90 s ou até andares com os vidros fechados. Depois segue o arranque.'**
+  String autoFraseArejar(String t);
+
+  /// No description provided for @autoFraseFavoritoTemp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao ligar o motor, com menos de {frio} °C dentro usa o favorito frio, com mais de {quente} °C o quente, e entre os dois o de «Quando ligas o motor».'**
+  String autoFraseFavoritoTemp(String frio, String quente);
+
+  /// No description provided for @autoFraseAquecimento.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com o motor frio (água abaixo de {agua} °C) e menos de 15 °C lá fora, põe a ventilação no 2 e o ar aos pés. Quando a água chega aos {agua} °C, carrega no AUTO. Desiste aos 20 min.'**
+  String autoFraseAquecimento(String agua);
+
+  /// No description provided for @autoFraseDesemb.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com menos de {t} °C lá fora, liga o desembaciador de trás ao ligar o motor e desliga-o {min} min depois.'**
+  String autoFraseDesemb(String t, String min);
+
+  /// No description provided for @autoFraseCompressor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com uma porta ou um vidro aberto mais de {s} s, carrega no ECON. Volta a ligar o compressor 5 s depois de fechares tudo.'**
+  String autoFraseCompressor(String s);
+
+  /// No description provided for @autoZonaFrio.
+  ///
+  /// In pt, this message translates to:
+  /// **'frio'**
+  String get autoZonaFrio;
+
+  /// No description provided for @autoZonaNormal.
+  ///
+  /// In pt, this message translates to:
+  /// **'normal'**
+  String get autoZonaNormal;
+
+  /// No description provided for @autoZonaQuente.
+  ///
+  /// In pt, this message translates to:
+  /// **'quente'**
+  String get autoZonaQuente;
+
+  /// No description provided for @autoValArejar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dentro acima de'**
+  String get autoValArejar;
+
+  /// No description provided for @autoValFrio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Frio abaixo de'**
+  String get autoValFrio;
+
+  /// No description provided for @autoValQuente.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quente acima de'**
+  String get autoValQuente;
+
+  /// No description provided for @autoValAgua.
+  ///
+  /// In pt, this message translates to:
+  /// **'Água liberta aos'**
+  String get autoValAgua;
+
+  /// No description provided for @autoValDesembAbaixo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lá fora abaixo de'**
+  String get autoValDesembAbaixo;
+
+  /// No description provided for @autoValDesembMin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligar ao fim de'**
+  String get autoValDesembMin;
+
+  /// No description provided for @autoValPortaSeg.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aberta durante'**
+  String get autoValPortaSeg;
+
+  /// No description provided for @unidadeMin.
+  ///
+  /// In pt, this message translates to:
+  /// **'min'**
+  String get unidadeMin;
+
+  /// No description provided for @unidadeSeg.
+  ///
+  /// In pt, this message translates to:
+  /// **'s'**
+  String get unidadeSeg;
+
+  /// No description provided for @autoBaixar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixar: {nome}'**
+  String autoBaixar(String nome);
+
+  /// No description provided for @autoSubir.
+  ///
+  /// In pt, this message translates to:
+  /// **'Subir: {nome}'**
+  String autoSubir(String nome);
+
+  /// No description provided for @autoFavFrio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Favorito frio'**
+  String get autoFavFrio;
+
+  /// No description provided for @autoFavQuente.
+  ///
+  /// In pt, this message translates to:
+  /// **'Favorito quente'**
+  String get autoFavQuente;
+
+  /// No description provided for @autoEntreOsDois.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre os dois: {nome} (em Favoritos).'**
+  String autoEntreOsDois(String nome);
+
+  /// No description provided for @autoNada.
+  ///
+  /// In pt, this message translates to:
+  /// **'não fazer nada'**
+  String get autoNada;
+
+  /// No description provided for @estTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estatísticas'**
+  String get estTitulo;
+
+  /// No description provided for @estIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cada viagem é o tempo em que a app esteve ligada ao carro. Fica só neste telemóvel: as últimas 300 viagens, no máximo de 12 meses.'**
+  String get estIntro;
+
+  /// No description provided for @estSemViagens.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ainda não há viagens. Contam a partir de 2 minutos com a app ligada ao carro.'**
+  String get estSemViagens;
+
+  /// No description provided for @estViagens.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{viagem} other{viagens}}'**
+  String estViagens(int n);
+
+  /// No description provided for @estTempoTotal.
+  ///
+  /// In pt, this message translates to:
+  /// **'ao volante'**
+  String get estTempoTotal;
+
+  /// No description provided for @estCompressor.
+  ///
+  /// In pt, this message translates to:
+  /// **'com o compressor'**
+  String get estCompressor;
+
+  /// No description provided for @estRecirculacao.
+  ///
+  /// In pt, this message translates to:
+  /// **'com recirculação'**
+  String get estRecirculacao;
+
+  /// No description provided for @estPorFaixa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pela temperatura lá fora'**
+  String get estPorFaixa;
+
+  /// No description provided for @estUltimas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Últimas viagens'**
+  String get estUltimas;
+
+  /// No description provided for @estApagar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar as estatísticas'**
+  String get estApagar;
+
+  /// No description provided for @estApagarPergunta.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar todas as viagens deste carro?'**
+  String get estApagarPergunta;
+
+  /// No description provided for @estApagarSim.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar'**
+  String get estApagarSim;
+
+  /// No description provided for @estCancelar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get estCancelar;
+
+  /// No description provided for @estFaixaAbaixo.
+  ///
+  /// In pt, this message translates to:
+  /// **'abaixo de {ate} °C'**
+  String estFaixaAbaixo(String ate);
+
+  /// No description provided for @estFaixaAcima.
+  ///
+  /// In pt, this message translates to:
+  /// **'{de} °C ou mais'**
+  String estFaixaAcima(String de);
+
+  /// No description provided for @estFaixaEntre.
+  ///
+  /// In pt, this message translates to:
+  /// **'{de} a {ate} °C'**
+  String estFaixaEntre(String de, String ate);
+
+  /// No description provided for @estNViagens.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{1 viagem} other{{n} viagens}}'**
+  String estNViagens(int n);
+
+  /// No description provided for @estAquecer.
+  ///
+  /// In pt, this message translates to:
+  /// **'{m} min a aquecer'**
+  String estAquecer(String m);
+
+  /// No description provided for @estMotorQuente.
+  ///
+  /// In pt, this message translates to:
+  /// **'motor já quente'**
+  String get estMotorQuente;
+
+  /// No description provided for @estDentro.
+  ///
+  /// In pt, this message translates to:
+  /// **'dentro {de} → {ate}'**
+  String estDentro(String de, String ate);
+
+  /// No description provided for @estCompressorDe.
+  ///
+  /// In pt, this message translates to:
+  /// **'{p} compressor'**
+  String estCompressorDe(String p);
+
+  /// No description provided for @estPercent.
+  ///
+  /// In pt, this message translates to:
+  /// **'{p} %'**
+  String estPercent(String p);
+
+  /// No description provided for @estMinutos.
+  ///
+  /// In pt, this message translates to:
+  /// **'{m} min'**
+  String estMinutos(String m);
+
+  /// No description provided for @estHoras.
+  ///
+  /// In pt, this message translates to:
+  /// **'{h} h {m}'**
+  String estHoras(String h, String m);
+
+  /// No description provided for @simExterior.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lá fora: {t} °C'**
+  String simExterior(String t);
+
+  /// No description provided for @simInterior.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dentro: {t} °C'**
+  String simInterior(String t);
+
+  /// No description provided for @simAgua.
+  ///
+  /// In pt, this message translates to:
+  /// **'Água do motor: {t} °C'**
+  String simAgua(String t);
+
+  /// No description provided for @simPorta.
+  ///
+  /// In pt, this message translates to:
+  /// **'Porta aberta'**
+  String get simPorta;
+
+  /// No description provided for @simVidro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vidro aberto'**
+  String get simVidro;
+
+  /// No description provided for @simAndar.
+  ///
+  /// In pt, this message translates to:
+  /// **'A andar a 50 km/h'**
+  String get simAndar;
+
+  /// No description provided for @simBancosEsp.
+  ///
+  /// In pt, this message translates to:
+  /// **'ESP32 com os bancos'**
+  String get simBancosEsp;
+
+  /// No description provided for @simViagens.
+  ///
+  /// In pt, this message translates to:
+  /// **'Inventar 40 viagens (estatísticas)'**
+  String get simViagens;
+
+  /// No description provided for @simSinais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sinais do carro (CAN)'**
+  String get simSinais;
 }
 
 class _AppLocalizationsDelegate

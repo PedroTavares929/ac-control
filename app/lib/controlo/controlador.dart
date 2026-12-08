@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:clock/clock.dart';
@@ -7,10 +8,17 @@ import 'dart:ui' show Locale;
 import 'package:flutter/foundation.dart';
 
 import '../l10n/textos.dart';
+import '../painel/carro.dart';
 import '../painel/link.dart';
 import '../painel/modelo.dart';
+import '../painel/simulado.dart' show PainelSimulado;
+import '../textos/automacoes.dart';
 import 'arranque.dart';
+import 'automacoes.dart';
+import 'estatisticas.dart';
 import 'favoritos.dart';
+
+part 'controlador_automacoes.dart';
 
 enum EstadoLigacao { semCarro, aProcurar, aLigar, ligado, trancado }
 
@@ -71,7 +79,12 @@ class Controlador extends ChangeNotifier {
     final i = arquivo.ler(_kIdioma);
     idioma.value = idiomas.contains(i) ? i : null;
     unawaited(arquivo.escrever('favorito_ao_ligar', null)); // substituído pelo arranque no ESP32
+    auto = Automatismos._(this);
+    _subs.add(link.carro.listen(auto._noCarro));
   }
+
+  /// As automações, os sinais do carro e as viagens (controlador_automacoes.dart).
+  late final Automatismos auto;
 
   static const lote = 4;
   static const desiste = Duration(seconds: 5);
@@ -302,6 +315,7 @@ class Controlador extends ChangeNotifier {
         _log(TipoRegisto.ligacao, textos.regLigadoAoCarro);
         _timerLeds ??= Timer.periodic(const Duration(milliseconds: 250), (_) => _expirarLeds());
         unawaited(_sincronizarArranque());
+        auto._aoLigar();
       case Ligacao.perdida:
         final estava = ligacao == EstadoLigacao.ligado;
         final manual = _manualAte;
@@ -371,6 +385,7 @@ class Controlador extends ChangeNotifier {
     }
     _temporizadores.clear();
     fimTemporizador.clear();
+    auto._aoCair();
   }
 
   // ------------------------------------------------------------------ arranque (configuração ao ligar o motor)
@@ -425,6 +440,7 @@ class Controlador extends ChangeNotifier {
 
   Future<void> mudarEsperaArranque(int segundos) async {
     arranqueEspera = segundos;
+    auto._esperaMudou();
     await _marcarPorEnviar();
   }
 
@@ -489,6 +505,7 @@ class Controlador extends ChangeNotifier {
   void _noEstado(EstadoPainel novo) {
     final antes = painel;
     painel = novo;
+    auto._noEstado(novo);
     if (antes != null) _outraMao(antes, novo);
     _confirmarLeds();
     _bancosMexidos(antes, novo);
@@ -853,6 +870,7 @@ class Controlador extends ChangeNotifier {
     }
     await arquivo.escrever(_kFavoritos, Favorito.codificar(favoritos));
     _notificar();
+    auto._favoritoGuardado(f.id);
     if (f.id == arranqueId) await _marcarPorEnviar(); // o carro fica com os valores novos
   }
 
@@ -860,6 +878,7 @@ class Controlador extends ChangeNotifier {
     favoritos = favoritos.where((f) => f.id != id).toList();
     await arquivo.escrever(_kFavoritos, Favorito.codificar(favoritos));
     _notificar();
+    auto._favoritoApagado(id);
     if (arranqueId == id) await escolherArranque(null);
   }
 
@@ -1019,6 +1038,7 @@ class Controlador extends ChangeNotifier {
     for (final t in _temporizadores.values) {
       t.cancel();
     }
+    auto._fechar();
     _avisos.close();
     idioma.dispose();
     super.dispose();

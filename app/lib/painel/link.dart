@@ -1,4 +1,6 @@
 import '../controlo/arranque.dart';
+import '../controlo/automacoes.dart';
+import 'carro.dart';
 import 'modelo.dart';
 
 enum Ligacao { desligado, aLigar, ligado, perdida }
@@ -28,11 +30,35 @@ abstract class PainelLink {
   /// Guarda a configuração no ESP32. true se ficou guardada.
   Future<bool> guardarArranque(Arranque a);
 
+  /// Os sinais do carro (`ed530005`). Com firmware sem esta característica, nunca chega nada.
+  Stream<DadosCarro> get carro;
+
+  /// O último "carro" desta ligação (null = sem dados ou sem ligação).
+  DadosCarro? get ultimoCarro;
+
+  /// As automações guardadas no ESP32 (`ed530006`). null = sem ligação ou firmware sem automações.
+  Future<Automacoes?> lerAutomacoes();
+  Future<bool> guardarAutomacoes(Automacoes a);
+
+  /// Os favoritos "frio" e "quente" do arranque (`ed530007` / `ed530008`). null como acima.
+  Future<Arranque?> lerArranqueTemp(ArranqueTemp t);
+  Future<bool> guardarArranqueTemp(ArranqueTemp t, Arranque a);
+
   Stream<EstadoPainel> get estado;
   Stream<Ligacao> get ligacao;
   EstadoPainel? get ultimo;
 
   void fechar();
+}
+
+/// Para ligações sem os sinais do carro nem automações (por exemplo, as de teste).
+mixin SemCarro {
+  Stream<DadosCarro> get carro => const Stream.empty();
+  DadosCarro? get ultimoCarro => null;
+  Future<Automacoes?> lerAutomacoes() async => null;
+  Future<bool> guardarAutomacoes(Automacoes a) async => false;
+  Future<Arranque?> lerArranqueTemp(ArranqueTemp t) async => null;
+  Future<bool> guardarArranqueTemp(ArranqueTemp t, Arranque a) async => false;
 }
 
 enum TipoErroBluetooth { semBluetooth, procura, autorizacao, desligado, naoEsp32 }

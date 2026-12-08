@@ -4,8 +4,13 @@ import 'dart:math';
 import 'package:clock/clock.dart';
 
 import '../controlo/arranque.dart';
+import '../controlo/automacoes.dart';
+import 'carro.dart';
 import 'link.dart';
 import 'modelo.dart';
+
+part 'simulado_automacoes.dart';
+part 'simulado_carro.dart';
 
 /// Um painel falso que se porta como o verdadeiro, com os tempos medidos no carro.
 ///
@@ -26,6 +31,7 @@ class PainelSimulado implements PainelLink {
   static const desembTrasDura = Duration(minutes: 10);
   static const cicloAuto = Duration(seconds: 8);
   static const filaMax = 16;
+  static const cicloCarro = Duration(seconds: 1);
 
   final Random _rnd;
 
@@ -58,6 +64,31 @@ class PainelSimulado implements PainelLink {
   Timer? _timerAuto;
   Timer? _timerDesembTras;
 
+  // --- Sinais do carro (CAN de conforto, pelo ESP32): simulado_carro.dart ---
+  double _exterior = 9;
+  double _interior = 15;
+  double _agua = 85;
+  int _velocidade = 0;
+  bool _porta = false;
+  bool _vidro = false;
+  int _contadorCarro = 0;
+  DadosCarro? _ultimoCarro;
+  final _carro = StreamController<DadosCarro>.broadcast();
+  Timer? _timerCarro;
+
+  /// false = finge um ESP32 sem o hardware dos bancos (a app mostra o nível da CAN).
+  bool _bancosNoEsp = true;
+
+  // --- Automações (como o automacoes.h do ESP32): simulado_automacoes.dart ---
+  Automacoes _automacoes = const Automacoes();
+  final Map<ArranqueTemp, Arranque> _arranqueTemp = {ArranqueTemp.frio: Arranque.nada, ArranqueTemp.quente: Arranque.nada};
+  final Set<ACorrer> _correr = {};
+  int _autoId = 0;
+  bool _conduzManda = false;
+  bool _pausouCompressor = false;
+  DateTime? _abertoDesde;
+  DateTime? _fechadoDesde;
+
   // --- Fila de toques (como a do firmware v7) ---
   final List<_Pedido> _fila = [];
   bool _aProcessar = false;
@@ -69,6 +100,10 @@ class PainelSimulado implements PainelLink {
   Stream<Ligacao> get ligacao => _ligacao.stream;
   @override
   EstadoPainel? get ultimo => _ultimo;
+  @override
+  Stream<DadosCarro> get carro => _carro.stream;
+  @override
+  DadosCarro? get ultimoCarro => _ligadoApp ? _ultimoCarro : null;
 
   bool get trancado => _trancado;
 
@@ -99,8 +134,10 @@ class PainelSimulado implements PainelLink {
     _ledsPublicados = _ledsEfetivos;
     _timerLeds = Timer.periodic(cicloLeds, (_) => _publicarLeds());
     _timerAuto = Timer.periodic(cicloAuto, (_) => _derivaAuto());
+    _timerCarro = Timer.periodic(cicloCarro, (_) => _tickCarro());
     _ligacao.add(Ligacao.ligado);
     _emitir();
+    _emitirCarro();
   }
 
   @override
@@ -156,6 +193,18 @@ class PainelSimulado implements PainelLink {
     return true;
   }
 
+  @override
+  Future<Automacoes?> lerAutomacoes() => _lerAutomacoes();
+
+  @override
+  Future<bool> guardarAutomacoes(Automacoes a) => _guardarAutomacoes(a);
+
+  @override
+  Future<Arranque?> lerArranqueTemp(ArranqueTemp t) => _lerArranqueTemp(t);
+
+  @override
+  Future<bool> guardarArranqueTemp(ArranqueTemp t, Arranque a) => _guardarArranqueTemp(t, a);
+
   void _cancelarArranque() {
     _arranqueId++;
     if (_emArranque) {
@@ -165,8 +214,8 @@ class PainelSimulado implements PainelLink {
   }
 
   /// O visor acordou: espera e aplica, um toque de cada vez, pela ordem do firmware (arranque.h).
-  Future<void> _correrArranque() async {
-    final a = _arranque;
+  Future<void> _correrArranque([Arranque? escolhido]) async {
+    final a = escolhido ?? _arranque;
     if (!a.ativo) return;
     final id = ++_arranqueId;
     _emArranque = true;
@@ -219,6 +268,7 @@ class PainelSimulado implements PainelLink {
     _cair();
     _estado.close();
     _ligacao.close();
+    _carro.close();
   }
 
   // ------------------------------------------------------------------ simulador: eventos fingidos
@@ -227,6 +277,7 @@ class PainelSimulado implements PainelLink {
   void trancar() {
     _trancado = true;
     _cancelarArranque();
+    _pararAutomacoes();
     _motor = false;
     if (_ligadoApp) {
       _cair();
@@ -243,18 +294,20 @@ class PainelSimulado implements PainelLink {
   void ligarMotor() {
     if (_motor || _trancado) return;
     _motor = true;
-    unawaited(_correrArranque());
+    unawaited(_aoLigarMotor());
   }
 
   void desligarMotor() {
     if (!_motor) return;
     _motor = false;
     _cancelarArranque();
+    _pararAutomacoes();
   }
 
   /// Alguém carrega num botão do painel com a mão (cancela o arranque, como no ESP32).
   void carregarFisico(int kd) {
     _cancelarArranque();
+    _quemConduzManda();
     _aplicar(kd);
     _emitir();
   }
@@ -280,6 +333,7 @@ class PainelSimulado implements PainelLink {
     _ligadoApp = false;
     _timerLeds?.cancel();
     _timerAuto?.cancel();
+    _timerCarro?.cancel();
     largar();
     for (final p in _fila) {
       p.feito.complete(false);
@@ -294,6 +348,7 @@ class PainelSimulado implements PainelLink {
   Future<bool> _pedir(_Pedido p) {
     if (!_ligadoApp || _fila.length >= filaMax) return Future.value(false);
     _cancelarArranque(); // um comando da app cancela o arranque
+    _quemConduzManda(); // e as automações, até o motor voltar a arrancar
     _fila.add(p);
     _processar();
     return p.feito.future;
@@ -459,7 +514,7 @@ class PainelSimulado implements PainelLink {
       ligado: _ligado,
       leds: _ledsPublicados,
       unidade: _unidade,
-      bancos: Map.unmodifiable(_bancos),
+      bancos: _bancosNoEsp ? Map.unmodifiable(_bancos) : const {},
       arranque: _emArranque,
     );
     _ultimo = e;

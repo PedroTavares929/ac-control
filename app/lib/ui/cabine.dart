@@ -27,7 +27,7 @@ class Cabine extends StatelessWidget {
         ClipRRect(
           borderRadius: const BorderRadius.vertical(top: Radius.circular(40), bottom: Radius.circular(26)),
           child: SizedBox(
-            height: p.temBancos ? 284 : 222,
+            height: p.temBancos || c.auto.carro?.bancos != null ? 284 : 222,
             child: AcenderCabine(
               ligado: p.ligado,
               child: Row(
@@ -175,6 +175,7 @@ class _MetadeState extends State<_Metade> {
             ),
             const Spacer(),
             if (p.temBancos) _BancoCompacto(c: c, lado: widget.lado, aoTocar: () => widget.aoTocarBanco(widget.lado)),
+            if (!p.temBancos && c.auto.carro?.bancos?[widget.lado] != null) BancoDoCarro(nivel: c.auto.carro!.bancos![widget.lado]!),
             const SizedBox(height: 16),
           ],
         ),
@@ -265,6 +266,56 @@ class _Risca extends StatelessWidget {
           boxShadow: luz > 0 ? [BoxShadow(color: Cor.brasa.withValues(alpha: 0.55 * luz), blurRadius: 5)] : null,
         ),
       );
+}
+
+/// O nível do banco aquecido que vem na CAN, só para ver (o ESP32 ainda não tem os bancos dele).
+class BancoDoCarro extends StatelessWidget {
+  const BancoDoCarro({super.key, required this.nivel});
+
+  final int nivel;
+
+  @override
+  Widget build(BuildContext context) {
+    final n = nivel.clamp(0, Escala.bancoMax);
+    return Semantics(
+      label: AppLocalizations.of(context).bancoDoCarro('$n'),
+      excludeSemantics: true,
+      child: Container(
+        height: 48,
+        padding: const EdgeInsets.fromLTRB(12, 0, 14, 0),
+        decoration: BoxDecoration(
+          border: Border.all(color: Cor.tinta.withValues(alpha: 0.12)),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CustomPaint(size: const Size(15, 20), painter: _MiniBanco(n > 0 ? Cor.brasa : Cor.tinta.withValues(alpha: 0.4))),
+            const SizedBox(width: 9),
+            for (var k = 1; k <= Escala.bancoMax; k++)
+              Container(
+                margin: const EdgeInsets.only(left: 3),
+                width: 6,
+                height: 16,
+                decoration: BoxDecoration(
+                  color: k <= n ? Cor.brasa.withValues(alpha: 0.85) : Cor.tinta.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            const SizedBox(width: 10),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(n == 0 ? AppLocalizations.of(context).bancoOffCurto : '$n', style: archivo(14, largura: 100, peso: 650, altura: 1.05)),
+                Text(AppLocalizations.of(context).bancoDoCarroCurto, style: archivo(10.5, largura: 85, cor: Cor.tinta.withValues(alpha: 0.6), altura: 1.05)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// Banco pequeno visto de cima, para a faixa.

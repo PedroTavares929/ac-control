@@ -13,8 +13,6 @@ Capturas tiradas no Pixel, em inglês e com o carro simulado.
 | ![Registo: o que a app pediu e o que mudou no painel, com a hora](docs/img/app/registo.png) | ![Ecrã de ligação com o carro simulado e o ESP32 do painel](docs/img/app/ligar.png) | ![Simulador: trancar o carro, ligar o motor, falhas de leitura e botões à mão](docs/img/app/simulador.png) |
 | Registo | Ligação: o simulado e o ESP32 verdadeiro | Simulador (modo simulado) |
 
-Noutras línguas: [clima em português](docs/img/app/clima_pt.png), [favoritos em português](docs/img/app/favoritos_pt.png), [clima em russo](docs/img/app/clima_ru.png), [favoritos em russo](docs/img/app/favoritos_ru.png).
-
 ## O que faz
 - **Temperatura e ventilação:** − / + ou arrastar. O ecrã mostra logo o valor pedido e o ESP32 carrega no painel até o visor chegar lá.
 - **Todos os botões com luz:** distribuição do ar, recirculação, recirculação automática, ECON e desembaciadores, com os LEDs do próprio painel.

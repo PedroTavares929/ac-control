@@ -2,8 +2,11 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:clock/clock.dart';
+import 'dart:ui' show Locale;
+
 import 'package:flutter/foundation.dart';
 
+import '../l10n/textos.dart';
 import '../painel/link.dart';
 import '../painel/modelo.dart';
 import 'arranque.dart';
@@ -62,6 +65,8 @@ class Controlador extends ChangeNotifier {
     arranqueId = a == null || a.isEmpty ? null : a;
     arranqueEspera = int.tryParse(arquivo.ler(_kArranqueEspera) ?? '') ?? Arranque.esperaPadrao;
     arranquePorEnviar = arquivo.ler(_kArranquePorEnviar) == '1';
+    final i = arquivo.ler(_kIdioma);
+    idioma.value = idiomas.contains(i) ? i : null;
     unawaited(arquivo.escrever('favorito_ao_ligar', null)); // substituído pelo arranque no ESP32
   }
 
@@ -73,6 +78,7 @@ class Controlador extends ChangeNotifier {
   static const _kArranque = 'arranque_favorito';
   static const _kArranqueEspera = 'arranque_espera';
   static const _kArranquePorEnviar = 'arranque_por_enviar';
+  static const _kIdioma = 'idioma';
 
   /// A configuração guardada no carro não é nenhum dos favoritos.
   static const arranqueOutro = '__outro__';
@@ -103,6 +109,18 @@ class Controlador extends ChangeNotifier {
   final Map<Lado, DateTime> fimTemporizador = {};
   late List<Favorito> favoritos;
 
+  /// Os textos da língua atual, para o registo e os avisos (a app troca-os quando a língua muda).
+  /// As entradas antigas do registo ficam na língua em que foram escritas.
+  AppLocalizations textos = lookupAppLocalizations(const Locale('pt'));
+
+  /// A língua escolhida no menu ('pt', 'en' ou 'ru'); null = a do telemóvel.
+  final idioma = ValueNotifier<String?>(null);
+
+  Future<void> mudarIdioma(String? codigo) async {
+    idioma.value = idiomas.contains(codigo) ? codigo : null;
+    await arquivo.escrever(_kIdioma, idioma.value);
+  }
+
   // Configuração ao ligar o motor (guardada no ESP32).
   /// O favorito escolhido; null = não fazer nada; [arranqueOutro] = o carro tem outra coisa.
   String? arranqueId;
@@ -121,8 +139,12 @@ class Controlador extends ChangeNotifier {
   String? get nomeArranque {
     final a = arranqueNoCarro;
     if (a != null && !a.ativo) return null;
-    if (a != null) return favoritos.where(a.corresponde).firstOrNull?.nome ?? 'outra configuração';
-    return favoritos.where((f) => f.id == arranqueId).firstOrNull?.nome;
+    if (a != null) {
+      final f = favoritos.where(a.corresponde).firstOrNull;
+      return f == null ? textos.outraConfiguracao : textos.favorito(f);
+    }
+    final f = favoritos.where((f) => f.id == arranqueId).firstOrNull;
+    return f == null ? null : textos.favorito(f);
   }
 
   final _avisos = StreamController<String>.broadcast();
@@ -217,7 +239,7 @@ class Controlador extends ChangeNotifier {
     try {
       achados = await link.procurar(aoEncontrar: parcial);
     } catch (e) {
-      erroProcura = '$e'; // ficam os que já tinham aparecido (o simulado aparece sempre)
+      erroProcura = textos.erro(e); // ficam os que já tinham aparecido (o simulado aparece sempre)
     }
     if (_fechado || ligacao != EstadoLigacao.aProcurar) return;
     dispositivos = achados;
@@ -235,7 +257,7 @@ class Controlador extends ChangeNotifier {
     try {
       await link.ligar(d.id);
     } catch (e) {
-      _falhouLigar('$e');
+      _falhouLigar(textos.erro(e));
     }
   }
 
@@ -273,7 +295,7 @@ class Controlador extends ChangeNotifier {
         erroProcura = null;
         // Só fica guardado como "o meu carro" depois de ligar mesmo.
         if (ultimoId != null) unawaited(arquivo.escrever(chaveUltimo, ultimoId));
-        _log(TipoRegisto.ligacao, 'Ligado ao carro');
+        _log(TipoRegisto.ligacao, textos.regLigadoAoCarro);
         _timerLeds ??= Timer.periodic(const Duration(milliseconds: 250), (_) => _expirarLeds());
         unawaited(_sincronizarArranque());
       case Ligacao.perdida:
@@ -281,12 +303,12 @@ class Controlador extends ChangeNotifier {
         final manual = _manualAte;
         if (!estava && manual != null && clock.now().isBefore(manual)) {
           _manualAte = null;
-          _falhouLigar('Não consegui ligar ao carro. Confirma que está destrancado e perto, e tenta outra vez.');
+          _falhouLigar(textos.avisoNaoLigou);
           return;
         }
         _limpar();
         ligacao = EstadoLigacao.trancado;
-        if (estava) _avisar('Ligação perdida. O carro foi trancado ou está longe.');
+        if (estava) _avisar(textos.avisoLigacaoPerdida);
         unawaited(_procurarDeNovo());
       case Ligacao.desligado:
         _limpar();
@@ -306,7 +328,7 @@ class Controlador extends ChangeNotifier {
           achados = await link.procurar(aoEncontrar: (ds) => achados = ds);
           erroProcura = null;
         } catch (e) {
-          erroProcura = '$e'; // ficam os que já tinham aparecido (o simulado, por exemplo)
+          erroProcura = textos.erro(e); // ficam os que já tinham aparecido (o simulado, por exemplo)
           _notificar();
         }
         if (_fechado || ligacao != EstadoLigacao.trancado) break;
@@ -337,7 +359,7 @@ class Controlador extends ChangeNotifier {
     _macroAtiva = false;
     for (final l in Lado.values) {
       if (_temporizadores.containsKey(l)) {
-        _log(TipoRegisto.ligacao, 'Temporizador do banco ${_nomeLado(l)} cancelado: sem ligação');
+        _log(TipoRegisto.ligacao, textos.regTemporizadorSemLigacao(l.name));
       }
     }
     for (final t in _temporizadores.values) {
@@ -372,7 +394,7 @@ class Controlador extends ChangeNotifier {
   Future<void> escolherArranque(String? id) async {
     arranqueId = id;
     final f = favoritos.where((f) => f.id == id).firstOrNull;
-    if (f != null && f.bancos.isNotEmpty) _avisar('Os bancos de "${f.nome}" ficam de fora: o ESP32 ainda não os comanda.');
+    if (f != null && f.bancos.isNotEmpty) _avisar(textos.avisoBancosDeFora(textos.favorito(f)));
     await _marcarPorEnviar();
   }
 
@@ -410,7 +432,7 @@ class Controlador extends ChangeNotifier {
     if (!ok) {
       final lido = await link.lerArranque();
       arranqueSuportado = lido != null;
-      if (!arranqueSuportado) _avisar('O ESP32 ainda não tem esta função: precisa do firmware v11.');
+      if (!arranqueSuportado) _avisar(textos.avisoSemFirmware);
       _notificar();
       return;
     }
@@ -418,7 +440,7 @@ class Controlador extends ChangeNotifier {
     arranqueNoCarro = a;
     arranquePorEnviar = false;
     await _guardarArranqueLocal();
-    _log(TipoRegisto.app, a.ativo ? 'Ao ligar o motor: ${nomeArranque ?? 'configuração'}, ${a.esperaS} s depois' : 'Ao ligar o motor: não fazer nada');
+    _log(TipoRegisto.app, a.ativo ? textos.regMotorConfig(nomeArranque ?? textos.regMotorConfigOmissao, a.esperaS) : textos.regMotorNada);
     _notificar();
   }
 
@@ -431,7 +453,7 @@ class Controlador extends ChangeNotifier {
     _confirmarLeds();
     _bancosMexidos(antes, novo);
     if (antes != null && antes.arranque != novo.arranque) {
-      _log(TipoRegisto.painel, novo.arranque ? 'O carro vai aplicar ${nomeArranque ?? 'a configuração ao ligar o motor'}' : 'O carro acabou o arranque');
+      _log(TipoRegisto.painel, novo.arranque ? textos.regVaiAplicar(nomeArranque ?? textos.arranqueOmissao) : textos.regAcabouArranque);
     }
     if (alvos.isNotEmpty) unawaited(_perseguir());
     _notificar();
@@ -449,19 +471,21 @@ class Controlador extends ChangeNotifier {
       final aCaminho = (_nossos[c] ?? 0) > 0 || (ultimo != null && agora.difference(ultimo) < const Duration(milliseconds: 400));
       if (aCaminho && (n - a).sign == (_sinal[c] ?? 0)) continue;
       final u = novo.unidade;
-      final txt = c == Campo.ventilacao ? 'Ventilação mudada no painel: $a → $n' : '${_nomeCampo(c)} mudado no painel: ${rotuloTemp(a, u)} → ${rotuloTemp(n, u)}';
+      final txt = c == Campo.ventilacao
+          ? textos.regMudouNoPainel(c.name, '$a', '$n')
+          : textos.regMudouNoPainel(c.name, textos.temp(a, u), textos.temp(n, u));
       _log(TipoRegisto.painel, txt);
       if (alvos.remove(c) != null) _seg.remove(c);
     }
     if (antes.ligado != novo.ligado) {
-      _log(TipoRegisto.painel, novo.ligado ? 'Climatronic ligado' : 'Climatronic desligado');
+      _log(TipoRegisto.painel, novo.ligado ? textos.regClimaLigado : textos.regClimaDesligado);
     }
     for (final l in Led.values) {
       final a = antes.leds.contains(l), n = novo.leds.contains(l);
       if (a == n || !novo.ligado || !antes.ligado) continue;
       final t = _ledNosso[l];
       if (_ledsPedidos.containsKey(l) || (t != null && agora.difference(t) < const Duration(seconds: 3))) continue;
-      _log(TipoRegisto.painel, '${_nomeLed(l)} ${n ? 'aceso' : 'apagado'} no painel');
+      _log(TipoRegisto.painel, textos.regLedNoPainel(textos.led(l), n ? 'sim' : 'nao'));
     }
   }
 
@@ -478,7 +502,7 @@ class Controlador extends ChangeNotifier {
     final expirados = [for (final e in _ledsPedidos.entries) if (agora.isAfter(e.value.ate)) e];
     for (final e in expirados) {
       _ledsPedidos.remove(e.key);
-      if (e.value.feito && ligado && painel!.ligado) _avisar('O painel não mudou: ${_nomeLed(e.key)}.');
+      if (e.value.feito && ligado && painel!.ligado) _avisar(textos.avisoPainelNaoMudou(textos.led(e.key)));
     }
     if (_ledsPedidos.length != n) _notificar();
     // Temporizadores à vista: o ecrã conta os segundos.
@@ -490,11 +514,11 @@ class Controlador extends ChangeNotifier {
       final a = antes?.bancos[l], n = novo.bancos[l];
       if (n == null || a == n) continue;
       if (n.dono == Dono.comando && a?.dono == Dono.app) {
-        _log(TipoRegisto.painel, 'Comando do banco ${_nomeLado(l)} mexido: manda o comando (${n.nivel})');
+        _log(TipoRegisto.painel, textos.regComandoMexido(l.name, n.nivel));
       }
       if (n.dono == Dono.comando && _temporizadores.containsKey(l)) {
         temporizador(l, null);
-        _avisar('Temporizador do banco ${_nomeLado(l)} cancelado: mexeram no comando.');
+        _avisar(textos.avisoTemporizadorComando(l.name));
       }
     }
   }
@@ -564,7 +588,7 @@ class Controlador extends ChangeNotifier {
         if (agora.difference(e.t) > desiste) {
           alvos.remove(c);
           _seg.remove(c);
-          _avisar('O visor não se lê bem. Fica o valor do painel.');
+          _avisar(textos.avisoVisor);
         }
         continue;
       }
@@ -576,7 +600,7 @@ class Controlador extends ChangeNotifier {
         if (e.inicio != t) {
           final s = agora.difference(e.desde).inMilliseconds / 1000;
           _log(TipoRegisto.app,
-              '${_nomeCampo(c)} ${_rotulo(c, e.inicio, p.unidade)} → ${_rotulo(c, t, p.unidade)}: ${e.toques} ${e.toques == 1 ? 'toque' : 'toques'}, ${s.toStringAsFixed(1).replaceAll('.', ',')} s');
+              textos.regAlvo(c.name, _rotulo(c, e.inicio, p.unidade), _rotulo(c, t, p.unidade), e.toques, textos.dec(s)));
         }
         continue;
       }
@@ -590,7 +614,7 @@ class Controlador extends ChangeNotifier {
       if (e.voltas >= 2 || agora.difference(e.t) > desiste) {
         alvos.remove(c);
         _seg.remove(c);
-        _avisar('O painel não chegou a ${_rotulo(c, t, p.unidade)}. Ficou em ${_rotulo(c, r, p.unidade)}.');
+        _avisar(textos.avisoNaoChegou(_rotulo(c, t, p.unidade), _rotulo(c, r, p.unidade)));
         continue;
       }
       if (foraDeLigado) {
@@ -680,7 +704,7 @@ class Controlador extends ChangeNotifier {
       _ledsPedidos[l] = _PedidoLed(aceso, clock.now().add(const Duration(seconds: 8)), id);
       _ledNosso[l] = clock.now();
     }
-    _log(TipoRegisto.app, Kd.nomes[kd] ?? 'KD$kd');
+    _log(TipoRegisto.app, textos.tecla(kd));
     _notificar();
     final lido = await _toque(kd);
     if (l == null) return;
@@ -688,7 +712,7 @@ class Controlador extends ChangeNotifier {
     if (p == null || p.id != id) return; // um pedido mais novo tomou conta deste LED
     if (!lido) {
       _ledsPedidos.remove(l);
-      _avisar('O painel não leu ${Kd.nomes[kd] ?? 'a tecla'}. Tenta outra vez.');
+      _avisar(textos.avisoNaoLeuTecla(textos.tecla(kd)));
     } else {
       p
         ..feito = true
@@ -701,21 +725,21 @@ class Controlador extends ChangeNotifier {
   /// Carregar e manter (como no carro: AUTO mantido ~3 s iguala os lados).
   Future<void> manter(int kd) async {
     if (!ligado) return;
-    _log(TipoRegisto.app, '${Kd.nomes[kd]} mantido');
+    _log(TipoRegisto.app, textos.regTeclaMantida(textos.tecla(kd)));
     final lido = await link.manter(kd);
-    if (!lido) _avisar('O painel não leu ${Kd.nomes[kd]}.');
+    if (!lido) _avisar(textos.avisoNaoLeuMantida(textos.tecla(kd)));
   }
 
   void largar() => link.largar();
 
   Future<void> ligarClima() async {
     if (!ligado) return;
-    _log(TipoRegisto.app, 'Ligar');
+    _log(TipoRegisto.app, textos.regLigar);
     await _toque(Kd.autoEsq);
   }
 
   /// Desligar = ventilação − até ao 1 e mais um toque (o painel não tem botão de desligar).
-  Future<void> desligarClima() => _macro('Desligar', (vivo) async {
+  Future<void> desligarClima() => _macro(textos.macroDesligar, (vivo) async {
         for (var tentativa = 0; tentativa < 3 && vivo() && painel!.ligado; tentativa++) {
           if (painel!.ventilacao > 1) {
             definir(Campo.ventilacao, 1);
@@ -731,13 +755,13 @@ class Controlador extends ChangeNotifier {
 
   void igualar() {
     if (!ligado) return;
-    _log(TipoRegisto.app, 'Igualar o passageiro ao condutor');
+    _log(TipoRegisto.app, textos.regIgualar);
     definir(Campo.dir, valor(Campo.esq));
   }
 
-  Future<void> maxCalor() => _maximo(Escala.hi, 'Calor máximo');
+  Future<void> maxCalor() => _maximo(Escala.hi, textos.calorMaximo);
 
-  Future<void> maxFrio() => _maximo(Escala.lo, 'Frio máximo');
+  Future<void> maxFrio() => _maximo(Escala.lo, textos.frioMaximo);
 
   Future<void> _maximo(int alvo, String nome) {
     final total = (valor(Campo.esq) - alvo).abs() + (valor(Campo.dir) - alvo).abs();
@@ -753,7 +777,7 @@ class Controlador extends ChangeNotifier {
   Future<void> banco(Lado l, int nivel) async {
     if (!ligado || !painel!.temBancos) return;
     final n = nivel.clamp(0, Escala.bancoMax);
-    _log(TipoRegisto.app, 'Banco ${_nomeLado(l)}: ${n == 0 ? 'desligado' : 'nível $n'}');
+    _log(TipoRegisto.app, textos.regBanco(l.name, n == 0 ? textos.desligadoMinusculo : textos.nivelMinusculo(n)));
     if (n == 0 && _temporizadores.containsKey(l)) temporizador(l, null);
     await link.banco(l, n);
   }
@@ -768,11 +792,11 @@ class Controlador extends ChangeNotifier {
       _temporizadores[l] = Timer(d, () {
         _temporizadores.remove(l);
         fimTemporizador.remove(l);
-        _log(TipoRegisto.app, 'Temporizador do banco ${_nomeLado(l)}: fim');
+        _log(TipoRegisto.app, textos.regTemporizadorFim(l.name));
         unawaited(banco(l, 0));
         _notificar();
       });
-      _log(TipoRegisto.app, 'Temporizador do banco ${_nomeLado(l)}: $minutos min');
+      _log(TipoRegisto.app, textos.regTemporizador(l.name, minutos));
     }
     _notificar();
   }
@@ -831,12 +855,13 @@ class Controlador extends ChangeNotifier {
 
   Future<void> aplicar(Favorito f) {
     if (ligado && !painel!.temBancos && f.esq == null && f.dir == null && f.ventilacao == null && f.leds.isEmpty) {
-      _avisar('${f.nome}: este carro ainda não tem os bancos ligados à app.');
+      _avisar(textos.avisoSemBancos(textos.favorito(f)));
       return Future.value();
     }
     final total = max(1, toquesPara(f));
     final inicio = clock.now();
-    return _macro(f.nome, (vivo) async {
+    final nome = textos.favorito(f);
+    return _macro(nome, (vivo) async {
       // 1. Ligar, se for preciso (AUTO liga; ventilação + liga sem mudar o nível).
       if (!painel!.ligado && (f.ventilacao != null || f.leds.values.any((v) => v))) {
         await _toque(f.auto ? Kd.autoEsq : Kd.ventMais);
@@ -882,11 +907,11 @@ class Controlador extends ChangeNotifier {
       await _esperarAlvos(const Duration(seconds: 30), vivo);
       if (!vivo()) return;
       final falta = _diferencas(f);
-      final s = (clock.now().difference(inicio).inMilliseconds / 1000).toStringAsFixed(1).replaceAll('.', ',');
+      final s = textos.dec(clock.now().difference(inicio).inMilliseconds / 1000);
       if (falta.isEmpty) {
-        _log(TipoRegisto.app, '${f.nome} aplicado em $s s');
+        _log(TipoRegisto.app, textos.regAplicado(nome, s));
       } else {
-        _avisar('${f.nome}: ficou por acertar ${falta.join(', ')}.');
+        _avisar(textos.avisoFaltou(nome, falta.join(', ')));
       }
     }, total: total);
   }
@@ -895,18 +920,18 @@ class Controlador extends ChangeNotifier {
     final p = painel!;
     final u = p.unidade;
     return [
-      if (f.esq != null && p.incertos.contains(Campo.esq)) 'condutor (sem leitura)'
-      else if (f.esq != null && p.esq != f.esq) 'condutor (${rotuloTemp(p.esq, u)})',
-      if (f.dir != null && p.incertos.contains(Campo.dir)) 'passageiro (sem leitura)'
-      else if (f.dir != null && p.dir != f.dir) 'passageiro (${rotuloTemp(p.dir, u)})',
+      if (f.esq != null && p.incertos.contains(Campo.esq)) textos.faltaSemLeitura(Lado.esq.name)
+      else if (f.esq != null && p.esq != f.esq) textos.faltaTemp(Lado.esq.name, textos.temp(p.esq, u)),
+      if (f.dir != null && p.incertos.contains(Campo.dir)) textos.faltaSemLeitura(Lado.dir.name)
+      else if (f.dir != null && p.dir != f.dir) textos.faltaTemp(Lado.dir.name, textos.temp(p.dir, u)),
       if (f.auto && !p.auto) 'AUTO',
-      if (f.ventilacao != null && !f.auto && p.auto) 'ventilação manual'
-      else if (f.ventilacao != null && !f.auto && p.ventilacao != f.ventilacao) 'ventilação (${p.ventilacao})',
+      if (f.ventilacao != null && !f.auto && p.auto) textos.faltaVentManual
+      else if (f.ventilacao != null && !f.auto && p.ventilacao != f.ventilacao) textos.faltaVent(p.ventilacao),
       for (final e in f.leds.entries)
-        if (p.leds.contains(e.key) != e.value) nomeCurtoLed(e.key),
+        if (p.leds.contains(e.key) != e.value) textos.ledCurto(e.key),
       if (p.temBancos)
         for (final e in f.bancos.entries)
-          if (p.bancos[e.key]?.nivel != e.value) 'banco ${_nomeLado(e.key)}',
+          if (p.bancos[e.key]?.nivel != e.value) textos.faltaBanco(e.key.name),
     ];
   }
 
@@ -942,21 +967,7 @@ class Controlador extends ChangeNotifier {
     }
   }
 
-  static String _nomeCampo(Campo c) => switch (c) {
-        Campo.esq => 'Condutor',
-        Campo.dir => 'Passageiro',
-        Campo.ventilacao => 'Ventilação',
-      };
-
-  static String _nomeLado(Lado l) => l == Lado.esq ? 'do condutor' : 'do passageiro';
-
-  static String _nomeLed(Led l) => switch (l) {
-        Led.auto => 'AUTO',
-        _ => Kd.nomes[l.kd]!,
-      };
-
-  static String _rotulo(Campo c, int i, Unidade u) =>
-      c == Campo.ventilacao ? '$i' : '${rotuloTemp(i, u)}${i == Escala.lo || i == Escala.hi ? '' : ' ${simboloUnidade(u)}'}';
+  String _rotulo(Campo c, int i, Unidade u) => c == Campo.ventilacao ? '$i' : textos.tempUnidade(i, u);
 
   @override
   void dispose() {
@@ -969,6 +980,7 @@ class Controlador extends ChangeNotifier {
       t.cancel();
     }
     _avisos.close();
+    idioma.dispose();
     super.dispose();
   }
 }

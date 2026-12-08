@@ -33,23 +33,6 @@ class Favorito {
   Favorito copyWith({String? nome}) =>
       Favorito(id: id, nome: nome ?? this.nome, esq: esq, dir: dir, ventilacao: ventilacao, leds: leds, bancos: bancos);
 
-  /// Resumo curto para o botão do favorito, na unidade do painel.
-  String resumo(Unidade u) {
-    final partes = <String>[];
-    if (esq != null && dir != null && esq == dir) {
-      partes.add('${rotuloTemp(esq!, u)}°');
-    } else {
-      if (esq != null) partes.add('${rotuloTemp(esq!, u)}°');
-      if (dir != null) partes.add('${rotuloTemp(dir!, u)}°');
-    }
-    if (ventilacao != null) partes.add(auto ? 'AUTO' : 'vent. $ventilacao');
-    final acesos = leds.entries.where((e) => e.value).map((e) => nomeCurtoLed(e.key));
-    partes.addAll(acesos);
-    final b = bancos.values.where((n) => n > 0);
-    if (b.isNotEmpty) partes.add('bancos ${b.reduce((a, c) => a > c ? a : c)}');
-    return partes.join(', ');
-  }
-
   Map<String, Object?> toJson() => {
         'id': id,
         'nome': nome,
@@ -81,7 +64,7 @@ class Favorito {
   static List<Favorito> descodificar(String s) =>
       [for (final j in jsonDecode(s) as List) Favorito.fromJson((j as Map).cast<String, Object?>())];
 
-  /// Os exemplos que vêm com a app (editáveis).
+  /// Os exemplos que vêm com a app (editáveis). Os nomes traduzem-se enquanto não forem mudados (l10n/textos.dart).
   static const exemplos = [
     Favorito(
       id: 'desembaciar',
@@ -108,18 +91,6 @@ class Favorito {
     ),
   ];
 }
-
-String nomeCurtoLed(Led l) => switch (l) {
-      Led.auto => 'AUTO',
-      Led.desembTras => 'desemb. trás',
-      Led.pes => 'pés',
-      Led.face => 'cara',
-      Led.paraBrisas => 'para-brisas',
-      Led.desembFrente => 'desemb. frente',
-      Led.recircAuto => 'recirc. auto',
-      Led.econ => 'ECON',
-      Led.recirc => 'recirc.',
-    };
 
 /// Onde a app guarda as suas coisas (shared_preferences no telemóvel, memória nos testes).
 abstract class Arquivo {

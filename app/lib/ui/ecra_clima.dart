@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../controlo/controlador.dart';
 import '../controlo/favoritos.dart';
+import '../l10n/textos.dart';
 import '../painel/modelo.dart';
 import 'cabine.dart';
 import 'distribuicao.dart';
@@ -65,12 +66,13 @@ class BarraEstado extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final (texto, cor) = switch (c.ligacao) {
-      EstadoLigacao.ligado => (c.painel?.repouso ?? false ? 'ligado, painel a dormir' : 'ligado', Cor.gelo),
-      EstadoLigacao.aLigar => ('a ligar…', Cor.nevoa),
-      EstadoLigacao.aProcurar => ('a procurar…', Cor.nevoa),
-      EstadoLigacao.trancado => ('carro trancado', Cor.brasa),
-      EstadoLigacao.semCarro => ('sem carro', Cor.nevoa),
+      EstadoLigacao.ligado => (c.painel?.repouso ?? false ? t.estadoLigadoRepouso : t.estadoLigado, Cor.gelo),
+      EstadoLigacao.aLigar => (t.estadoALigar, Cor.nevoa),
+      EstadoLigacao.aProcurar => (t.estadoAProcurar, Cor.nevoa),
+      EstadoLigacao.trancado => (t.estadoTrancado, Cor.brasa),
+      EstadoLigacao.semCarro => (t.estadoSemCarro, Cor.nevoa),
     };
     final rssi = c.dispositivos.where((d) => d.id == c.ultimoId).firstOrNull?.rssi ?? -60;
     return GestureDetector(
@@ -87,14 +89,16 @@ class BarraEstado extends StatelessWidget {
           children: [
             Container(width: 9, height: 9, decoration: BoxDecoration(color: cor, shape: BoxShape.circle)),
             const SizedBox(width: 10),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(abrirSimulador == null ? 'Climatronic A4' : 'Climatronic A4 (simulado)', style: archivo(17, largura: 100, peso: 650)),
-                Text(texto, style: archivo(13, largura: 90, cor: Cor.nevoa)),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(abrirSimulador == null ? t.carro : t.carroSimulado,
+                      maxLines: 1, overflow: TextOverflow.ellipsis, style: archivo(17, largura: 100, peso: 650)),
+                  Text(texto, maxLines: 1, overflow: TextOverflow.ellipsis, style: archivo(13, largura: 90, cor: Cor.nevoa)),
+                ],
+              ),
             ),
-            const Spacer(),
             if (c.ligacao == EstadoLigacao.ligado) Sinal(rssi: rssi),
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_vert, color: Cor.nevoa),
@@ -102,10 +106,12 @@ class BarraEstado extends StatelessWidget {
               onSelected: (v) {
                 if (v == 'sim') abrirSimulador?.call();
                 if (v == 'esquecer') c.esquecer();
+                if (v == 'idioma') mostrarIdioma(context, c);
               },
               itemBuilder: (_) => [
-                if (abrirSimulador != null) PopupMenuItem(value: 'sim', child: Text('Simulador', style: archivo(15))),
-                PopupMenuItem(value: 'esquecer', child: Text('Mudar de carro', style: archivo(15))),
+                if (abrirSimulador != null) PopupMenuItem(value: 'sim', child: Text(t.menuSimulador, style: archivo(15))),
+                PopupMenuItem(value: 'esquecer', child: Text(t.menuMudarCarro, style: archivo(15))),
+                PopupMenuItem(value: 'idioma', child: Text(t.menuIdioma, style: archivo(15))),
               ],
             ),
           ],
@@ -125,7 +131,7 @@ class Sinal extends StatelessWidget {
   Widget build(BuildContext context) {
     final n = rssi > -62 ? 3 : (rssi > -76 ? 2 : 1);
     return Semantics(
-      label: 'Sinal ${['fraco', 'médio', 'bom'][n - 1]}',
+      label: AppLocalizations.of(context).sinal(['fraco', 'medio', 'bom'][n - 1]),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
@@ -158,7 +164,7 @@ class _AvisoTrancado extends StatelessWidget {
             const Icon(Icons.lock_outline, color: Cor.tinta),
             const SizedBox(width: 14),
             Expanded(
-              child: Text('Sem ligação ao carro. Quando o destrancares, a app liga-se sozinha.',
+              child: Text(AppLocalizations.of(context).avisoTrancado,
                   style: archivo(15, largura: 95, altura: 1.3)),
             ),
           ],
@@ -182,7 +188,7 @@ class _AvisoArranque extends StatelessWidget {
             const PontoACaminho(cor: Cor.gelo, tamanho: 9),
             const SizedBox(width: 14),
             Expanded(
-              child: Text('O carro está a aplicar «${nome ?? 'a configuração ao ligar o motor'}». Mexer num botão cancela.',
+              child: Text(AppLocalizations.of(context).avisoArranque(nome ?? AppLocalizations.of(context).arranqueOmissao),
                   style: archivo(15, largura: 95, altura: 1.3)),
             ),
           ],
@@ -204,9 +210,9 @@ class _BarraProgresso extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text(p.nome, style: archivo(15, peso: 600)),
-                const Spacer(),
-                Text('${p.feitos} de ${p.total} ${p.total == 1 ? 'toque' : 'toques'}',
+                Expanded(child: Text(p.nome, maxLines: 1, overflow: TextOverflow.ellipsis, style: archivo(15, peso: 600))),
+                const SizedBox(width: 10),
+                Text(AppLocalizations.of(context).progressoToques(p.feitos, p.total),
                     style: archivo(13, largura: 90, cor: Cor.nevoa)),
               ],
             ),
@@ -234,12 +240,13 @@ class _Favoritos extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final u = c.painel?.unidade ?? Unidade.c;
+    final t = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.only(left: 4, bottom: 10),
-          child: Text('Atalhos e favoritos', style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
+          child: Text(t.atalhosFavoritos, style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
         ),
         SizedBox(
           height: 66,
@@ -247,16 +254,16 @@ class _Favoritos extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
             children: [
-              _Ficha(nome: 'Calor máximo', resumo: 'HI dos dois lados', marca: Cor.brasa, aoTocar: c.maxCalor),
-              _Ficha(nome: 'Frio máximo', resumo: 'LO dos dois lados', marca: Cor.gelo, aoTocar: c.maxFrio),
+              _Ficha(nome: t.calorMaximo, resumo: t.calorMaximoResumo, marca: Cor.brasa, aoTocar: c.maxCalor),
+              _Ficha(nome: t.frioMaximo, resumo: t.frioMaximoResumo, marca: Cor.gelo, aoTocar: c.maxFrio),
               for (final f in c.favoritos)
                 _Ficha(
-                  nome: f.nome,
-                  resumo: f.resumo(u),
+                  nome: t.favorito(f),
+                  resumo: t.resumo(f, u),
                   aoTocar: () => c.aplicar(f),
                   aoManter: () => editar(f),
                 ),
-              _Ficha(nome: 'Guardar o atual', resumo: 'como novo favorito', icone: Icons.add, aoTocar: () => editar(null)),
+              _Ficha(nome: t.guardarAtual, resumo: t.guardarAtualResumo, icone: Icons.add, aoTocar: () => editar(null)),
             ],
           ),
         ),
@@ -303,7 +310,7 @@ class _Ficha extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(nome, style: archivo(15, peso: 600)),
+                        Text(nome, maxLines: 1, overflow: TextOverflow.ellipsis, style: archivo(15, peso: 600)),
                         const SizedBox(height: 2),
                         Text(resumo,
                             maxLines: 1, overflow: TextOverflow.ellipsis, style: archivo(12.5, largura: 88, cor: Cor.nevoa)),
@@ -343,8 +350,51 @@ class _BotaoLigar extends StatelessWidget {
                 ligado ? c.desligarClima() : c.ligarClima();
               },
         icon: const Icon(Icons.power_settings_new),
-        label: Text(ligado ? 'Desligar o Climatronic' : 'Ligar o Climatronic'),
+        label: Text(ligado ? AppLocalizations.of(context).desligarClimatronic : AppLocalizations.of(context).ligarClimatronic),
       ),
     );
   }
 }
+
+/// A língua da app: a do telemóvel ou uma escolhida aqui (guardada no telemóvel).
+Future<void> mostrarIdioma(BuildContext context, Controlador c) => showModalBottomSheet<void>(
+      context: context,
+      builder: (context) {
+        final t = AppLocalizations.of(context);
+        Widget opcao(String? valor, String texto, [String? nota]) => RadioListTile<String?>(
+              value: valor,
+              title: Text(texto, style: archivo(16)),
+              subtitle: nota == null ? null : Text(nota, style: archivo(13.5, largura: 92, cor: Cor.nevoa)),
+              contentPadding: EdgeInsets.zero,
+              activeColor: Cor.tinta,
+            );
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t.menuIdioma, style: archivo(22, largura: 105, peso: 650)),
+                const SizedBox(height: 8),
+                RadioGroup<String?>(
+                  groupValue: c.idioma.value,
+                  onChanged: (v) {
+                    c.mudarIdioma(v);
+                    Navigator.pop(context);
+                  },
+                  child: Column(
+                    children: [
+                      opcao(null, t.idiomaAutomatico, t.idiomaAutomaticoNota),
+                      opcao('pt', 'Português'),
+                      opcao('en', 'English'),
+                      opcao('ru', 'Русский'),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );

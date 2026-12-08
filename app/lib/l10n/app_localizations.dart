@@ -859,6 +859,12 @@ abstract class AppLocalizations {
   /// **'escolhido pelo AUTO'**
   String get arNotaAuto;
 
+  /// No description provided for @arCDica.
+  ///
+  /// In pt, this message translates to:
+  /// **'toca no vidro, no tablier ou nos pés'**
+  String get arCDica;
+
   /// No description provided for @arDDica.
   ///
   /// In pt, this message translates to:

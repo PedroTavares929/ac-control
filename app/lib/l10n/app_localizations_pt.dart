@@ -461,6 +461,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get arNotaAuto => 'escolhido pelo AUTO';
 
   @override
+  String get arCDica => 'toca no vidro, no tablier ou nos pés';
+
+  @override
   String get arDDica => 'podes juntar várias';
 
   @override

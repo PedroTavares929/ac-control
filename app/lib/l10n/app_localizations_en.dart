@@ -460,6 +460,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arNotaAuto => 'chosen by AUTO';
 
   @override
+  String get arCDica => 'tap the glass, dash or floor';
+
+  @override
   String get arDDica => 'pick several';
 
   @override

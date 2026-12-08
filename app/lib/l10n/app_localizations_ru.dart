@@ -462,6 +462,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arNotaAuto => 'выбирает AUTO';
 
   @override
+  String get arCDica => 'коснись нужной зоны';
+
+  @override
   String get arDDica => 'можно несколько';
 
   @override

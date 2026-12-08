@@ -4,6 +4,7 @@ import '../controlo/controlador.dart';
 import '../l10n/textos.dart';
 import '../painel/modelo.dart';
 import '../painel/simulado.dart';
+import 'animacao/ondas_procura.dart';
 import 'ecra_clima.dart';
 import 'tema.dart';
 
@@ -36,7 +37,12 @@ class EcraLigar extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              Center(child: CustomPaint(size: const Size(150, 260), painter: CarroPainter())),
+              Center(
+                child: OndasProcura(
+                  ativas: aProcurar || aLigar,
+                  child: CustomPaint(size: const Size(150, 260), painter: CarroPainter()),
+                ),
+              ),
               const SizedBox(height: 36),
               Text(t.ligarTitulo, style: archivo(34, largura: 120, peso: 700)),
               const SizedBox(height: 8),

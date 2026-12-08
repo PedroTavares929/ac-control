@@ -9,6 +9,7 @@ import 'l10n/textos.dart';
 import 'painel/ble.dart';
 import 'painel/misto.dart';
 import 'painel/simulado.dart';
+import 'ui/animacao/entrada_cabine.dart';
 import 'ui/ecra_clima.dart';
 import 'ui/ecra_favoritos.dart';
 import 'ui/ecra_ligar.dart';
@@ -84,8 +85,10 @@ class _AppState extends State<App> {
       },
       home: ListenableBuilder(
         listenable: _c,
-        builder: (context, _) =>
-            _c.painel == null ? EcraLigar(c: _c) : Casa(c: _c, sim: _link.usaSimulado ? _link.simulado : null),
+        builder: (context, _) => EntradaCabine(
+          dentro: _c.painel != null,
+          child: _c.painel == null ? EcraLigar(c: _c) : Casa(c: _c, sim: _link.usaSimulado ? _link.simulado : null),
+        ),
       ),
     ),
   );

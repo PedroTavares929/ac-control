@@ -1,3 +1,14 @@
+# Conversa com o ChatGPT: "Análise da placa eletrónica"
+
+- **Origem:** exportação da conversa partilhada https://chatgpt.com/share/6b140476-3a50-83eb-acf7-d014fcb3c4c1 (102 mensagens, de 2026-12-03 12:28 a 20:28 UTC; exportada a 2026-12-05).
+- **Fotos enviadas** (17): 8959.jpg, 8957.jpg, 8958.jpg, 8956.jpg, 8955.jpg, 8954.jpg, 8953.jpg, 8952.jpg, 8951.jpg, 8950.jpg, 8949.jpg, 8948.jpg, 8945.jpg, 8946.jpg, 8947.jpg, 8985.jpg, 8986.jpg. Estão nas pastas `Photos*/`.
+- **Ficheiros em bruto:** `An_lise_da_placa_eletr_nica.txt` e `-detailed.json` saíram do repositório a 2026-12-08. Ficam no histórico do git, e este ficheiro tem a conversa inteira.
+- **O que se aproveitou:**
+  - as medições do multímetro, sem as interpretações, estão em [`flat_raw_measurements.md`](flat_raw_measurements.md);
+  - o que o ChatGPT acertou e errou, afirmação a afirmação, está em [`review_codex_gpt-astra-xhigh.md`](review_codex_gpt-astra-xhigh.md) e na secção 7 de [`flat_signal_analysis.md`](flat_signal_analysis.md);
+  - o resto foi refeito do zero no projeto (README e `RELATORIO.html`).
+
+---
 
 
 ######## TURN 1 USER

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../controlo/controlador.dart';
 import '../l10n/textos.dart';
 import '../painel/modelo.dart';
+import 'animacao/ventoinha.dart';
 import 'tema.dart';
 
 /// Ventilação 1–12: barras que se tocam ou arrastam, − / + ao lado e o AUTO.
@@ -27,6 +28,8 @@ class FaixaVentilacao extends StatelessWidget {
         children: [
           Row(
             children: [
+              Ventoinha(nivel: v, ligada: p.ligado),
+              const SizedBox(width: 8),
               Text(t.ventTitulo, style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
               const SizedBox(width: 10),
               if (aCaminho) const PontoACaminho(tamanho: 6),
@@ -98,7 +101,14 @@ class _BarrasState extends State<_Barras> {
             label: AppLocalizations.of(context).ventNivel(widget.nivel),
             child: SizedBox(
               height: 48,
-              child: CustomPaint(painter: _BarrasPainter(widget.nivel, widget.doPainel, widget.ativo, widget.aCaminho)),
+              // As barras enchem (ou esvaziam) em cascata, uma atrás da outra.
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: widget.nivel.toDouble()),
+                duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 340),
+                curve: Curves.easeOutCubic,
+                builder: (_, cheio, _) => CustomPaint(
+                    painter: _BarrasPainter(widget.nivel, cheio, widget.doPainel, widget.ativo, widget.aCaminho)),
+              ),
             ),
           ),
         ),
@@ -106,9 +116,12 @@ class _BarrasState extends State<_Barras> {
 }
 
 class _BarrasPainter extends CustomPainter {
-  _BarrasPainter(this.nivel, this.doPainel, this.ativo, this.aCaminho);
+  _BarrasPainter(this.nivel, this.cheio, this.doPainel, this.ativo, this.aCaminho);
 
   final int nivel;
+
+  /// O nível a meio da cascata: cada barra enche-se à vez.
+  final double cheio;
   final int doPainel;
   final bool ativo;
   final bool aCaminho;
@@ -121,21 +134,21 @@ class _BarrasPainter extends CustomPainter {
     for (var k = 1; k <= n; k++) {
       final h = 12 + (s.height - 12) * (k - 1) / (n - 1);
       final r = RRect.fromRectAndRadius(Rect.fromLTWH((k - 1) * (w + gap), s.height - h, w, h), const Radius.circular(3));
-      final cheia = k <= nivel;
       final Color cor;
       if (!ativo) {
         cor = Cor.tinta.withValues(alpha: k == 1 ? 0.22 : 0.08);
-      } else if (cheia) {
-        cor = aCaminho && k > doPainel ? Cor.tinta.withValues(alpha: 0.5) : Cor.tinta;
       } else {
-        cor = aCaminho && k <= doPainel ? Cor.tinta.withValues(alpha: 0.28) : Cor.tinta.withValues(alpha: 0.1);
+        final cheia = aCaminho && k > doPainel ? Cor.tinta.withValues(alpha: 0.5) : Cor.tinta;
+        final vazia = aCaminho && k <= doPainel ? Cor.tinta.withValues(alpha: 0.28) : Cor.tinta.withValues(alpha: 0.1);
+        cor = Color.lerp(vazia, cheia, (cheio - (k - 1)).clamp(0.0, 1.0))!;
       }
       canvas.drawRRect(r, Paint()..color = cor);
     }
   }
 
   @override
-  bool shouldRepaint(_BarrasPainter o) => o.nivel != nivel || o.doPainel != doPainel || o.ativo != ativo || o.aCaminho != aCaminho;
+  bool shouldRepaint(_BarrasPainter o) =>
+      o.nivel != nivel || o.cheio != cheio || o.doPainel != doPainel || o.ativo != ativo || o.aCaminho != aCaminho;
 }
 
 class _BotaoPequeno extends StatelessWidget {
@@ -217,23 +230,32 @@ class LuzLed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final risca = AnimatedContainer(
-      duration: const Duration(milliseconds: 180),
-      width: largura,
-      height: 3,
-      decoration: BoxDecoration(
-        color: aceso ? Cor.tinta : Cor.tinta.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(2),
-        boxShadow: aceso ? [BoxShadow(color: Cor.tinta.withValues(alpha: 0.6), blurRadius: 6)] : null,
-      ),
+    // A risca acende com um brilho que cresce e passa um pouco do fim antes de assentar.
+    final risca = TweenAnimationBuilder<double>(
+      tween: Tween(end: aceso ? 1 : 0),
+      duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 300),
+      curve: aceso ? Curves.easeOutBack : Curves.easeOutCubic,
+      builder: (_, v, _) {
+        final luz = v.clamp(0.0, 1.0);
+        return Container(
+          width: largura,
+          height: 3,
+          decoration: BoxDecoration(
+            color: Color.lerp(Cor.tinta.withValues(alpha: 0.14), Cor.tinta, luz),
+            borderRadius: BorderRadius.circular(2),
+            boxShadow: v > 0.01 ? [BoxShadow(color: Cor.tinta.withValues(alpha: 0.6 * luz), blurRadius: 6 * v)] : null,
+          ),
+        );
+      },
     );
-    if (!aCaminho) return risca;
-    return _Pulsar(child: risca);
+    // Sempre a mesma árvore, para o brilho não recomeçar quando o pedido parte ou chega.
+    return _Pulsar(ativo: aCaminho, child: risca);
   }
 }
 
 class _Pulsar extends StatefulWidget {
-  const _Pulsar({required this.child});
+  const _Pulsar({required this.ativo, required this.child});
+  final bool ativo;
   final Widget child;
 
   @override
@@ -241,7 +263,28 @@ class _Pulsar extends StatefulWidget {
 }
 
 class _PulsarState extends State<_Pulsar> with SingleTickerProviderStateMixin {
-  late final _a = AnimationController(vsync: this, duration: const Duration(milliseconds: 500))..repeat(reverse: true);
+  late final _a = AnimationController(vsync: this, duration: const Duration(milliseconds: 500));
+  late final _opacidade = Tween(begin: 0.35, end: 1.0).animate(_a);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _acertar();
+  }
+
+  @override
+  void didUpdateWidget(_Pulsar old) {
+    super.didUpdateWidget(old);
+    _acertar();
+  }
+
+  void _acertar() {
+    if (!widget.ativo || semAnimacoes(context)) {
+      _a.value = 1;
+    } else if (!_a.isAnimating) {
+      _a.repeat(reverse: true);
+    }
+  }
 
   @override
   void dispose() {
@@ -250,6 +293,5 @@ class _PulsarState extends State<_Pulsar> with SingleTickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      semAnimacoes(context) ? widget.child : FadeTransition(opacity: Tween(begin: 0.35, end: 1.0).animate(_a), child: widget.child);
+  Widget build(BuildContext context) => FadeTransition(opacity: _opacidade, child: widget.child);
 }

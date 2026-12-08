@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../controlo/controlador.dart';
 import '../l10n/textos.dart';
 import '../painel/modelo.dart';
+import 'animacao/acender_cabine.dart';
+import 'animacao/entrada_nova.dart';
+import 'animacao/numero_rolante.dart';
 import 'tema.dart';
 
 /// A cabine vista de cima: condutor à esquerda, passageiro à direita, cada metade com a cor da sua temperatura.
@@ -25,7 +28,9 @@ class Cabine extends StatelessWidget {
           borderRadius: const BorderRadius.vertical(top: Radius.circular(40), bottom: Radius.circular(26)),
           child: SizedBox(
             height: p.temBancos ? 284 : 222,
-            child: Row(
+            child: AcenderCabine(
+              ligado: p.ligado,
+              child: Row(
               children: [
                 Expanded(child: _Metade(c: c, lado: Lado.esq, aoTocarBanco: aoTocarBanco)),
                 // A consola do meio, entre os dois bancos.
@@ -33,13 +38,13 @@ class Cabine extends StatelessWidget {
                 Expanded(child: _Metade(c: c, lado: Lado.dir, aoTocarBanco: aoTocarBanco)),
               ],
             ),
+            ),
           ),
         ),
-        AnimatedSize(
-          duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 220),
-          curve: Curves.easeOutCubic,
+        // O AnimatedSize com duração zero (reduzir animações) rebentava; o AvisoAnimado salta-o.
+        AvisoAnimado(
           child: iguais
-              ? const SizedBox(width: double.infinity)
+              ? null
               : Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: _Igualar(
@@ -129,10 +134,12 @@ class _MetadeState extends State<_Metade> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AnimatedOpacity(
-                      duration: const Duration(milliseconds: 200),
+                      duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 200),
                       opacity: aCaminho ? 0.62 : 1,
-                      child: Text(semLeitura ? '—' : t.temp(i, p.unidade),
-                          style: archivo(62, largura: 125, peso: 640, altura: 1.1)),
+                      child: NumeroRolante(
+                          texto: semLeitura ? '—' : t.temp(i, p.unidade),
+                          valor: i,
+                          estilo: archivo(62, largura: 125, peso: 640, altura: 1.1)),
                     ),
                     if (!limite && !semLeitura)
                       Padding(
@@ -207,17 +214,19 @@ class _BancoCompacto extends StatelessWidget {
                 children: [
                   CustomPaint(size: const Size(15, 20), painter: _MiniBanco(banco.nivel > 0 ? Cor.brasa : Cor.tinta.withValues(alpha: 0.55))),
                   const SizedBox(width: 9),
-                  for (var k = 1; k <= Escala.bancoMax; k++)
-                    Container(
-                      margin: const EdgeInsets.only(left: 3),
-                      width: 6,
-                      height: 16,
-                      decoration: BoxDecoration(
-                        color: k <= banco.nivel ? Cor.brasa : Cor.tinta.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(2),
-                        boxShadow: k <= banco.nivel ? [BoxShadow(color: Cor.brasa.withValues(alpha: 0.55), blurRadius: 5)] : null,
-                      ),
+                  // As riscas acendem em brasa uma a uma (e apagam-se pela ordem inversa).
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(end: banco.nivel.toDouble()),
+                    duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 420),
+                    curve: Curves.easeOutCubic,
+                    builder: (_, cheio, _) => Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var k = 1; k <= Escala.bancoMax; k++)
+                          _Risca(luz: (cheio - (k - 1)).clamp(0.0, 1.0)),
+                      ],
                     ),
+                  ),
                   const SizedBox(width: 10),
                   if (fim != null) ...[
                     const Icon(Icons.timer_outlined, size: 15, color: Cor.tinta),
@@ -238,6 +247,24 @@ class _BancoCompacto extends StatelessWidget {
     final s = fim.difference(DateTime.now()).inSeconds.clamp(0, 99 * 60);
     return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
   }
+}
+
+class _Risca extends StatelessWidget {
+  const _Risca({required this.luz});
+
+  final double luz;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        margin: const EdgeInsets.only(left: 3),
+        width: 6,
+        height: 16,
+        decoration: BoxDecoration(
+          color: Color.lerp(Cor.tinta.withValues(alpha: 0.16), Cor.brasa, luz),
+          borderRadius: BorderRadius.circular(2),
+          boxShadow: luz > 0 ? [BoxShadow(color: Cor.brasa.withValues(alpha: 0.55 * luz), blurRadius: 5)] : null,
+        ),
+      );
 }
 
 /// Banco pequeno visto de cima, para a faixa.
@@ -316,7 +343,8 @@ class _Igualar extends StatelessWidget {
 class BancoPainter extends CustomPainter {
   BancoPainter(this.nivel);
 
-  final int nivel;
+  /// Pode ser fracionário a meio da animação: o fio seguinte acende aos poucos.
+  final double nivel;
 
   @override
   void paint(Canvas canvas, Size s) {
@@ -340,7 +368,8 @@ class BancoPainter extends CustomPainter {
     // Fios: 2 no encosto e 4 no assento, contados de trás (em baixo) para a frente.
     final ys = [h * 0.73, h * 0.61, h * 0.39, h * 0.29, h * 0.19, h * 0.09];
     for (var k = 0; k < 6; k++) {
-      final aceso = k < nivel;
+      final luz = (nivel - k).clamp(0.0, 1.0);
+      final aceso = luz > 0;
       final x0 = k < 2 ? w * 0.18 : w * 0.26, x1 = k < 2 ? w * 0.82 : w * 0.74;
       final p0 = Offset(x0, ys[k]), p1 = Offset(x1, ys[k]);
       if (aceso) {
@@ -348,7 +377,7 @@ class BancoPainter extends CustomPainter {
             p0,
             p1,
             Paint()
-              ..color = Cor.brasa.withValues(alpha: 0.55)
+              ..color = Cor.brasa.withValues(alpha: 0.55 * luz)
               ..strokeWidth = 7
               ..strokeCap = StrokeCap.round
               ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4));
@@ -357,7 +386,7 @@ class BancoPainter extends CustomPainter {
           p0,
           p1,
           Paint()
-            ..color = aceso ? Cor.brasa : Cor.tinta.withValues(alpha: 0.12)
+            ..color = Color.lerp(Cor.tinta.withValues(alpha: 0.12), Cor.brasa, luz)!
             ..strokeWidth = 2.6
             ..strokeCap = StrokeCap.round);
     }

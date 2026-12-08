@@ -38,7 +38,14 @@ class _FolhaBanco extends StatelessWidget {
               style: archivo(14, largura: 95, cor: Cor.nevoa, altura: 1.35),
             ),
             const SizedBox(height: 18),
-            Center(child: CustomPaint(size: const Size(104, 126), painter: BancoPainter(banco.nivel))),
+            Center(
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: banco.nivel.toDouble()),
+                duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 480),
+                curve: Curves.easeOutCubic,
+                builder: (_, nivel, _) => CustomPaint(size: const Size(104, 126), painter: BancoPainter(nivel)),
+              ),
+            ),
             const SizedBox(height: 18),
             Row(
               children: [

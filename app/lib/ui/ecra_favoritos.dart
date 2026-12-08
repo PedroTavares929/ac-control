@@ -6,6 +6,7 @@ import '../controlo/controlador.dart';
 import '../controlo/favoritos.dart';
 import '../l10n/textos.dart';
 import '../painel/modelo.dart';
+import 'animacao/progresso_ficha.dart';
 import 'tema.dart';
 
 class EcraFavoritos extends StatelessWidget {
@@ -28,6 +29,7 @@ class EcraFavoritos extends StatelessWidget {
         const SizedBox(height: 18),
         for (final f in c.favoritos)
           _Cartao(
+            c: c,
             f: f,
             resumo: t.resumo(f, u),
             aoLigar: c.arranqueId == f.id,
@@ -136,8 +138,9 @@ class _Escolha extends StatelessWidget {
 }
 
 class _Cartao extends StatelessWidget {
-  const _Cartao({required this.f, required this.resumo, required this.aoLigar, required this.aplicar, required this.editar});
+  const _Cartao({required this.c, required this.f, required this.resumo, required this.aoLigar, required this.aplicar, required this.editar});
 
+  final Controlador c;
   final Favorito f;
   final String resumo;
   final bool aoLigar;
@@ -149,7 +152,12 @@ class _Cartao extends StatelessWidget {
     final t = AppLocalizations.of(context);
     return Padding(
         padding: const EdgeInsets.only(bottom: 10),
-        child: Material(
+        child: ProgressoFicha(
+          c: c,
+          nome: t.favorito(f),
+          cumprido: () => favoritoCumprido(c, f),
+          raio: 22,
+          child: Material(
           color: Cor.consola,
           borderRadius: BorderRadius.circular(22),
           child: InkWell(
@@ -190,6 +198,7 @@ class _Cartao extends StatelessWidget {
               ),
             ),
           ),
+        ),
         ),
       );
   }

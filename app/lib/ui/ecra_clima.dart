@@ -5,6 +5,8 @@ import '../controlo/controlador.dart';
 import '../controlo/favoritos.dart';
 import '../l10n/textos.dart';
 import '../painel/modelo.dart';
+import 'animacao/entrada_nova.dart';
+import 'animacao/progresso_ficha.dart';
 import 'cabine.dart';
 import 'distribuicao.dart';
 import 'folha_banco.dart';
@@ -28,11 +30,11 @@ class EcraClima extends StatelessWidget {
       children: [
         BarraEstado(c: c, abrirSimulador: abrirSimulador),
         const SizedBox(height: 10),
-        if (trancado) const _AvisoTrancado(),
-        if (c.progresso case final p?) _BarraProgresso(p: p),
-        if (!trancado && (c.painel?.arranque ?? false)) _AvisoArranque(nome: c.nomeArranque),
+        AvisoAnimado(child: trancado ? const _AvisoTrancado() : null),
+        AvisoAnimado(child: c.progresso == null ? null : _BarraProgresso(p: c.progresso!)),
+        AvisoAnimado(child: !trancado && (c.painel?.arranque ?? false) ? _AvisoArranque(nome: c.nomeArranque) : null),
         AnimatedOpacity(
-          duration: const Duration(milliseconds: 250),
+          duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 250),
           opacity: trancado ? 0.4 : 1,
           child: IgnorePointer(
             ignoring: trancado,
@@ -259,14 +261,18 @@ class _Favoritos extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
             children: [
-              _Ficha(nome: t.calorMaximo, resumo: t.calorMaximoResumo, marca: Cor.brasa, aoTocar: c.maxCalor),
-              _Ficha(nome: t.frioMaximo, resumo: t.frioMaximoResumo, marca: Cor.gelo, aoTocar: c.maxFrio),
+              _Ficha(nome: t.calorMaximo, resumo: t.calorMaximoResumo, marca: Cor.brasa, aoTocar: c.maxCalor,
+                  c: c, cumprido: () => maximoCumprido(c, Escala.hi)),
+              _Ficha(nome: t.frioMaximo, resumo: t.frioMaximoResumo, marca: Cor.gelo, aoTocar: c.maxFrio,
+                  c: c, cumprido: () => maximoCumprido(c, Escala.lo)),
               for (final f in c.favoritos)
                 _Ficha(
                   nome: t.favorito(f),
                   resumo: t.resumo(f, u),
                   aoTocar: () => c.aplicar(f),
                   aoManter: () => editar(f),
+                  c: c,
+                  cumprido: () => favoritoCumprido(c, f),
                 ),
               _Ficha(nome: t.guardarAtual, resumo: t.guardarAtualResumo, icone: Icons.add, aoTocar: () => editar(null)),
             ],
@@ -278,7 +284,7 @@ class _Favoritos extends StatelessWidget {
 }
 
 class _Ficha extends StatelessWidget {
-  const _Ficha({required this.nome, required this.resumo, required this.aoTocar, this.aoManter, this.marca, this.icone});
+  const _Ficha({required this.nome, required this.resumo, required this.aoTocar, this.aoManter, this.marca, this.icone, this.c, this.cumprido});
 
   final String nome;
   final String resumo;
@@ -287,10 +293,17 @@ class _Ficha extends StatelessWidget {
   final Color? marca;
   final IconData? icone;
 
+  /// Com [c] e [cumprido], a ficha mostra o progresso enquanto é aplicada e um visto no fim.
+  final Controlador? c;
+  final bool Function()? cumprido;
+
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(right: 8),
-        child: Material(
+        child: c == null ? _material() : ProgressoFicha(c: c!, nome: nome, cumprido: cumprido!, child: _material()),
+      );
+
+  Widget _material() => Material(
           color: Cor.consola,
           borderRadius: BorderRadius.circular(18),
           child: InkWell(
@@ -326,7 +339,6 @@ class _Ficha extends StatelessWidget {
               ),
             ),
           ),
-        ),
       );
 }
 

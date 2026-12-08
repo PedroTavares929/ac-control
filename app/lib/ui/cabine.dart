@@ -5,6 +5,7 @@ import '../controlo/controlador.dart';
 import '../l10n/textos.dart';
 import '../painel/modelo.dart';
 import 'animacao/acender_cabine.dart';
+import 'animacao/ambiente.dart';
 import 'animacao/entrada_nova.dart';
 import 'animacao/numero_rolante.dart';
 import 'tema.dart';
@@ -121,62 +122,73 @@ class _MetadeState extends State<_Metade> {
             colors: [Color.lerp(Cor.cabine, cor, forca)!, Color.lerp(Cor.cabine, cor, forca * 0.22)!],
           ),
         ),
-        child: Column(
+        child: Stack(
+          fit: StackFit.expand,
           children: [
-            const SizedBox(height: 22),
-            Text(widget.lado == Lado.esq ? t.condutor : t.passageiro,
-                style: archivo(15, largura: 85, peso: 500, cor: Cor.tinta.withValues(alpha: 0.78))),
-            const SizedBox(height: 4),
-            SizedBox(
-              height: 70,
-              child: FittedBox(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AnimatedOpacity(
-                      duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 200),
-                      opacity: aCaminho ? 0.62 : 1,
-                      child: NumeroRolante(
-                          texto: semLeitura ? '—' : t.temp(i, p.unidade),
-                          valor: i,
-                          estilo: archivo(62, largura: 125, peso: 640, altura: 1.1)),
+            AmbienteMetade(
+              temp: i,
+              ventilacao: p.ventilacao,
+              ativo: ligado && c.ligado,
+              banco: p.temBancos ? p.bancos[widget.lado]?.nivel : c.auto.carro?.bancos?[widget.lado]?.clamp(0, Escala.bancoMax),
+            ),
+            Column(
+              children: [
+                const SizedBox(height: 22),
+                Text(widget.lado == Lado.esq ? t.condutor : t.passageiro,
+                    style: archivo(15, largura: 85, peso: 500, cor: Cor.tinta.withValues(alpha: 0.78))),
+                const SizedBox(height: 4),
+                SizedBox(
+                  height: 70,
+                  child: FittedBox(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AnimatedOpacity(
+                          duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 200),
+                          opacity: aCaminho ? 0.62 : 1,
+                          child: NumeroRolante(
+                              texto: semLeitura ? '—' : t.temp(i, p.unidade),
+                              valor: i,
+                              estilo: archivo(62, largura: 125, peso: 640, altura: 1.1)),
+                        ),
+                        if (!limite && !semLeitura)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 10, left: 2),
+                            child: Text(simboloUnidade(p.unidade), style: archivo(17, peso: 500, cor: Cor.tinta.withValues(alpha: 0.8))),
+                          ),
+                      ],
                     ),
-                    if (!limite && !semLeitura)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 10, left: 2),
-                        child: Text(simboloUnidade(p.unidade), style: archivo(17, peso: 500, cor: Cor.tinta.withValues(alpha: 0.8))),
-                      ),
+                  ),
+                ),
+                SizedBox(
+                  height: 22,
+                  child: aCaminho
+                      ? Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const PontoACaminho(tamanho: 7),
+                            const SizedBox(width: 7),
+                            Text(t.painelEm(t.temp(p.temp(widget.lado), p.unidade)),
+                                style: archivo(13, largura: 90, cor: Cor.tinta.withValues(alpha: 0.8))),
+                          ],
+                        )
+                      : Text(ligado ? '' : t.desligadoCabine, style: archivo(13, largura: 90, cor: Cor.tinta.withValues(alpha: 0.7))),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _BotaoRedondo(icone: Icons.remove, rotulo: t.baixar, aoCarregar: () => _passo(-1)),
+                    const SizedBox(width: 16),
+                    _BotaoRedondo(icone: Icons.add, rotulo: t.subir, aoCarregar: () => _passo(1)),
                   ],
                 ),
-              ),
-            ),
-            SizedBox(
-              height: 22,
-              child: aCaminho
-                  ? Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const PontoACaminho(tamanho: 7),
-                        const SizedBox(width: 7),
-                        Text(t.painelEm(t.temp(p.temp(widget.lado), p.unidade)),
-                            style: archivo(13, largura: 90, cor: Cor.tinta.withValues(alpha: 0.8))),
-                      ],
-                    )
-                  : Text(ligado ? '' : t.desligadoCabine, style: archivo(13, largura: 90, cor: Cor.tinta.withValues(alpha: 0.7))),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _BotaoRedondo(icone: Icons.remove, rotulo: t.baixar, aoCarregar: () => _passo(-1)),
-                const SizedBox(width: 16),
-                _BotaoRedondo(icone: Icons.add, rotulo: t.subir, aoCarregar: () => _passo(1)),
+                const Spacer(),
+                if (p.temBancos) _BancoCompacto(c: c, lado: widget.lado, aoTocar: () => widget.aoTocarBanco(widget.lado)),
+                if (!p.temBancos && c.auto.carro?.bancos?[widget.lado] != null) BancoDoCarro(nivel: c.auto.carro!.bancos![widget.lado]!),
+                const SizedBox(height: 16),
               ],
             ),
-            const Spacer(),
-            if (p.temBancos) _BancoCompacto(c: c, lado: widget.lado, aoTocar: () => widget.aoTocarBanco(widget.lado)),
-            if (!p.temBancos && c.auto.carro?.bancos?[widget.lado] != null) BancoDoCarro(nivel: c.auto.carro!.bancos![widget.lado]!),
-            const SizedBox(height: 16),
           ],
         ),
       ),

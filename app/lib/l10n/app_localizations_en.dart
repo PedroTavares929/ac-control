@@ -814,4 +814,8 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0 seat';
   }
+
+  @override
+  String get avisoNaoConfirmou =>
+      'The car didn\'t confirm the choice. It will be sent again on the next connection.';
 }

@@ -315,6 +315,67 @@ void main() {
     });
   });
 
+  test('escolha feita enquanto a app lê o carro ao ligar não é apagada pela leitura', () {
+    fakeAsync((a) {
+      final s = PainelSimulado(random: Random(1), probFalha: 0);
+      final c = Controlador(link: s, arquivo: ArquivoMemoria());
+      c.procurar();
+      a.elapse(const Duration(seconds: 2));
+      c.ligar(c.dispositivos.first);
+      a.elapse(const Duration(milliseconds: 1010)); // ligado; a leitura (60 ms) ainda a meio
+      c.escolherArranque('dia-de-calor');
+      a.elapse(const Duration(seconds: 2));
+      expect(c.arranqueId, 'dia-de-calor');
+      expect(s.arranqueGuardado, Arranque.deFavorito(Favorito.exemplos[2]));
+      expect(c.arranquePorEnviar, isFalse);
+    });
+  });
+
+  test('"outra configuração": mudar só a espera depois de reabrir a app não a apaga', () {
+    fakeAsync((a) {
+      final arq = ArquivoMemoria();
+      final (c, s) = montar(a, arquivo: arq);
+      const outra = Arranque(ativo: true, esq: 3, dir: 4, esperaS: 10);
+      s.guardarArranque(outra); // gravada por outro meio (por exemplo, pela CAN)
+      a.elapse(const Duration(seconds: 1));
+      s.desligar();
+      a.elapse(const Duration(seconds: 1));
+      final c2 = Controlador(link: s, arquivo: arq);
+      c2.procurar();
+      a.elapse(const Duration(seconds: 2));
+      c2.ligar(c2.dispositivos.first);
+      a.elapse(const Duration(seconds: 2));
+      expect(c2.arranqueId, Controlador.arranqueOutro);
+      s.desligar();
+      a.elapse(const Duration(seconds: 1));
+      // A app reabre sem ligação e só muda a espera.
+      final c3 = Controlador(link: s, arquivo: arq);
+      c3.mudarEsperaArranque(20);
+      a.elapse(const Duration(milliseconds: 100));
+      c3.procurar();
+      a.elapse(const Duration(seconds: 2));
+      c3.ligar(c3.dispositivos.first);
+      a.elapse(const Duration(seconds: 2));
+      expect(s.arranqueGuardado, outra.comEspera(20));
+      expect(c.ligacao, isNotNull);
+    });
+  });
+
+  test('uma escolha por enviar para outro carro não vai para este', () {
+    fakeAsync((a) {
+      final arq = ArquivoMemoria()
+        ..escrever('arranque_favorito', 'dia-de-calor')
+        ..escrever('arranque_por_enviar', 'AA:BB:CC:DD:EE:FF');
+      final s = PainelSimulado(random: Random(1), probFalha: 0);
+      final c = Controlador(link: s, arquivo: arq);
+      c.procurar();
+      a.elapse(const Duration(seconds: 2));
+      c.ligar(c.dispositivos.first);
+      a.elapse(const Duration(seconds: 2));
+      expect(s.arranqueGuardado.ativo, isFalse);
+    });
+  });
+
   test('escolha sem ligação vai na ligação seguinte', () {
     fakeAsync((a) {
       final arq = ArquivoMemoria();

@@ -1332,6 +1332,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'banco {lado, select, esq{do condutor} other{do passageiro}}'**
   String faltaBanco(String lado);
+
+  /// No description provided for @avisoNaoConfirmou.
+  ///
+  /// In pt, this message translates to:
+  /// **'O carro não confirmou a escolha. Vai outra vez na próxima ligação.'**
+  String get avisoNaoConfirmou;
 }
 
 class _AppLocalizationsDelegate

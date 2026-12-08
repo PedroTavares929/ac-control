@@ -205,5 +205,6 @@
   "faltaTemp": "{lado, select, esq{водитель} other{пассажир}} ({temp})",
   "faltaVentManual": "ручной режим вентилятора",
   "faltaVent": "вентилятор ({v})",
-  "faltaBanco": "подогрев сиденья {lado, select, esq{водителя} other{пассажира}}"
+  "faltaBanco": "подогрев сиденья {lado, select, esq{водителя} other{пассажира}}",
+  "avisoNaoConfirmou": "Машина не подтвердила выбор. Повторная отправка — при следующем подключении."
 }

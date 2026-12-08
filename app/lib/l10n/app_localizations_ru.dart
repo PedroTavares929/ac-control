@@ -821,4 +821,8 @@ class AppLocalizationsRu extends AppLocalizations {
     });
     return 'подогрев сиденья $_temp0';
   }
+
+  @override
+  String get avisoNaoConfirmou =>
+      'Машина не подтвердила выбор. Повторная отправка — при следующем подключении.';
 }

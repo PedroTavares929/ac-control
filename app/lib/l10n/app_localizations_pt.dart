@@ -818,4 +818,8 @@ class AppLocalizationsPt extends AppLocalizations {
     });
     return 'banco $_temp0';
   }
+
+  @override
+  String get avisoNaoConfirmou =>
+      'O carro não confirmou a escolha. Vai outra vez na próxima ligação.';
 }

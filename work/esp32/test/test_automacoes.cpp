@@ -1,0 +1,557 @@
+// Teste em PC das automações (automacoes.h), contra o painel de mentira e uma CAN de mentira.
+// Compilar (em work/esp32): g++ -std=c++17 -Wall -I ccb_sniffer -o <pasta temporária>/t test/test_automacoes.cpp
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cstdint>
+#include <string>
+#include <vector>
+#include "automacoes.h"
+#include "painel_mentira.h"
+
+static int falhas = 0;
+#define VER(cond, ...) do { if (!(cond)) { falhas++; printf("FALHOU %s:%d: ", __FILE__, __LINE__); printf(__VA_ARGS__); printf("\n"); } } while (0)
+
+static std::vector<std::string> registo;
+static bool mostrar = getenv("MOSTRAR") != nullptr;
+static void guardarLog(const char *s) { registo.push_back(s); if (mostrar) printf("  # %s\n", s); }
+static bool noRegisto(const char *t) {
+  for (auto &l : registo) if (l.find(t) != std::string::npos) return true;
+  return false;
+}
+
+// A CAN de conforto de mentira: as tramas a 10 Hz (o 0x3E3 a cada 800 ms), com os valores em unidades normais.
+struct Carro {
+  bool can = true;                    // false: nenhuma trama
+  int rpm = 800;                      // −1: sem 0x353
+  bool semAgua = false, sem3E3 = false;
+  int ext = 10, inte = 20, agua = 80, vel = 0;   // °C, °C, °C, km/h
+  uint8_t bancos = 0;
+  bool porta[4] = {}; uint8_t vidro[4] = {};      // vidro: B2 em bruto (× 0,5 %)
+  bool semPorta[4] = {};
+
+  void tick(SinaisCarro &s, uint32_t ms) {
+    if (!can || ms % 100) return;
+    if (rpm >= 0) {
+      uint8_t d[6] = {0, (uint8_t)(rpm * 4), (uint8_t)(rpm * 4 >> 8), (uint8_t)((agua + 48) * 4 / 3), 0x7E, 0};
+      s.trama(0x353, d, semAgua ? 3 : 6, ms);
+    }
+    uint8_t e[8] = {0, (uint8_t)((ext + 50) * 2), 0, 0, 0, 0, 0, 0};
+    s.trama(0x3E1, e, 8, ms);
+    uint16_t v = (uint16_t)(vel * 100 << 1 | 1);
+    uint8_t g[8] = {0, (uint8_t)v, (uint8_t)(v >> 8), 0, 0, 0, 0, 0};
+    s.trama(0x351, g, 8, ms);
+    if (!sem3E3 && ms % 800 == 0) {
+      uint8_t i3[5] = {0x0A, 0x0D, (uint8_t)((inte + 50) * 2), bancos, 0};
+      s.trama(0x3E3, i3, 5, ms);
+    }
+    for (int i = 0; i < 4; i++) {
+      if (semPorta[i]) continue;
+      uint8_t p[5] = {(uint8_t)(porta[i] | (i == 2 ? 4 : 0)), 0, vidro[i], (uint8_t)(vidro[i] ? 0 : 4), 0};
+      s.trama(SinaisCarro::ID_PORTA[i], p, 5, ms);
+    }
+  }
+};
+
+static ConfigArranque cfgArr(uint8_t ativo, uint8_t esq, uint8_t vent = 255, uint8_t espera = 10) {
+  uint8_t b[8] = {ativo, esq, 255, vent, 0, 0, 0, espera};
+  return ConfigArranque::normalizar(b);
+}
+
+static ConfigAutomacoes cfgAuto(uint8_t bits, uint8_t aguaC = 60, uint8_t desembMin = 10, uint8_t portaS = 10) {
+  ConfigAutomacoes c;
+  c.b[0] = bits; c.b[1] = aguaC; c.b[3] = desembMin; c.b[4] = portaS;
+  return ConfigAutomacoes::normalizar(c.b);
+}
+
+struct Banco {
+  MaquinaArranque arr;
+  GestorAutomacoes g{arr};
+  Painel p;
+  Carro car;
+  SinaisCarro s;
+  uint32_t ms = 1000;
+  std::vector<uint32_t> geracoes;     // a geração de cada tecla pedida
+
+  Banco() { arr.log = guardarLog; g.log = guardarLog; g.apl.log = guardarLog; registo.clear(); }
+
+  std::vector<std::pair<uint32_t, int>> correr(uint32_t dur) {
+    std::vector<std::pair<uint32_t, int>> teclas;
+    for (uint32_t fim = ms + dur; ms < fim; ms += 20) {
+      p.tick(ms);
+      car.tick(s, ms);
+      int kd = g.passo(p.c, ms, p.filaVazia(ms), s);
+      if (kd) { p.fila.push_back(kd); teclas.push_back({ms, kd}); geracoes.push_back(g.geracaoViva()); }
+    }
+    return teclas;
+  }
+
+  int quantas(int kd) const {
+    int n = 0;
+    for (auto &h : p.historico) n += h.first == kd;
+    return n;
+  }
+
+  // Cada par (tecla, ventilação real antes): nunca Vent. − com o painel no nível 1. E o painel nunca desliga.
+  void verVent(const char *caso) const {
+    for (auto &h : p.historico) VER(!(h.first == 23 && h.second <= 1), "%s: Vent. − carregado no nível 1", caso);
+    VER(p.c.ligado == 1, "%s: o Climatronic desligou-se", caso);
+  }
+};
+
+// ------------------------------------------------------------------ configuração e sinais
+
+static void normalizar_config() {
+  ConfigAutomacoes d;
+  uint8_t omissao[8] = {0, 60, 55, 10, 10, 62, 78, 85};
+  VER(!memcmp(d.b, omissao, 8), "valores por omissão do design");
+  VER(ConfigAutomacoes::normalizar(d.b).igual(d), "os valores por omissão já são canónicos");
+  uint8_t zeros[8] = {0};
+  ConfigAutomacoes z = ConfigAutomacoes::normalizar(zeros);
+  uint8_t ez[8] = {0, 20, 0, 1, 3, 0, 0, 0};
+  VER(!memcmp(z.b, ez, 8), "zeros: %02X %02X %02X %02X %02X %02X %02X %02X", z.b[0], z.b[1], z.b[2], z.b[3], z.b[4],
+      z.b[5], z.b[6], z.b[7]);
+  uint8_t altos[8] = {0xFF, 200, 200, 99, 99, 90, 80, 255};
+  ConfigAutomacoes a = ConfigAutomacoes::normalizar(altos);
+  uint8_t ea[8] = {0x1F, 110, 100, 30, 60, 90, 90, 100};
+  VER(!memcmp(a.b, ea, 8), "altos: %02X %02X %02X %02X %02X %02X %02X %02X", a.b[0], a.b[1], a.b[2], a.b[3], a.b[4],
+      a.b[5], a.b[6], a.b[7]);
+}
+
+static void sinais_e_carro() {
+  SinaisCarro s;
+  uint8_t m[6] = {0, 0x80, 0x0C, 172, 0x7E, 0};           // 0x0C80 / 4 = 800 rpm; 172 × 0,75 − 48 = 81 °C
+  s.trama(0x353, m, 6, 1000);
+  uint8_t e[8] = {0, 120, 0, 0, 0, 0, 0, 0};             // 10 °C
+  s.trama(0x3E1, e, 8, 1000);
+  uint8_t i3[5] = {0, 0, 140, 0x0B, 0};                  // 20 °C, bancos 3 e 1
+  s.trama(0x3E3, i3, 5, 1000);
+  uint16_t v = 5000 << 1 | 1;                            // 50 km/h (bits 9–23, × 0,01; o bit 8 sempre a 1)
+  uint8_t g[8] = {0, (uint8_t)v, (uint8_t)(v >> 8), 0, 0, 0, 0, 0};
+  s.trama(0x351, g, 8, 1000);
+  uint8_t fechada[5] = {0x02, 0, 0, 0x04, 0}, tras[5] = {0x04, 0, 0, 0x04, 0};   // 0x4B9: bit 2 sempre a 1
+  s.trama(0x381, fechada, 5, 1000);
+  s.trama(0x3B5, fechada, 5, 1000);
+  s.trama(0x4B9, tras, 5, 1000);
+  s.trama(0x4BD, fechada, 5, 1000);
+  VER(s.rpm(1500) == 800, "rpm %d", s.rpm(1500));
+  VER(s.abertas(1500, false) == 0, "0x4B9 com o bit 2 não é porta aberta");
+  VER(s.abertas(1500, true) == 0, "vidros fechados");
+  uint8_t o[8];
+  codificarCarro(o, s, 1500, true, 0x12, 7);
+  uint8_t esp[8] = {120, 140, 121, 50, 0x0B, 0x09, 0x12, 7};
+  VER(!memcmp(o, esp, 8), "carro: %02X %02X %02X %02X %02X %02X %02X %02X", o[0], o[1], o[2], o[3], o[4], o[5], o[6], o[7]);
+  uint8_t aberta[5] = {0x01, 0, 0, 0x04, 0}, vidro4[5] = {0, 0, 4, 0, 0}, vidro5[5] = {0, 0, 5, 0, 0};
+  s.trama(0x3B5, aberta, 5, 1600);
+  VER(s.abertas(1700, false) == 1, "porta do pendura aberta");
+  s.trama(0x3B5, vidro4, 5, 1700);
+  VER(s.abertas(1700, true) == 0 && s.abertas(1700, false) == 0, "vidro a 2 %% conta como fechado");
+  s.trama(0x3B5, vidro5, 5, 1800);
+  VER(s.abertas(1800, true) == 1, "vidro a 2,5 %% aberto");
+  codificarCarro(o, s, 1800, false, 0, 8);
+  VER(o[5] == 0x0C, "B5 vidro aberto e CAN (%02X)", o[5]);
+  // Sem tramas: tudo 255, sem CAN, e as portas passam a "não se sabe".
+  codificarCarro(o, s, 5000, false, 0, 9);
+  uint8_t nada[8] = {255, 255, 255, 255, 255, 0, 0, 9};
+  VER(!memcmp(o, nada, 8), "sem dados: %02X %02X %02X %02X %02X %02X", o[0], o[1], o[2], o[3], o[4], o[5]);
+  VER(s.abertas(5000, false) == -1 && s.rpm(5000) == -1, "sem dados: não se sabe");
+  // O 0x3E3 a 800 ms continua fresco 2,5 s depois.
+  VER(s.temInt(3500) && !s.temInt(4100), "frescura do interior");
+}
+
+// ------------------------------------------------------------------ sem CAN, desligadas
+
+static void sem_can_nao_faz_nada() {
+  for (int caso = 0; caso < 2; caso++) {
+    Banco b;
+    b.arr.configurar(cfgArr(1, 20));
+    b.g.frio = cfgArr(1, 3); b.g.quente = cfgArr(1, 24);
+    b.g.cfg = cfgAuto(0x1F);
+    if (caso == 0) b.car.can = false;                    // nenhuma trama
+    else b.car.rpm = -1;                                 // CAN sem o 0x353 (motor desconhecido)
+    b.car.agua = 20; b.car.ext = 0; b.car.inte = 45; b.car.porta[0] = true;
+    b.p.c.leds12 = b.p.ledsReais = AUTO;
+    auto t = b.correr(5 * 60000);
+    VER(t.empty(), "caso %d: sem CAN não carrega em nada (%zu teclas)", caso, t.size());
+    VER(b.g.aCorrer() == 0, "caso %d: nada a correr", caso);
+  }
+}
+
+static void arranque_igual_sem_sinais_novos() {
+  // Só o 0x353 na CAN (como na v11): o favorito pela temperatura não tem interior e usa o normal.
+  Banco b;
+  b.arr.configurar(cfgArr(1, 20));
+  b.g.frio = cfgArr(1, 3);
+  b.g.cfg = cfgAuto(ConfigAutomacoes::FAVORITO);
+  b.car.sem3E3 = true;
+  b.correr(40000);
+  VER(b.p.c.esq == 20, "aplicou o normal (%d)", b.p.c.esq);
+  VER(noRegisto("normal (sem temperatura interior)"), "registo diz porquê");
+}
+
+static void desligadas_nao_fazem_nada() {
+  Banco b;
+  b.g.cfg = cfgAuto(0);
+  b.car.agua = 20; b.car.ext = 0; b.car.inte = 45;
+  b.correr(30000);
+  b.car.porta[1] = true;
+  auto t = b.correr(5 * 60000);
+  VER(b.p.historico.empty() && t.empty(), "todas desligadas: nada (%zu)", b.p.historico.size());
+}
+
+// ------------------------------------------------------------------ favorito pela temperatura
+
+static void favorito_pela_temperatura() {
+  struct { int inte; uint8_t esq; const char *nome; } casos[] = {{5, 3, "frio"}, {20, 15, "normal"}, {35, 24, "quente"}};
+  for (auto &k : casos) {
+    Banco b;
+    b.arr.configurar(cfgArr(1, 15));
+    b.g.frio = cfgArr(1, 3); b.g.quente = cfgArr(1, 24);
+    b.g.cfg = cfgAuto(ConfigAutomacoes::FAVORITO);
+    b.car.inte = k.inte;
+    b.correr(40000);
+    VER(b.p.c.esq == k.esq, "interior %d °C: favorito %s (esq. %d)", k.inte, k.nome, b.p.c.esq);
+    std::string t = std::string("favorito ") + k.nome;
+    VER(noRegisto(t.c_str()), "registo diz %s", t.c_str());
+    VER(b.arr.cfg.b[1] == 15, "o normal guardado não muda (ed530004 lê-o)");
+  }
+}
+
+static void favorito_nada_nao_faz_nada() {
+  Banco b;
+  b.arr.configurar(cfgArr(1, 15));
+  b.g.frio = cfgArr(0, 3);                               // frio em "não fazer nada"
+  b.g.cfg = cfgAuto(ConfigAutomacoes::FAVORITO);
+  b.car.inte = 5;
+  auto t = b.correr(60000);
+  VER(t.empty() && b.p.c.esq == 10, "frio em nada: não carrega (%zu teclas)", t.size());
+  VER(noRegisto("frio: não fazer nada"), "registo diz porquê");
+}
+
+// ------------------------------------------------------------------ arejar
+
+static void arejar_e_depois_o_quente() {
+  Banco b;
+  b.arr.configurar(cfgArr(1, 15, 0));
+  b.g.quente = cfgArr(1, 5, 0);                          // quente: 17 °C e AUTO
+  b.g.cfg = cfgAuto(ConfigAutomacoes::AREJAR | ConfigAutomacoes::FAVORITO);
+  b.car.inte = 40;
+  b.p.ledsReais = b.p.c.leds12 = AUTO | P(11) | P(12);   // ECON e recirculação acesos
+  b.correr(30000);
+  VER(b.p.c.fan == 12 && !(b.p.c.leds12 & P(1)), "ventilação 12 manual (vent. %d, LEDs %03X)", b.p.c.fan, b.p.c.leds12);
+  VER(!(b.p.c.leds12 & P(11)) && !(b.p.c.leds12 & P(12)), "compressor ligado e recirculação desligada (%03X)", b.p.c.leds12);
+  VER(b.g.aCorrer() & GestorAutomacoes::B_AREJAR, "B6 bit 4: a arejar");
+  VER(b.p.c.esq == 10, "o arranque ainda não começou");
+  b.correr(55000);                                       // 87 s depois do motor
+  VER(b.p.c.esq == 10, "nada do arranque antes dos 90 s");
+  b.correr(40000);
+  VER(!(b.g.aCorrer() & GestorAutomacoes::B_AREJAR), "acabou de arejar");
+  VER(b.p.c.esq == 5 && (b.p.c.leds12 & P(1)), "depois, o favorito quente (esq. %d, LEDs %03X)", b.p.c.esq, b.p.c.leds12);
+  VER(noRegisto("arejar acabou: 90 s") && noRegisto("favorito quente"), "registo");
+}
+
+static void arejar_acaba_com_velocidade() {
+  for (bool vidroAberto : {false, true}) {
+    Banco b;
+    b.arr.configurar(cfgArr(1, 20));
+    b.g.cfg = cfgAuto(ConfigAutomacoes::AREJAR);
+    b.car.inte = 40;
+    b.correr(20000);
+    b.car.vel = 30;
+    if (vidroAberto) b.car.vidro[3] = 120;
+    b.correr(30000);                                     // 50 s depois do motor
+    if (vidroAberto) VER(b.p.c.esq == 10 && (b.g.aCorrer() & GestorAutomacoes::B_AREJAR), "com um vidro aberto continua");
+    else VER(b.p.c.esq == 20 && noRegisto("20 km/h"), "a 30 km/h com os vidros fechados segue para o arranque (%d)", b.p.c.esq);
+  }
+}
+
+static void arejar_sem_interior_nao_comeca() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::AREJAR);
+  b.car.inte = 40; b.car.sem3E3 = true;
+  auto t = b.correr(60000);
+  VER(t.empty() && !(b.g.aCorrer() & GestorAutomacoes::B_AREJAR), "sem interior não areja");
+}
+
+// ------------------------------------------------------------------ aquecimento à espera do motor
+
+static void aquecimento_caminho_normal() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60);
+  b.car.agua = 30; b.car.ext = 5;
+  b.correr(30000);
+  VER(b.p.c.fan == 2 && (b.p.c.leds12 & P(6)) && !(b.p.c.leds12 & (P(7) | P(8) | AUTO)),
+      "ventilação 2 e pés (vent. %d, LEDs %03X)", b.p.c.fan, b.p.c.leds12);
+  VER(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO, "B6 bit 1");
+  b.correr(60000);
+  VER(!(b.p.c.leds12 & P(1)), "ainda sem AUTO com a água fria");
+  b.car.agua = 61;
+  b.correr(10000);
+  VER(b.p.c.leds12 & P(1), "água a 61 °C: AUTO (%03X)", b.p.c.leds12);
+  VER(!(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO), "acabou");
+  b.verVent("aquecimento");
+}
+
+static void aquecimento_condicoes() {
+  { Banco b; b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60); b.car.agua = 30; b.car.ext = 15;
+    auto t = b.correr(60000); VER(t.empty(), "exterior a 15 °C: não começa"); }
+  { Banco b; b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60); b.car.agua = 60; b.car.ext = 0;
+    auto t = b.correr(60000); VER(t.empty(), "água já a 60 °C: não começa"); }
+  { Banco b; b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60); b.car.agua = 30; b.car.ext = 0; b.car.semAgua = true;
+    auto t = b.correr(60000); VER(t.empty() && noRegisto("sem água"), "sem água na CAN: não começa"); }
+}
+
+static void aquecimento_desiste_aos_20_min() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60);
+  b.car.agua = 30; b.car.ext = 5;
+  b.correr(19 * 60000);
+  VER(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO, "aos 19 min ainda espera");
+  b.correr(2 * 60000);
+  VER(!(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO) && noRegisto("desiste"), "aos 21 min desistiu");
+  b.car.agua = 80;
+  b.correr(20000);
+  VER(!(b.p.c.leds12 & P(1)), "não carrega no AUTO depois de desistir");
+}
+
+// ------------------------------------------------------------------ desembaciador automático
+
+static void desembaciador_caminho_normal() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::DESEMBACIADOR, 60, 1);   // 1 min
+  b.car.ext = 2;                                               // abaixo de 5 °C
+  b.correr(20000);
+  VER(b.p.c.leds12 & P(5), "desembaciador de trás ligado");
+  VER(!(b.p.c.leds12 & P(9)), "o da frente fica como estava");
+  VER(b.g.aCorrer() & GestorAutomacoes::B_DESEMBACIADOR, "B6 bit 2");
+  b.correr(30000);
+  VER(b.p.c.leds12 & P(5), "ainda ligado a meio");
+  b.correr(40000);
+  VER(!(b.p.c.leds12 & P(5)), "desligado ao fim de 1 min");
+  VER(b.quantas(19) == 2 && !(b.g.aCorrer() & GestorAutomacoes::B_DESEMBACIADOR), "dois toques e acabou (%d)", b.quantas(19));
+}
+
+static void desembaciador_ja_ligado_nao_mexe() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::DESEMBACIADOR, 60, 1);
+  b.car.ext = 2;
+  b.p.ledsReais = b.p.c.leds12 = AUTO | P(5);
+  b.correr(3 * 60000);
+  VER(b.quantas(19) == 0 && (b.p.c.leds12 & P(5)), "já estava ligado: não mexe");
+}
+
+static void desembaciador_quente_la_fora_nada() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::DESEMBACIADOR, 60, 1);
+  b.car.ext = 5;                                               // não está abaixo de 5 °C
+  auto t = b.correr(60000);
+  VER(t.empty(), "5 °C lá fora: nada");
+}
+
+// ------------------------------------------------------------------ pausar o compressor
+
+static void compressor_porta_aberta() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR, 60, 10, 10);
+  b.correr(10000);                                             // motor ligado, arranque (nada) já passou
+  b.car.porta[0] = true;
+  b.correr(9500);
+  VER(b.quantas(12) == 0, "9,5 s aberta: ainda não");
+  b.correr(2500);
+  VER(b.quantas(12) == 1 && (b.p.c.leds12 & P(11)), "mais de 10 s: ECON aceso (%d toques)", b.quantas(12));
+  VER(b.g.aCorrer() & GestorAutomacoes::B_COMPRESSOR, "B6 bit 3");
+  b.car.porta[0] = false;
+  b.correr(4500);
+  VER(b.quantas(12) == 1, "fechada há 4,5 s: ainda não");
+  b.correr(2500);
+  VER(b.quantas(12) == 2 && !(b.p.c.leds12 & P(11)), "fechada há 5 s: ECON apagado outra vez");
+  VER(!(b.g.aCorrer() & GestorAutomacoes::B_COMPRESSOR), "B6 bit 3 a 0");
+}
+
+static void compressor_vidro_aberto() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR, 60, 10, 3);
+  b.correr(10000);
+  b.car.vidro[2] = 200;
+  b.correr(6000);
+  VER(b.quantas(12) == 1, "vidro aberto 3 s: ECON (%d)", b.quantas(12));
+}
+
+static void compressor_so_desfaz_o_que_fez() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR, 60, 10, 3);
+  b.p.ledsReais = b.p.c.leds12 = AUTO | P(11);                 // o condutor já tinha o ECON aceso
+  b.correr(10000);
+  b.car.porta[1] = true;
+  b.correr(20000);
+  b.car.porta[1] = false;
+  b.correr(20000);
+  VER(b.quantas(12) == 0 && (b.p.c.leds12 & P(11)), "ECON já aceso: não mexe");
+}
+
+static void compressor_porta_sem_dados() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR, 60, 10, 3);
+  b.car.semPorta[3] = true;                                    // um módulo de porta calado: não se sabe
+  b.correr(10000);
+  b.car.porta[0] = true;
+  b.correr(20000);
+  VER(b.quantas(12) == 0, "sem saber das quatro portas: não pausa");
+}
+
+static void compressor_nao_pausa_a_arejar() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR | ConfigAutomacoes::AREJAR, 60, 10, 3);
+  b.car.inte = 40;
+  b.car.vidro[0] = b.car.vidro[1] = 200;                        // abriu os vidros, como a app pede
+  b.correr(60000);
+  VER(b.quantas(12) == 0 && (b.g.aCorrer() & GestorAutomacoes::B_AREJAR), "a arejar não pausa o compressor");
+}
+
+// ------------------------------------------------------------------ quem conduz manda
+
+static void tecla_a_mao_para_tudo() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO | ConfigAutomacoes::DESEMBACIADOR | ConfigAutomacoes::COMPRESSOR, 60, 1, 3);
+  b.car.agua = 30; b.car.ext = 2;
+  b.correr(40000);
+  VER(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO, "a aquecer");
+  size_t antes = b.p.historico.size();
+  b.g.cancelar("tecla carregada no painel");
+  VER(b.g.geracaoViva() == 0, "sem geração viva: os toques na fila deitam-se fora");
+  b.car.agua = 70; b.car.porta[0] = true;
+  auto t = b.correr(3 * 60000);
+  VER(t.empty() && b.p.historico.size() == antes, "depois da tecla, nada (%zu teclas)", t.size());
+  VER(b.g.aCorrer() == 0, "nada a correr");
+  VER(noRegisto("tudo parado"), "registo");
+  // Motor desligado 3 s e ligado outra vez: voltam a correr.
+  b.car.porta[0] = false; b.car.agua = 30;
+  b.p.ledsReais = b.p.c.leds12 = AUTO;
+  b.car.rpm = 0;
+  b.correr(4000);
+  b.car.rpm = 800;
+  b.correr(40000);
+  VER(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO, "no arranque seguinte volta a aquecer");
+}
+
+static void tecla_a_mao_no_arranque_para_as_outras() {
+  Banco b;
+  b.arr.configurar(cfgArr(1, 20));
+  b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60);
+  b.car.agua = 30; b.car.ext = 2;
+  b.correr(13500);                                             // o arranque está a aplicar
+  VER(b.arr.emCurso(), "arranque a aplicar");
+  b.g.cancelar("comando da app ou do CAN");
+  auto t = b.correr(60000);
+  VER(t.empty() && b.g.aCorrer() == 0, "nem o arranque nem o aquecimento (%zu)", t.size());
+}
+
+// ------------------------------------------------------------------ ventilação: nunca Vent. − no nível 1
+
+static void nunca_vent_menos_no_nivel_1() {
+  for (uint32_t atraso : {0u, 1300u}) {
+    char caso[64];
+    // a) arranque para o 1 e logo a seguir o aquecimento (ventilação 2).
+    {
+      Banco b;
+      b.arr.configurar(cfgArr(1, 255, 1));
+      b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60);
+      b.car.agua = 30; b.car.ext = 0;
+      b.p.ventReal = b.p.c.fan = 3; b.p.ledsReais = b.p.c.leds12 = P(7); b.p.atrasoVent = atraso;
+      b.correr(90000);
+      snprintf(caso, sizeof caso, "arranque 1 + aquecimento, atraso %u", atraso);
+      b.verVent(caso);
+      VER(b.p.c.fan == 2, "%s: ventilação 2 (está %d)", caso, b.p.c.fan);
+    }
+    // b) arejar (12) e depois o favorito quente com ventilação 1.
+    {
+      Banco b;
+      b.g.quente = cfgArr(1, 255, 1);
+      b.g.cfg = cfgAuto(ConfigAutomacoes::AREJAR | ConfigAutomacoes::FAVORITO);
+      b.car.inte = 40;
+      b.p.atrasoVent = atraso;
+      b.correr(150000);
+      snprintf(caso, sizeof caso, "arejar + quente no 1, atraso %u", atraso);
+      b.verVent(caso);
+      VER(b.p.c.fan == 1, "%s: ventilação 1 (está %d)", caso, b.p.c.fan);
+    }
+    // c) aquecimento a partir do 6: pára no 2, não passa para o 1.
+    {
+      Banco b;
+      b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60);
+      b.car.agua = 30; b.car.ext = 0;
+      b.p.ventReal = b.p.c.fan = 6; b.p.ledsReais = b.p.c.leds12 = P(7); b.p.atrasoVent = atraso;
+      b.correr(60000);
+      snprintf(caso, sizeof caso, "aquecimento do 6, atraso %u", atraso);
+      b.verVent(caso);
+      VER(b.p.ventReal == 2, "%s: fica no 2 (real %d)", caso, b.p.ventReal);
+    }
+  }
+  // d) o arranque acaba com Vent. − ainda por mostrar (visor 4–6 s atrasado) e o aquecimento vem logo a seguir: a
+  // guarda é a mesma, por isso o aquecimento não carrega no Vent. − com o painel já no 1.
+  for (uint32_t atraso : {4000u, 6000u}) {
+    char caso[64];
+    Banco b;
+    b.arr.configurar(cfgArr(1, 255, 1));
+    b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60);
+    b.car.agua = 30; b.car.ext = 0;
+    // Já só com os pés: o aquecimento vai direto à ventilação (outra tecla faria o painel de mentira mostrar logo a
+    // ventilação real).
+    b.p.ventReal = b.p.c.fan = 3; b.p.ledsReais = b.p.c.leds12 = P(6); b.p.atrasoVent = atraso;
+    b.correr(90000);
+    snprintf(caso, sizeof caso, "arranque 1 + aquecimento, visor %u ms atrasado", atraso);
+    b.verVent(caso);
+  }
+}
+
+// ------------------------------------------------------------------ geração dos toques
+
+static void geracao_por_alvo() {
+  Banco b;
+  b.arr.configurar(cfgArr(1, 20));
+  b.g.cfg = cfgAuto(ConfigAutomacoes::DESEMBACIADOR, 60, 1);
+  b.car.ext = 0;
+  b.correr(60000);
+  VER(b.p.c.esq == 20 && (b.p.c.leds12 & P(5)), "arranque e depois o desembaciador");
+  bool zero = false;
+  for (uint32_t g : b.geracoes) zero |= g == 0;
+  VER(!zero && b.geracoes.size() >= 2, "cada tecla tem geração viva");
+  VER(b.geracoes.front() != b.geracoes.back(), "o arranque e o desembaciador têm gerações diferentes");
+  VER(b.g.geracaoViva() == 0, "parado: 0");
+}
+
+int main() {
+  struct { const char *nome; void (*f)(); } testes[] = {
+      {"normalizar_config", normalizar_config},
+      {"sinais_e_carro", sinais_e_carro},
+      {"sem_can_nao_faz_nada", sem_can_nao_faz_nada},
+      {"arranque_igual_sem_sinais_novos", arranque_igual_sem_sinais_novos},
+      {"desligadas_nao_fazem_nada", desligadas_nao_fazem_nada},
+      {"favorito_pela_temperatura", favorito_pela_temperatura},
+      {"favorito_nada_nao_faz_nada", favorito_nada_nao_faz_nada},
+      {"arejar_e_depois_o_quente", arejar_e_depois_o_quente},
+      {"arejar_acaba_com_velocidade", arejar_acaba_com_velocidade},
+      {"arejar_sem_interior_nao_comeca", arejar_sem_interior_nao_comeca},
+      {"aquecimento_caminho_normal", aquecimento_caminho_normal},
+      {"aquecimento_condicoes", aquecimento_condicoes},
+      {"aquecimento_desiste_aos_20_min", aquecimento_desiste_aos_20_min},
+      {"desembaciador_caminho_normal", desembaciador_caminho_normal},
+      {"desembaciador_ja_ligado_nao_mexe", desembaciador_ja_ligado_nao_mexe},
+      {"desembaciador_quente_la_fora_nada", desembaciador_quente_la_fora_nada},
+      {"compressor_porta_aberta", compressor_porta_aberta},
+      {"compressor_vidro_aberto", compressor_vidro_aberto},
+      {"compressor_so_desfaz_o_que_fez", compressor_so_desfaz_o_que_fez},
+      {"compressor_porta_sem_dados", compressor_porta_sem_dados},
+      {"compressor_nao_pausa_a_arejar", compressor_nao_pausa_a_arejar},
+      {"tecla_a_mao_para_tudo", tecla_a_mao_para_tudo},
+      {"tecla_a_mao_no_arranque_para_as_outras", tecla_a_mao_no_arranque_para_as_outras},
+      {"nunca_vent_menos_no_nivel_1", nunca_vent_menos_no_nivel_1},
+      {"geracao_por_alvo", geracao_por_alvo},
+  };
+  for (auto &t : testes) {
+    t.f();
+    printf("%s\n", t.nome);
+  }
+  printf(falhas ? "FALHAS: %d\n" : "OK\n", falhas);
+  return falhas ? 1 : 0;
+}

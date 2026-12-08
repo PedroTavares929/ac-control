@@ -43,6 +43,28 @@ struct ConfigArranque {
   bool igual(const ConfigArranque &o) const { return !memcmp(b, o.b, 8); }
 };
 
+// Ventilação: Vent. − carregados que o visor ainda não mostrou. O painel real pode estar esse número abaixo do visor,
+// por isso só se carrega no Vent. − se, mesmo assim, ficar no 2 ou acima. Nunca se esquecem por tempo. É partilhada
+// pelo arranque e pelas automações (automacoes.h): um Vent. − por mostrar de uma conta para a outra.
+struct GuardaVent {
+  int porConfirmar = 0; uint8_t visto = 0;
+  uint32_t ultimoMenos = 0; bool houveMenos = false;
+
+  // A cada passo, com o visor a falar: conta os Vent. − que o visor já mostrou.
+  void ver(const ClimaEstado &c) {
+    if (c.fan == visto) return;
+    if (c.fan < visto) {
+      int d = visto - c.fan;
+      porConfirmar = porConfirmar > d ? porConfirmar - d : 0;
+    } else {
+      porConfirmar = 0;                           // subiu: já não há Vent. − por mostrar
+    }
+    visto = c.fan;
+  }
+
+  void carregou(uint32_t ms) { ultimoMenos = ms; houveMenos = true; porConfirmar++; }
+};
+
 struct MaquinaArranque {
   enum Fase : uint8_t { PARADA, A_ESPERAR, A_APLICAR };
 
@@ -80,12 +102,17 @@ struct MaquinaArranque {
   uint32_t pendMs = 0, pendLim = 0;
   uint8_t snapEsq = 0, snapDir = 0, snapFan = 0; uint16_t snapLeds = 0; int8_t snapLigado = 0;
 
-  // Ventilação: Vent. − carregados que o visor ainda não mostrou. O painel real pode estar esse número abaixo do
-  // visor, por isso só se carrega no Vent. − se, mesmo assim, ficar no 2 ou acima. Nunca se esquecem por tempo:
-  // sem resposta, desiste-se da ventilação.
-  int ventPorConfirmar = 0; uint8_t ventVisto = 0;
-  uint32_t ultimoVentMenos = 0; bool houveVentMenos = false;
+  // Ventilação (ver GuardaVent): sem resposta do visor, desiste-se da ventilação nesta aplicação.
+  GuardaVent guardaPropria;
+  GuardaVent *guardaPartilhada = nullptr;   // as automações apontam-na para a guarda do arranque
+  GuardaVent &guarda() { return guardaPartilhada ? *guardaPartilhada : guardaPropria; }
+  const GuardaVent &guarda() const { return guardaPartilhada ? *guardaPartilhada : guardaPropria; }
   bool ventDesistiu = false;
+
+  // Ganchos das automações (automacoes.h); por omissão o arranque funciona como na v11.
+  bool segurar = false;                 // não disparar ainda (a arejar, ou outra máquina a carregar)
+  const ConfigArranque *escolha = nullptr;   // o favorito a usar no disparo (frio/quente); nullptr = cfg
+  bool soAplicar = false;               // nunca dispara com o motor: só aplica o que lhe mandam (aplicarJa)
 
   uint8_t tent[12] = {0};  // 0 ligar, 1 AUTO, 2–10 LEDs (índice + 1), 11 sair do AUTO
   int toques = 0;
@@ -124,10 +151,11 @@ struct MaquinaArranque {
       parar(c.repouso ? "visor apagado" : "painel sem dados");
       return 0;
     }
+    guarda().ver(c);
     bool legivel = c.esq != ClimaEstado::SEM_LEITURA && c.dir != ClimaEstado::SEM_LEITURA;
     switch (fase) {
       case PARADA:
-        if (!armavel || !motorLigado) { ilegivel = false; return 0; }
+        if (soAplicar || segurar || !armavel || !motorLigado) { ilegivel = false; return 0; }
         if (!legivel) {                           // espera pelo visor, mas não para sempre
           if (!ilegivel) { ilegivel = true; ilegivelDesde = ms; }
           if (ms - ilegivelDesde >= VISOR_ESPERA_MS) {
@@ -138,33 +166,21 @@ struct MaquinaArranque {
         }
         ilegivel = false;
         armavel = false;                          // uma vez por arranque do motor
-        if (cfg.ativo()) {
-          run = cfg;
+        if ((escolha ? *escolha : cfg).ativo()) {
+          run = escolha ? *escolha : cfg;
           fase = A_ESPERAR; t0 = ms; geracao++;
           escrever("motor ligado: aplica daqui a %lu s", (unsigned long)(run.esperaMs() / 1000));
         }
         return 0;
       case A_ESPERAR:
         if (ms - t0 < run.esperaMs()) return 0;
-        fase = A_APLICAR; t0 = ms; pendKd = 0; toques = 0;
-        houveVentMenos = false; ventDesistiu = false; ventPorConfirmar = 0; ventVisto = c.fan;
-        memset(tent, 0, sizeof tent);
-        escrever("a aplicar");
+        comecar(ms);
         return 0;
       case A_APLICAR:
         break;
     }
     if (ms - t0 > LIMITE_MS) { parar("40 s sem o painel chegar lá"); return 0; }
-    if (c.fan != ventVisto) {                     // o visor mostrou Vent. − (ou outra mudança): conta-os
-      if (c.fan < ventVisto) {
-        int d = ventVisto - c.fan;
-        ventPorConfirmar = ventPorConfirmar > d ? ventPorConfirmar - d : 0;
-      } else {
-        ventPorConfirmar = 0;                     // subiu: já não há Vent. − por mostrar
-      }
-      ventVisto = c.fan;
-    }
-    if (ventPorConfirmar > 0 && !ventDesistiu && ms - ultimoVentMenos > VENT_SEM_RESPOSTA_MS) {
+    if (guarda().porConfirmar > 0 && !ventDesistiu && ms - guarda().ultimoMenos > VENT_SEM_RESPOSTA_MS) {
       ventDesistiu = true;                        // não se sabe se contou: não se arrisca mais nenhum Vent. −
       escrever("ventilação sem resposta no visor: deixa de mexer na ventilação");
     }
@@ -182,12 +198,27 @@ struct MaquinaArranque {
     }
     pendKd = kd; pendMs = ms; pendLim = lim;
     snapEsq = c.esq; snapDir = c.dir; snapFan = c.fan; snapLeds = c.leds12; snapLigado = c.ligado;
-    if (kd == 23) { ultimoVentMenos = ms; houveVentMenos = true; ventPorConfirmar++; }
+    if (kd == 23) guarda().carregou(ms);
     toques++;
     return kd;
   }
 
+  // Automações: aplica já este alvo (sem esperar pelo motor). Cancela o que estiver a correr.
+  void aplicarJa(const ConfigArranque &alvo, uint32_t ms) {
+    parar("outro alvo");
+    run = alvo;
+    geracao++;
+    comecar(ms);
+  }
+
  private:
+  void comecar(uint32_t ms) {
+    fase = A_APLICAR; t0 = ms; pendKd = 0; toques = 0;
+    ventDesistiu = false;
+    memset(tent, 0, sizeof tent);
+    escrever("a aplicar");
+  }
+
   void parar(const char *porque, const char *como = "parado") {
     if (fase == PARADA) return;
     fase = PARADA;
@@ -221,8 +252,8 @@ struct MaquinaArranque {
 
   bool podeVentMenos(const ClimaEstado &c, uint32_t ms) const {
     if (ventDesistiu || c.fan <= 1) return false;
-    if (c.fan - ventPorConfirmar < 2) return false;      // mesmo que todos tenham contado, tem de ficar no 2 ou acima
-    if (c.fan == 2 && houveVentMenos && ms - ultimoVentMenos < VENT_UM_MS) return false;
+    if (c.fan - guarda().porConfirmar < 2) return false;    // mesmo que todos tenham contado, tem de ficar no 2 ou acima
+    if (c.fan == 2 && guarda().houveMenos && ms - guarda().ultimoMenos < VENT_UM_MS) return false;
     return true;
   }
 
@@ -258,9 +289,10 @@ struct MaquinaArranque {
     if (b[2] != 255 && c.dir != b[2]) return espera(c.dir < b[2] ? 26 : 27, E_DIR, ESPERA_PASSO_MS, lim);
     if (ventManual && !ventDesistiu && !autoOn && c.fan != b[3] && c.fan >= 1) {
       if (c.fan < b[3]) return espera(28, E_VENT, ESPERA_PASSO_MS, lim);
+      // Os Vent. − por mostrar já chegam ao alvo: acabou (sem passar do alvo). Senão carrega, se a guarda deixar.
+      if (c.fan - guarda().porConfirmar <= b[3]) return 0;
       if (podeVentMenos(c, ms)) return espera(23, E_VENT, ESPERA_PASSO_MS, lim);
-      // Não se pode carregar já: se os Vent. − por mostrar já chegam ao alvo, acabou; senão espera.
-      return c.fan - ventPorConfirmar <= b[3] ? 0 : -1;
+      return -1;
     }
     return 0;
   }

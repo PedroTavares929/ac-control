@@ -1232,43 +1232,43 @@ class AppLocalizationsRu extends AppLocalizations {
   String get portasTitulo => 'Двери';
 
   @override
-  String get portasTrancar => 'Закрыть';
+  String get portasTrancar => 'Запереть';
 
   @override
-  String get portasDestrancar => 'Открыть';
+  String get portasDestrancar => 'Отпереть';
 
   @override
-  String get portasConfirmarTrancar => 'Закрыть двери?';
+  String get portasConfirmarTrancar => 'Запереть двери?';
 
   @override
-  String get portasConfirmarDestrancar => 'Открыть двери?';
+  String get portasConfirmarDestrancar => 'Отпереть двери?';
 
   @override
   String get portasCancelar => 'Отмена';
 
   @override
-  String get portasTrancadas => 'Двери закрыты.';
+  String get portasTrancadas => 'Двери заперты.';
 
   @override
-  String get portasDestrancadas => 'Двери открыты.';
+  String get portasDestrancadas => 'Двери отперты.';
 
   @override
   String get portasFalhou => 'Не вышло: команда не дошла до ESP32.';
 
   @override
   String get portasNota =>
-      'Если закрыть машину через приложение, включится сигнализация. Открытие через приложение её не выключает: при включённой сигнализации открытая дверь её запустит. Когда машина закрыта, у ESP32 нет питания, поэтому это работает только с открытой машиной.';
+      'Если запереть машину через приложение, включится сигнализация. Если отпереть через приложение, она не выключится: при включённой сигнализации открытая дверь её запустит. Когда машина заперта, у ESP32 нет питания, поэтому это работает только с отпертой машиной.';
 
   @override
-  String get regPortasTrancar => 'Закрыть двери';
+  String get regPortasTrancar => 'Запереть двери';
 
   @override
-  String get regPortasDestrancar => 'Открыть двери';
+  String get regPortasDestrancar => 'Отпереть двери';
 
   @override
   String get simPortasTrancadas =>
-      'Двери закрыты через приложение (сигнализация включена).';
+      'Двери заперты через приложение (сигнализация включена).';
 
   @override
-  String get simPortasDestrancadas => 'Двери открыты.';
+  String get simPortasDestrancadas => 'Двери отперты.';
 }

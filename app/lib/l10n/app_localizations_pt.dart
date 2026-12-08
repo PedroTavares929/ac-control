@@ -968,27 +968,27 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String autoFraseArejar(String t) {
-    return 'Ao ligar o motor com mais de $t °C dentro, põe a ventilação no 12, sem recirculação e com o compressor, até 90 s ou até andares com os vidros fechados. Depois segue o arranque.';
+    return 'Ao ligar o motor com mais de $t °C dentro, põe a ventilação no 12, sem recirculação e com o compressor, até 90 s ou até andares com os vidros fechados. Depois segue o arranque.';
   }
 
   @override
   String autoFraseFavoritoTemp(String frio, String quente) {
-    return 'Ao ligar o motor, com menos de $frio °C dentro usa o favorito frio, com mais de $quente °C o quente, e entre os dois o de «Quando ligas o motor».';
+    return 'Ao ligar o motor, com menos de $frio °C dentro usa o favorito frio, com mais de $quente °C o quente, e entre os dois o de «Quando ligas o motor».';
   }
 
   @override
   String autoFraseAquecimento(String agua) {
-    return 'Com o motor frio (água abaixo de $agua °C) e menos de 15 °C lá fora, põe a ventilação no 2 e o ar aos pés. Quando a água chega aos $agua °C, carrega no AUTO. Desiste aos 20 min.';
+    return 'Com o motor frio (água abaixo de $agua °C) e menos de 15 °C lá fora, põe a ventilação no 2 e o ar aos pés. Quando a água chega aos $agua °C, carrega no AUTO. Desiste aos 20 min.';
   }
 
   @override
   String autoFraseDesemb(String t, String min) {
-    return 'Com menos de $t °C lá fora, liga o desembaciador de trás ao ligar o motor e desliga-o $min min depois.';
+    return 'Com menos de $t °C lá fora, liga o desembaciador de trás ao ligar o motor e desliga-o $min min depois.';
   }
 
   @override
   String autoFraseCompressor(String s) {
-    return 'Com uma porta ou um vidro aberto mais de $s s, carrega no ECON. Volta a ligar o compressor 5 s depois de fechares tudo.';
+    return 'Com uma porta ou um vidro aberto mais de $s s, carrega no ECON. Volta a ligar o compressor 5 s depois de fechares tudo.';
   }
 
   @override
@@ -1102,17 +1102,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String estFaixaAbaixo(String ate) {
-    return 'abaixo de $ate °C';
+    return 'abaixo de $ate °C';
   }
 
   @override
   String estFaixaAcima(String de) {
-    return '$de °C ou mais';
+    return '$de °C ou mais';
   }
 
   @override
   String estFaixaEntre(String de, String ate) {
-    return '$de a $ate °C';
+    return '$de a $ate °C';
   }
 
   @override

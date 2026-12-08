@@ -971,27 +971,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String autoFraseArejar(String t) {
-    return 'При запуске, если внутри больше $t °C, ставит вентилятор на 12, без рециркуляции и с компрессором — до 90 с или пока не поедешь с закрытыми окнами. Потом применяется настройка запуска.';
+    return 'При запуске, если внутри больше $t °C, ставит вентилятор на 12, без рециркуляции и с компрессором — до 90 с или пока не поедешь с закрытыми окнами. Потом применяется настройка запуска.';
   }
 
   @override
   String autoFraseFavoritoTemp(String frio, String quente) {
-    return 'При запуске: если внутри меньше $frio °C — избранное для холода, больше $quente °C — для жары, а между ними — из «Когда заводишь мотор».';
+    return 'При запуске: если внутри меньше $frio °C — избранное для холода, больше $quente °C — для жары, а между ними — из «Когда заводишь мотор».';
   }
 
   @override
   String autoFraseAquecimento(String agua) {
-    return 'Если мотор холодный (ОЖ ниже $agua °C) и снаружи меньше 15 °C, ставит вентилятор на 2 и воздух в ноги. Когда ОЖ дойдёт до $agua °C, нажимает AUTO. Сдаётся через 20 мин.';
+    return 'Если мотор холодный (ОЖ ниже $agua °C) и снаружи меньше 15 °C, ставит вентилятор на 2 и воздух в ноги. Когда ОЖ дойдёт до $agua °C, нажимает AUTO. Сдаётся через 20 мин.';
   }
 
   @override
   String autoFraseDesemb(String t, String min) {
-    return 'Если снаружи меньше $t °C, при запуске включает обогрев заднего стекла и выключает через $min мин.';
+    return 'Если снаружи меньше $t °C, при запуске включает обогрев заднего стекла и выключает через $min мин.';
   }
 
   @override
   String autoFraseCompressor(String s) {
-    return 'Если дверь или окно открыты дольше $s с, нажимает ECON. Включает компрессор обратно через 5 с после того, как всё закроешь.';
+    return 'Если дверь или окно открыты дольше $s с, нажимает ECON. Включает компрессор обратно через 5 с после того, как всё закроешь.';
   }
 
   @override
@@ -1106,17 +1106,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String estFaixaAbaixo(String ate) {
-    return 'ниже $ate °C';
+    return 'ниже $ate °C';
   }
 
   @override
   String estFaixaAcima(String de) {
-    return '$de °C и выше';
+    return '$de °C и выше';
   }
 
   @override
   String estFaixaEntre(String de, String ate) {
-    return 'от $de до $ate °C';
+    return 'от $de до $ate °C';
   }
 
   @override

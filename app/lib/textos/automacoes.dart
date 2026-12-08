@@ -8,7 +8,8 @@ import '../painel/carro.dart';
 extension TextosAutomacoes on AppLocalizations {
   /// Número com o separador da língua, sem ",0" no fim.
   String num1(double v) {
-    final s = dec(v);
+    final s = dec(v == 0 ? 0 : v); // sem "-0"
+    if (s == '-0${decimal}0') return '0';
     return s.endsWith('${decimal}0') ? s.substring(0, s.length - 2) : s;
   }
 

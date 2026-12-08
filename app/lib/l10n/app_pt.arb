@@ -676,7 +676,7 @@
   "autoNomeAquecimento": "Aquecimento à espera do motor",
   "autoNomeDesemb": "Desembaciador automático",
   "autoNomeCompressor": "Porta ou vidro aberto",
-  "autoFraseArejar": "Ao ligar o motor com mais de {t} °C dentro, põe a ventilação no 12, sem recirculação e com o compressor, até 90 s ou até andares com os vidros fechados. Depois segue o arranque.",
+  "autoFraseArejar": "Ao ligar o motor com mais de {t} °C dentro, põe a ventilação no 12, sem recirculação e com o compressor, até 90 s ou até andares com os vidros fechados. Depois segue o arranque.",
   "@autoFraseArejar": {
     "placeholders": {
       "t": {
@@ -684,7 +684,7 @@
       }
     }
   },
-  "autoFraseFavoritoTemp": "Ao ligar o motor, com menos de {frio} °C dentro usa o favorito frio, com mais de {quente} °C o quente, e entre os dois o de «Quando ligas o motor».",
+  "autoFraseFavoritoTemp": "Ao ligar o motor, com menos de {frio} °C dentro usa o favorito frio, com mais de {quente} °C o quente, e entre os dois o de «Quando ligas o motor».",
   "@autoFraseFavoritoTemp": {
     "placeholders": {
       "frio": {
@@ -695,7 +695,7 @@
       }
     }
   },
-  "autoFraseAquecimento": "Com o motor frio (água abaixo de {agua} °C) e menos de 15 °C lá fora, põe a ventilação no 2 e o ar aos pés. Quando a água chega aos {agua} °C, carrega no AUTO. Desiste aos 20 min.",
+  "autoFraseAquecimento": "Com o motor frio (água abaixo de {agua} °C) e menos de 15 °C lá fora, põe a ventilação no 2 e o ar aos pés. Quando a água chega aos {agua} °C, carrega no AUTO. Desiste aos 20 min.",
   "@autoFraseAquecimento": {
     "placeholders": {
       "agua": {
@@ -703,7 +703,7 @@
       }
     }
   },
-  "autoFraseDesemb": "Com menos de {t} °C lá fora, liga o desembaciador de trás ao ligar o motor e desliga-o {min} min depois.",
+  "autoFraseDesemb": "Com menos de {t} °C lá fora, liga o desembaciador de trás ao ligar o motor e desliga-o {min} min depois.",
   "@autoFraseDesemb": {
     "placeholders": {
       "t": {
@@ -714,7 +714,7 @@
       }
     }
   },
-  "autoFraseCompressor": "Com uma porta ou um vidro aberto mais de {s} s, carrega no ECON. Volta a ligar o compressor 5 s depois de fechares tudo.",
+  "autoFraseCompressor": "Com uma porta ou um vidro aberto mais de {s} s, carrega no ECON. Volta a ligar o compressor 5 s depois de fechares tudo.",
   "@autoFraseCompressor": {
     "placeholders": {
       "s": {
@@ -781,7 +781,7 @@
   "estApagarPergunta": "Apagar todas as viagens deste carro?",
   "estApagarSim": "Apagar",
   "estCancelar": "Cancelar",
-  "estFaixaAbaixo": "abaixo de {ate} °C",
+  "estFaixaAbaixo": "abaixo de {ate} °C",
   "@estFaixaAbaixo": {
     "placeholders": {
       "ate": {
@@ -789,7 +789,7 @@
       }
     }
   },
-  "estFaixaAcima": "{de} °C ou mais",
+  "estFaixaAcima": "{de} °C ou mais",
   "@estFaixaAcima": {
     "placeholders": {
       "de": {
@@ -797,7 +797,7 @@
       }
     }
   },
-  "estFaixaEntre": "{de} a {ate} °C",
+  "estFaixaEntre": "{de} a {ate} °C",
   "@estFaixaEntre": {
     "placeholders": {
       "de": {

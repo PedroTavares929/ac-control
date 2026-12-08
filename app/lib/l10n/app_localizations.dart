@@ -1570,31 +1570,31 @@ abstract class AppLocalizations {
   /// No description provided for @autoFraseArejar.
   ///
   /// In pt, this message translates to:
-  /// **'Ao ligar o motor com mais de {t} °C dentro, põe a ventilação no 12, sem recirculação e com o compressor, até 90 s ou até andares com os vidros fechados. Depois segue o arranque.'**
+  /// **'Ao ligar o motor com mais de {t} °C dentro, põe a ventilação no 12, sem recirculação e com o compressor, até 90 s ou até andares com os vidros fechados. Depois segue o arranque.'**
   String autoFraseArejar(String t);
 
   /// No description provided for @autoFraseFavoritoTemp.
   ///
   /// In pt, this message translates to:
-  /// **'Ao ligar o motor, com menos de {frio} °C dentro usa o favorito frio, com mais de {quente} °C o quente, e entre os dois o de «Quando ligas o motor».'**
+  /// **'Ao ligar o motor, com menos de {frio} °C dentro usa o favorito frio, com mais de {quente} °C o quente, e entre os dois o de «Quando ligas o motor».'**
   String autoFraseFavoritoTemp(String frio, String quente);
 
   /// No description provided for @autoFraseAquecimento.
   ///
   /// In pt, this message translates to:
-  /// **'Com o motor frio (água abaixo de {agua} °C) e menos de 15 °C lá fora, põe a ventilação no 2 e o ar aos pés. Quando a água chega aos {agua} °C, carrega no AUTO. Desiste aos 20 min.'**
+  /// **'Com o motor frio (água abaixo de {agua} °C) e menos de 15 °C lá fora, põe a ventilação no 2 e o ar aos pés. Quando a água chega aos {agua} °C, carrega no AUTO. Desiste aos 20 min.'**
   String autoFraseAquecimento(String agua);
 
   /// No description provided for @autoFraseDesemb.
   ///
   /// In pt, this message translates to:
-  /// **'Com menos de {t} °C lá fora, liga o desembaciador de trás ao ligar o motor e desliga-o {min} min depois.'**
+  /// **'Com menos de {t} °C lá fora, liga o desembaciador de trás ao ligar o motor e desliga-o {min} min depois.'**
   String autoFraseDesemb(String t, String min);
 
   /// No description provided for @autoFraseCompressor.
   ///
   /// In pt, this message translates to:
-  /// **'Com uma porta ou um vidro aberto mais de {s} s, carrega no ECON. Volta a ligar o compressor 5 s depois de fechares tudo.'**
+  /// **'Com uma porta ou um vidro aberto mais de {s} s, carrega no ECON. Volta a ligar o compressor 5 s depois de fechares tudo.'**
   String autoFraseCompressor(String s);
 
   /// No description provided for @autoZonaFrio.
@@ -1786,19 +1786,19 @@ abstract class AppLocalizations {
   /// No description provided for @estFaixaAbaixo.
   ///
   /// In pt, this message translates to:
-  /// **'abaixo de {ate} °C'**
+  /// **'abaixo de {ate} °C'**
   String estFaixaAbaixo(String ate);
 
   /// No description provided for @estFaixaAcima.
   ///
   /// In pt, this message translates to:
-  /// **'{de} °C ou mais'**
+  /// **'{de} °C ou mais'**
   String estFaixaAcima(String de);
 
   /// No description provided for @estFaixaEntre.
   ///
   /// In pt, this message translates to:
-  /// **'{de} a {ate} °C'**
+  /// **'{de} a {ate} °C'**
   String estFaixaEntre(String de, String ate);
 
   /// No description provided for @estNViagens.

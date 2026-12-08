@@ -963,27 +963,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String autoFraseArejar(String t) {
-    return 'On start-up above $t °C inside, sets fan 12, fresh air and compressor on, for up to 90 s or until you drive with the windows closed. Then the start-up setting runs.';
+    return 'On start-up above $t °C inside, sets fan 12, fresh air and compressor on, for up to 90 s or until you drive with the windows closed. Then the start-up setting runs.';
   }
 
   @override
   String autoFraseFavoritoTemp(String frio, String quente) {
-    return 'On start-up, below $frio °C inside it uses the cold favourite, above $quente °C the hot one, and in between the one from “When you start the engine”.';
+    return 'On start-up, below $frio °C inside it uses the cold favourite, above $quente °C the hot one, and in between the one from “When you start the engine”.';
   }
 
   @override
   String autoFraseAquecimento(String agua) {
-    return 'With a cold engine (coolant below $agua °C) and under 15 °C outside, sets fan 2 and air to the feet. When the coolant reaches $agua °C, presses AUTO. Gives up after 20 min.';
+    return 'With a cold engine (coolant below $agua °C) and under 15 °C outside, sets fan 2 and air to the feet. When the coolant reaches $agua °C, presses AUTO. Gives up after 20 min.';
   }
 
   @override
   String autoFraseDesemb(String t, String min) {
-    return 'Below $t °C outside, turns the rear demister on at start-up and off $min min later.';
+    return 'Below $t °C outside, turns the rear demister on at start-up and off $min min later.';
   }
 
   @override
   String autoFraseCompressor(String s) {
-    return 'With a door or window open for more than $s s, presses ECON. Turns the compressor back on 5 s after everything is closed.';
+    return 'With a door or window open for more than $s s, presses ECON. Turns the compressor back on 5 s after everything is closed.';
   }
 
   @override
@@ -1097,17 +1097,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String estFaixaAbaixo(String ate) {
-    return 'below $ate °C';
+    return 'below $ate °C';
   }
 
   @override
   String estFaixaAcima(String de) {
-    return '$de °C or more';
+    return '$de °C or more';
   }
 
   @override
   String estFaixaEntre(String de, String ate) {
-    return '$de to $ate °C';
+    return '$de to $ate °C';
   }
 
   @override

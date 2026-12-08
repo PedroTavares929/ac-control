@@ -2,16 +2,18 @@
 
 Um ESP32 ligado por dentro ao painel do ar condicionado lê o visor e carrega nos botões. Uma app Android comanda-o por Bluetooth.
 
+Capturas tiradas no Pixel, em inglês e com o carro simulado.
+
 | | | |
 |:---:|:---:|:---:|
-| ![Ecrã do clima: condutor a 23,5 °C em tons quentes, passageiro a 18,0 °C em tons frios, ventilação 4 de 12 e os botões do ar](docs/img/app/clima.png) | ![Um valor a caminho: o ecrã já mostra 20,0 °C e, por baixo, "painel em 19,0"](docs/img/app/a_caminho.png) | ![Favoritos e a escolha "Quando ligas o motor"](docs/img/app/favoritos.png) |
-| Clima: cada lado com a cor da sua temperatura | Um valor a caminho: o ecrã mostra o pedido, o painel vai atrás | Favoritos e o que fazer quando o motor arranca |
-| ![Editor de favorito: nome e os grupos a guardar](docs/img/app/editor.png) | ![Folha do banco do condutor: níveis 0 a 6 e desligar sozinho](docs/img/app/banco.png) | ![Registo: o que a app pediu e o que mudou no painel, com a hora](docs/img/app/registo.png) |
-| Editor de favorito | Banco aquecido (só no modo simulado, por agora) | Registo |
-| ![Ecrã de ligação com o carro simulado e o ESP32 do painel](docs/img/app/ligar.png) | ![Simulador: trancar o carro, ligar o motor, falhas de leitura e botões à mão](docs/img/app/simulador.png) | ![Ecrã do clima em russo](docs/img/app/clima_ru.png) |
-| Ligação | Simulador (modo simulado) | Em russo |
+| ![Ecrã do clima: condutor a 23,5 °C em tons quentes, passageiro a 18,0 °C em tons frios, banco do condutor no 3 com temporizador, ventilação 4 de 12 e recirculação ligada](docs/img/app/clima.png) | ![Um valor a caminho: o ecrã já mostra 22,0 °C esbatido e, por baixo, "panel at 24.5"](docs/img/app/a_caminho.png) | ![Favoritos com o botão Aplicar](docs/img/app/favoritos.png) |
+| Clima: cada lado com a cor da sua temperatura | Um valor a caminho: o ecrã mostra o pedido, o painel vai atrás | Favoritos |
+| ![Quando ligas o motor: não fazer nada ou um favorito, e a espera em segundos](docs/img/app/ao_ligar_motor.png) | ![Editor de favorito: nome e os grupos a guardar](docs/img/app/editor.png) | ![Folha do banco do condutor: níveis 0 a 6 e desligar sozinho](docs/img/app/banco.png) |
+| O que o carro faz quando o motor arranca | Editor de favorito | Banco aquecido (só no modo simulado, por agora) |
+| ![Registo: o que a app pediu e o que mudou no painel, com a hora](docs/img/app/registo.png) | ![Ecrã de ligação com o carro simulado e o ESP32 do painel](docs/img/app/ligar.png) | ![Simulador: trancar o carro, ligar o motor, falhas de leitura e botões à mão](docs/img/app/simulador.png) |
+| Registo | Ligação: o simulado e o ESP32 verdadeiro | Simulador (modo simulado) |
 
-Também em inglês: [clima](docs/img/app/clima_en.png), [favoritos](docs/img/app/favoritos_en.png). Favoritos em russo: [aqui](docs/img/app/favoritos_ru.png).
+Noutras línguas: [clima em português](docs/img/app/clima_pt.png), [favoritos em português](docs/img/app/favoritos_pt.png), [clima em russo](docs/img/app/clima_ru.png), [favoritos em russo](docs/img/app/favoritos_ru.png).
 
 ## O que faz
 - **Temperatura e ventilação:** − / + ou arrastar. O ecrã mostra logo o valor pedido e o ESP32 carrega no painel até o visor chegar lá.

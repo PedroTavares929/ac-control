@@ -22,7 +22,8 @@ abstract final class TxAuto {
   static const lado = 'lá fora';
   static const dentro = 'dentro';
   static const agua = 'água';
-  static const bancoDoCarro = 'nível no carro';
+  static const bancoDoCarro = 'Banco aquecido, nível que vem do carro';
+  static const bancoDoCarroCurto = 'no carro';
   static const abreVidros = 'Abre os vidros um minuto para sair o ar quente.';
   static String aCorrer(ACorrer a) => 'O carro está a ${switch (a) {
         ACorrer.arranque => 'aplicar o arranque',
@@ -72,6 +73,11 @@ abstract final class TxAuto {
             'Volta a ligar o compressor 5 s depois de fechares tudo.',
       };
 
+  static const seccaoAoLigar = 'Ao ligar o motor, por esta ordem';
+  static const seccaoSempre = 'Com o motor a trabalhar';
+  static const zonaFrio = 'frio';
+  static const zonaNormal = 'normal';
+  static const zonaQuente = 'quente';
   static const vArejar = 'Dentro acima de';
   static const vFrio = 'Frio abaixo de';
   static const vQuente = 'Quente acima de';

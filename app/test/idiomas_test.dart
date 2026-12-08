@@ -115,8 +115,11 @@ void main() {
         m.sim.ligarMotor();
         await tester.pump(const Duration(milliseconds: 1500));
         expect(m.c.painel!.arranque, isTrue);
-        await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
-        await tester.pump();
+        // Duas vezes: os avisos de cima cresceram fora do ecrã e a lista corrige a posição ao voltar a eles.
+        for (var i = 0; i < 2; i++) {
+          await tester.drag(find.byType(ListView).first, const Offset(0, 3000));
+          await tester.pump();
+        }
         expect(find.textContaining(t.exemploManhaFria), findsWidgets);
         m.sim.trancar();
         await tester.pump(const Duration(seconds: 2));

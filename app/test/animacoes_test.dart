@@ -86,6 +86,8 @@ void main() {
     final condutor = find.byType(NumeroRolante).first;
     expect(find.descendant(of: condutor, matching: find.text(t.temp(antes + 1, Unidade.c))), findsOneWidget);
     // O A/C também muda logo.
+    await tester.ensureVisible(find.text(t.arAC));
+    await tester.pump();
     await tester.tap(find.text(t.arAC));
     await tester.pump();
     expect(find.text(t.arACDesligado), findsOneWidget);
@@ -201,6 +203,7 @@ void main() {
     c.definir(Campo.ventilacao, 3);
     await tester.pump(const Duration(seconds: 3));
     c.definir(Campo.ventilacao, 10);
+    await tester.ensureVisible(find.text(t.arAC));
     await tester.tap(find.text(t.arAC));
     await filme('5_vent', passos);
     await tester.pump(const Duration(seconds: 3));

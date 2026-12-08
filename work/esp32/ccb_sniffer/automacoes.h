@@ -110,7 +110,7 @@ struct GestorAutomacoes {
   static constexpr uint32_t AQUECIMENTO_MS = 20 * 60000;  // desiste da água ao fim de 20 min
   static constexpr int AQUECIMENTO_EXT = 15;              // só com o exterior abaixo de 15 °C
   static constexpr uint32_t FECHADO_MS = 5000;            // tudo fechado há 5 s: volta a ligar o compressor
-  static constexpr int LED_DESEMB = 5, LED_ECON = 11;     // posições dos LEDs (1–12)
+  static constexpr int LED_DESEMB = 5, LED_FRENTE = 9, LED_ECON = 11;   // posições dos LEDs (1–12)
 
   // Bits do B6 do "carro" (ed530005): o que está a correr.
   enum : uint8_t { B_ARRANQUE = 1, B_AQUECIMENTO = 2, B_DESEMBACIADOR = 4, B_COMPRESSOR = 8, B_AREJAR = 16 };
@@ -263,6 +263,8 @@ struct GestorAutomacoes {
       if (!s.temAgua(ms) || !s.temExt(ms)) escrever("aquecimento: sem água ou exterior na CAN, não começa");
       else if (!s.aguaAbaixo(cfg.b[1]) || !SinaisCarro::tempAbaixo(s.ext, AQUECIMENTO_EXT)) {}
       else if (c.ligado == 0) escrever("aquecimento: Climatronic desligado, não começa");
+      // Os pés apagavam o desembaciador da frente (e a ventilação 12) que o favorito acabou de ligar.
+      else if (led(c, LED_FRENTE)) escrever("aquecimento: desembaciador da frente ligado, não começa");
       else { aquec = 1; tAquec = ms; }
     }
   }
@@ -283,6 +285,10 @@ struct GestorAutomacoes {
     static const uint8_t PAUSA[8] = {1, 255, 255, 255, 0x80, 0x80, 0, 10};
     static const uint8_t RETOMA[8] = {1, 255, 255, 255, 0x80, 0x00, 0, 10};
 
+    if ((aquec == 1 || aquec == 2) && !cfg.liga(ConfigAutomacoes::AQUECIMENTO)) {
+      escrever("aquecimento: desligado na configuração, deixa de esperar");   // sem carregar no AUTO
+      aquec = 0;
+    }
     if (desemb == 1) {
       escrever("desembaciador de trás: liga (exterior %d °C) por %u min", s.ext / 2 - 50, cfg.b[3]);
       comecar(T_DESEMB_LIGA, DESEMB_LIGA, ms);

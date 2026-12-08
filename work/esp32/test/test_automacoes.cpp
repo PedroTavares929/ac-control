@@ -314,6 +314,34 @@ static void aquecimento_desiste_aos_20_min() {
   VER(!(b.p.c.leds12 & P(1)), "não carrega no AUTO depois de desistir");
 }
 
+static void aquecimento_nao_desfaz_o_desembaciar() {
+  // Favorito frio = "Desembaciar" da app (desembaciador da frente e de trás acesos): o aquecimento não lhe mexe.
+  Banco b;
+  uint8_t desembaciar[8] = {1, 255, 255, 255, (1 << 5) | (1 << 1) | (1 << 6), (1 << 5) | (1 << 1), 1, 10};
+  b.g.frio = ConfigArranque::normalizar(desembaciar);
+  b.g.cfg = cfgAuto(ConfigAutomacoes::FAVORITO | ConfigAutomacoes::AQUECIMENTO, 60);
+  b.car.inte = 5; b.car.agua = 30; b.car.ext = 0;
+  b.correr(60000);
+  VER(b.p.c.leds12 & P(9), "desembaciador da frente continua aceso (%03X)", b.p.c.leds12);
+  VER(b.p.c.fan == 12, "ventilação 12 (está %d)", b.p.c.fan);
+  VER(b.quantas(18) == 0 && !(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO), "o aquecimento não começou");
+  VER(noRegisto("desembaciador da frente ligado"), "registo diz porquê");
+}
+
+static void aquecimento_desligado_a_meio() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60);
+  b.car.agua = 30; b.car.ext = 5;
+  b.correr(30000);
+  VER(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO, "a aquecer");
+  b.g.cfg = cfgAuto(0, 60);                                    // desligado na app a meio
+  b.correr(1000);
+  VER(!(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO), "deixa de esperar");
+  b.car.agua = 80;
+  b.correr(20000);
+  VER(!(b.p.c.leds12 & P(1)) && b.quantas(24) == 0, "não carrega no AUTO");
+}
+
 // ------------------------------------------------------------------ desembaciador automático
 
 static void desembaciador_caminho_normal() {
@@ -397,6 +425,16 @@ static void compressor_porta_sem_dados() {
   b.car.porta[0] = true;
   b.correr(20000);
   VER(b.quantas(12) == 0, "sem saber das quatro portas: não pausa");
+}
+
+static void compressor_sem_rotacoes_nao_pausa() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR, 60, 10, 3);
+  b.correr(10000);
+  b.car.rpm = -1;                                              // as portas chegam, o 0x353 não: não se sabe do motor
+  b.car.porta[0] = true;
+  b.correr(20000);
+  VER(b.quantas(12) == 0, "sem rotações não pausa (%d)", b.quantas(12));
 }
 
 static void compressor_nao_pausa_a_arejar() {
@@ -535,6 +573,8 @@ int main() {
       {"aquecimento_caminho_normal", aquecimento_caminho_normal},
       {"aquecimento_condicoes", aquecimento_condicoes},
       {"aquecimento_desiste_aos_20_min", aquecimento_desiste_aos_20_min},
+      {"aquecimento_nao_desfaz_o_desembaciar", aquecimento_nao_desfaz_o_desembaciar},
+      {"aquecimento_desligado_a_meio", aquecimento_desligado_a_meio},
       {"desembaciador_caminho_normal", desembaciador_caminho_normal},
       {"desembaciador_ja_ligado_nao_mexe", desembaciador_ja_ligado_nao_mexe},
       {"desembaciador_quente_la_fora_nada", desembaciador_quente_la_fora_nada},
@@ -542,6 +582,7 @@ int main() {
       {"compressor_vidro_aberto", compressor_vidro_aberto},
       {"compressor_so_desfaz_o_que_fez", compressor_so_desfaz_o_que_fez},
       {"compressor_porta_sem_dados", compressor_porta_sem_dados},
+      {"compressor_sem_rotacoes_nao_pausa", compressor_sem_rotacoes_nao_pausa},
       {"compressor_nao_pausa_a_arejar", compressor_nao_pausa_a_arejar},
       {"tecla_a_mao_para_tudo", tecla_a_mao_para_tudo},
       {"tecla_a_mao_no_arranque_para_as_outras", tecla_a_mao_no_arranque_para_as_outras},

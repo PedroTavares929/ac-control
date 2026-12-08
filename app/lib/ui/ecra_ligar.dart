@@ -30,10 +30,10 @@ class EcraLigar extends StatelessWidget {
             children: [
               Align(
                 alignment: Alignment.topRight,
-                child: IconButton(
-                  tooltip: t.definicoes,
+                child: TextButton.icon(
                   onPressed: () => mostrarIdioma(context, c),
-                  icon: const Icon(Icons.settings_outlined, color: Cor.nevoa),
+                  icon: const Icon(Icons.translate, color: Cor.nevoa, size: 20),
+                  label: Text(t.menuIdioma, style: archivo(14.5, peso: 550, cor: Cor.nevoa)),
                 ),
               ),
               const Spacer(),

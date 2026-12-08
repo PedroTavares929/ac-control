@@ -7,6 +7,7 @@ import 'package:climatronic/l10n/textos.dart';
 import 'package:climatronic/main.dart';
 import 'package:climatronic/painel/modelo.dart';
 import 'package:climatronic/painel/simulado.dart';
+import 'package:climatronic/ui/ecra_automacoes.dart';
 import 'package:climatronic/ui/ecra_clima.dart';
 import 'package:climatronic/ui/ecra_favoritos.dart';
 import 'package:climatronic/ui/folha_banco.dart';
@@ -147,6 +148,50 @@ void main() {
         await tester.pump(const Duration(seconds: 10));
       }, timeout: limite);
 
+      testWidgets('separadores, Automações, Mais, Carro e Sobre cabem', (tester) async {
+        final m = await montar(tester, lingua);
+        final t = lookupAppLocalizations(Locale(lingua));
+        Future<void> passar() async {
+          for (var i = 0; i < 8; i++) {
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+        }
+
+        // Os quatro rótulos cabem numa linha, cada um no seu quarto da largura.
+        for (final r in [t.navClima, t.navFavoritos, t.navAutomacoes, t.navMais]) {
+          final p = tester.renderObject<RenderParagraph>(find.text(r));
+          expect(p.getMaxIntrinsicWidth(double.infinity), lessThanOrEqualTo(412 / 4 - 8), reason: r);
+        }
+        await tester.tap(find.text(t.navAutomacoes));
+        await passar();
+        expect(find.text(t.autoSeccaoAoLigar), findsOneWidget);
+        await tester.drag(find.descendant(of: find.byType(EcraAutomacoes), matching: find.byType(ListView)), const Offset(0, -1500));
+        await tester.pump();
+        expect(cortados(tester, m), isEmpty);
+        await tester.tap(find.text(t.navMais));
+        await passar();
+        expect(find.text(t.maisSobre), findsOneWidget);
+        expect(cortados(tester, m), isEmpty);
+        await tester.tap(find.text(t.maisCarro));
+        await passar();
+        expect(find.text(t.portasNota), findsOneWidget);
+        expect(cortados(tester, m), isEmpty);
+        await tester.tap(find.text(t.portasDestrancar));
+        await passar();
+        expect(find.text(t.portasConfirmarDestrancar), findsOneWidget);
+        expect(cortados(tester, m), isEmpty);
+        await tester.tap(find.text(t.portasCancelar));
+        await passar();
+        await tester.tap(find.byIcon(Icons.arrow_back));
+        await passar();
+        await tester.tap(find.text(t.maisSobre));
+        await passar();
+        expect(find.text(t.sobreFontes), findsOneWidget);
+        expect(cortados(tester, m), isEmpty);
+        m.fechar();
+        await tester.pump(const Duration(minutes: 11));
+      }, timeout: limite);
+
       testWidgets('folhas do banco, do simulador e da língua cabem', (tester) async {
         final m = await montar(tester, lingua);
         final t = lookupAppLocalizations(Locale(lingua));
@@ -208,29 +253,32 @@ void main() {
       await fechar(tester);
     });
 
-    testWidgets('telemóvel em russo; a engrenagem muda a língua e grava-a', (tester) async {
+    testWidgets('telemóvel em russo; "Idioma" muda a língua e grava-a', (tester) async {
       final prefs = await abrir(tester, const Locale('ru', 'RU'));
       expect(find.text(ru.ligarIntro), findsOneWidget);
-      // Engrenagem do ecrã de ligação → Português.
-      await tester.tap(find.byTooltip(ru.definicoes));
+      // "Idioma" no canto do ecrã de ligação → Português.
+      await tester.tap(find.text(ru.menuIdioma));
       await passar(tester);
       await tester.tap(find.text('Português'));
       await passar(tester);
       expect(find.text(pt.ligarIntro), findsOneWidget);
       expect(prefs.getString('idioma'), 'pt');
-      // Liga ao simulado: o registo sai em português.
+      // Liga ao simulado: o registo (em "Mais") sai em português.
       await tester.tap(find.text(pt.carroSimulado));
       await tester.pump(const Duration(seconds: 3));
       expect(find.text(pt.navClima), findsOneWidget);
-      await tester.tap(find.text(pt.navRegisto));
+      await tester.tap(find.text(pt.navMais));
+      await passar(tester);
+      await tester.tap(find.text(pt.registoTitulo));
       await passar(tester);
       expect(find.textContaining(pt.regLigadoAoCarro), findsOneWidget);
-      // Engrenagem do clima → Automático: volta ao russo e apaga a escolha.
-      await tester.tap(find.text(pt.navClima));
+      await tester.tap(find.byIcon(Icons.arrow_back));
       await passar(tester);
-      await tester.tap(find.byTooltip(pt.definicoes));
       await passar(tester);
-      await tester.tap(find.text(pt.idiomaAutomatico));
+      // "Mais" → Idioma → Automático: volta ao russo e apaga a escolha.
+      await tester.tap(find.text(pt.menuIdioma));
+      await passar(tester);
+      await tester.tap(find.text(pt.idiomaAutomatico).last);
       await passar(tester);
       expect(find.text(ru.navClima), findsOneWidget);
       expect(prefs.getString('idioma'), isNull);

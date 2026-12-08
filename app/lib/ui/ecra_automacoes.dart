@@ -8,9 +8,6 @@ import '../painel/carro.dart';
 import '../textos/automacoes.dart';
 import 'tema.dart';
 
-Future<void> abrirAutomacoes(BuildContext context, Controlador c) =>
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => EcraAutomacoes(c: c)));
-
 /// As automações pela ordem em que correm: ao ligar o motor (arejar, arranque, aquecimento e
 /// desembaciador) e depois, com o motor a trabalhar, a porta ou o vidro aberto.
 class EcraAutomacoes extends StatelessWidget {
@@ -21,48 +18,50 @@ class EcraAutomacoes extends StatelessWidget {
   static const aoLigar = [Automacao.arejar, Automacao.favoritoTemp, Automacao.aquecimento, Automacao.desembaciador];
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: ListenableBuilder(
-        listenable: c,
-        builder: (context, _) {
-          final semFirmware = c.ligado && c.auto.suportadas == false;
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(8, 4, 20, 32),
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: IconButton(
-                  icon: const Icon(Icons.arrow_back, color: Cor.tinta),
-                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                  onPressed: () => Navigator.of(context).maybePop(),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(left: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(AppLocalizations.of(context).autoTitulo, style: archivo(28, largura: 115, peso: 700)),
-                    const SizedBox(height: 6),
-                    Text(AppLocalizations.of(context).autoIntro, style: archivo(15, largura: 95, cor: Cor.nevoa, altura: 1.35)),
-                    const SizedBox(height: 10),
-                    _Estado(c: c),
-                    if (!semFirmware) ...[
-                      const SizedBox(height: 22),
-                      _Seccao(AppLocalizations.of(context).autoSeccaoAoLigar),
-                      for (final (i, a) in aoLigar.indexed) _Cartao(c: c, a: a, passo: i + 1),
-                      const SizedBox(height: 14),
-                      _Seccao(AppLocalizations.of(context).autoSeccaoSempre),
-                      _Cartao(c: c, a: Automacao.compressor),
-                    ],
-                  ],
-                ),
-              ),
-            ],
-          );
-        },
-      ),
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: c,
+    builder: (context, _) {
+      final t = AppLocalizations.of(context);
+      // Firmware antigo: o separador fica no lugar, com a explicação em vez dos cartões.
+      final semFirmware = c.ligado && c.auto.suportadas == false;
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+        children: [
+          Text(t.autoTitulo, style: archivo(28, largura: 115, peso: 700)),
+          const SizedBox(height: 6),
+          if (semFirmware)
+            const _SemFirmware()
+          else ...[
+            Text(t.autoIntro, style: archivo(15, largura: 95, cor: Cor.nevoa, altura: 1.35)),
+            const SizedBox(height: 10),
+            _Estado(c: c),
+            const SizedBox(height: 22),
+            _Seccao(t.autoSeccaoAoLigar),
+            for (final (i, a) in aoLigar.indexed) _Cartao(c: c, a: a, passo: i + 1),
+            const SizedBox(height: 14),
+            _Seccao(t.autoSeccaoSempre),
+            _Cartao(c: c, a: Automacao.compressor),
+          ],
+        ],
+      );
+    },
+  );
+}
+
+class _SemFirmware extends StatelessWidget {
+  const _SemFirmware();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(top: 12),
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(color: Cor.consolaAlta, borderRadius: BorderRadius.circular(20)),
+    child: Row(
+      children: [
+        const Icon(Icons.system_update_alt, color: Cor.brasa),
+        const SizedBox(width: 14),
+        Expanded(child: Text(AppLocalizations.of(context).autoSemFirmware, style: archivo(15, largura: 95, altura: 1.3))),
+      ],
     ),
   );
 }
@@ -74,9 +73,7 @@ class _Estado extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (texto, cor) = c.ligado && c.auto.suportadas == false
-        ? (AppLocalizations.of(context).autoSemFirmware, Cor.brasa)
-        : c.auto.porEnviar
+    final (texto, cor) = c.auto.porEnviar
         ? (AppLocalizations.of(context).autoPorEnviar, Cor.nevoa)
         : c.auto.noCarro
         ? (AppLocalizations.of(context).autoGuardadas, Cor.gelo)
@@ -484,6 +481,3 @@ class _EscolhaTemp extends StatelessWidget {
     );
   }
 }
-
-/// Usado pelo ecrã do clima para dizer se as automações existem neste carro.
-bool automacoesVisiveis(Controlador c) => !(c.ligado && c.auto.suportadas == false);

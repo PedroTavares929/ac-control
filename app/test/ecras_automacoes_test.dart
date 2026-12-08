@@ -85,7 +85,7 @@ Future<void> fechar(WidgetTester tester, Controlador c, PainelSimulado s) async 
 }
 
 Widget clima(Controlador c) => Scaffold(
-      body: SafeArea(child: EcraClima(c: c, abrirSimulador: () {}, editarFavorito: (_) {})),
+      body: SafeArea(child: EcraClima(c: c, simulado: true, editarFavorito: (_) {})),
     );
 
 void main() {
@@ -145,7 +145,7 @@ void main() {
       c.auto.escolherTemp(ArranqueTemp.frio, 'manha-fria');
       c.auto.escolherTemp(ArranqueTemp.quente, 'dia-de-calor');
       await tester.pump(const Duration(seconds: 2));
-      await montarEcra(tester, EcraAutomacoes(c: c), lingua: lingua, altura: 1720);
+      await montarEcra(tester, Scaffold(body: SafeArea(child: EcraAutomacoes(c: c))), lingua: lingua, altura: 1720);
       if (lingua == 'pt') {
         expect(find.text('Guardadas no carro.'), findsOneWidget);
         expect(find.text('Manhã fria'), findsOneWidget);

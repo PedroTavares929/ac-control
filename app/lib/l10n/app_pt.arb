@@ -6,7 +6,8 @@
   },
   "navClima": "Clima",
   "navFavoritos": "Favoritos",
-  "navRegisto": "Registo",
+  "navAutomacoes": "Automações",
+  "navMais": "Mais",
   "carro": "Climatronic A4",
   "carroSimulado": "Climatronic A4 (simulado)",
   "estadoLigado": "ligado",
@@ -596,7 +597,6 @@
     }
   },
   "avisoNaoConfirmou": "O carro não confirmou a escolha. Vai outra vez na próxima ligação.",
-  "definicoes": "Definições",
   "autoNaoTem": "O ESP32 ainda não tem as automações: precisa de firmware novo.",
   "autoNaoConfirmou": "O carro não confirmou as automações. Vão outra vez na próxima ligação.",
   "autoNaoConfirmouTemp": "O carro não confirmou o favorito frio ou quente. Vai outra vez na próxima ligação.",
@@ -661,14 +661,13 @@
     }
   },
   "bancoDoCarroCurto": "no carro",
-  "menuAutomacoes": "Automações",
   "menuEstatisticas": "Estatísticas",
   "autoTitulo": "Automações",
   "autoIntro": "O carro faz isto sozinho, mesmo sem o telemóvel, com os sinais da rede CAN. Sem CAN, não faz nada. Mexer num botão ou na app pára tudo até voltares a ligar o motor.",
   "autoGuardadas": "Guardadas no carro.",
   "autoPorEnviar": "Vão para o carro na próxima vez que a app ligar.",
   "autoSemLigacao": "Liga ao carro para ver o que ele tem guardado.",
-  "autoSemFirmware": "O ESP32 ligado ainda não tem automações: precisa de firmware novo.",
+  "autoSemFirmware": "O ESP32 precisa do firmware v12 para as automações.",
   "autoSeccaoAoLigar": "Ao ligar o motor, por esta ordem",
   "autoSeccaoSempre": "Com o motor a trabalhar",
   "autoNomeArejar": "Arejar o carro quente",
@@ -900,5 +899,36 @@
   "simAndar": "A andar a 50 km/h",
   "simBancosEsp": "ESP32 com os bancos",
   "simViagens": "Inventar 40 viagens (estatísticas)",
-  "simSinais": "Sinais do carro (CAN)"
+  "simSinais": "Sinais do carro (CAN)",
+  "maisEstatisticasNota": "As tuas viagens, o compressor e a recirculação.",
+  "maisRegistoNota": "O que a app pediu e o que o painel fez.",
+  "maisCarro": "Carro",
+  "maisSimuladorNota": "Finge o que acontece no carro.",
+  "maisSobre": "Sobre",
+  "carroMudarNota": "A app esquece este carro e volta a procurar.",
+  "sobreVersao": "Versão {versao}",
+  "@sobreVersao": {
+    "placeholders": {
+      "versao": {
+        "type": "String"
+      }
+    }
+  },
+  "sobreFrase": "Comanda o Climatronic do Audi A4 a partir do telemóvel, através de um ESP32 no carro.",
+  "sobreFontesTitulo": "Fontes",
+  "sobreFontes": "Archivo e Golos Text, com a licença SIL Open Font License 1.1.",
+  "portasTitulo": "Portas",
+  "portasTrancar": "Trancar",
+  "portasDestrancar": "Destrancar",
+  "portasConfirmarTrancar": "Trancar as portas?",
+  "portasConfirmarDestrancar": "Destrancar as portas?",
+  "portasCancelar": "Cancelar",
+  "portasTrancadas": "Portas trancadas.",
+  "portasDestrancadas": "Portas destrancadas.",
+  "portasFalhou": "Não deu: a ordem não chegou ao ESP32.",
+  "portasNota": "Trancar pela app arma o alarme. Destrancar pela app não o desarma: com o alarme armado, abrir uma porta dispara-o. Com o carro trancado o ESP32 não tem energia, por isso só funciona com o carro aberto.",
+  "regPortasTrancar": "Trancar as portas",
+  "regPortasDestrancar": "Destrancar as portas",
+  "simPortasTrancadas": "Portas trancadas pela app (alarme armado).",
+  "simPortasDestrancadas": "Portas destrancadas."
 }

@@ -129,7 +129,10 @@ void main() {
     await tester.tap(find.text(t.navFavoritos));
     await tester.pump(const Duration(milliseconds: 50));
     expect(find.byIcon(Icons.check), findsNothing);
-    await tester.tap(find.text(t.navRegisto));
+    await tester.tap(find.text(t.navMais));
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(find.text(t.registoTitulo));
+    await tester.pump(); // a rota nova começa fora do palco
     await tester.pump(const Duration(milliseconds: 50));
     final abertas = tester.widgetList<SizeTransition>(find.descendant(of: find.byType(EntradaNova), matching: find.byType(SizeTransition)));
     expect(abertas, isNotEmpty);
@@ -267,8 +270,10 @@ void main() {
     await filme('10b_fim', [0, 100, 300, 900, 1600]);
     await tester.pump(const Duration(seconds: 2));
 
-    // 8. Registo: uma entrada nova a chegar com o ecrã aberto.
-    await tester.tap(find.text(t.navRegisto));
+    // 8. Registo (em "Mais"): uma entrada nova a chegar com o ecrã aberto.
+    await tester.tap(find.text(t.navMais));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.text(t.registoTitulo));
     await tester.pump(const Duration(seconds: 1));
     c.tecla(Kd.econ);
     await filme('11_registo', [0, 60, 120, 200, 320, 500]);

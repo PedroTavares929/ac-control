@@ -19,7 +19,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navFavoritos => 'Favourites';
 
   @override
-  String get navRegisto => 'Log';
+  String get navAutomacoes => 'Automations';
+
+  @override
+  String get navMais => 'More';
 
   @override
   String get carro => 'Climatronic A4';
@@ -820,9 +823,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The car didn\'t confirm the choice. It will be sent again on the next connection.';
 
   @override
-  String get definicoes => 'Settings';
-
-  @override
   String get autoNaoTem =>
       'The ESP32 has no automations yet: it needs newer firmware.';
 
@@ -914,9 +914,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bancoDoCarroCurto => 'in car';
 
   @override
-  String get menuAutomacoes => 'Automations';
-
-  @override
   String get menuEstatisticas => 'Statistics';
 
   @override
@@ -937,8 +934,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoSemLigacao => 'Connect to the car to see what it has saved.';
 
   @override
-  String get autoSemFirmware =>
-      'This ESP32 has no automations yet: it needs newer firmware.';
+  String get autoSemFirmware => 'The ESP32 needs firmware v12 for automations.';
 
   @override
   String get autoSeccaoAoLigar => 'When the engine starts, in this order';
@@ -1186,4 +1182,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get simSinais => 'Car signals (CAN)';
+
+  @override
+  String get maisEstatisticasNota =>
+      'Your trips, the compressor and recirculation.';
+
+  @override
+  String get maisRegistoNota =>
+      'What the app asked for and what the panel did.';
+
+  @override
+  String get maisCarro => 'Car';
+
+  @override
+  String get maisSimuladorNota => 'Pretend things happen in the car.';
+
+  @override
+  String get maisSobre => 'About';
+
+  @override
+  String get carroMudarNota => 'The app forgets this car and searches again.';
+
+  @override
+  String sobreVersao(String versao) {
+    return 'Version $versao';
+  }
+
+  @override
+  String get sobreFrase =>
+      'Control the Audi A4 Climatronic from your phone, through an ESP32 in the car.';
+
+  @override
+  String get sobreFontesTitulo => 'Fonts';
+
+  @override
+  String get sobreFontes =>
+      'Archivo and Golos Text, under the SIL Open Font License 1.1.';
+
+  @override
+  String get portasTitulo => 'Doors';
+
+  @override
+  String get portasTrancar => 'Lock';
+
+  @override
+  String get portasDestrancar => 'Unlock';
+
+  @override
+  String get portasConfirmarTrancar => 'Lock the doors?';
+
+  @override
+  String get portasConfirmarDestrancar => 'Unlock the doors?';
+
+  @override
+  String get portasCancelar => 'Cancel';
+
+  @override
+  String get portasTrancadas => 'Doors locked.';
+
+  @override
+  String get portasDestrancadas => 'Doors unlocked.';
+
+  @override
+  String get portasFalhou =>
+      'Didn\'t work: the command didn\'t reach the ESP32.';
+
+  @override
+  String get portasNota =>
+      'Locking from the app arms the alarm. Unlocking from the app doesn\'t disarm it: with the alarm armed, opening a door sets it off. With the car locked the ESP32 has no power, so this only works with the car unlocked.';
+
+  @override
+  String get regPortasTrancar => 'Lock the doors';
+
+  @override
+  String get regPortasDestrancar => 'Unlock the doors';
+
+  @override
+  String get simPortasTrancadas => 'Doors locked from the app (alarm armed).';
+
+  @override
+  String get simPortasDestrancadas => 'Doors unlocked.';
 }

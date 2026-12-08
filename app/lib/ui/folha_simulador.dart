@@ -72,6 +72,9 @@ class _SimuladorState extends State<_Simulador> {
           ],
         ),
         const SizedBox(height: 8),
+        Text(sim.portasTrancadas ? t.simPortasTrancadas : t.simPortasDestrancadas,
+            style: archivo(13.5, largura: 92, cor: Cor.nevoa)),
+        const SizedBox(height: 8),
         _Botao(
           texto: sim.motor ? t.simDesligarMotor : t.simLigarMotor,
           icone: Icons.power_settings_new,

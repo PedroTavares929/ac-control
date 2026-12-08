@@ -19,7 +19,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navFavoritos => 'Избранное';
 
   @override
-  String get navRegisto => 'Журнал';
+  String get navAutomacoes => 'Автоматика';
+
+  @override
+  String get navMais => 'Ещё';
 
   @override
   String get carro => 'Climatronic A4';
@@ -827,9 +830,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Машина не подтвердила выбор. Повторная отправка — при следующем подключении.';
 
   @override
-  String get definicoes => 'Настройки';
-
-  @override
   String get autoNaoTem => 'В ESP32 ещё нет автоматики: нужна новая прошивка.';
 
   @override
@@ -922,9 +922,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bancoDoCarroCurto => 'в машине';
 
   @override
-  String get menuAutomacoes => 'Автоматика';
-
-  @override
   String get menuEstatisticas => 'Статистика';
 
   @override
@@ -945,8 +942,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Подключись к машине, чтобы увидеть, что в ней сохранено.';
 
   @override
-  String get autoSemFirmware =>
-      'В этом ESP32 ещё нет автоматики: нужна новая прошивка.';
+  String get autoSemFirmware => 'Для автоматики ESP32 нужна прошивка v12.';
 
   @override
   String get autoSeccaoAoLigar => 'При запуске мотора, по порядку';
@@ -1196,4 +1192,83 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get simSinais => 'Сигналы машины (CAN)';
+
+  @override
+  String get maisEstatisticasNota => 'Твои поездки, компрессор и рециркуляция.';
+
+  @override
+  String get maisRegistoNota => 'Что просило приложение и что сделала панель.';
+
+  @override
+  String get maisCarro => 'Машина';
+
+  @override
+  String get maisSimuladorNota => 'Изобрази, что происходит в машине.';
+
+  @override
+  String get maisSobre => 'О приложении';
+
+  @override
+  String get carroMudarNota =>
+      'Приложение забудет эту машину и начнёт искать заново.';
+
+  @override
+  String sobreVersao(String versao) {
+    return 'Версия $versao';
+  }
+
+  @override
+  String get sobreFrase =>
+      'Управляй Climatronic в Audi A4 с телефона через ESP32 в машине.';
+
+  @override
+  String get sobreFontesTitulo => 'Шрифты';
+
+  @override
+  String get sobreFontes =>
+      'Archivo и Golos Text по лицензии SIL Open Font License 1.1.';
+
+  @override
+  String get portasTitulo => 'Двери';
+
+  @override
+  String get portasTrancar => 'Запереть';
+
+  @override
+  String get portasDestrancar => 'Отпереть';
+
+  @override
+  String get portasConfirmarTrancar => 'Запереть двери?';
+
+  @override
+  String get portasConfirmarDestrancar => 'Отпереть двери?';
+
+  @override
+  String get portasCancelar => 'Отмена';
+
+  @override
+  String get portasTrancadas => 'Двери заперты.';
+
+  @override
+  String get portasDestrancadas => 'Двери отперты.';
+
+  @override
+  String get portasFalhou => 'Не вышло: команда не дошла до ESP32.';
+
+  @override
+  String get portasNota =>
+      'Если запереть машину через приложение, включится сигнализация. Если отпереть через приложение, она не выключится: при включённой сигнализации открытая дверь её запустит. Когда машина заперта, у ESP32 нет питания, поэтому это работает только с отпертой машиной.';
+
+  @override
+  String get regPortasTrancar => 'Запереть двери';
+
+  @override
+  String get regPortasDestrancar => 'Отпереть двери';
+
+  @override
+  String get simPortasTrancadas =>
+      'Двери заперты через приложение (сигнализация включена).';
+
+  @override
+  String get simPortasDestrancadas => 'Двери отперты.';
 }

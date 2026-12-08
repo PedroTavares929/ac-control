@@ -789,6 +789,17 @@ class Controlador extends ChangeNotifier {
 
   void largar() => link.largar();
 
+  /// Ligado a um ESP32 sem o fecho central (firmware antigo): a app esconde as portas.
+  bool get semPortas => ligado && !link.temPortas;
+
+  /// Tranca ou destranca as portas. true = a ordem foi para o ESP32.
+  /// Trancar corta a energia ao ESP32, por isso a ligação cai logo a seguir.
+  Future<bool> portas({required bool trancar}) async {
+    if (!ligado || !link.temPortas) return false;
+    _log(TipoRegisto.app, trancar ? textos.regPortasTrancar : textos.regPortasDestrancar);
+    return trancar ? link.trancarPortas() : link.destrancarPortas();
+  }
+
   Future<void> ligarClima() async {
     if (!ligado) return;
     _log(TipoRegisto.app, textos.regLigar);

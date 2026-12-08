@@ -24,6 +24,11 @@ class PainelBle implements PainelLink {
   static const acaoToque = 0;
   static const acaoManter = 1;
   static const acaoLargar = 2;
+  static const acaoTrancar = 3; // firmware v12
+  static const acaoDestrancar = 4;
+
+  /// O que vai para o comando para trancar ou destrancar as portas.
+  static List<int> comandoPortas({required bool trancar}) => [0, trancar ? acaoTrancar : acaoDestrancar];
 
   /// ~0,29 s por toque no carro (17 toques em 4,9 s); com folga para o limite da fila.
   static const porToque = Duration(milliseconds: 350);
@@ -43,6 +48,7 @@ class PainelBle implements PainelLink {
   final List<StreamSubscription<Object?>> _subs = [];
   bool _ligado = false;
   bool _porNos = false;
+  bool _temCarro = false;
 
   /// Muda a cada ligar/desligar: uma ligação a meio que foi cancelada larga o dispositivo e não publica nada.
   int _tentativa = 0;
@@ -191,6 +197,7 @@ class PainelBle implements PainelLink {
         if (carac(g) case final c?) _arrTemp[t] = c;
       }
       final carroC = carac(caracCarro);
+      _temCarro = carroC != null;
       _subs.add(dev.connectionState.listen((c) {
         if (c == BluetoothConnectionState.disconnected && _ligado && identical(_dev, dev)) {
           _cair();
@@ -244,6 +251,7 @@ class PainelBle implements PainelLink {
     _arr = null;
     _auto = null;
     _arrTemp.clear();
+    _temCarro = false;
     _ultimoCarro = null;
     _dev = null;
     _completarFila(false);
@@ -340,6 +348,15 @@ class PainelBle implements PainelLink {
 
   @override
   Future<bool> manter(int kd) => _escrever([kd, acaoManter]);
+
+  @override
+  bool get temPortas => _ligado && _temCarro;
+
+  @override
+  Future<bool> trancarPortas() => temPortas ? _escrever(comandoPortas(trancar: true)) : Future.value(false);
+
+  @override
+  Future<bool> destrancarPortas() => temPortas ? _escrever(comandoPortas(trancar: false)) : Future.value(false);
 
   @override
   void largar() => _escrever([0, acaoLargar]);

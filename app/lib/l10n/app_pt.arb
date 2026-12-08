@@ -916,5 +916,19 @@
   },
   "sobreFrase": "Comanda o Climatronic do Audi A4 a partir do telemóvel, através de um ESP32 no carro.",
   "sobreFontesTitulo": "Fontes",
-  "sobreFontes": "Archivo e Golos Text, com a licença SIL Open Font License 1.1."
+  "sobreFontes": "Archivo e Golos Text, com a licença SIL Open Font License 1.1.",
+  "portasTitulo": "Portas",
+  "portasTrancar": "Trancar",
+  "portasDestrancar": "Destrancar",
+  "portasConfirmarTrancar": "Trancar as portas?",
+  "portasConfirmarDestrancar": "Destrancar as portas?",
+  "portasCancelar": "Cancelar",
+  "portasTrancadas": "Portas trancadas.",
+  "portasDestrancadas": "Portas destrancadas.",
+  "portasFalhou": "Não deu: a ordem não chegou ao ESP32.",
+  "portasNota": "Trancar pela app arma o alarme. Destrancar pela app não o desarma: com o alarme armado, abrir uma porta dispara-o. Com o carro trancado o ESP32 não tem energia, por isso só funciona com o carro aberto.",
+  "regPortasTrancar": "Trancar as portas",
+  "regPortasDestrancar": "Destrancar as portas",
+  "simPortasTrancadas": "Portas trancadas pela app (alarme armado).",
+  "simPortasDestrancadas": "Portas destrancadas."
 }

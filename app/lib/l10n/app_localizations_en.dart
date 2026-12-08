@@ -1218,4 +1218,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sobreFontes =>
       'Archivo and Golos Text, under the SIL Open Font License 1.1.';
+
+  @override
+  String get portasTitulo => 'Doors';
+
+  @override
+  String get portasTrancar => 'Lock';
+
+  @override
+  String get portasDestrancar => 'Unlock';
+
+  @override
+  String get portasConfirmarTrancar => 'Lock the doors?';
+
+  @override
+  String get portasConfirmarDestrancar => 'Unlock the doors?';
+
+  @override
+  String get portasCancelar => 'Cancel';
+
+  @override
+  String get portasTrancadas => 'Doors locked.';
+
+  @override
+  String get portasDestrancadas => 'Doors unlocked.';
+
+  @override
+  String get portasFalhou =>
+      'Didn\'t work: the command didn\'t reach the ESP32.';
+
+  @override
+  String get portasNota =>
+      'Locking from the app arms the alarm. Unlocking from the app doesn\'t disarm it: with the alarm armed, opening a door sets it off. With the car locked the ESP32 has no power, so this only works with the car unlocked.';
+
+  @override
+  String get regPortasTrancar => 'Lock the doors';
+
+  @override
+  String get regPortasDestrancar => 'Unlock the doors';
+
+  @override
+  String get simPortasTrancadas => 'Doors locked from the app (alarm armed).';
+
+  @override
+  String get simPortasDestrancadas => 'Doors unlocked.';
 }

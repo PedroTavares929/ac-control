@@ -69,6 +69,15 @@ class PainelMisto implements PainelLink {
   Future<bool> toque(int kd) => _ativo.toque(kd);
 
   @override
+  bool get temPortas => _ativo.temPortas;
+
+  @override
+  Future<bool> trancarPortas() => _ativo.trancarPortas();
+
+  @override
+  Future<bool> destrancarPortas() => _ativo.destrancarPortas();
+
+  @override
   Future<bool> manter(int kd) => _ativo.manter(kd);
 
   @override

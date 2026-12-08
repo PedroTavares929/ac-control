@@ -1227,4 +1227,48 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get sobreFontes =>
       'Archivo и Golos Text по лицензии SIL Open Font License 1.1.';
+
+  @override
+  String get portasTitulo => 'Двери';
+
+  @override
+  String get portasTrancar => 'Закрыть';
+
+  @override
+  String get portasDestrancar => 'Открыть';
+
+  @override
+  String get portasConfirmarTrancar => 'Закрыть двери?';
+
+  @override
+  String get portasConfirmarDestrancar => 'Открыть двери?';
+
+  @override
+  String get portasCancelar => 'Отмена';
+
+  @override
+  String get portasTrancadas => 'Двери закрыты.';
+
+  @override
+  String get portasDestrancadas => 'Двери открыты.';
+
+  @override
+  String get portasFalhou => 'Не вышло: команда не дошла до ESP32.';
+
+  @override
+  String get portasNota =>
+      'Если закрыть машину через приложение, включится сигнализация. Открытие через приложение её не выключает: при включённой сигнализации открытая дверь её запустит. Когда машина закрыта, у ESP32 нет питания, поэтому это работает только с открытой машиной.';
+
+  @override
+  String get regPortasTrancar => 'Закрыть двери';
+
+  @override
+  String get regPortasDestrancar => 'Открыть двери';
+
+  @override
+  String get simPortasTrancadas =>
+      'Двери закрыты через приложение (сигнализация включена).';
+
+  @override
+  String get simPortasDestrancadas => 'Двери открыты.';
 }

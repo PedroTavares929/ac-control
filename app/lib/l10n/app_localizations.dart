@@ -1956,6 +1956,90 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Archivo e Golos Text, com a licença SIL Open Font License 1.1.'**
   String get sobreFontes;
+
+  /// No description provided for @portasTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Portas'**
+  String get portasTitulo;
+
+  /// No description provided for @portasTrancar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trancar'**
+  String get portasTrancar;
+
+  /// No description provided for @portasDestrancar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Destrancar'**
+  String get portasDestrancar;
+
+  /// No description provided for @portasConfirmarTrancar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trancar as portas?'**
+  String get portasConfirmarTrancar;
+
+  /// No description provided for @portasConfirmarDestrancar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Destrancar as portas?'**
+  String get portasConfirmarDestrancar;
+
+  /// No description provided for @portasCancelar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get portasCancelar;
+
+  /// No description provided for @portasTrancadas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Portas trancadas.'**
+  String get portasTrancadas;
+
+  /// No description provided for @portasDestrancadas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Portas destrancadas.'**
+  String get portasDestrancadas;
+
+  /// No description provided for @portasFalhou.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não deu: a ordem não chegou ao ESP32.'**
+  String get portasFalhou;
+
+  /// No description provided for @portasNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trancar pela app arma o alarme. Destrancar pela app não o desarma: com o alarme armado, abrir uma porta dispara-o. Com o carro trancado o ESP32 não tem energia, por isso só funciona com o carro aberto.'**
+  String get portasNota;
+
+  /// No description provided for @regPortasTrancar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trancar as portas'**
+  String get regPortasTrancar;
+
+  /// No description provided for @regPortasDestrancar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Destrancar as portas'**
+  String get regPortasDestrancar;
+
+  /// No description provided for @simPortasTrancadas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Portas trancadas pela app (alarme armado).'**
+  String get simPortasTrancadas;
+
+  /// No description provided for @simPortasDestrancadas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Portas destrancadas.'**
+  String get simPortasDestrancadas;
 }
 
 class _AppLocalizationsDelegate

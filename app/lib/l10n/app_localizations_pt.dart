@@ -1223,4 +1223,47 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get sobreFontes =>
       'Archivo e Golos Text, com a licença SIL Open Font License 1.1.';
+
+  @override
+  String get portasTitulo => 'Portas';
+
+  @override
+  String get portasTrancar => 'Trancar';
+
+  @override
+  String get portasDestrancar => 'Destrancar';
+
+  @override
+  String get portasConfirmarTrancar => 'Trancar as portas?';
+
+  @override
+  String get portasConfirmarDestrancar => 'Destrancar as portas?';
+
+  @override
+  String get portasCancelar => 'Cancelar';
+
+  @override
+  String get portasTrancadas => 'Portas trancadas.';
+
+  @override
+  String get portasDestrancadas => 'Portas destrancadas.';
+
+  @override
+  String get portasFalhou => 'Não deu: a ordem não chegou ao ESP32.';
+
+  @override
+  String get portasNota =>
+      'Trancar pela app arma o alarme. Destrancar pela app não o desarma: com o alarme armado, abrir uma porta dispara-o. Com o carro trancado o ESP32 não tem energia, por isso só funciona com o carro aberto.';
+
+  @override
+  String get regPortasTrancar => 'Trancar as portas';
+
+  @override
+  String get regPortasDestrancar => 'Destrancar as portas';
+
+  @override
+  String get simPortasTrancadas => 'Portas trancadas pela app (alarme armado).';
+
+  @override
+  String get simPortasDestrancadas => 'Portas destrancadas.';
 }

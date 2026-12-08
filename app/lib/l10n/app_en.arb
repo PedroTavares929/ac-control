@@ -309,5 +309,19 @@
   "sobreVersao": "Version {versao}",
   "sobreFrase": "Control the Audi A4 Climatronic from your phone, through an ESP32 in the car.",
   "sobreFontesTitulo": "Fonts",
-  "sobreFontes": "Archivo and Golos Text, under the SIL Open Font License 1.1."
+  "sobreFontes": "Archivo and Golos Text, under the SIL Open Font License 1.1.",
+  "portasTitulo": "Doors",
+  "portasTrancar": "Lock",
+  "portasDestrancar": "Unlock",
+  "portasConfirmarTrancar": "Lock the doors?",
+  "portasConfirmarDestrancar": "Unlock the doors?",
+  "portasCancelar": "Cancel",
+  "portasTrancadas": "Doors locked.",
+  "portasDestrancadas": "Doors unlocked.",
+  "portasFalhou": "Didn't work: the command didn't reach the ESP32.",
+  "portasNota": "Locking from the app arms the alarm. Unlocking from the app doesn't disarm it: with the alarm armed, opening a door sets it off. With the car locked the ESP32 has no power, so this only works with the car unlocked.",
+  "regPortasTrancar": "Lock the doors",
+  "regPortasDestrancar": "Unlock the doors",
+  "simPortasTrancadas": "Doors locked from the app (alarm armed).",
+  "simPortasDestrancadas": "Doors unlocked."
 }

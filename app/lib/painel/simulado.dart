@@ -107,6 +107,30 @@ class PainelSimulado implements PainelLink {
 
   bool get trancado => _trancado;
 
+  /// As portas, como o fecho central as deixou (só para mostrar).
+  bool _portasTrancadas = false;
+  bool get portasTrancadas => _portasTrancadas;
+
+  @override
+  bool get temPortas => true;
+
+  /// Como no carro: trancar pela app arma o alarme e corta a energia ao painel e ao ESP32.
+  @override
+  Future<bool> trancarPortas() async {
+    if (!_ligadoApp) return false;
+    _portasTrancadas = true;
+    trancar();
+    return true;
+  }
+
+  /// Só com ligação (com o carro trancado, o ESP32 não tem energia).
+  @override
+  Future<bool> destrancarPortas() async {
+    if (!_ligadoApp) return false;
+    _portasTrancadas = false;
+    return true;
+  }
+
   @override
   Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async {
     await Future<void>.delayed(tempoProcura);
@@ -285,7 +309,10 @@ class PainelSimulado implements PainelLink {
     }
   }
 
-  void destrancar() => _trancado = false;
+  void destrancar() {
+    _trancado = false;
+    _portasTrancadas = false; // a chave destranca as portas
+  }
 
   // Motor (no carro, o ESP32 lê as rotações na CAN 0x353): ligar aplica a configuração de arranque.
   bool _motor = true;

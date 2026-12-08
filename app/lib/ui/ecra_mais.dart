@@ -217,6 +217,7 @@ class EcraCarro extends StatelessWidget {
             decoration: BoxDecoration(color: Cor.consola, borderRadius: BorderRadius.circular(20)),
             child: BarraEstado(c: c, simulado: simulado),
           ),
+          if (!c.semPortas) ...[const SizedBox(height: 26), _Portas(c: c)],
           const SizedBox(height: 26),
           Text(t.carroMudarNota, style: archivo(15, largura: 95, cor: Cor.nevoa, altura: 1.35)),
           const SizedBox(height: 12),
@@ -240,6 +241,127 @@ class EcraCarro extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Trancar e destrancar pelo fecho central, cada um com uma confirmação, e o resultado por baixo.
+class _Portas extends StatefulWidget {
+  const _Portas({required this.c});
+
+  final Controlador c;
+
+  @override
+  State<_Portas> createState() => _PortasState();
+}
+
+class _PortasState extends State<_Portas> {
+  (String, Color)? _resultado;
+  bool _aEnviar = false;
+
+  Future<void> _pedir(bool trancar) async {
+    final t = AppLocalizations.of(context);
+    final sim = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: Cor.consolaAlta,
+        content: Text(
+          trancar ? t.portasConfirmarTrancar : t.portasConfirmarDestrancar,
+          style: archivo(17, peso: 600, altura: 1.35),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(t.portasCancelar, style: archivo(15, peso: 600, cor: Cor.nevoa)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(trancar ? t.portasTrancar : t.portasDestrancar, style: archivo(15, peso: 650)),
+          ),
+        ],
+      ),
+    );
+    if (!(sim ?? false) || !mounted) return;
+    HapticFeedback.mediumImpact();
+    setState(() => _aEnviar = true);
+    final ok = await widget.c.portas(trancar: trancar);
+    if (!mounted) return;
+    setState(() {
+      _aEnviar = false;
+      _resultado = !ok ? (t.portasFalhou, Cor.brasa) : (trancar ? t.portasTrancadas : t.portasDestrancadas, Cor.gelo);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final pode = widget.c.ligado && !_aEnviar;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(t.portasTitulo, style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: _BotaoPorta(
+                icone: Icons.lock_outline,
+                texto: t.portasTrancar,
+                aoTocar: pode ? () => _pedir(true) : null,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _BotaoPorta(
+                icone: Icons.lock_open_outlined,
+                texto: t.portasDestrancar,
+                aoTocar: pode ? () => _pedir(false) : null,
+              ),
+            ),
+          ],
+        ),
+        if (_resultado case (final texto, final cor)) ...[
+          const SizedBox(height: 10),
+          Text(texto, style: archivo(15, largura: 95, peso: 550, cor: cor, altura: 1.35)),
+        ],
+        const SizedBox(height: 10),
+        Text(t.portasNota, style: archivo(13.5, largura: 92, cor: Cor.nevoa, altura: 1.35)),
+      ],
+    );
+  }
+}
+
+class _BotaoPorta extends StatelessWidget {
+  const _BotaoPorta({required this.icone, required this.texto, required this.aoTocar});
+
+  final IconData icone;
+  final String texto;
+  final VoidCallback? aoTocar;
+
+  @override
+  Widget build(BuildContext context) {
+    final cor = aoTocar == null ? Cor.nevoa : Cor.tinta;
+    return Material(
+      color: Cor.consola,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: aoTocar,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
+          child: Column(
+            children: [
+              Icon(icone, color: cor, size: 28),
+              const SizedBox(height: 8),
+              Text(
+                texto,
+                textAlign: TextAlign.center,
+                style: archivo(16, peso: 650, cor: cor),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

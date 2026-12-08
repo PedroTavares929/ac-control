@@ -309,5 +309,19 @@
   "sobreVersao": "Версия {versao}",
   "sobreFrase": "Управляй Climatronic в Audi A4 с телефона через ESP32 в машине.",
   "sobreFontesTitulo": "Шрифты",
-  "sobreFontes": "Archivo и Golos Text по лицензии SIL Open Font License 1.1."
+  "sobreFontes": "Archivo и Golos Text по лицензии SIL Open Font License 1.1.",
+  "portasTitulo": "Двери",
+  "portasTrancar": "Закрыть",
+  "portasDestrancar": "Открыть",
+  "portasConfirmarTrancar": "Закрыть двери?",
+  "portasConfirmarDestrancar": "Открыть двери?",
+  "portasCancelar": "Отмена",
+  "portasTrancadas": "Двери закрыты.",
+  "portasDestrancadas": "Двери открыты.",
+  "portasFalhou": "Не вышло: команда не дошла до ESP32.",
+  "portasNota": "Если закрыть машину через приложение, включится сигнализация. Открытие через приложение её не выключает: при включённой сигнализации открытая дверь её запустит. Когда машина закрыта, у ESP32 нет питания, поэтому это работает только с открытой машиной.",
+  "regPortasTrancar": "Закрыть двери",
+  "regPortasDestrancar": "Открыть двери",
+  "simPortasTrancadas": "Двери закрыты через приложение (сигнализация включена).",
+  "simPortasDestrancadas": "Двери открыты."
 }

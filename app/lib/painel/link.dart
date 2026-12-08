@@ -44,6 +44,13 @@ abstract class PainelLink {
   Future<Arranque?> lerArranqueTemp(ArranqueTemp t);
   Future<bool> guardarArranqueTemp(ArranqueTemp t, Arranque a);
 
+  /// O fecho central pelo ESP32 (firmware v12, que tem a característica `ed530005`).
+  bool get temPortas;
+
+  /// Tranca ou destranca as portas: `[0, 3]` / `[0, 4]` no comando. true = escrito.
+  Future<bool> trancarPortas();
+  Future<bool> destrancarPortas();
+
   Stream<EstadoPainel> get estado;
   Stream<Ligacao> get ligacao;
   EstadoPainel? get ultimo;
@@ -51,7 +58,7 @@ abstract class PainelLink {
   void fechar();
 }
 
-/// Para ligações sem os sinais do carro nem automações (por exemplo, as de teste).
+/// Para ligações sem os sinais do carro, automações nem portas (por exemplo, as de teste).
 mixin SemCarro {
   Stream<DadosCarro> get carro => const Stream.empty();
   DadosCarro? get ultimoCarro => null;
@@ -59,6 +66,9 @@ mixin SemCarro {
   Future<bool> guardarAutomacoes(Automacoes a) async => false;
   Future<Arranque?> lerArranqueTemp(ArranqueTemp t) async => null;
   Future<bool> guardarArranqueTemp(ArranqueTemp t, Arranque a) async => false;
+  bool get temPortas => false;
+  Future<bool> trancarPortas() async => false;
+  Future<bool> destrancarPortas() async => false;
 }
 
 enum TipoErroBluetooth { semBluetooth, procura, autorizacao, desligado, naoEsp32 }

@@ -7,6 +7,7 @@ import 'package:climatronic/l10n/textos.dart';
 import 'package:climatronic/main.dart';
 import 'package:climatronic/painel/modelo.dart';
 import 'package:climatronic/painel/simulado.dart';
+import 'package:climatronic/ui/ecra_automacoes.dart';
 import 'package:climatronic/ui/ecra_clima.dart';
 import 'package:climatronic/ui/ecra_favoritos.dart';
 import 'package:climatronic/ui/folha_banco.dart';
@@ -145,6 +146,50 @@ void main() {
         expect(m.c.favoritos[1].nome, Favorito.exemplos[1].nome);
         m.fechar();
         await tester.pump(const Duration(seconds: 10));
+      }, timeout: limite);
+
+      testWidgets('separadores, Automações, Mais, Carro e Sobre cabem', (tester) async {
+        final m = await montar(tester, lingua);
+        final t = lookupAppLocalizations(Locale(lingua));
+        Future<void> passar() async {
+          for (var i = 0; i < 8; i++) {
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+        }
+
+        // Os quatro rótulos cabem numa linha, cada um no seu quarto da largura.
+        for (final r in [t.navClima, t.navFavoritos, t.navAutomacoes, t.navMais]) {
+          final p = tester.renderObject<RenderParagraph>(find.text(r));
+          expect(p.getMaxIntrinsicWidth(double.infinity), lessThanOrEqualTo(412 / 4 - 8), reason: r);
+        }
+        await tester.tap(find.text(t.navAutomacoes));
+        await passar();
+        expect(find.text(t.autoSeccaoAoLigar), findsOneWidget);
+        await tester.drag(find.descendant(of: find.byType(EcraAutomacoes), matching: find.byType(ListView)), const Offset(0, -1500));
+        await tester.pump();
+        expect(cortados(tester, m), isEmpty);
+        await tester.tap(find.text(t.navMais));
+        await passar();
+        expect(find.text(t.maisSobre), findsOneWidget);
+        expect(cortados(tester, m), isEmpty);
+        await tester.tap(find.text(t.maisCarro));
+        await passar();
+        expect(find.text(t.portasNota), findsOneWidget);
+        expect(cortados(tester, m), isEmpty);
+        await tester.tap(find.text(t.portasDestrancar));
+        await passar();
+        expect(find.text(t.portasConfirmarDestrancar), findsOneWidget);
+        expect(cortados(tester, m), isEmpty);
+        await tester.tap(find.text(t.portasCancelar));
+        await passar();
+        await tester.tap(find.byIcon(Icons.arrow_back));
+        await passar();
+        await tester.tap(find.text(t.maisSobre));
+        await passar();
+        expect(find.text(t.sobreFontes), findsOneWidget);
+        expect(cortados(tester, m), isEmpty);
+        m.fechar();
+        await tester.pump(const Duration(minutes: 11));
       }, timeout: limite);
 
       testWidgets('folhas do banco, do simulador e da língua cabem', (tester) async {

@@ -461,6 +461,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get arNotaAuto => 'escolhido pelo AUTO';
 
   @override
+  String get arDDica => 'podes juntar várias';
+
+  @override
   String get arUltimaSaida => 'Fica sempre uma saída aberta';
 
   @override

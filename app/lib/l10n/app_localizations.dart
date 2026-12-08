@@ -859,6 +859,12 @@ abstract class AppLocalizations {
   /// **'escolhido pelo AUTO'**
   String get arNotaAuto;
 
+  /// No description provided for @arDDica.
+  ///
+  /// In pt, this message translates to:
+  /// **'podes juntar várias'**
+  String get arDDica;
+
   /// No description provided for @arUltimaSaida.
   ///
   /// In pt, this message translates to:

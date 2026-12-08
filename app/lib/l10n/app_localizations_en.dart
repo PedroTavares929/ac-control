@@ -460,6 +460,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arNotaAuto => 'chosen by AUTO';
 
   @override
+  String get arDDica => 'pick several';
+
+  @override
   String get arUltimaSaida => 'One vent always stays open';
 
   @override

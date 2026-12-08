@@ -2,7 +2,7 @@
 
 Para a app do telemóvel. O BLE leva **o mesmo que o CAN**: o estado são os 8 bytes da trama 0x6E1 e os comandos são os 2 bytes da 0x6E2. Não passam bits do bus nem detalhes de como o painel funciona por trás.
 
-Firmware: `work/esp32/ccb_sniffer/` (v9). Teste a partir do PC: `work/esp32/ble_teste.py`.
+Firmware: `work/esp32/ccb_sniffer/` (v12). Teste a partir do PC: `work/esp32/ble_teste.py`.
 
 ## Ligação
 
@@ -16,7 +16,11 @@ Firmware: `work/esp32/ccb_sniffer/` (v9). Teste a partir do PC: `work/esp32/ble_
 | Serviço | `ed530001-f1ff-4df1-8bca-b6c42a874431` | |
 | Estado | `ed530002-f1ff-4df1-8bca-b6c42a874431` | ler, avisar (notify) |
 | Comando | `ed530003-f1ff-4df1-8bca-b6c42a874431` | escrever, com ou sem resposta |
-| Arranque | `ed530004-f1ff-4df1-8bca-b6c42a874431` | ler, escrever (8 bytes; firmware v10, motor na v11) |
+| Arranque | `ed530004-f1ff-4df1-8bca-b6c42a874431` | ler, escrever (8 bytes; firmware v10, motor na v11). É o favorito "normal" |
+| Carro | `ed530005-f1ff-4df1-8bca-b6c42a874431` | ler, avisar (8 bytes; v12) |
+| Automações | `ed530006-f1ff-4df1-8bca-b6c42a874431` | ler, escrever (8 bytes; v12) |
+| Arranque frio | `ed530007-f1ff-4df1-8bca-b6c42a874431` | ler, escrever (8 bytes, formato do arranque; v12) |
+| Arranque quente | `ed530008-f1ff-4df1-8bca-b6c42a874431` | ler, escrever (8 bytes, formato do arranque; v12) |
 
 Depois de ligar, lê o estado uma vez e ativa os avisos. O MTU por omissão chega, porque nada passa de 8 bytes.
 
@@ -49,6 +53,8 @@ Exemplo: `2B FE 05 05 03 07 00 00` = condutor 21,5 °C, passageiro HI, ventilaç
 | 0 | toque: o ESP32 mantém a tecla até o painel a ler 4 vezes (80–120 ms) e espera 200 ms antes da seguinte |
 | 1 | manter: tecla carregada até chegar uma ação 2, no máximo 5 s |
 | 2 | largar: larga o "manter" pedido antes (o KD é ignorado) |
+| 3 | com KD = 0: **trancar** as portas (fecho central, firmware v12) |
+| 4 | com KD = 0: **destrancar** as portas (fecho central, firmware v12) |
 
 | KD | Tecla | KD | Tecla |
 |---|---|---|---|
@@ -64,7 +70,18 @@ Exemplo: `2B FE 05 05 03 07 00 00` = condutor 21,5 °C, passageiro HI, ventilaç
 - **Ritmo:** ~0,3 s por toque (medido no carro por BLE: 17 toques em 4,9 s). A fila tem 16 toques e os que chegam com ela cheia são ignorados. A app não precisa de esperar entre escritas.
 - **Manter AUTO ~3 s** iguala os dois lados.
 - **Ligação a cair:** se cair a meio de um "manter", o ESP32 larga a tecla logo.
-- **Comandos inválidos:** uma ação fora de 0–2 ou um KD fora da tabela são ignorados.
+- **Comandos inválidos:** uma ação fora de 0–4, um KD fora da tabela, ou as ações 3 e 4 com um KD que não seja 0, são ignorados.
+
+### Fecho central: `[0, 3]` trancar, `[0, 4]` destrancar (firmware v12)
+
+O mesmo pelo CAN 0x6E2 (`00 03` e `00 04`). O ESP32 manda a ordem do módulo de conforto às portas, na trama **0x291** (DLC 4): `00 55 04 00` tranca e `00 AA 08 00` destranca (testadas no carro).
+
+- **Alarme:** trancar assim **arma o alarme**. Destrancar assim **não o desarma**: abrir uma porta depois dispara-o. Para entrar com o alarme armado, usa a chave ou o comando.
+- **Só com o ESP32 ligado,** ou seja, com o carro aberto (o ESP32 vive dos 5 V do painel). Depois de trancar, o ESP32 pode ficar sem energia e a app perde a ligação: **não contes com a app para voltar a destrancar.**
+- **Envio:** uma rajada de ~0,5 s (15 tramas, uma a cada 35 ms), seguida de 5 tramas `00 00 00 00` a 40 ms, como o módulo de conforto faz. O CAN, que arranca só a ouvir, passa a normal durante a rajada e volta depois ao modo em que estava. Nesse bocado não envia o 0x6E1 nem responde ao 0x6E3/0x6E5.
+- **Um pedido de cada vez:** se chegar outro durante a rajada, o novo substitui o anterior e começa do princípio.
+- **Não é uma tecla do painel:** não cancela o arranque nem as automações.
+- **Série:** `# FECHO trancar: 20 tramas enviadas` (e os erros, se os houver).
 
 ## Arranque: configuração ao ligar o motor (firmware v11)
 
@@ -99,6 +116,78 @@ O ESP32 guarda 8 bytes na memória (não se perdem sem energia). Quando o **moto
   - **0x6E3:** com DLC 8, grava os mesmos 8 bytes; com DLC 0, é só um pedido.
   - **0x6E4:** o ESP32 responde a cada 0x6E3 com o que tem guardado, só com o CAN em modo normal (`cn`).
 
+## Automações com a CAN de conforto (firmware v12)
+
+Design: `docs/superpowers/specs/2026-12-08-automacoes-design.md`. Código: `work/esp32/ccb_sniffer/automacoes.h`.
+
+### Carro: `ed530005` (ler e avisar)
+
+Avisa quando B0–B6 mudam, no máximo 2 vezes por segundo, e a cada 5 s mesmo sem mudanças.
+
+| Byte | Conteúdo |
+|---|---|
+| B0 | temperatura exterior em bruto (× 0,5 − 50 °C, 0x3E1 B1); 255 = sem dados |
+| B1 | temperatura interior em bruto (× 0,5 − 50 °C, 0x3E3 B2); 255 = sem dados |
+| B2 | água do motor em °C + 40 (0x353 B3 × 0,75 − 48, **escala a confirmar**); 255 = sem dados |
+| B3 | velocidade em km/h, até 254 (0x351 bits 9–23 × 0,01); 255 = sem dados |
+| B4 | bancos aquecidos, como no 0x3E3 B3 (bits 0–2 condutor, 3–5 passageiro); 255 = sem dados |
+| B5 | bits: 0 motor a trabalhar, 1 alguma porta aberta, 2 algum vidro aberto, 3 há CAN (tramas no último segundo) |
+| B6 | a correr: 0 arranque, 1 aquecimento à espera do motor, 2 desembaciador automático, 3 compressor pausado por porta/vidro, 4 a arejar |
+| B7 | contador: soma 1 a cada aviso |
+
+- **Sem dados:** sem trama há 1 s (o 0x3E3, que vem a ~800 ms, há 3 s).
+- **Portas:** B0 bit 0 do 0x381 (condutor), 0x3B5 (pendura), 0x4B9 (trás esquerda) e 0x4BD (trás direita).
+- **Vidros:** o B2 dessas tramas é a abertura × 0,5 %. Com histerese: aberto com B2 acima de 10 (5 %), fechado com B2 de 2 ou menos (1 %); entre os dois fica como estava. **A confirmar no carro**, com o comando `u` (mostra o B2 em bruto).
+
+### Automações: `ed530006` (ler e escrever)
+
+Guardadas na memória, normalizadas e gravadas como o arranque: o que se lê é sempre o que ficou gravado.
+
+| Byte | Conteúdo | Por omissão | Normalização |
+|---|---|---|---|
+| B0 | ligadas, por bit: 0 aquecimento à espera do motor, 1 desembaciador automático, 2 pausar o compressor com porta/vidro aberto, 3 favorito pela temperatura, 4 arejar | 0 | bits 5–7 a 0 |
+| B1 | aquecimento: água a partir da qual liberta, em °C | 60 | 20–110 |
+| B2 | desembaciador: exterior abaixo disto, em °C + 50 | 55 (5 °C) | 0–100 |
+| B3 | desembaciador: duração em minutos | 10 | 1–30 |
+| B4 | porta/vidro: segundos aberta até pausar | 10 | 3–60 |
+| B5 | interior abaixo disto usa o favorito "frio", em °C + 50 | 62 (12 °C) | 0–100 |
+| B6 | interior acima disto usa o favorito "quente", em °C + 50 | 78 (28 °C) | B5–100 |
+| B7 | arejar: interior acima disto, em °C + 50 | 85 (35 °C) | 0–100 |
+
+- **Frio e quente:** `ed530007` e `ed530008` têm o formato do arranque (`ed530004`, que passa a ser o "normal"). Sem nada gravado: B0 = 0 (não fazer nada).
+- **Escrita com outro tamanho:** ignorada, e a característica volta ao valor gravado.
+
+### O que o ESP32 faz
+
+- **Ordem ao ligar o motor:** primeiro arejar (se for o caso), depois o arranque, depois as outras.
+- **Quem conduz manda:** uma tecla à mão, ou um comando de tecla (BLE 0x0003, CAN 0x6E2 ou os comandos série `p` e `h`), pára o arranque e todas as automações até o motor estar parado 3 s e voltar a ligar. O trancar e o destrancar não contam.
+- **Sem CAN:** nada começa. O que está a meio acaba (por exemplo, o desembaciador desliga-se no fim do tempo).
+- **Ventilação:** a mesma guarda do arranque, partilhada: nunca Vent. − no nível 1. Um Vent. − que o visor ainda não mostrou esquece-se com o motor parado 3 s ou com o visor 10 s sem mudar (não passa para a viagem seguinte).
+
+1. **Favorito pela temperatura** (bit 3): no disparo do arranque, com o interior < B5 usa o frio, com o interior > B6 usa o quente, senão o normal. Sem temperatura interior, usa o normal. Se o escolhido estiver em "não fazer nada", não faz nada.
+2. **Arejar** (bit 4): ao ligar o motor, com o interior > B7, põe a ventilação no 12 manual, a recirculação desligada e o ECON apagado. O arranque fica à espera até passarem 90 s, ou até a velocidade passar de 20 km/h com os quatro vidros fechados.
+3. **Desembaciador** (bit 1): depois do arranque, com o exterior < B2, liga o desembaciador de trás e desliga-o ao fim de B3 minutos. Só o desliga se tiver sido ele a ligá-lo e se ainda estiver ligado. Com ele já ligado, ou o Climatronic desligado, não mexe.
+4. **Aquecimento** (bit 0): depois do arranque, com a água < B1 e o exterior < 15 °C, põe a ventilação no 2 manual, o ar aos pés e ao para-brisas (contra o embaciamento) e a recirculação desligada. Quando a água chega a B1, carrega no AUTO. Também carrega no AUTO se desistir (20 min) ou se ficar sem dados da água mais de 10 s a meio. Não começa com o desembaciador da frente aceso (não desfaz um favorito "Desembaciar") nem com o Climatronic desligado. Com o bit desligado a meio, deixa de esperar e não carrega no AUTO.
+5. **Pausar o compressor** (bit 2): depois do arranque, com o Climatronic ligado e o ECON apagado, se uma porta ou um vidro estiver aberto mais de B4 s, carrega no ECON. No máximo 3 pausas por arranque do motor. Para pausar precisa das tramas das quatro portas. O ECON que acendeu é dela até o ver apagado, e volta a carregar nele (só se continuar aceso):
+   - com tudo fechado há 5 s;
+   - sem dados de uma das portas há 5 s (na dúvida, o compressor fica ligado);
+   - ao fim de 15 min de pausa (e não pausa mais nesse arranque);
+   - com o motor parado 3 s (o painel ainda tem energia com a ignição);
+   - se o toque falhar, tenta outra vez, no máximo 3 vezes, com 5 s entre elas.
+
+   Quem conduz manda: se carregar no ECON, a automação deixa-o como está. Se carregar noutra tecla, a automação pára, mas antes repõe o ECON uma vez. Se o ESP32 perder a energia com o ECON aceso por ela, guarda isso na memória e repõe-no no arranque do motor seguinte, antes do arranque e das outras automações.
+
+### CAN
+
+- **0x6E5:** com DLC 8, grava as automações (os 8 bytes do `ed530006`); com DLC 0, é só um pedido.
+- **0x6E6:** o ESP32 responde a cada 0x6E5 com o que tem guardado, só com o CAN em modo normal (`cn`).
+- Os favoritos frio e quente ficam só no BLE. O B5 e o B6 do "carro" não vão para a CAN.
+
+### Série
+
+- **`u`:** mostra a configuração, os favoritos, a fase e o que está a correr, as pausas do compressor e a marca do ECON, os sinais, e os bytes em bruto de cada porta (B0, B2 e B3). Mostra também o que se lê deles (o vidro com a histerese), marcado "A CONFIRMAR".
+- **`# AUTO …`:** o que cada automação faz e porque pára. `# AUTO teclas: …` são os toques da máquina das automações.
+
 ## Como encaixa no `PainelLink` da app
 
 | `PainelLink` | BLE |
@@ -111,8 +200,9 @@ O ESP32 guarda 8 bytes na memória (não se perdem sem energia). Quando o **moto
 | `manter(kd)` / `largar()` | `[kd, 1]` / `[0, 2]` |
 | `banco(lado, nivel)` | ainda não existe (sem hardware); B6/B7 e uma ação nova ficam para essa altura |
 | `lerArranque()` / `guardarArranque(a)` | ler / escrever a característica `ed530004` (8 bytes) |
+| trancar / destrancar (v12) | `[0, 3]` / `[0, 4]` na característica de comando (ver "Fecho central") |
 
 ## Fica para depois
 
 - **Bancos aquecidos:** quando o MCP4261 e os relés estiverem montados.
-- **CAN:** o envio do 0x6E1 continua a precisar de `cn` (série ou `POST /can`). O ESP32 arranca só a ouvir o CAN, para não enviar nada para a rede do carro sem ordem.
+- **CAN:** o envio do 0x6E1 continua a precisar de `cn` (série ou `POST /can`). O ESP32 arranca só a ouvir o CAN, para não enviar nada para a rede do carro sem ordem. A única exceção é o fecho central (`[0, 3]` / `[0, 4]`), que passa a normal só durante a rajada.

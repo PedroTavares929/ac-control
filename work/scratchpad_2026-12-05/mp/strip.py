@@ -1,6 +1,6 @@
 import sys
 from PIL import Image, ImageOps, ImageDraw
-P="/home/server/Desktop/ac-control/Photos/"
+P="/home/server/Desktop/ac-control/fotos/01_placas/"
 idx={}
 for l in open("/home/server/Desktop/ac-control/analysis/photo_index.txt"):
     p=l.split()

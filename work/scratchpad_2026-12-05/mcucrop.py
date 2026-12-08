@@ -1,6 +1,6 @@
 import sys
 from PIL import Image, ImageOps
-P="/home/server/Desktop/ac-control/Photos/"
+P="/home/server/Desktop/ac-control/fotos/01_placas/"
 idx={l.split()[0]:l.split()[1] for l in open("/home/server/Desktop/ac-control/analysis/photo_index.txt") if l.strip()}
 OUT="/home/server/Desktop/ac-control/analysis/crops/main_mcu_bottom/"
 n=sys.argv[1]; name=sys.argv[2]

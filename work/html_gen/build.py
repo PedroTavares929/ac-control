@@ -1129,14 +1129,15 @@ def outras_medicoes():
             '<a href="analysis/validacao_2026-12-05.md">validacao_2026-12-05.md</a>.</p>')
 
 
-GALLERY = [("Photos", "P", "Fotos originais: as duas placas, dos dois lados"),
-           ("Photos_extra", "E", "Placa frontal sem a ventoinha e a frente do painel"),
-           ("Photos_extra2", "F", "Pormenores da placa frontal (zona da ventoinha e transístor 6B)"),
-           ("Photos_extra3", "G", "Chips da placa principal ao pormenor"),
-           ("Photos_extra4", "H", "Os fios soldados na ficha do flat"),
-           ("Photos_extra5", "I", "O kit de resistências"),
-           ("Photos_bancos", "K", "Comandos dos bancos aquecidos"),
-           ("Photos_extra6", "J", "Lado dos chips: os pontos dos botões (foto e desenho)")]
+GALLERY = [("fotos/01_placas", "P", "Fotos originais: as duas placas, dos dois lados"),
+           ("fotos/02_placa_frontal", "E", "Placa frontal sem a ventoinha e a frente do painel"),
+           ("fotos/03_pormenores_frontal", "F", "Pormenores da placa frontal (zona da ventoinha e transístor 6B)"),
+           ("fotos/04_chips_principal", "G", "Chips da placa principal ao pormenor"),
+           ("fotos/05_fios_flat", "H", "Os fios soldados na ficha do flat"),
+           ("fotos/06_kit_resistencias", "I", "O kit de resistências"),
+           ("fotos/07_bancos", "K", "Comandos dos bancos aquecidos"),
+           ("fotos/08_pontos_botoes", "J", "Lado dos chips: os pontos dos botões (foto e desenho)"),
+           ("fotos/09_montagem_teste_carro", "L", "Montagem de teste no carro com os PC817 (6 de dezembro)")]
 
 
 def gallery():

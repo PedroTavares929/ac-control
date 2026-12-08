@@ -1,5 +1,5 @@
 from PIL import Image, ImageOps, ImageDraw
-im=ImageOps.exif_transpose(Image.open('/home/server/Desktop/ac-control/Photos_extra/PXL_20261205_125023842.MACRO_FOCUS.MP.jpg')).convert('RGB')
+im=ImageOps.exif_transpose(Image.open('/home/server/Desktop/ac-control/fotos/02_placa_frontal/PXL_20261205_125023842.MACRO_FOCUS.MP.jpg')).convert('RGB')
 im=im.crop((340,780,3580,2280))
 d=ImageDraw.Draw(im)
 SW=[(794,1037),(1380,1083),(1380,1380),(669,1709),(919,1709),(1383,1680),(1387,2080),(1840,1701),(2533,1080),(2533,1380),(2536,1673),(2543,2073),(3097,1030),(2989,1694),(3229,1694),(2090,1701)]

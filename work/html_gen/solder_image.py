@@ -8,7 +8,7 @@ PADS = {k: tuple(v) for k, v in C['pads'].items()}
 X0, Y0, X1, Y1 = 1480, 520, 2760, 1300
 B = glob.glob('/usr/share/fonts/**/DejaVuSans-Bold.ttf', recursive=True)[0]
 fs = ImageFont.truetype(B, 15); fl = ImageFont.truetype(B, 24); ft = ImageFont.truetype(B, 28)
-im = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'Photos_extra/PXL_20261205_125007542.jpg'))).convert('RGB').crop((X0, Y0, X1, Y1))
+im = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'fotos/02_placa_frontal/PXL_20261205_125007542.jpg'))).convert('RGB').crop((X0, Y0, X1, Y1))
 d = ImageDraw.Draw(im)
 WIRES = [('B8', 'GND', (25, 25, 25)), ('C3', 'DATA', (30, 140, 60)), ('B3', 'CLOCK', (30, 90, 210)), ('B2', 'CE', (235, 120, 20)),
          ('C2', 'DO', (245, 245, 245)), ('B7', 'STR', (230, 200, 20)), ('B6', 'OE', (140, 60, 190)), ('C6', '5 V (só medir)', (210, 30, 30)), ('B5', 'banco D (opc.)', (120, 120, 120)), ('C5', 'banco E (opc.)', (120, 120, 120)), ('C8', 'LEDs bancos (opc.)', (120, 120, 120))]

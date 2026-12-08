@@ -8,7 +8,7 @@ PADS = {k: tuple(v) for k, v in C['pads'].items()}; PINS = {int(k): tuple(v) for
 X0, Y0, X1, Y1 = 1480, 600, 3200, 1200
 B = glob.glob('/usr/share/fonts/**/DejaVuSans-Bold.ttf', recursive=True)[0]
 f_small = ImageFont.truetype(B, 14); f_lab = ImageFont.truetype(B, 30)
-base = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'Photos_extra/PXL_20261205_125007542.jpg'))).convert('RGB').crop((X0, Y0, X1, Y1))
+base = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'fotos/02_placa_frontal/PXL_20261205_125007542.jpg'))).convert('RGB').crop((X0, Y0, X1, Y1))
 
 def loc(spec):
     kind, val = spec

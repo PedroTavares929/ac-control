@@ -1,6 +1,6 @@
 # Front PCB, component side: marked parts
 
-Photos: #01, #02, #03, #17, #18, #19, #20 (`Photos/`) plus E1 and E2 (`Photos_extra/`). All crops are in `analysis/crops/front_chipside/`. Each crop was taken at native resolution after `exif_transpose`.
+Photos: #01, #02, #03, #17, #18, #19, #20 (`fotos/01_placas/`) plus E1 and E2 (`fotos/02_placa_frontal/`). All crops are in `analysis/crops/front_chipside/`. Each crop was taken at native resolution after `exif_transpose`.
 
 **Orientation used below ("E1 view").** Hold the board as in E1:
 - the red connector is at top centre;

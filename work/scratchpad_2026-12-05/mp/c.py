@@ -1,7 +1,7 @@
 # usage: c.py N x0 y0 x1 y1 outname [scale] [rot] [mode]
 import sys
 from PIL import Image, ImageOps
-P="/home/server/Desktop/ac-control/Photos/"
+P="/home/server/Desktop/ac-control/fotos/01_placas/"
 idx={}
 for l in open("/home/server/Desktop/ac-control/analysis/photo_index.txt"):
     p=l.split()

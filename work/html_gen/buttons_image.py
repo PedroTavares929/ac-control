@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 B = glob.glob('/usr/share/fonts/**/DejaVuSans-Bold.ttf', recursive=True)[0]
 f = ImageFont.truetype(B, 34); fs = ImageFont.truetype(B, 28); ft = ImageFont.truetype(B, 40)
 BTN = json.load(open(os.path.join(os.path.dirname(__file__), 'buttons.json')))
-E = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'Photos_extra/PXL_20261205_125023842.MACRO_FOCUS.MP.jpg'))).convert('RGB')
+E = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'fotos/02_placa_frontal/PXL_20261205_125023842.MACRO_FOCUS.MP.jpg'))).convert('RGB')
 X0, Y0 = 340, 780
 im = E.crop((X0, Y0, X0 + 3240, Y0 + 1500)); d = ImageDraw.Draw(im)
 for s, (x, y, name) in BTN.items():

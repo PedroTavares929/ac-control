@@ -9,7 +9,7 @@ BTN = json.load(open(os.path.join(os.path.dirname(__file__), 'buttons.json')))
 KD = {'S1': 24, 'S2': 11, 'S3': 12, 'S6': 13, 'S7': 14, 'S4': 22, 'S5': 21, 'S8': 23, 'S16': 28, 'S9': 16,
       'S10': 17, 'S11': 18, 'S12': 19, 'S13': 29, 'S14': 27, 'S15': 26}
 COL = {3: (30, 90, 200), 4: (20, 140, 70), 5: (220, 110, 0), 6: (140, 50, 180)}
-E = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'Photos_extra/PXL_20261205_125023842.MACRO_FOCUS.MP.jpg'))).convert('RGB')
+E = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'fotos/02_placa_frontal/PXL_20261205_125023842.MACRO_FOCUS.MP.jpg'))).convert('RGB')
 X0, Y0 = 340, 780
 im = E.crop((X0, Y0, X0 + 3240, Y0 + 1500)); d = ImageDraw.Draw(im)
 for s, (x, y, name) in BTN.items():

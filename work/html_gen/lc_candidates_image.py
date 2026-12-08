@@ -12,7 +12,7 @@ def back(u, v):  # rotated(×3) -> E1 crop coords (×3)
     xr, yr = u / 3 - S / 2, v / 3 - S / 2
     x = c45 * xr - s45 * yr; y = s45 * xr + c45 * yr
     return (x + S / 2) * 3, (y + S / 2) * 3
-E = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'Photos_extra/PXL_20261205_125007542.jpg'))).convert('RGB')
+E = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'fotos/02_placa_frontal/PXL_20261205_125007542.jpg'))).convert('RGB')
 z = E.crop((CX0, CY0, CX0 + S, CY0 + S)).resize((1080, 1080), Image.LANCZOS)
 M = 260; cv = Image.new('RGB', (1080 + 2 * M, 1080 + 2 * M), 'white'); cv.paste(z, (M, M)); d = ImageDraw.Draw(cv)
 groups = {  # nome: (pontos do mais perto do canto para o mais longe, cor, normal para fora na orientação da placa)

@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageOps, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 B = glob.glob('/usr/share/fonts/**/DejaVuSans-Bold.ttf', recursive=True)[0]
 fs = ImageFont.truetype(B, 30); ft = ImageFont.truetype(B, 40)
-im = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'Photos/PXL_20261205_122709485.MACRO_FOCUS.MP.jpg'))).convert('RGB')
+im = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'fotos/01_placas/PXL_20261205_122709485.MACRO_FOCUS.MP.jpg'))).convert('RGB')
 W0, H0 = im.size; cv = Image.new('RGB', (W0, H0 + 200), 'white'); cv.paste(im, (0, 0)); im = cv
 d = ImageDraw.Draw(im)
 def box(cx, cy, w, h, col, label, pos='top', dx=0, dy=0, width=6):

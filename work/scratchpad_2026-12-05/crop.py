@@ -1,6 +1,6 @@
 import sys
 from PIL import Image, ImageOps
-d='/home/server/Desktop/ac-control/Photos/'
+d='/home/server/Desktop/ac-control/fotos/01_placas/'
 ids={4:'122622943',5:'122623972',6:'122624690',7:'122625569',8:'122626844',9:'122627769',10:'122628840',11:'122630453',12:'122631545',13:'122632457',14:'122633425',15:'122634301',16:'122635147'}
 out='/home/server/Desktop/ac-control/analysis/crops/front_buttonside/'
 # usage: crop.py photo x0 y0 x1 y1 scale rot name [ac]

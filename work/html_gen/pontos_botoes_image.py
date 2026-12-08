@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pontos dos botões com a orientação certa do LC75854 (pino 1 no ponto), marcados pelo utilizador a 6/12 às 16:02
-(Photos_extra6/screenshot_2026-12-06_16-02-27.png) e passados para a foto Photos_extra6/PXL_20261206_124926585.MACRO_FOCUS.jpg
+(fotos/08_pontos_botoes/screenshot_2026-12-06_16-02-27.png) e passados para a foto fotos/08_pontos_botoes/PXL_20261206_124926585.MACRO_FOCUS.jpg
 com uma homografia SIFT.
 
 Gera analysis/crops/checklist/pontos_botoes.jpg.
@@ -19,14 +19,14 @@ NET = {46: ('KS3', KS[3], 'L3'), 47: ('KS4', KS[4], 'L4'), 48: ('KS5', KS[5], 'L
        50: ('KI1', KI[1], 'C1'), 51: ('KI2', KI[2], 'C2'), 52: ('KI3', KI[3], 'C3'), 53: ('KI4', KI[4], 'C4')}
 # posição na foto (pixéis da foto original)
 NOVOS = {46: (1546, 1605), 47: (2917, 1051), 48: (906, 1046), 49: (3335, 1030), 50: (1468, 1770), 51: (1473, 952), 52: (2224, 1035),
-         53: (1401, 631)}   # 53 marcado às 16:13 (Photos_extra6/screenshot_2026-12-06_16-13-08.png)
+         53: (1401, 631)}   # 53 marcado às 16:13 (fotos/08_pontos_botoes/screenshot_2026-12-06_16-13-08.png)
 # onde pôr a etiqueta de cada ponto novo (deslocamento em pixéis da imagem final)
 OFF = {53: (130, -40), 48: (-30, -120), 51: (150, 90), 52: (0, -120), 47: (-60, -205), 49: (60, -110), 46: (80, -40), 50: (80, 70)}
 
 X0, Y0, X1, Y1 = 150, 330, 3960, 2180
 K = 0.5
 ML, MR, MT, MB = 30, 30, 150, 150
-E = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'Photos_extra6/PXL_20261206_124926585.MACRO_FOCUS.jpg'))).convert('RGB')
+E = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'fotos/08_pontos_botoes/PXL_20261206_124926585.MACRO_FOCUS.jpg'))).convert('RGB')
 CROP = E.crop((X0, Y0, X1, Y1)).resize((int((X1 - X0) * K), int((Y1 - Y0) * K)), Image.LANCZOS)
 
 

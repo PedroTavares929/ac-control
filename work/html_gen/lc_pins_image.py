@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 L = json.load(open(os.path.join(os.path.dirname(__file__), 'lc_leads.json')))
 B = glob.glob('/usr/share/fonts/**/DejaVuSans-Bold.ttf', recursive=True)[0]
 f = ImageFont.truetype(B, 19); fb = ImageFont.truetype(B, 26); fs = ImageFont.truetype(B, 16)
-E = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'Photos_extra/PXL_20261205_125007542.jpg'))).convert('RGB')
+E = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'fotos/02_placa_frontal/PXL_20261205_125007542.jpg'))).convert('RGB')
 z = E.crop((2560, 1580, 2920, 1940)).rotate(45, resample=Image.BICUBIC).resize((1080, 1080), Image.LANCZOS)
 W, H = 1080 + 330, 1080 + 190
 cv = Image.new('RGB', (W, H), 'white'); cv.paste(z, (0, 0)); d = ImageDraw.Draw(cv)

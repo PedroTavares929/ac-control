@@ -22,7 +22,7 @@ def back(u, v):  # referencial rodado (×3) -> recorte da foto E1 (×3)
     return (x + S / 2) * 3, (y + S / 2) * 3
 
 
-E = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'Photos_extra/PXL_20261205_125007542.jpg'))).convert('RGB')
+E = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'fotos/02_placa_frontal/PXL_20261205_125007542.jpg'))).convert('RGB')
 z = E.crop((CX0, CY0, CX0 + S, CY0 + S)).resize((1080, 1080), Image.LANCZOS)
 M = 300
 cv = Image.new('RGB', (1080 + 2 * M, 1080 + 2 * M + 40), 'white'); cv.paste(z, (M, M + 40)); d = ImageDraw.Draw(cv)

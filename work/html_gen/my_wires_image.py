@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 B = glob.glob('/usr/share/fonts/**/DejaVuSans-Bold.ttf', recursive=True)[0]
 f = ImageFont.truetype(B, 22); ft = ImageFont.truetype(B, 24); fs = ImageFont.truetype(B, 17)
-im = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'Photos_extra4/PXL_20261205_165444617.MACRO_FOCUS.MP.jpg'))).convert('RGB')
+im = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'fotos/05_fios_flat/PXL_20261205_165444617.MACRO_FOCUS.MP.jpg'))).convert('RGB')
 z = im.crop((700, 1150, 1800, 2650)).resize((733, 1000), Image.LANCZOS)
 M = 330; cv = Image.new('RGB', (733 + M + 440, 1000 + 90), 'white'); cv.paste(z, (M, 60)); d = ImageDraw.Draw(cv)
 GRN = (30, 106, 76); RED = (200, 40, 31); GRY = (110, 118, 114)

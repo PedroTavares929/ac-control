@@ -1,6 +1,6 @@
 import cv2, numpy as np
 from PIL import Image, ImageOps
-d='/home/server/Desktop/ac-control/Photos/'
+d='/home/server/Desktop/ac-control/fotos/01_placas/'
 ids=['122622943','122623972','122624690','122625569','122626844','122627769','122628840','122630453','122631545','122632457','122633425','122634301','122635147']
 S=4
 res=np.load('/tmp/claude-1000/s/111267793269/scratchpad/pairs.npy',allow_pickle=True).item()

@@ -1,6 +1,6 @@
 # Front PCB, button/LED side: component identification from photos
 
-Sources: pan photos #04 to #16 (`Photos/PXL_20261205_1226*.jpg`) and the extra overview **E3** (`Photos_extra/PXL_20261205_125023842.MACRO_FOCUS.MP.jpg`).
+Sources: pan photos #04 to #16 (`fotos/01_placas/PXL_20261205_1226*.jpg`) and the extra overview **E3** (`fotos/02_placa_frontal/PXL_20261205_125023842.MACRO_FOCUS.MP.jpg`).
 Crops are in `analysis/crops/front_buttonside/`.
 
 ## Orientation and coverage (read this first)

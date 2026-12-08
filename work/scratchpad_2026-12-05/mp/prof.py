@@ -1,7 +1,7 @@
 import sys
 from PIL import Image, ImageOps
 import numpy as np
-P="/home/server/Desktop/ac-control/Photos/"
+P="/home/server/Desktop/ac-control/fotos/01_placas/"
 idx={}
 for l in open("/home/server/Desktop/ac-control/analysis/photo_index.txt"):
     p=l.split()

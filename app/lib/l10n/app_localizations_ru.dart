@@ -1356,7 +1356,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get aparenciaSeccaoAr => 'Куда идёт воздух';
+  String get aparenciaSeccaoAr => 'Распределение воздуха';
 
   @override
   String get aparenciaSeccaoArNota =>

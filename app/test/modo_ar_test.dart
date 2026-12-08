@@ -113,6 +113,27 @@ void main() {
       await fecharAr(tester, c, sim);
     });
 
+    testWidgets('ao toque, a entrada de ar e as saídas mudam logo, sem esperar pelo painel', (tester) async {
+      final (c, sim) = await ligarAr(tester);
+      c.mudarEntradaAr(EntradaAr.recircular);
+      await tester.pump(const Duration(seconds: 2));
+      c.mudarEntradaAr(EntradaAr.auto);
+      await tester.pump();
+      expect(c.entradaAr, EntradaAr.auto);
+      // A desembaciar, tocar na cara mostra logo só a cara.
+      c.alternarDesembFrente();
+      await tester.pump(const Duration(seconds: 2));
+      expect(c.aDesembaciar, isTrue);
+      c.tocarSaida(SaidaAr.cara);
+      await tester.pump();
+      expect([for (final s in SaidaAr.values) c.estadoSaida(s)], [EstadoSaida.fechada, EstadoSaida.aberta, EstadoSaida.fechada]);
+      await tester.pump(const Duration(seconds: 3));
+      expect(sim.teclas, [Kd.recirc, Kd.recircAuto, Kd.desembFrente, Kd.face]);
+      expect(c.aDesembaciar, isFalse);
+      expect(c.entradaAr, EntradaAr.auto);
+      await fecharAr(tester, c, sim);
+    });
+
     test('a entrada de ar: uma tecla por mudança', () {
       final c = Controlador(link: PainelSimulado(), arquivo: ArquivoMemoria());
       expect(c.teclasEntradaAr(EntradaAr.fora, EntradaAr.auto), [Kd.recircAuto]);

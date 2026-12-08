@@ -69,14 +69,11 @@ void main() {
     testWidgets('nada transborda em $l', (tester) async {
       final (c, sim) = await ligarAr(tester);
       await mostrarAr(tester, c, () => DistribuicaoCorrentes(c: c), lingua: l);
-      final titulo = lookupAppLocalizations(Locale(l)).arTitulo;
       for (final passo in [() {}, () => c.tocarSaida(SaidaAr.cara), () => c.tecla(Kd.desembFrente)]) {
         passo();
         await tester.pump(const Duration(seconds: 2));
         expect(tester.takeException(), isNull);
         for (final p in tester.renderObjectList<RenderParagraph>(find.byType(RichText))) {
-          // O título é do CabecalhoAr comum: em russo, ao lado de "выбирает AUTO", corta-se com reticências.
-          if (p.text.toPlainText() == titulo) continue;
           expect(p.didExceedMaxLines, isFalse, reason: p.text.toPlainText());
         }
       }

@@ -1347,7 +1347,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aparenciaSeccaoAr => 'Where the air goes';
+  String get aparenciaSeccaoAr => 'Air distribution';
 
   @override
   String get aparenciaSeccaoArNota =>

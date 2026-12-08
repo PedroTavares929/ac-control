@@ -83,8 +83,6 @@ void main() {
       await caraEPes(tester, c); // fora do AUTO: mostra a dica do modo
       await mostrarAr(tester, c, () => DistribuicaoArrumado(c: c), lingua: lingua);
       for (final p in tester.renderObjectList<RenderParagraph>(find.byType(RichText))) {
-        // O título do CabecalhoAr comum corta-se em russo com qualquer nota (não é deste modo).
-        if (p.text.toPlainText() == lookupAppLocalizations(Locale(lingua)).arTitulo) continue;
         expect(p.didExceedMaxLines, isFalse, reason: p.text.toPlainText());
       }
       expect(tester.takeException(), isNull);

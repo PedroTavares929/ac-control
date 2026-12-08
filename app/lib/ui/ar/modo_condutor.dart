@@ -67,6 +67,7 @@ class DistribuicaoCondutorState extends State<DistribuicaoCondutor> with SingleT
   void _mudou() {
     if (!mounted) return;
     _acertar();
+    _sim.mudou();
     setState(() {});
   }
 
@@ -378,6 +379,9 @@ class _ArCondutor extends ChangeNotifier {
     }
     notifyListeners();
   }
+
+  /// O painel mudou (cor, saídas): redesenha mesmo sem ticker ("reduzir animações").
+  void mudou() => notifyListeners();
 }
 
 class _Particulas extends CustomPainter {

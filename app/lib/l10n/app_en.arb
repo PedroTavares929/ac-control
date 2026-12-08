@@ -351,7 +351,7 @@
   "simPortasDestrancadas": "Doors unlocked.",
   "aparenciaTitulo": "Appearance",
   "aparenciaNota": "Where the air goes: {modo}",
-  "aparenciaSeccaoAr": "Where the air goes",
+  "aparenciaSeccaoAr": "Air distribution",
   "aparenciaSeccaoArNota": "Only changes the drawing at the top; air intake, A/C and defrost stay the same.",
   "aparenciaModoCorte": "Side view",
   "aparenciaModoCorteNota": "The cabin seen from the side, with air flowing to the glass, face and feet.",

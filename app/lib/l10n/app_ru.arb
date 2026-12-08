@@ -351,7 +351,7 @@
   "simPortasDestrancadas": "Двери отперты.",
   "aparenciaTitulo": "Оформление",
   "aparenciaNota": "Куда идёт воздух: {modo}",
-  "aparenciaSeccaoAr": "Куда идёт воздух",
+  "aparenciaSeccaoAr": "Распределение воздуха",
   "aparenciaSeccaoArNota": "Меняется только рисунок сверху; забор воздуха, кондиционер и обдув стекла остаются как есть.",
   "aparenciaModoCorte": "В разрезе",
   "aparenciaModoCorteNota": "Салон сбоку: воздух идёт к стеклу, к лицу и к ногам.",

@@ -32,7 +32,12 @@ extension RegrasAr on Controlador {
   /// - Em AUTO: o painel apaga os LED da distribuição e não diz o que escolheu. Se algum estiver aceso,
   ///   só esse é do AUTO; se nenhum, as três ficam "auto" (a app não inventa a escolha).
   /// - Fora disso: o LED.
+  /// Um toque numa saída a caminho (acesa no pedido) já mostra só as saídas acesas, sem esperar que o painel
+  /// saia do AUTO ou do desembaciar.
   EstadoSaida estadoSaida(SaidaAr s) {
+    if (SaidaAr.values.any((x) => ledACaminho(x.led) && led(x.led))) {
+      return led(s.led) ? EstadoSaida.aberta : EstadoSaida.fechada;
+    }
     if (aDesembaciar) return s == SaidaAr.vidro ? EstadoSaida.aberta : EstadoSaida.fechada;
     if (emAuto) {
       final algum = SaidaAr.values.any((x) => led(x.led));
@@ -56,12 +61,13 @@ extension RegrasAr on Controlador {
     return true;
   }
 
-  /// A recirculação manual manda sobre a automática.
-  EntradaAr get entradaAr => led(Led.recirc)
-      ? EntradaAr.recircular
-      : led(Led.recircAuto)
-          ? EntradaAr.auto
-          : EntradaAr.fora;
+  /// A recirculação manual manda sobre a automática. Uma acesa a caminho já apaga a outra (o painel fá-lo),
+  /// para o controlo mudar logo ao toque e um segundo toque não mandar a tecla errada.
+  EntradaAr get entradaAr {
+    final recirc = led(Led.recirc) && !(ledACaminho(Led.recircAuto) && led(Led.recircAuto));
+    final auto = led(Led.recircAuto) && !(ledACaminho(Led.recirc) && led(Led.recirc));
+    return recirc ? EntradaAr.recircular : (auto ? EntradaAr.auto : EntradaAr.fora);
+  }
 
   /// As teclas para passar da entrada de ar atual para [alvo]. Uma tecla chega sempre: no painel as duas
   /// recirculações excluem-se (acender uma apaga a outra, como no simulado).

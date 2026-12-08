@@ -101,8 +101,6 @@ void main() {
         }
         expect(tester.takeException(), isNull);
         for (final p in tester.renderObjectList<RenderParagraph>(find.byType(RichText))) {
-          // O título é do CabecalhoAr comum (em russo encolhe com reticências, com qualquer nota): fica de fora.
-          if (p.text.toPlainText() == lookupAppLocalizations(Locale(lingua)).arTitulo) continue;
           expect(p.didExceedMaxLines, isFalse, reason: p.text.toPlainText());
         }
         // As pastilhas cabem na figura.

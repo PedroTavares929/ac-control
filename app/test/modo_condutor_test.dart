@@ -95,13 +95,10 @@ void main() {
     testWidgets('nada transborda em $lingua', (tester) async {
       final (c, sim) = await ligarAr(tester);
       await mostrarAr(tester, c, () => DistribuicaoCondutor(c: c), lingua: lingua);
-      final tl = lookupAppLocalizations(Locale(lingua));
-      // O título é do CabecalhoAr comum: a Row dá-lhe só metade da largura e em ru corta-se com qualquer nota.
       Future<void> verificar() async {
         await tester.pump();
         expect(tester.takeException(), isNull);
         for (final p in tester.renderObjectList<RenderParagraph>(find.byType(RichText))) {
-          if (p.text.toPlainText() == tl.arTitulo) continue;
           expect(p.didExceedMaxLines, isFalse, reason: p.text.toPlainText());
         }
       }

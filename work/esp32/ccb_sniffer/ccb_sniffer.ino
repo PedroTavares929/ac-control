@@ -41,17 +41,17 @@ static ClimaEstado clima;
 #define DEC_LEDS(bits12) clima.leds((bits12), ms)
 #define DEC_KEYS(kd) clima.tecla((kd), ms)
 #include "ccb_decode.h"
-// Configuração ao destrancar: o ESP32 aplica-a sozinho quando o visor acorda (arranque.h).
+// Configuração ao ligar o motor (arranque.h) e automações com a CAN de conforto (automacoes.h).
 #include "arranque.h"
+#include "automacoes.h"
 static MaquinaArranque arranque;
+static GestorAutomacoes autom(arranque);   // corre o arranque e as automações; mexe-se só com o arrMx
 static SemaphoreHandle_t arrMx;
 static Preferences prefs;
-// Rotações do motor na CAN de conforto: 0x353 (cópia do gateway), B1–B2 little-endian × 0,25 rpm
-// (AUDI-A4-B6-DASHBOARD/docs/CARRO.md). Só servem para o arranque saber que o motor ligou.
-static const uint32_t CAN_ID_MOTOR = 0x353;
-static volatile int rpmCan = 0;
-static volatile uint32_t rpmMs = 0;
-static volatile bool rpmVisto = false;
+// Sinais da CAN de conforto (rotações, água, temperaturas, velocidade, portas e vidros): escritos pela canTask e lidos
+// por cópia, com o carroMx.
+static SinaisCarro sinais;
+static SemaphoreHandle_t carroMx;
 
 static const int PIN_DATA = 25, PIN_CLK = 26, PIN_CE = 27, PIN_DO = 32, PIN_STR = 33;
 static const int PIN_CAN_TX = 13, PIN_CAN_RX = 34;   // MCP2562: TXD (pino 1) e RXD (pino 4)
@@ -208,8 +208,8 @@ static const int PIN_KI[5] = {-1, 21, 22, 23, 4};            // índice = KI
 // Toques pelos PC817. O ritmo é imposto aqui e não no PC: a série para o PC atrasa-se 300–400 ms quando o visor muda.
 // Medido a 2026-12-06: o painel só conta um toque com ~4 leituras seguidas (>= ~100 ms carregado) e ignora um toque
 // que chegue menos de ~150 ms depois de largar o anterior.
-struct Press { int kd, ms; bool hold; uint32_t rel; uint32_t gen; };   // gen: arranque que o pediu (0 = app/CAN/série)
-static volatile uint32_t arrGerViva = 0;   // geração do arranque a correr (0 = nenhum): os toques de outra deitam-se fora
+struct Press { int kd, ms; bool hold; uint32_t rel; uint32_t gen; };   // gen: arranque/automação que o pediu (0 = app/CAN/série)
+static volatile uint32_t arrGerViva = 0;   // geração do alvo automático a correr (0 = nenhum): os toques de outra deitam-se fora
 static volatile int ultimoKdLargado = 0;
 static volatile uint32_t largadoMs = 0;
 static QueueHandle_t qPress;
@@ -224,7 +224,7 @@ static void pressTask(void *) {
   for (;;) {
     xQueueReceive(qPress, &p, portMAX_DELAY);
     if (p.gen && p.gen != arrGerViva) {          // toque de um arranque já cancelado ou acabado
-      Serial.printf("# ARRANQUE toque KD%d deitado fora (arranque acabado)\n", p.kd);
+      Serial.printf("# AUTO toque KD%d deitado fora (arranque ou automação acabado)\n", p.kd);
       continue;
     }
     int ks = (p.kd - 1) / 5 + 1, ki = (p.kd - 1) % 5 + 1;
@@ -297,6 +297,12 @@ static void mostrarEstado() {
 // ------------------------------------------------------------------ arranque: guardar, ler, cancelar
 static BLECharacteristic *bleArranque = nullptr;
 
+static void lerSinais(SinaisCarro &s) {
+  xSemaphoreTake(carroMx, portMAX_DELAY);
+  s = sinais;
+  xSemaphoreGive(carroMx);
+}
+
 static void arranqueLog(const char *s) { Serial.printf("# ARRANQUE %s [%lu ms]\n", s, (unsigned long)millis()); }
 
 static SemaphoreHandle_t guardarMx;         // uma gravação de cada vez (BLE e CAN correm em tarefas diferentes)
@@ -318,7 +324,7 @@ static void arranqueGuardar(const uint8_t b[8], const char *quem) {
   if (ok) {
     xSemaphoreTake(arrMx, portMAX_DELAY);
     arranque.configurar(c);
-    arrGerViva = arranque.emCurso() ? arranque.geracao : 0;
+    arrGerViva = autom.geracaoViva();
     xSemaphoreGive(arrMx);
   }
   uint8_t fica[8];
@@ -330,9 +336,10 @@ static void arranqueGuardar(const uint8_t b[8], const char *quem) {
   else Serial.printf("# ARRANQUE ERRO a gravar (%s): fica o que estava\n", quem);
 }
 
+// Pára o arranque e todas as automações até o motor ser desligado e ligado outra vez.
 static void arranqueCancelar(const char *porque) {
   xSemaphoreTake(arrMx, portMAX_DELAY);
-  arranque.cancelar(porque);
+  autom.cancelar(porque);
   arrGerViva = 0;
   xSemaphoreGive(arrMx);
 }
@@ -356,10 +363,99 @@ static void arranqueMostrar() {
   memcpy(b, arranque.cfg.b, 8);
   bool emCurso = arranque.emCurso();
   xSemaphoreGive(arrMx);
-  uint32_t idade = millis() - rpmMs;
+  SinaisCarro s;
+  lerSinais(s);
+  int rpm = s.rpm(millis());
   Serial.printf("# ARRANQUE %s: %02X %02X %02X %02X %02X %02X %02X %02X, %s, motor %s\n", b[0] == 1 ? "aplicar" : "nada", b[0], b[1],
                 b[2], b[3], b[4], b[5], b[6], b[7], emCurso ? "em curso" : "parado",
-                !rpmVisto || idade > 1000 ? "sem CAN" : rpmCan >= MaquinaArranque::RPM_LIGADO ? "a trabalhar" : "parado");
+                rpm < 0 ? "sem CAN" : rpm >= MaquinaArranque::RPM_LIGADO ? "a trabalhar" : "parado");
+}
+
+// ------------------------------------------------------------------ automações e favoritos frio/quente: guardar e ler
+// Três blocos de 8 bytes na memória, gravados como o arranque (normalizar, gravar, só depois passar a valer).
+enum { OITO_AUTOM, OITO_FRIO, OITO_QUENTE };
+static const char *OITO_CHAVE[3] = {"automacoes", "arrFrio", "arrQuente"};
+static const char *OITO_NOME[3] = {"automações", "favorito frio", "favorito quente"};
+static BLECharacteristic *bleOito[3] = {nullptr, nullptr, nullptr};
+
+static uint8_t *oitoBytes(int q) { return q == OITO_AUTOM ? autom.cfg.b : q == OITO_FRIO ? autom.frio.b : autom.quente.b; }
+
+static void oitoLer(int q, uint8_t out[8]) {
+  xSemaphoreTake(arrMx, portMAX_DELAY);
+  memcpy(out, oitoBytes(q), 8);
+  xSemaphoreGive(arrMx);
+}
+
+static void oitoGuardar(int q, const uint8_t in[8], const char *quem) {
+  uint8_t c[8];
+  if (q == OITO_AUTOM) memcpy(c, ConfigAutomacoes::normalizar(in).b, 8);
+  else memcpy(c, ConfigArranque::normalizar(in).b, 8);
+  xSemaphoreTake(guardarMx, portMAX_DELAY);
+  uint8_t atual[8];
+  oitoLer(q, atual);
+  bool ok = true;
+  if (memcmp(atual, c, 8)) ok = prefs.putBytes(OITO_CHAVE[q], c, 8) == 8;   // igual: nem toca na memória
+  if (ok) {
+    xSemaphoreTake(arrMx, portMAX_DELAY);
+    memcpy(oitoBytes(q), c, 8);
+    xSemaphoreGive(arrMx);
+  }
+  uint8_t fica[8];
+  oitoLer(q, fica);
+  if (bleOito[q]) bleOito[q]->setValue(fica, 8);
+  xSemaphoreGive(guardarMx);
+  if (ok) Serial.printf("# AUTO %s guardado (%s): %02X %02X %02X %02X %02X %02X %02X %02X\n", OITO_NOME[q], quem, fica[0], fica[1],
+                        fica[2], fica[3], fica[4], fica[5], fica[6], fica[7]);
+  else Serial.printf("# AUTO ERRO a gravar %s (%s): fica o que estava\n", OITO_NOME[q], quem);
+}
+
+static void autoLog(const char *s) { Serial.printf("# AUTO %s [%lu ms]\n", s, (unsigned long)millis()); }
+static void autoAplLog(const char *s) { Serial.printf("# AUTO teclas: %s [%lu ms]\n", s, (unsigned long)millis()); }
+
+// Uma temperatura em bruto (× 0,5 − 50 °C) ou "sem dados".
+static const char *grausTxt(char *b, size_t n, bool ok, uint8_t raw) {
+  if (ok) snprintf(b, n, "%.1f C", raw * 0.5f - 50); else snprintf(b, n, "sem dados");
+  return b;
+}
+
+// Comando 'u': a configuração, o que está a correr e os sinais da CAN (com os bytes das portas, para confirmar).
+static void automacoesMostrar() {
+  uint8_t a[8], fr[8], qu[8];
+  oitoLer(OITO_AUTOM, a); oitoLer(OITO_FRIO, fr); oitoLer(OITO_QUENTE, qu);
+  xSemaphoreTake(arrMx, portMAX_DELAY);
+  int fase = autom.fase; bool bloq = autom.bloqueado, motor = autom.motorLigado; uint8_t corre = autom.aCorrer();
+  xSemaphoreGive(arrMx);
+  Serial.printf("# AUTO config %02X %02X %02X %02X %02X %02X %02X %02X: aquecimento %s (agua %u C), desembaciador %s (< %d C, %u min), "
+                "compressor %s (%u s), favorito %s (frio < %d C, quente > %d C), arejar %s (> %d C)\n",
+                a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[0] & 1 ? "sim" : "nao", a[1], a[0] & 2 ? "sim" : "nao", a[2] - 50,
+                a[3], a[0] & 4 ? "sim" : "nao", a[4], a[0] & 8 ? "sim" : "nao", a[5] - 50, a[6] - 50, a[0] & 16 ? "sim" : "nao",
+                a[7] - 50);
+  Serial.printf("# AUTO favoritos: frio %02X %02X %02X %02X %02X %02X %02X %02X, quente %02X %02X %02X %02X %02X %02X %02X %02X\n",
+                fr[0], fr[1], fr[2], fr[3], fr[4], fr[5], fr[6], fr[7], qu[0], qu[1], qu[2], qu[3], qu[4], qu[5], qu[6], qu[7]);
+  static const char *FASES[] = {"a espera do motor", "a arejar", "arranque", "depois do arranque"};
+  Serial.printf("# AUTO estado: %s%s, motor %s, a correr %02X (0 arranque, 1 aquecimento, 2 desembaciador, 3 compressor, 4 arejar)\n",
+                FASES[fase & 3], bloq ? ", PARADO por tecla/comando ate desligar o motor" : "", motor ? "a trabalhar" : "parado/sem CAN",
+                corre);
+  SinaisCarro s;
+  lerSinais(s);
+  uint32_t t = millis();
+  char e[24], i[24];
+  Serial.printf("# AUTO sinais: CAN %s, rpm %d, exterior %s, interior %s, bancos %02X, velocidade %s, agua ",
+                s.haCan(t) ? "sim" : "nao", s.rpm(t), grausTxt(e, sizeof e, s.temExt(t), s.ext),
+                grausTxt(i, sizeof i, s.temInt(t), s.inte), s.bancos, s.temVel(t) ? String(s.vel / 100.0f, 1).c_str() : "sem dados");
+  if (s.temAgua(t)) Serial.printf("%.1f C (B3=%u, x0,75-48: escala A CONFIRMAR no ponteiro)\n", s.agua * 0.75f - 48, s.agua);
+  else Serial.println("sem dados");
+  static const char *PORTAS[4] = {"condutor", "pendura", "tras esq.", "tras dir."};
+  for (int k = 0; k < 4; k++) {
+    if (!SinaisCarro::fresco(s.portaMs[k], t, SinaisCarro::FRESCO_MS)) {
+      Serial.printf("# AUTO porta %03lX (%s): sem dados\n", (unsigned long)SinaisCarro::ID_PORTA[k], PORTAS[k]);
+      continue;
+    }
+    Serial.printf("# AUTO porta %03lX (%s): B0=%02X B2=%02X B3=%02X -> porta %s, vidro %s (A CONFIRMAR: aberta = B0 bit 0; "
+                  "vidro aberto = B2 > %u, B2 x0,5 %%)\n", (unsigned long)SinaisCarro::ID_PORTA[k], PORTAS[k], s.porta[k][0],
+                  s.porta[k][1], s.porta[k][2], s.porta[k][0] & 1 ? "aberta" : "fechada",
+                  s.porta[k][1] > SinaisCarro::VIDRO_ABERTO ? "aberto" : "fechado", SinaisCarro::VIDRO_ABERTO);
+  }
 }
 
 static char cmd[32];
@@ -372,6 +468,7 @@ static int cmdLen = 0;
 // Em modo normal o firmware envia o estado do clima no 0x6E1: logo que muda (>= 200 ms depois do anterior) ou a cada 1 s.
 static const uint32_t CAN_ID_CMD = 0x6E2, CAN_ID_ESTADO = 0x6E1;
 static const uint32_t CAN_ID_ARRANQUE = 0x6E3, CAN_ID_ARRANQUE_RESP = 0x6E4;   // grava (DLC 8) ou pede (DLC 0)
+static const uint32_t CAN_ID_AUTOM = 0x6E5, CAN_ID_AUTOM_RESP = 0x6E6;         // automações: o mesmo esquema
 static volatile bool canNormal = false, canUp = false;
 static volatile bool canPause = false, canIdle = true, canTaskOn = false;   // mudar de modo só com a canTask parada
 static volatile uint32_t canRx = 0, canTxOk = 0, canTxFail = 0, canCmd = 0;
@@ -444,16 +541,24 @@ static void canTask(void *) {
         Serial.printf("# CAN comando 6E2: KD%d acao %d\n", kd, act);
         comandoTecla(kd, act);
       }
-      if (f.identifier == CAN_ID_MOTOR && f.data_length_code >= 3 && !f.rtr) {
-        rpmCan = (f.data[1] | (f.data[2] << 8)) / 4;
-        rpmMs = millis();
-        rpmVisto = true;
+      if (!f.rtr) {                                // sinais do carro (automacoes.h), só leitura
+        xSemaphoreTake(carroMx, portMAX_DELAY);
+        sinais.trama(f.identifier, f.data, f.data_length_code, millis());
+        xSemaphoreGive(carroMx);
       }
       if (f.identifier == CAN_ID_ARRANQUE && !f.rtr) {
         if (f.data_length_code == 8) arranqueGuardar(f.data, "CAN 6E3");
         if (canNormal) {                           // só a ouvir não se responde
           CanFrame r = {}; r.identifier = CAN_ID_ARRANQUE_RESP; r.extd = 0; r.data_length_code = 8;
           arranqueLer(r.data);
+          if (ESP32Can.writeFrame(r, 5)) canTxOk = canTxOk + 1; else canTxFail = canTxFail + 1;
+        }
+      }
+      if (f.identifier == CAN_ID_AUTOM && !f.rtr) {
+        if (f.data_length_code == 8) oitoGuardar(OITO_AUTOM, f.data, "CAN 6E5");
+        if (canNormal) {                           // só a ouvir não se responde
+          CanFrame r = {}; r.identifier = CAN_ID_AUTOM_RESP; r.extd = 0; r.data_length_code = 8;
+          oitoLer(OITO_AUTOM, r.data);
           if (ESP32Can.writeFrame(r, 5)) canTxOk = canTxOk + 1; else canTxFail = canTxFail + 1;
         }
       }
@@ -484,6 +589,7 @@ static void canSend(const char *arg) {          // "6E1,0102030405060708"
 static void handleCommand(const char *c) {
   if (c[0] == 'e' && c[1] == 0) { mostrarEstado(); return; }
   if (c[0] == 'a' && c[1] == 0) { arranqueMostrar(); return; }
+  if (c[0] == 'u' && c[1] == 0) { automacoesMostrar(); return; }
   if (c[0] == 'k') { Serial.println("# INJ pelo DO removido (o GPIO13 e agora o CAN TX)"); return; }
   if (c[0] == 'c') {
     if (c[1] == 'n') canStart(true);
@@ -520,7 +626,11 @@ static const char *BLE_SERVICO = "ed530001-f1ff-4df1-8bca-b6c42a874431";
 static const char *BLE_ESTADO = "ed530002-f1ff-4df1-8bca-b6c42a874431";
 static const char *BLE_COMANDO = "ed530003-f1ff-4df1-8bca-b6c42a874431";
 static const char *BLE_ARRANQUE = "ed530004-f1ff-4df1-8bca-b6c42a874431";
-static BLECharacteristic *bleEstado = nullptr;
+static const char *BLE_CARRO = "ed530005-f1ff-4df1-8bca-b6c42a874431";
+static const char *BLE_OITO[3] = {"ed530006-f1ff-4df1-8bca-b6c42a874431",    // automações
+                                  "ed530007-f1ff-4df1-8bca-b6c42a874431",    // favorito frio
+                                  "ed530008-f1ff-4df1-8bca-b6c42a874431"};   // favorito quente
+static BLECharacteristic *bleEstado = nullptr, *bleCarro = nullptr;
 static volatile bool bleLigado = false;
 
 class BleServidor : public BLEServerCallbacks {
@@ -557,11 +667,32 @@ class BleArranque : public BLECharacteristicCallbacks {
   }
 };
 
+// Automações (ed530006) e favoritos frio/quente (ed530007/8): 8 bytes, como o arranque.
+class BleOito : public BLECharacteristicCallbacks {
+ public:
+  explicit BleOito(int q) : qual(q) {}
+  void onWrite(BLECharacteristic *c) override {
+    String v = c->getValue();
+    if (v.length() != 8) {
+      Serial.printf("# BLE %s: %u bytes ignorados (tem de ter 8)\n", OITO_NOME[qual], (unsigned)v.length());
+      uint8_t fica[8];
+      oitoLer(qual, fica);
+      c->setValue(fica, 8);                        // repõe o gravado
+      return;
+    }
+    oitoGuardar(qual, (const uint8_t *)v.c_str(), "BLE");
+  }
+
+ private:
+  int qual;
+};
+
 static void bleInicio() {
   BLEDevice::init(BLE_NOME);
   BLEServer *srv = BLEDevice::createServer();
   srv->setCallbacks(new BleServidor());
-  BLEService *svc = srv->createService(BLE_SERVICO);
+  // 30 handles: o serviço, 7 características (2 com aviso e o seu descritor). Os 15 por omissão já não chegavam.
+  BLEService *svc = srv->createService(BLEUUID(BLE_SERVICO), 30);
   bleEstado = svc->createCharacteristic(BLE_ESTADO, BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);
   bleEstado->addDescriptor(new BLE2902());
   uint8_t e[8];
@@ -574,6 +705,17 @@ static void bleInicio() {
   arranqueLer(a);
   bleArranque->setValue(a, 8);
   bleArranque->setCallbacks(new BleArranque());
+  bleCarro = svc->createCharacteristic(BLE_CARRO, BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY);
+  bleCarro->addDescriptor(new BLE2902());
+  uint8_t sem[8] = {255, 255, 255, 255, 255, 0, 0, 0};
+  bleCarro->setValue(sem, 8);
+  for (int q = 0; q < 3; q++) {
+    bleOito[q] = svc->createCharacteristic(BLE_OITO[q], BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_WRITE);
+    uint8_t b[8];
+    oitoLer(q, b);
+    bleOito[q]->setValue(b, 8);
+    bleOito[q]->setCallbacks(new BleOito(q));
+  }
   svc->start();
   BLEAdvertising *adv = BLEDevice::getAdvertising();
   adv->addServiceUUID(BLE_SERVICO);
@@ -581,6 +723,7 @@ static void bleInicio() {
   BLEDevice::startAdvertising();
   Serial.printf("# BLE a anunciar '%s', heap livre %lu bytes\n", BLE_NOME, (unsigned long)ESP.getFreeHeap());
   arranqueMostrar();
+  automacoesMostrar();
 }
 
 // Avisa o telemóvel quando B0–B4 mudam, no máximo a cada 50 ms. B5 conta os avisos.
@@ -596,6 +739,26 @@ static void bleAvisaEstado() {
   memcpy(ultimo, e, 5); ultimoMs = millis();
 }
 
+// "Carro" (ed530005): avisa a cada mudança de B0–B6, no máximo 2 vezes por segundo, e a cada 5 s. B7 conta os avisos.
+static void bleAvisaCarro() {
+  static uint8_t ultimo[7]; static uint32_t ultimoMs = 0; static uint8_t contador = 0; static bool primeiro = true;
+  if (!bleCarro) return;
+  SinaisCarro s;
+  lerSinais(s);
+  xSemaphoreTake(arrMx, portMAX_DELAY);
+  bool motor = autom.motorLigado; uint8_t corre = autom.aCorrer();
+  xSemaphoreGive(arrMx);
+  uint8_t c[8];
+  codificarCarro(c, s, millis(), motor, corre, 0);
+  uint32_t dt = millis() - ultimoMs;
+  if (!primeiro && !((memcmp(c, ultimo, 7) && dt >= 500) || dt >= 5000)) return;
+  primeiro = false;
+  c[7] = ++contador;
+  bleCarro->setValue(c, 8);
+  if (bleLigado) bleCarro->notify();
+  memcpy(ultimo, c, 7); ultimoMs = millis();
+}
+
 static void samplerTask(void *);
 
 static void decoderTask(void *) {
@@ -605,8 +768,8 @@ static void decoderTask(void *) {
   Serial.begin(921600);
   vTaskDelay(pdMS_TO_TICKS(300));
   Serial.println();
-  Serial.println("# ccb_sniffer v11 - escuta do painel, estado do clima, teclas pelos PC817, CAN (MCP2562) e arranque ao ligar o motor");
-  Serial.println("# DATA=25 CLK=26 CE=27 DO=32 STR=33 CAN TX=13 RX=34 | 'r' RAW, 's' contadores, 'e' estado, 'a' arranque, 'p11' tecla KD11, 'h11' mantem, 'h0' larga, 'cs' CAN estado, 'cn' CAN envia, 'cl' CAN so ouve, 'ct6E1,..' envia trama");
+  Serial.println("# ccb_sniffer v12 - escuta do painel, estado do clima, teclas pelos PC817, CAN (MCP2562), arranque ao ligar o motor e automacoes");
+  Serial.println("# DATA=25 CLK=26 CE=27 DO=32 STR=33 CAN TX=13 RX=34 | 'r' RAW, 's' contadores, 'e' estado, 'a' arranque, 'u' automacoes e sinais, 'p11' tecla KD11, 'h11' mantem, 'h0' larga, 'cs' CAN estado, 'cn' CAN envia, 'cl' CAN so ouve, 'ct6E1,..' envia trama");
   uint8_t s0 = sample();
   Serial.printf("# estado agora: DATA=%d CLK=%d CE=%d DO=%d STR=%d\n", s0 & 1, (s0 >> 1) & 1, (s0 >> 2) & 1, (s0 >> 3) & 1, (s0 >> 4) & 1);
   // O BLE e o CAN arrancam aqui (núcleo 0) e antes da amostragem: a samplerTask ocupa o núcleo 1 a 100 % e desliga as
@@ -627,15 +790,18 @@ static void decoderTask(void *) {
       if (c == '\n' || c == '\r') { if (cmdLen) { cmd[cmdLen] = 0; handleCommand(cmd); cmdLen = 0; } continue; }
       if (cmdLen < (int)sizeof cmd - 1) cmd[cmdLen++] = (char)c;
     }
+    SinaisCarro s;
+    lerSinais(s);                            // antes do millis(): nenhum sinal fica "do futuro"
     xSemaphoreTake(arrMx, portMAX_DELAY);
     uint32_t agora = millis();
-    int rpm = rpmVisto && agora - rpmMs < 1000 ? rpmCan : -1;   // sem CAN recente: −1 (o arranque não dispara)
-    int kdArr = arranque.passo(clima, agora, !teclasACaminho(), rpm);
-    arrGerViva = arranque.emCurso() ? arranque.geracao : 0;
-    if (kdArr) queuePress(kdArr, 0, false, arranque.geracao);
+    // Sem CAN recente, nada dispara nem começa (o arranque e as automações); o que está a meio acaba.
+    int kdArr = autom.passo(clima, agora, !teclasACaminho(), s);
+    arrGerViva = autom.geracaoViva();
+    if (kdArr) queuePress(kdArr, 0, false, arrGerViva);
     xSemaphoreGive(arrMx);
     atualizarEstado();                       // também sem blocos: o bit "teclas a caminho" muda sem o bus mexer
     bleAvisaEstado();
+    bleAvisaCarro();
     int idx;
     if (xQueueReceive(qFull, &idx, pdMS_TO_TICKS(200)) != pdTRUE) continue;
     Burst &B = bufs[idx];
@@ -664,11 +830,19 @@ void setup() {
   estadoMx = xSemaphoreCreateMutex();
   arrMx = xSemaphoreCreateMutex();
   guardarMx = xSemaphoreCreateMutex();
+  carroMx = xSemaphoreCreateMutex();
   arranque.log = arranqueLog;
+  autom.log = autoLog;
+  autom.apl.log = autoAplLog;
   prefs.begin("clima", false);
   uint8_t a[8];
   if (prefs.getBytesLength("arranque") == 8 && prefs.getBytes("arranque", a, 8) == 8) {
     arranque.configurar(ConfigArranque::normalizar(a));
+  }
+  for (int q = 0; q < 3; q++) {                    // automações e favoritos frio/quente (sem nada gravado: por omissão)
+    if (prefs.getBytesLength(OITO_CHAVE[q]) != 8 || prefs.getBytes(OITO_CHAVE[q], a, 8) != 8) continue;
+    if (q == OITO_AUTOM) memcpy(oitoBytes(q), ConfigAutomacoes::normalizar(a).b, 8);
+    else memcpy(oitoBytes(q), ConfigArranque::normalizar(a).b, 8);
   }
   disableCore1WDT();
   xTaskCreatePinnedToCore(decoderTask, "dec", 8192, nullptr, 2, nullptr, 0);

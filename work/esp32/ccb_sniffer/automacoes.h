@@ -322,7 +322,7 @@ struct GestorAutomacoes {
       }
       return;
     }
-    if (cfg.liga(ConfigAutomacoes::COMPRESSOR) && !pausaDesistiu && c.ligado != 0 && !econ && aberto &&
+    if (cfg.liga(ConfigAutomacoes::COMPRESSOR) && motorLigado && !pausaDesistiu && c.ligado != 0 && !econ && aberto &&
         ms - abertoDesde > (uint32_t)cfg.b[4] * 1000u) {
       escrever("compressor: %s aberta há mais de %u s, pausa (ECON)", s.abertas(ms, false) == 1 ? "porta" : "vidro",
                cfg.b[4]);

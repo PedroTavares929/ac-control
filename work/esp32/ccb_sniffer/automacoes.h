@@ -535,8 +535,7 @@ struct GestorAutomacoes {
         if (c.ligado == 0) {
           escrever("compressor: Climatronic desligado, não o liga: repõe o ECON no próximo arranque");
           largar();                               // a marca fica
-        } else if (econConhecido(c, ms) && !led(c, LED_ECON) && (apl.toques > 0 || ledsDepoisDoToque(ms))) {
-          // Só se começa com o LED aceso e de depois do último toque: apagado depois de carregar é o efeito do toque.
+        } else if (econApagado(c, ms)) {
           escrever("compressor: ECON apagado, compressor ligado");
           marca = false;
           largar();

@@ -17,6 +17,7 @@ struct Painel {
   bool calado = false;                            // o painel deixou de mandar visor e LEDs
   bool visorCalado = false;                       // só o visor (0x42) deixou de chegar; os LEDs continuam
   bool ledsApagados = false;                      // ignição desligada: o painel escreve os LEDs todos apagados
+  bool ledsCongelados = false;                    // os LEDs não são reescritos (um efeito que aparece atrasado)
   uint32_t faseLeds = 0;                          // em que altura do segundo os LEDs são reescritos
   uint32_t atrasoVent = 0;
   uint16_t ledsReais = 0;
@@ -71,6 +72,6 @@ struct Painel {
     if (calado) return;
     c.ultimoMs = ms;
     if (!visorCalado) c.visorMs = ms;             // visor calado: os LEDs continuam a chegar, o visor não
-    if ((ms + faseLeds) % 1000 == 0) c.leds12 = c.ligado == 0 || ledsApagados ? 0 : ledsReais;   // LEDs reescritos a cada 1 s
+    if (!ledsCongelados && (ms + faseLeds) % 1000 == 0) c.leds12 = c.ligado == 0 || ledsApagados ? 0 : ledsReais;   // LEDs reescritos a cada 1 s
   }
 };

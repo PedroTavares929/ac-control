@@ -398,6 +398,7 @@ static void compressor_porta_aberta() {
   VER(b.quantas(12) == 1, "fechada há 4,5 s: ainda não");
   b.correr(2500);
   VER(b.quantas(12) == 2 && !(b.p.c.leds12 & P(11)), "fechada há 5 s: ECON apagado outra vez");
+  b.correr(2500);                                              // "apagado" só com os LEDs de 2,5 s depois do toque
   VER(!(b.g.aCorrer() & GestorAutomacoes::B_COMPRESSOR), "B6 bit 3 a 0");
 }
 
@@ -756,6 +757,28 @@ static void r2_c1_econ_desconhecido_nao_pausa() {
   VER(b.quantas(12) == 1 && econ(b) && b.g.marca, "LEDs de volta: pausa (%d)", b.quantas(12));
 }
 
+// R2-C1: o efeito do 1.º toque da reposição aparece atrasado, já depois de a máquina pedir o 2.º. O LED apagado que se
+// vê é o do 1.º toque e o 2.º ainda vai acender o ECON: não se larga a marca com esse LED (só com os LEDs de 2,5 s
+// depois do último toque). Nunca fica o ECON aceso sem dono nem marca.
+static void r2_c1_reposicao_com_o_led_atrasado() {
+  for (uint32_t fase = 0; fase < 1000; fase += 100) {
+    Banco b; b.p.faseLeds = fase;
+    pausar(b);
+    b.car.porta[0] = false;
+    VER(ateEcon(b, 10000), "fase %u: 1.º toque da reposição", fase);
+    b.p.ledsCongelados = true;
+    VER(ateEcon(b, 4000), "fase %u: 2.º toque (sem efeito à vista)", fase);
+    b.p.ledsCongelados = false;
+    b.p.c.leds12 = b.p.ledsReais;                              // o efeito do 1.º toque aparece agora
+    for (int i = 0; i < 300; i++) {
+      b.correr(200);
+      VER(!econ(b) || b.g.marca || b.g.pausouEu, "fase %u: ECON aceso sem dono nem marca aos %u ms", fase, b.ms);
+      if (econ(b) && !b.g.marca && !b.g.pausouEu) break;
+    }
+    VER(!econ(b) && !b.g.marca, "fase %u: no fim, ECON apagado (%d toques)", fase, b.quantas(12));
+  }
+}
+
 // R2-C2: a reposição final do ECON (depois de uma tecla à mão) nunca liga o Climatronic que o condutor desligou; desiste
 // e a marca fica para o arranque seguinte.
 static void r2_c2_reposicao_nao_liga_o_climatronic() {
@@ -786,6 +809,7 @@ static void r2_c2_reposicao_nao_liga_o_climatronic() {
     b.correr(40000);
     VER(b.p.historico.empty() && b.p.c.ligado == 0 && b.g.marca, "arranque com o Climatronic desligado: não mexe (%zu)",
         b.p.historico.size());
+    VER(noRegisto("Climatronic desligado, não o liga"), "desiste logo, a dizer porquê");
   }
 }
 
@@ -1005,6 +1029,7 @@ int main() {
       {"r2_c1_motor_desligado_nao_pausa", r2_c1_motor_desligado_nao_pausa},
       {"r2_c1_leds_apagados_nao_pausam", r2_c1_leds_apagados_nao_pausam},
       {"r2_c1_econ_desconhecido_nao_pausa", r2_c1_econ_desconhecido_nao_pausa},
+      {"r2_c1_reposicao_com_o_led_atrasado", r2_c1_reposicao_com_o_led_atrasado},
       {"r2_c2_reposicao_nao_liga_o_climatronic", r2_c2_reposicao_nao_liga_o_climatronic},
       {"r2_s1_guarda_com_o_visor_calado", r2_s1_guarda_com_o_visor_calado},
       {"r2_c6_marca_so_gravada_com_sucesso", r2_c6_marca_so_gravada_com_sucesso},

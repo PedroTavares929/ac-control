@@ -1,0 +1,253 @@
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../controlo/controlador.dart';
+import '../painel/modelo.dart';
+import 'tema.dart';
+
+/// Ventilação 1–12: barras que se tocam ou arrastam, − / + ao lado e o AUTO.
+class FaixaVentilacao extends StatelessWidget {
+  const FaixaVentilacao({super.key, required this.c});
+
+  final Controlador c;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = c.painel!;
+    final v = c.valor(Campo.ventilacao);
+    final aCaminho = c.aCaminho(Campo.ventilacao);
+    final auto = c.led(Led.auto);
+    final texto = !p.ligado && !aCaminho ? 'desligada' : (auto ? 'automática, $v' : '$v de 12');
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 16, 14, 14),
+      decoration: BoxDecoration(color: Cor.consola, borderRadius: BorderRadius.circular(26)),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Text('Ventilação', style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
+              const SizedBox(width: 10),
+              if (aCaminho) const PontoACaminho(tamanho: 6),
+              const Spacer(),
+              Text(texto, style: archivo(15, largura: 95, peso: 600)),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              _BotaoPequeno(icone: Icons.remove, rotulo: 'Menos ventilação', aoCarregar: () => c.mudar(Campo.ventilacao, -1)),
+              const SizedBox(width: 6),
+              Expanded(
+                child: _Barras(
+                  nivel: v,
+                  doPainel: p.ventilacao,
+                  ativo: p.ligado || aCaminho,
+                  aCaminho: aCaminho,
+                  aoEscolher: (n) => c.definir(Campo.ventilacao, n),
+                ),
+              ),
+              const SizedBox(width: 6),
+              _BotaoPequeno(icone: Icons.add, rotulo: 'Mais ventilação', aoCarregar: () => c.mudar(Campo.ventilacao, 1)),
+              const SizedBox(width: 10),
+              BotaoAuto(c: c),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Barras extends StatefulWidget {
+  const _Barras({required this.nivel, required this.doPainel, required this.ativo, required this.aCaminho, required this.aoEscolher});
+
+  final int nivel;
+  final int doPainel;
+  final bool ativo;
+  final bool aCaminho;
+  final ValueChanged<int> aoEscolher;
+
+  @override
+  State<_Barras> createState() => _BarrasState();
+}
+
+class _BarrasState extends State<_Barras> {
+  int? _ultimo;
+
+  void _em(double x, double largura) {
+    final n = (x / largura * Escala.ventMax).ceil().clamp(Escala.ventMin, Escala.ventMax);
+    if (n == _ultimo) return;
+    _ultimo = n;
+    HapticFeedback.selectionClick();
+    widget.aoEscolher(n);
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) => GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapDown: (d) {
+            _ultimo = null;
+            _em(d.localPosition.dx, box.maxWidth);
+          },
+          onHorizontalDragStart: (d) => _ultimo = null,
+          onHorizontalDragUpdate: (d) => _em(d.localPosition.dx, box.maxWidth),
+          child: Semantics(
+            label: 'Ventilação ${widget.nivel} de 12',
+            child: SizedBox(
+              height: 48,
+              child: CustomPaint(painter: _BarrasPainter(widget.nivel, widget.doPainel, widget.ativo, widget.aCaminho)),
+            ),
+          ),
+        ),
+      );
+}
+
+class _BarrasPainter extends CustomPainter {
+  _BarrasPainter(this.nivel, this.doPainel, this.ativo, this.aCaminho);
+
+  final int nivel;
+  final int doPainel;
+  final bool ativo;
+  final bool aCaminho;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    const n = Escala.ventMax;
+    const gap = 4.0;
+    final w = (s.width - gap * (n - 1)) / n;
+    for (var k = 1; k <= n; k++) {
+      final h = 12 + (s.height - 12) * (k - 1) / (n - 1);
+      final r = RRect.fromRectAndRadius(Rect.fromLTWH((k - 1) * (w + gap), s.height - h, w, h), const Radius.circular(3));
+      final cheia = k <= nivel;
+      final Color cor;
+      if (!ativo) {
+        cor = Cor.tinta.withValues(alpha: k == 1 ? 0.22 : 0.08);
+      } else if (cheia) {
+        cor = aCaminho && k > doPainel ? Cor.tinta.withValues(alpha: 0.5) : Cor.tinta;
+      } else {
+        cor = aCaminho && k <= doPainel ? Cor.tinta.withValues(alpha: 0.28) : Cor.tinta.withValues(alpha: 0.1);
+      }
+      canvas.drawRRect(r, Paint()..color = cor);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BarrasPainter o) => o.nivel != nivel || o.doPainel != doPainel || o.ativo != ativo || o.aCaminho != aCaminho;
+}
+
+class _BotaoPequeno extends StatelessWidget {
+  const _BotaoPequeno({required this.icone, required this.rotulo, required this.aoCarregar});
+
+  final IconData icone;
+  final String rotulo;
+  final VoidCallback aoCarregar;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+        tooltip: rotulo,
+        onPressed: () {
+          HapticFeedback.selectionClick();
+          aoCarregar();
+        },
+        style: IconButton.styleFrom(backgroundColor: Cor.tinta.withValues(alpha: 0.08), fixedSize: const Size(48, 48)),
+        icon: Icon(icone, color: Cor.tinta),
+      );
+}
+
+/// AUTO: tocar = um toque; manter = fica carregado no painel (ao fim de ~3 s iguala os lados, como no carro).
+class BotaoAuto extends StatelessWidget {
+  const BotaoAuto({super.key, required this.c});
+
+  final Controlador c;
+
+  @override
+  Widget build(BuildContext context) {
+    final aceso = c.led(Led.auto);
+    return Semantics(
+      button: true,
+      toggled: aceso,
+      label: 'AUTO',
+      child: GestureDetector(
+        onLongPressStart: (_) {
+          HapticFeedback.mediumImpact();
+          c.manter(Kd.autoEsq);
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('AUTO carregado. Ao fim de 3 s os dois lados ficam iguais.'), duration: Duration(seconds: 3)),
+          );
+        },
+        onLongPressEnd: (_) => c.largar(),
+        child: Material(
+          color: aceso ? Cor.consolaAlta : Cor.tinta.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(16),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () {
+              HapticFeedback.selectionClick();
+              c.tecla(Kd.autoEsq);
+            },
+            child: SizedBox(
+              width: 66,
+              height: 52,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  LuzLed(aceso: aceso, aCaminho: c.ledACaminho(Led.auto)),
+                  const SizedBox(height: 7),
+                  Text('AUTO', style: archivo(14, largura: 110, peso: 700)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A risca de luz por cima de cada botão, como os LEDs do painel.
+class LuzLed extends StatelessWidget {
+  const LuzLed({super.key, required this.aceso, this.aCaminho = false, this.largura = 22});
+
+  final bool aceso;
+  final bool aCaminho;
+  final double largura;
+
+  @override
+  Widget build(BuildContext context) {
+    final risca = AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      width: largura,
+      height: 3,
+      decoration: BoxDecoration(
+        color: aceso ? Cor.tinta : Cor.tinta.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(2),
+        boxShadow: aceso ? [BoxShadow(color: Cor.tinta.withValues(alpha: 0.6), blurRadius: 6)] : null,
+      ),
+    );
+    if (!aCaminho) return risca;
+    return _Pulsar(child: risca);
+  }
+}
+
+class _Pulsar extends StatefulWidget {
+  const _Pulsar({required this.child});
+  final Widget child;
+
+  @override
+  State<_Pulsar> createState() => _PulsarState();
+}
+
+class _PulsarState extends State<_Pulsar> with SingleTickerProviderStateMixin {
+  late final _a = AnimationController(vsync: this, duration: const Duration(milliseconds: 500))..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _a.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      semAnimacoes(context) ? widget.child : FadeTransition(opacity: Tween(begin: 0.35, end: 1.0).animate(_a), child: widget.child);
+}

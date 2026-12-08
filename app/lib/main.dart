@@ -1,0 +1,147 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'controlo/controlador.dart';
+import 'controlo/favoritos.dart';
+import 'painel/ble.dart';
+import 'painel/misto.dart';
+import 'painel/simulado.dart';
+import 'ui/ecra_clima.dart';
+import 'ui/ecra_favoritos.dart';
+import 'ui/ecra_ligar.dart';
+import 'ui/ecra_registo.dart';
+import 'ui/folha_simulador.dart';
+import 'ui/tema.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+  runApp(App(prefs: prefs));
+}
+
+class ArquivoPrefs implements Arquivo {
+  ArquivoPrefs(this.p);
+  final SharedPreferences p;
+
+  @override
+  String? ler(String chave) => p.getString(chave);
+
+  @override
+  Future<void> escrever(String chave, String? valor) async {
+    if (valor == null) {
+      await p.remove(chave);
+    } else {
+      await p.setString(chave, valor);
+    }
+  }
+}
+
+/// Uma só lista de carros: o simulado aparece logo e os ESP32 verdadeiros quando a procura os encontra.
+class App extends StatefulWidget {
+  const App({super.key, required this.prefs});
+
+  final SharedPreferences prefs;
+
+  @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  late final PainelMisto _link = PainelMisto(simulado: PainelSimulado(), real: PainelBle());
+  late final Controlador _c = Controlador(link: _link, arquivo: ArquivoPrefs(widget.prefs));
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_c.iniciar());
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    _link.fechar();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+        title: 'Climatronic A4',
+        debugShowCheckedModeBanner: false,
+        theme: temaApp(),
+        home: ListenableBuilder(
+          listenable: _c,
+          builder: (context, _) => _c.painel == null
+              ? EcraLigar(c: _c)
+              : Casa(c: _c, sim: _link.usaSimulado ? _link.simulado : null),
+        ),
+      );
+}
+
+class Casa extends StatefulWidget {
+  const Casa({super.key, required this.c, required this.sim});
+
+  final Controlador c;
+
+  /// O painel simulado, quando é ele que está ligado.
+  final PainelSimulado? sim;
+
+  @override
+  State<Casa> createState() => _CasaState();
+}
+
+class _CasaState extends State<Casa> {
+  int _separador = 0;
+  StreamSubscription<String>? _avisos;
+
+  @override
+  void initState() {
+    super.initState();
+    _avisos = widget.c.avisos.listen((t) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(t), duration: const Duration(seconds: 4)));
+    });
+  }
+
+  @override
+  void dispose() {
+    _avisos?.cancel();
+    super.dispose();
+  }
+
+  void _editar(Favorito? f) => abrirEditorFavorito(context, widget.c, f);
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.c;
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: IndexedStack(
+          index: _separador,
+          children: [
+            EcraClima(
+              c: c,
+              abrirSimulador: widget.sim == null ? null : () => mostrarSimulador(context, c, widget.sim!),
+              editarFavorito: _editar,
+            ),
+            EcraFavoritos(c: c, editar: _editar),
+            EcraRegisto(c: c),
+          ],
+        ),
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _separador,
+        onDestinationSelected: (i) => setState(() => _separador = i),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.thermostat_outlined), selectedIcon: Icon(Icons.thermostat), label: 'Clima'),
+          NavigationDestination(icon: Icon(Icons.star_outline), selectedIcon: Icon(Icons.star), label: 'Favoritos'),
+          NavigationDestination(icon: Icon(Icons.receipt_long_outlined), selectedIcon: Icon(Icons.receipt_long), label: 'Registo'),
+        ],
+      ),
+    );
+  }
+}

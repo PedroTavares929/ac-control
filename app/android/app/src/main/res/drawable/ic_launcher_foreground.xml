@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- As duas metades da cabine, vista de cima: condutor em gelo, passageiro em brasa (como o ecrã principal). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M44,31 H49.5 A3,3 0 0,1 52.5,34 V74 A3,3 0 0,1 49.5,77 H39 A9,9 0 0,1 30,68 V45 A14,14 0 0,1 44,31 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="31" android:endX="0" android:endY="77"
+                android:startColor="#FF5AB8FF" android:endColor="#FF2B5B8A" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M58.5,31 H64 A14,14 0 0,1 78,45 V68 A9,9 0 0,1 69,77 H58.5 A3,3 0 0,1 55.5,74 V34 A3,3 0 0,1 58.5,31 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="31" android:endX="0" android:endY="77"
+                android:startColor="#FFFF7A3D" android:endColor="#FF8A3E22" />
+        </aapt:attr>
+    </path>
+    <!-- Riscas de calor dos bancos. -->
+    <path android:fillColor="#E6F2F4F7" android:pathData="M35,66 h12 a1.5,1.5 0 0,1 0,3 h-12 a1.5,1.5 0 0,1 0,-3 Z" />
+    <path android:fillColor="#E6F2F4F7" android:pathData="M61,66 h12 a1.5,1.5 0 0,1 0,3 h-12 a1.5,1.5 0 0,1 0,-3 Z" />
+    <path android:fillColor="#99F2F4F7" android:pathData="M35,60 h12 a1.5,1.5 0 0,1 0,3 h-12 a1.5,1.5 0 0,1 0,-3 Z" />
+    <path android:fillColor="#99F2F4F7" android:pathData="M61,60 h12 a1.5,1.5 0 0,1 0,3 h-12 a1.5,1.5 0 0,1 0,-3 Z" />
+</vector>

@@ -16,6 +16,7 @@ Firmware: `work/esp32/ccb_sniffer/` (v9). Teste a partir do PC: `work/esp32/ble_
 | Serviço | `ed530001-f1ff-4df1-8bca-b6c42a874431` | |
 | Estado | `ed530002-f1ff-4df1-8bca-b6c42a874431` | ler, avisar (notify) |
 | Comando | `ed530003-f1ff-4df1-8bca-b6c42a874431` | escrever, com ou sem resposta |
+| Arranque | `ed530004-f1ff-4df1-8bca-b6c42a874431` | ler, escrever (8 bytes; firmware v10) |
 
 Depois de ligar, lê o estado uma vez e ativa os avisos. O MTU por omissão chega, porque nada passa de 8 bytes.
 
@@ -27,7 +28,7 @@ Depois de ligar, lê o estado uma vez e ativa os avisos. O MTU por omissão cheg
 | B1 | temperatura do passageiro (direita) |
 | B2 | ventilação 1–12; **0 = Climatronic desligado** |
 | B3 | modos ligados (LEDs dos botões): bit 0 AUTO, 1 desemb. trás, 2 ar aos pés, 3 ar à cara, 4 ar ao para-brisas, 5 desemb. frente, 6 recirc. automática, 7 ECON |
-| B4 | bit 0 recirculação; bit 1 ligado; bit 2 visor em repouso (painel a dormir); bit 3 °F; bit 4 teclas a caminho |
+| B4 | bit 0 recirculação; bit 1 ligado; bit 2 visor em repouso (painel a dormir); bit 3 °F; bit 4 teclas a caminho; bit 5 arranque em curso (à espera ou a aplicar, v10) |
 | B5 | contador: soma 1 a cada aviso |
 | B6, B7 | 0, reservados para os bancos |
 
@@ -65,6 +66,33 @@ Exemplo: `2B FE 05 05 03 07 00 00` = condutor 21,5 °C, passageiro HI, ventilaç
 - **Ligação a cair:** se cair a meio de um "manter", o ESP32 larga a tecla logo.
 - **Comandos inválidos:** uma ação fora de 0–2 ou um KD fora da tabela são ignorados.
 
+## Arranque: configuração ao destrancar (firmware v10)
+
+O ESP32 guarda 8 bytes na memória (não se perdem sem energia). Quando o visor acorda (o ESP32 arranca com o carro destrancado, ou o visor sai do repouso) e as duas temperaturas se leem, espera B7 segundos e carrega nas teclas até o painel ficar assim.
+
+| Byte | Conteúdo |
+|---|---|
+| B0 | 0 = não fazer nada; 1 = aplicar |
+| B1 / B2 | temperatura do condutor / passageiro: índice 0–26 (0 = LO, 26 = HI); 255 = não mexer |
+| B3 | ventilação 1–12 manual; 0 = AUTO; 255 = não mexer |
+| B4 | LEDs a mexer, com os bits do B3 do estado (1 desemb. trás, 2 pés, 3 cara, 4 para-brisas, 5 desemb. frente, 6 recirc. automática, 7 ECON; o bit 0 não se usa) |
+| B5 | valor desses LEDs (1 = aceso) |
+| B6 | bit 0: mexer na recirculação; bit 1: valor |
+| B7 | espera em segundos (5–60; 0 vale 10) |
+
+- **Ordem:**
+  1. ligar o Climatronic (AUTO se B3 = 0, senão Vent. +);
+  2. AUTO;
+  3. LEDs: primeiro os que acendem, depois os que apagam;
+  4. sair do AUTO, se a ventilação for manual;
+  5. temperaturas e ventilação, um toque de cada vez à espera do visor.
+- **Ventilação:** nunca Vent. − no nível 1. Só carrega no Vent. − se, mesmo com todos os Vent. − ainda por aparecer no visor, o painel estiver no 2 ou acima.
+- **Desiste:** com uma tecla carregada à mão, com um comando (BLE 0x0003 ou CAN 0x6E2), com o visor a apagar, ou ao fim de 40 s a aplicar.
+- **Ver:** a série mostra `# ARRANQUE …`; o comando `a` mostra a configuração.
+- **CAN:**
+  - **0x6E3:** com DLC 8, grava os mesmos 8 bytes; com DLC 0, é só um pedido.
+  - **0x6E4:** o ESP32 responde a cada 0x6E3 com o que tem guardado, só com o CAN em modo normal (`cn`).
+
 ## Como encaixa no `PainelLink` da app
 
 | `PainelLink` | BLE |
@@ -76,6 +104,7 @@ Exemplo: `2B FE 05 05 03 07 00 00` = condutor 21,5 °C, passageiro HI, ventilaç
 | `toque(kd)` | escrever `[kd, 0]`. Não há resposta "lido" por tecla: a perseguição confirma pelo valor no estado. Para saber que a fila acabou, espera-se pelo bit "teclas a caminho" a 0. |
 | `manter(kd)` / `largar()` | `[kd, 1]` / `[0, 2]` |
 | `banco(lado, nivel)` | ainda não existe (sem hardware); B6/B7 e uma ação nova ficam para essa altura |
+| `lerArranque()` / `guardarArranque(a)` | ler / escrever a característica `ed530004` (8 bytes) |
 
 ## Fica para depois
 

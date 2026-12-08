@@ -4,6 +4,8 @@ import 'package:clock/clock.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 
 import '../controlo/arranque.dart';
+import '../controlo/automacoes.dart';
+import 'carro.dart';
 import 'link.dart';
 import 'modelo.dart';
 
@@ -14,6 +16,10 @@ class PainelBle implements PainelLink {
   static final caracEstado = Guid('ed530002-f1ff-4df1-8bca-b6c42a874431');
   static final caracComando = Guid('ed530003-f1ff-4df1-8bca-b6c42a874431');
   static final caracArranque = Guid('ed530004-f1ff-4df1-8bca-b6c42a874431');   // firmware v10
+  static final caracCarro = Guid('ed530005-f1ff-4df1-8bca-b6c42a874431');      // automações
+  static final caracAutomacoes = Guid('ed530006-f1ff-4df1-8bca-b6c42a874431');
+  static final caracArranqueFrio = Guid('ed530007-f1ff-4df1-8bca-b6c42a874431');
+  static final caracArranqueQuente = Guid('ed530008-f1ff-4df1-8bca-b6c42a874431');
 
   static const acaoToque = 0;
   static const acaoManter = 1;
@@ -30,6 +36,10 @@ class PainelBle implements PainelLink {
   BluetoothDevice? _dev;
   BluetoothCharacteristic? _cmd;
   BluetoothCharacteristic? _arr;
+  BluetoothCharacteristic? _auto;
+  final Map<ArranqueTemp, BluetoothCharacteristic> _arrTemp = {};
+  final _carro = StreamController<DadosCarro>.broadcast();
+  DadosCarro? _ultimoCarro;
   final List<StreamSubscription<Object?>> _subs = [];
   bool _ligado = false;
   bool _porNos = false;
@@ -58,6 +68,10 @@ class PainelBle implements PainelLink {
   Stream<Ligacao> get ligacao => _ligacao.stream;
   @override
   EstadoPainel? get ultimo => _ultimo;
+  @override
+  Stream<DadosCarro> get carro => _carro.stream;
+  @override
+  DadosCarro? get ultimoCarro => _ultimoCarro;
 
   // ------------------------------------------------------------------ procurar
 
@@ -170,7 +184,13 @@ class PainelBle implements PainelLink {
       }
       _dev = dev;
       _cmd = cmd;
-      _arr = s?.characteristics.where((c) => c.uuid == caracArranque).firstOrNull;
+      BluetoothCharacteristic? carac(Guid g) => s?.characteristics.where((c) => c.uuid == g).firstOrNull;
+      _arr = carac(caracArranque);
+      _auto = carac(caracAutomacoes);
+      for (final (t, g) in [(ArranqueTemp.frio, caracArranqueFrio), (ArranqueTemp.quente, caracArranqueQuente)]) {
+        if (carac(g) case final c?) _arrTemp[t] = c;
+      }
+      final carroC = carac(caracCarro);
       _subs.add(dev.connectionState.listen((c) {
         if (c == BluetoothConnectionState.disconnected && _ligado && identical(_dev, dev)) {
           _cair();
@@ -179,6 +199,12 @@ class PainelBle implements PainelLink {
       }));
       _subs.add(est.onValueReceived.listen(_recebido));
       await est.setNotifyValue(true);
+      if (carroC != null) {
+        _subs.add(carroC.onValueReceived.listen(_recebidoCarro));
+        try {
+          await carroC.setNotifyValue(true);
+        } catch (_) {} // sem os sinais do carro, o resto funciona na mesma
+      }
       if (cancelada()) {
         _cair();
         await dev.disconnect();
@@ -187,6 +213,7 @@ class PainelBle implements PainelLink {
       _ligado = true;
       _ligacao.add(Ligacao.ligado);
       await est.read(); // a resposta chega pelo onValueReceived
+      if (carroC != null) unawaited(carroC.read().then((_) {}, onError: (Object _) {}));
     } on ErroBluetooth {
       rethrow;
     } catch (_) {
@@ -215,6 +242,9 @@ class PainelBle implements PainelLink {
     _subs.clear();
     _cmd = null;
     _arr = null;
+    _auto = null;
+    _arrTemp.clear();
+    _ultimoCarro = null;
     _dev = null;
     _completarFila(false);
   }
@@ -272,6 +302,13 @@ class PainelBle implements PainelLink {
       incertos: {if (esq == null) Campo.esq, if (dir == null) Campo.dir, if (ventIncerta) Campo.ventilacao},
       semLeitura: {if (_esq == null) Campo.esq, if (_dir == null) Campo.dir},
     );
+  }
+
+  void _recebidoCarro(List<int> b) {
+    final d = DadosCarro.deBytes(b);
+    if (d == null || !_ligado) return;
+    _ultimoCarro = d;
+    if (!_carro.isClosed) _carro.add(d);
   }
 
   // ------------------------------------------------------------------ comandos
@@ -334,6 +371,43 @@ class PainelBle implements PainelLink {
     }
   }
 
+  @override
+  Future<Automacoes?> lerAutomacoes() async {
+    final b = await _ler(_auto);
+    return b == null ? null : Automacoes.deBytes(b);
+  }
+
+  @override
+  Future<bool> guardarAutomacoes(Automacoes a) => _gravar(_auto, a.bytes());
+
+  @override
+  Future<Arranque?> lerArranqueTemp(ArranqueTemp t) async {
+    final b = await _ler(_arrTemp[t]);
+    return b == null ? null : Arranque.deBytes(b);
+  }
+
+  @override
+  Future<bool> guardarArranqueTemp(ArranqueTemp t, Arranque a) => _gravar(_arrTemp[t], a.bytes());
+
+  Future<List<int>?> _ler(BluetoothCharacteristic? c) async {
+    if (c == null || !_ligado) return null;
+    try {
+      return await c.read();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<bool> _gravar(BluetoothCharacteristic? c, List<int> bytes) async {
+    if (c == null || !_ligado) return false;
+    try {
+      await c.write(bytes);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<bool> _escrever(List<int> bytes) async {
     final cmd = _cmd;
     if (cmd == null || !_ligado) return false;
@@ -365,6 +439,7 @@ class PainelBle implements PainelLink {
     dev?.disconnect();
     _estado.close();
     _ligacao.close();
+    _carro.close();
   }
 }
 

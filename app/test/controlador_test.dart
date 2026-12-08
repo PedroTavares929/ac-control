@@ -633,7 +633,7 @@ void main() {
 }
 
 /// Um "Bluetooth" que falha sempre a procurar (para o modo misto).
-class _SemBluetooth implements PainelLink {
+class _SemBluetooth with SemCarro implements PainelLink {
   @override
   Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async => throw Exception('sem Bluetooth');
   @override
@@ -664,7 +664,7 @@ class _SemBluetooth implements PainelLink {
 
 /// Um painel de roteiro: o toque acaba logo (como a fila do ESP32 a esvaziar) e o visor só muda
 /// [atrasoVisor] depois. Serve para provar a guarda da ventilação no 1.
-class _LinkRoteiro implements PainelLink {
+class _LinkRoteiro with SemCarro implements PainelLink {
   _LinkRoteiro({required int ventilacao, required this.atrasoVisor})
       : estadoAtual = EstadoPainel(
           esq: 10,

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import '../controlo/arranque.dart';
+import '../controlo/automacoes.dart';
+import 'carro.dart';
 import 'link.dart';
 import 'modelo.dart';
 import 'simulado.dart';
@@ -16,6 +18,9 @@ class PainelMisto implements PainelLink {
       _subs.add(l.ligacao.listen((e) {
         if (identical(l, _ativo)) _ligacao.add(e);
       }));
+      _subs.add(l.carro.listen((e) {
+        if (identical(l, _ativo)) _carro.add(e);
+      }));
     }
   }
 
@@ -25,6 +30,7 @@ class PainelMisto implements PainelLink {
   final List<StreamSubscription<Object?>> _subs = [];
   final _estado = StreamController<EstadoPainel>.broadcast();
   final _ligacao = StreamController<Ligacao>.broadcast();
+  final _carro = StreamController<DadosCarro>.broadcast();
 
   bool get usaSimulado => identical(_ativo, simulado);
 
@@ -34,6 +40,10 @@ class PainelMisto implements PainelLink {
   Stream<Ligacao> get ligacao => _ligacao.stream;
   @override
   EstadoPainel? get ultimo => _ativo.ultimo;
+  @override
+  Stream<DadosCarro> get carro => _carro.stream;
+  @override
+  DadosCarro? get ultimoCarro => _ativo.ultimoCarro;
 
   @override
   Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async {
@@ -74,6 +84,18 @@ class PainelMisto implements PainelLink {
   Future<bool> guardarArranque(Arranque a) => _ativo.guardarArranque(a);
 
   @override
+  Future<Automacoes?> lerAutomacoes() => _ativo.lerAutomacoes();
+
+  @override
+  Future<bool> guardarAutomacoes(Automacoes a) => _ativo.guardarAutomacoes(a);
+
+  @override
+  Future<Arranque?> lerArranqueTemp(ArranqueTemp t) => _ativo.lerArranqueTemp(t);
+
+  @override
+  Future<bool> guardarArranqueTemp(ArranqueTemp t, Arranque a) => _ativo.guardarArranqueTemp(t, a);
+
+  @override
   void fechar() {
     for (final s in _subs) {
       s.cancel();
@@ -82,5 +104,6 @@ class PainelMisto implements PainelLink {
     real.fechar();
     _estado.close();
     _ligacao.close();
+    _carro.close();
   }
 }

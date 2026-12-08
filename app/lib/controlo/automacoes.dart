@@ -1,3 +1,6 @@
+/// Os favoritos do arranque escolhidos pela temperatura interior (`ed530007` e `ed530008`).
+enum ArranqueTemp { frio, quente }
+
 /// As automações que o ESP32 corre sozinho (bit no B0 da característica `ed530006`).
 enum Automacao {
   aquecimento(0),

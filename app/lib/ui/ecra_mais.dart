@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -246,7 +248,9 @@ class EcraCarro extends StatelessWidget {
   }
 }
 
-/// Trancar e destrancar pelo fecho central, cada um com uma confirmação, e o resultado por baixo.
+/// Trancar e destrancar pelo fecho central, só com "Permitir trancar e destrancar pela app" ligado (guardado no ESP32
+/// com as automações), cada um com uma confirmação. Mostra o estado das portas (com CAN) e o resultado, confirmado
+/// pelo estado.
 class _Portas extends StatefulWidget {
   const _Portas({required this.c});
 
@@ -284,24 +288,57 @@ class _PortasState extends State<_Portas> {
     );
     if (!(sim ?? false) || !mounted) return;
     HapticFeedback.mediumImpact();
-    setState(() => _aEnviar = true);
-    final ok = await widget.c.portas(trancar: trancar);
+    setState(() {
+      _aEnviar = true;
+      _resultado = null;
+    });
+    final r = await widget.c.portas(trancar: trancar);
     if (!mounted) return;
     setState(() {
       _aEnviar = false;
-      _resultado = !ok ? (t.portasFalhou, Cor.brasa) : (trancar ? t.portasTrancadas : t.portasDestrancadas, Cor.gelo);
+      _resultado = switch (r) {
+        ResultadoPortas.confirmado => (trancar ? t.portasTrancadas : t.portasDestrancadas, Cor.gelo),
+        ResultadoPortas.semConfirmacao => (t.portasSemConfirmacao, Cor.morno),
+        ResultadoPortas.naoEnviado => (t.portasFalhou, Cor.brasa),
+      };
     });
   }
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final pode = widget.c.ligado && !_aEnviar;
+    final c = widget.c;
+    final permitido = c.auto.config.fechoApp;
+    final pode = c.ligado && permitido && !_aEnviar;
+    final d = c.auto.carro;
+    final estado = d != null && d.temCan ? (d.trancado ? t.portasTrancadas : t.portasDestrancadas) : null;
+    final resultado = _resultado;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(t.portasTitulo, style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
-        const SizedBox(height: 10),
+        if (estado != null) ...[
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Icon(d!.trancado ? Icons.lock : Icons.lock_open, color: Cor.tinta, size: 18),
+              const SizedBox(width: 8),
+              Expanded(child: Text(estado, style: archivo(16, peso: 600))),
+            ],
+          ),
+        ],
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: permitido,
+          activeThumbColor: Cor.cabine,
+          activeTrackColor: Cor.tinta,
+          onChanged: (v) {
+            HapticFeedback.selectionClick();
+            setState(() => _resultado = null);
+            unawaited(c.permitirPortas(v));
+          },
+          title: Text(t.portasPermitir, style: archivo(16, peso: 550)),
+        ),
         Row(
           children: [
             Expanded(
@@ -321,11 +358,16 @@ class _PortasState extends State<_Portas> {
             ),
           ],
         ),
-        if (_resultado case (final texto, final cor)) ...[
+        // O resultado confirmado já aparece no estado, por cima: só se repete sem ele (por exemplo, ao trancar a ligação cai).
+        if (resultado case (final texto, final cor) when texto != estado) ...[
           const SizedBox(height: 10),
           Text(texto, style: archivo(15, largura: 95, peso: 550, cor: cor, altura: 1.35)),
         ],
         const SizedBox(height: 10),
+        if (!permitido) ...[
+          Text(t.portasDesligado, style: archivo(14, largura: 94, cor: Cor.tinta.withValues(alpha: 0.82), altura: 1.35)),
+          const SizedBox(height: 8),
+        ],
         Text(t.portasNota, style: archivo(13.5, largura: 92, cor: Cor.nevoa, altura: 1.35)),
       ],
     );

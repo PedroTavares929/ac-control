@@ -24,6 +24,10 @@ enum EstadoLigacao { semCarro, aProcurar, aLigar, ligado, trancado }
 
 enum TipoRegisto { app, painel, aviso, ligacao }
 
+/// O resultado de trancar ou destrancar: confirmado pelo estado das portas (ou, ao trancar, pela ligação a cair),
+/// escrito mas sem confirmação, ou não enviado.
+enum ResultadoPortas { confirmado, semConfirmacao, naoEnviado }
+
 class EntradaRegisto {
   const EntradaRegisto(this.hora, this.tipo, this.texto);
   final DateTime hora;
@@ -792,13 +796,45 @@ class Controlador extends ChangeNotifier {
   /// Ligado a um ESP32 sem o fecho central (firmware antigo): a app esconde as portas.
   bool get semPortas => ligado && !link.temPortas;
 
-  /// Tranca ou destranca as portas. true = a ordem foi para o ESP32.
-  /// Trancar corta a energia ao ESP32, por isso a ligação cai logo a seguir.
-  Future<bool> portas({required bool trancar}) async {
-    if (!ligado || !link.temPortas) return false;
+  /// Quanto se espera pelo estado das portas depois de trancar ou destrancar.
+  static const confirmacaoPortas = Duration(seconds: 4);
+
+  /// Tranca ou destranca as portas, só com "Permitir trancar e destrancar pela app" ligado (B0 bit 5 das automações:
+  /// desligado, o ESP32 ignora a ordem). O resultado confirma-se pelo "carro" (B5 bit 4, a porta do condutor, com CAN)
+  /// e não só pela escrita. Trancar corta a energia ao ESP32: a ligação a cair logo a seguir também confirma.
+  Future<ResultadoPortas> portas({required bool trancar}) async {
+    if (!ligado || !link.temPortas || !auto.config.fechoApp) return ResultadoPortas.naoEnviado;
     _log(TipoRegisto.app, trancar ? textos.regPortasTrancar : textos.regPortasDestrancar);
-    return trancar ? link.trancarPortas() : link.destrancarPortas();
+    final confirmado = Completer<void>();
+    void confirmar() {
+      if (!confirmado.isCompleted) confirmado.complete();
+    }
+
+    final subs = [
+      link.carro.listen((d) {
+        if (d.temCan && d.trancado == trancar) confirmar();
+      }),
+      link.ligacao.listen((l) {
+        if (trancar && l != Ligacao.ligado && l != Ligacao.aLigar) confirmar();
+      }),
+    ];
+    try {
+      final escrito = await (trancar ? link.trancarPortas() : link.destrancarPortas());
+      if (!escrito) return confirmado.isCompleted ? ResultadoPortas.confirmado : ResultadoPortas.naoEnviado;
+      final d = link.ultimoCarro;
+      if (d != null && d.temCan && d.trancado == trancar) confirmar(); // já estavam assim
+      return await confirmado.future
+          .then((_) => ResultadoPortas.confirmado)
+          .timeout(confirmacaoPortas, onTimeout: () => ResultadoPortas.semConfirmacao);
+    } finally {
+      for (final s in subs) {
+        unawaited(s.cancel());
+      }
+    }
   }
+
+  /// "Permitir trancar e destrancar pela app": grava no ESP32 pelo caminho das automações (`ed530006`).
+  Future<void> permitirPortas(bool sim) => auto.mudar(auto.config.copyWith(fechoApp: sim));
 
   Future<void> ligarClima() async {
     if (!ligado) return;

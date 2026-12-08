@@ -1256,6 +1256,17 @@ class AppLocalizationsPt extends AppLocalizations {
       'Trancar pela app arma o alarme. Destrancar pela app não o desarma: com o alarme armado, abrir uma porta dispara-o. Com o carro trancado o ESP32 não tem energia, por isso só funciona com o carro aberto.';
 
   @override
+  String get portasPermitir => 'Permitir trancar e destrancar pela app';
+
+  @override
+  String get portasDesligado =>
+      'Para trancar ou destrancar daqui, liga primeiro «Permitir trancar e destrancar pela app». Fica guardado no carro.';
+
+  @override
+  String get portasSemConfirmacao =>
+      'A ordem foi enviada, mas o carro não confirmou o estado das portas.';
+
+  @override
   String get regPortasTrancar => 'Trancar as portas';
 
   @override

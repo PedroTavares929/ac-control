@@ -16,6 +16,7 @@ class DadosCarro {
     this.porta = false,
     this.vidro = false,
     this.temCan = false,
+    this.trancado = false,
     this.aCorrer = const {},
     this.contador = 0,
   });
@@ -38,6 +39,9 @@ class DadosCarro {
 
   /// Houve tramas na CAN no último segundo.
   final bool temCan;
+
+  /// A porta do condutor está trancada (B5 bit 4, do 0x381). Sem dados, false: só vale com [temCan].
+  final bool trancado;
   final Set<ACorrer> aCorrer;
   final int contador;
 
@@ -56,6 +60,7 @@ class DadosCarro {
       porta: b[5] & 2 != 0,
       vidro: b[5] & 4 != 0,
       temCan: b[5] & 8 != 0,
+      trancado: b[5] & 16 != 0,
       aCorrer: {for (final a in ACorrer.values) if (b[6] & (1 << a.index) != 0) a},
       contador: b[7],
     );
@@ -71,7 +76,7 @@ class DadosCarro {
       agua == null ? 255 : (agua! + 40).clamp(0, 254),
       velocidade == null ? 255 : velocidade!.clamp(0, 254),
       b == null ? 255 : ((b[Lado.esq] ?? 0) & 7) | (((b[Lado.dir] ?? 0) & 7) << 3),
-      (motor ? 1 : 0) | (porta ? 2 : 0) | (vidro ? 4 : 0) | (temCan ? 8 : 0),
+      (motor ? 1 : 0) | (porta ? 2 : 0) | (vidro ? 4 : 0) | (temCan ? 8 : 0) | (trancado ? 16 : 0),
       aCorrer.fold(0, (v, a) => v | (1 << a.index)),
       contador & 0xFF,
     ];

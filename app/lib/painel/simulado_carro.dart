@@ -73,6 +73,7 @@ extension SimuladorCarro on PainelSimulado {
         porta: _porta,
         vidro: _vidro,
         temCan: true,
+        trancado: _portasTrancadas,
         aCorrer: _aCorrer,
         contador: _contadorCarro,
       );

@@ -34,7 +34,7 @@ abstract final class Cor {
 TextStyle archivo(double tamanho, {double largura = 100, double peso = 400, Color cor = Cor.tinta, double? altura}) =>
     TextStyle(
       fontFamily: 'Archivo',
-      fontFamilyFallback: const ['Roboto'],
+      fontFamilyFallback: const ['GolosText', 'Roboto'], // cirílico na Golos Text (a Archivo não o tem)
       fontSize: tamanho,
       height: altura,
       color: cor,

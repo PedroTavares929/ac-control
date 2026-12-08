@@ -31,6 +31,7 @@ Future<void> _fontes() async {
   final flutter = Platform.environment['FLUTTER_ROOT']!;
   final material = '$flutter/bin/cache/artifacts/material_fonts';
   await (FontLoader('Archivo')..addFont(ler('assets/fonts/Archivo.ttf'))).load();
+  await (FontLoader('GolosText')..addFont(ler('assets/fonts/GolosText.ttf'))).load();
   final roboto = FontLoader('Roboto');
   for (final n in ['Regular', 'Medium', 'Bold']) {
     roboto.addFont(ler('$material/Roboto-$n.ttf'));

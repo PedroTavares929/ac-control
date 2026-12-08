@@ -22,6 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 Future<void> carregarFontes() async {
   Future<ByteData> ler(String p) async => ByteData.sublistView(await File(p).readAsBytes());
   await (FontLoader('Archivo')..addFont(ler('assets/fonts/Archivo.ttf'))).load();
+  await (FontLoader('GolosText')..addFont(ler('assets/fonts/GolosText.ttf'))).load();
   final raiz = Platform.environment['FLUTTER_ROOT']!;
   final roboto = FontLoader('Roboto');
   for (final n in ['Regular', 'Medium', 'Bold']) {

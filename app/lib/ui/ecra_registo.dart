@@ -1,7 +1,9 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../controlo/controlador.dart';
 import '../l10n/textos.dart';
+import 'animacao/entrada_nova.dart';
 import 'tema.dart';
 
 /// O que a app pediu e o que o painel fez, do mais recente para o mais antigo.
@@ -38,12 +40,23 @@ class EcraRegisto extends StatelessWidget {
         else
           SliverList.builder(
             itemCount: r.length,
-            itemBuilder: (_, i) => _Linha(e: r[i]),
+            // Só as entradas que chegam com o ecrã já aberto aparecem animadas.
+            itemBuilder: (_, i) => EntradaNova(key: ObjectKey(r[i]), nova: _nova(r[i]), child: _Linha(e: r[i])),
           ),
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
       ],
     );
   }
+}
+
+/// As entradas já mostradas, para não voltarem a animar quando o scroll as recria.
+final _vistas = Expando<bool>();
+
+/// Nova = acabou de chegar (menos de 2 s) e ainda não foi mostrada.
+bool _nova(EntradaRegisto e) {
+  final nova = _vistas[e] == null && clock.now().difference(e.hora) < const Duration(seconds: 2);
+  _vistas[e] = true;
+  return nova;
 }
 
 class _Linha extends StatelessWidget {

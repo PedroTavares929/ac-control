@@ -73,6 +73,7 @@ class _ProgressoFichaState extends State<ProgressoFicha> with SingleTickerProvid
     final semAnim = semAnimacoes(context);
     // Por cima da ficha (a cor dela é opaca), translúcido e sem apanhar toques.
     return Stack(
+      clipBehavior: Clip.none,
       children: [
         widget.child,
         Positioned.fill(
@@ -105,14 +106,15 @@ class _ProgressoFichaState extends State<ProgressoFicha> with SingleTickerProvid
           ),
         ),
         Positioned(
-          top: 6,
-          right: 6,
+          // No canto, um pouco por fora, para não tapar o nome.
+          top: -5,
+          right: -5,
           child: IgnorePointer(
             child: AnimatedBuilder(
               animation: _visto,
               builder: (_, _) {
                 final v = _visto.value;
-                if (v == 0) return const SizedBox.shrink();
+                if (v == 0 || v == 1) return const SizedBox.shrink();
                 // Entra depressa com um pequeno salto, fica e apaga-se no fim.
                 final entrar = Curves.easeOutBack.transform((v / 0.18).clamp(0.0, 1.0));
                 final sair = 1 - ((v - 0.8) / 0.2).clamp(0.0, 1.0);

@@ -9,6 +9,7 @@ import 'package:climatronic/main.dart';
 import 'package:climatronic/painel/modelo.dart';
 import 'package:climatronic/painel/simulado.dart';
 import 'package:climatronic/ui/animacao/entrada_cabine.dart';
+import 'package:climatronic/ui/animacao/entrada_nova.dart';
 import 'package:climatronic/ui/animacao/numero_rolante.dart';
 import 'package:climatronic/ui/ecra_ligar.dart';
 import 'package:climatronic/ui/tema.dart';
@@ -92,8 +93,7 @@ void main() {
     await tester.pump();
     final condutor = find.byType(NumeroRolante).first;
     expect(find.descendant(of: condutor, matching: find.text(t.temp(antes + 1, Unidade.c))), findsOneWidget);
-    // As barras da ventilação e a risca do LED também chegam logo ao fim.
-    c.definir(Campo.ventilacao, 9);
+    // A risca do LED também chega logo ao fim.
     await tester.tap(find.text('ECON'));
     await tester.pump();
     expect(corDaRisca(tester, 'ECON'), Cor.tinta);
@@ -115,6 +115,26 @@ void main() {
     expect(find.descendant(of: condutor, matching: find.byType(ClipRect)), findsWidgets);
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.descendant(of: condutor, matching: find.text(t.temp(antes + 1, Unidade.c))), findsOneWidget);
+    await fechar(tester, c, sim);
+  });
+
+  testWidgets('o que acaba num separador escondido não se anima atrasado quando se abre', (tester) async {
+    final (c, sim) = await montar(tester);
+    // Um favorito aplicado no clima (o cartão dele está nos Favoritos) e entradas novas no registo.
+    c.aplicar(c.favoritos[1]);
+    for (var i = 0; i < 300 && c.progresso != null; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pump(const Duration(seconds: 10));
+    await tester.tap(find.text(t.navFavoritos));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.byIcon(Icons.check), findsNothing);
+    await tester.tap(find.text(t.navRegisto));
+    await tester.pump(const Duration(milliseconds: 50));
+    final abertas = tester.widgetList<SizeTransition>(find.descendant(of: find.byType(EntradaNova), matching: find.byType(SizeTransition)));
+    expect(abertas, isNotEmpty);
+    expect(abertas.every((s) => s.sizeFactor.value == 1), isTrue);
+    await tester.pump(const Duration(minutes: 11)); // o desembaciador de trás do simulador
     await fechar(tester, c, sim);
   });
 
@@ -210,6 +230,21 @@ void main() {
     await filme('8_ligar', [0, 100, 200, 300, 450, 600]);
     await tester.pump(const Duration(seconds: 3));
 
+    // 6a. Calor máximo: a ficha (a primeira, inteira) enche-se, a cor vai para brasa, o número para HI.
+    await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+    await tester.pump(const Duration(milliseconds: 300));
+    c.maxCalor();
+    await filme('9c_calor', [0, 80, 160, 300, 600, 1200, 2400]);
+    for (var i = 0; i < 300 && c.progresso != null; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await filme('9d_calor_fim', [0, 100, 300, 900, 1600]);
+    await tester.drag(find.byType(ListView).first, const Offset(0, 500));
+    await tester.pump(const Duration(milliseconds: 300));
+    await filme('9e_calor_cabine', [0]);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+    await tester.pump(const Duration(seconds: 2));
+
     // 6. Aplicar um favorito: a ficha enche-se e mostra o visto.
     await tester.drag(find.byType(ListView).first, const Offset(0, -500));
     await tester.pump(const Duration(milliseconds: 300));
@@ -230,6 +265,14 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     await filme('10b_fim', [0, 100, 300, 900, 1600]);
+    await tester.pump(const Duration(seconds: 2));
+
+    // 8. Registo: uma entrada nova a chegar com o ecrã aberto.
+    await tester.tap(find.text(t.navRegisto));
+    await tester.pump(const Duration(seconds: 1));
+    c.tecla(Kd.econ);
+    await filme('11_registo', [0, 60, 120, 200, 320, 500]);
+
     // O desembaciador de trás do simulador apaga-se sozinho ao fim de 10 min: deixa-o acabar.
     await tester.pump(const Duration(minutes: 11));
     await fechar(tester, c, sim);

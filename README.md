@@ -1,18 +1,87 @@
 # Climatronic do Audi A4 B7 (J255) → ESP32 por Bluetooth
 
-Engenharia inversa do painel do ar condicionado para o ler e comandar a partir do telemóvel, com um ESP32 ligado ao flat entre as duas placas do módulo. Este documento junta tudo o que foi medido, descodificado e desenhado. A versão interativa, com tabelas para preencher, é o `RELATORIO.html`: abre-o no browser depois de clonares o repositório.
+Um ESP32 ligado por dentro ao painel do ar condicionado lê o visor e carrega nos botões. Uma app Android comanda-o por Bluetooth.
+
+| | | |
+|:---:|:---:|:---:|
+| ![Ecrã do clima: condutor a 23,5 °C em tons quentes, passageiro a 18,0 °C em tons frios, ventilação 4 de 12 e os botões do ar](docs/img/app/clima.png) | ![Um valor a caminho: o ecrã já mostra 20,0 °C e, por baixo, "painel em 19,0"](docs/img/app/a_caminho.png) | ![Favoritos e a escolha "Quando ligas o motor"](docs/img/app/favoritos.png) |
+| Clima: cada lado com a cor da sua temperatura | Um valor a caminho: o ecrã mostra o pedido, o painel vai atrás | Favoritos e o que fazer quando o motor arranca |
+| ![Editor de favorito: nome e os grupos a guardar](docs/img/app/editor.png) | ![Folha do banco do condutor: níveis 0 a 6 e desligar sozinho](docs/img/app/banco.png) | ![Registo: o que a app pediu e o que mudou no painel, com a hora](docs/img/app/registo.png) |
+| Editor de favorito | Banco aquecido (só no modo simulado, por agora) | Registo |
+| ![Ecrã de ligação com o carro simulado e o ESP32 do painel](docs/img/app/ligar.png) | ![Simulador: trancar o carro, ligar o motor, falhas de leitura e botões à mão](docs/img/app/simulador.png) | ![Ecrã do clima em russo](docs/img/app/clima_ru.png) |
+| Ligação | Simulador (modo simulado) | Em russo |
+
+Também em inglês: [clima](docs/img/app/clima_en.png), [favoritos](docs/img/app/favoritos_en.png). Favoritos em russo: [aqui](docs/img/app/favoritos_ru.png).
+
+## O que faz
+- **Temperatura e ventilação:** − / + ou arrastar. O ecrã mostra logo o valor pedido e o ESP32 carrega no painel até o visor chegar lá.
+- **Todos os botões com luz:** distribuição do ar, recirculação, recirculação automática, ECON e desembaciadores, com os LEDs do próprio painel.
+- **AUTO:** um toque é um toque; manter ~3 s iguala os dois lados, como no carro.
+- **Atalhos:** calor máximo, frio máximo, igualar o passageiro ao condutor, ligar e desligar o Climatronic.
+- **Favoritos:** guardam só os grupos marcados (temperaturas, ventilação, ar e luzes, bancos) e aplicam-se com um toque.
+- **Quando ligas o motor:** o ESP32 aplica um favorito sozinho, uns segundos depois de o motor arrancar, mesmo sem o telemóvel. Sabe que o motor arrancou pelas rotações na rede CAN; sem CAN, não faz nada. Mexer num botão cancela.
+- **Registo:** o que a app pediu e o que mudou no painel, para afinar o ESP32.
+- **Modo simulado:** um painel falso que se porta como o verdadeiro, para experimentar sem o carro.
+- **Línguas:** português, inglês e russo. Segue a do telemóvel (outra qualquer dá inglês) ou escolhe-se no menu ⋮ → Idioma.
+- **Bancos aquecidos:** o desenho está pronto (secção 1), mas o ESP32 ainda não os comanda. Na app só funcionam no modo simulado.
 
 ## Índice
-1. [Montagem final](#1-montagem-final)
-2. [Botões: como estão ligados e onde soldar](#2-botões-como-estão-ligados-e-onde-soldar)
-3. [LEDs de estado e visor](#3-leds-de-estado-e-visor)
-4. [Flat e protocolo](#4-flat-e-protocolo)
-5. [Medições](#5-medições)
-6. [Montagem de teste e opções estudadas](#6-montagem-de-teste-e-opções-estudadas)
-7. [Chips](#7-chips)
-8. [Fotos](#8-fotos)
-9. [Ficheiros e datasheets](#9-ficheiros-e-datasheets)
-10. [Controlo](#10-controlo)
+- [Instalar](#instalar)
+- [Como funciona](#como-funciona)
+- Documentação do hardware:
+  1. [Montagem final](#1-montagem-final)
+  2. [Botões: como estão ligados e onde soldar](#2-botões-como-estão-ligados-e-onde-soldar)
+  3. [LEDs de estado e visor](#3-leds-de-estado-e-visor)
+  4. [Flat e protocolo](#4-flat-e-protocolo)
+  5. [Medições](#5-medições)
+  6. [Montagem de teste e opções estudadas](#6-montagem-de-teste-e-opções-estudadas)
+  7. [Chips](#7-chips)
+  8. [Fotos](#8-fotos)
+  9. [Ficheiros e datasheets](#9-ficheiros-e-datasheets)
+  10. [Controlo](#10-controlo)
+  11. [CAN (rede de conforto)](#11-can-rede-de-conforto)
+  12. [Bluetooth (BLE)](#12-bluetooth-ble)
+
+## Instalar
+**App (Android):** com o Flutter instalado e o telemóvel ligado por USB, com a depuração USB ativa:
+
+```sh
+cd app
+flutter build apk --release
+adb install -r build/app/outputs/flutter-apk/app-release.apk
+```
+
+Na primeira vez, a app pede a autorização "Dispositivos próximos" (para o Bluetooth). Sem o carro, escolhe o "Climatronic A4 (simulado)".
+
+**Firmware do ESP32:** com o `arduino-cli` e o core `esp32:esp32`, e o ESP32 ligado por USB (aparece como `/dev/ttyUSB*`):
+
+```sh
+bash work/esp32/gravar_esp32.sh
+```
+
+A função "Quando ligas o motor" precisa do firmware v11 e da ligação à rede CAN (secção 11).
+
+## Como funciona
+```
+painel do Climatronic  ←flat→  ESP32  ←BLE→  app no telemóvel
+                                  ↕
+                          rede CAN de conforto
+```
+
+- **Ler:** 5 divisores de resistências levam ao ESP32 os sinais do bus entre as duas placas do painel. O ESP32 decifra o visor (LC75854) e os LEDs (HEF4894BT) e monta o estado em 8 bytes.
+- **Carregar nos botões:** 8 PC817 fecham a matriz dos botões, como um dedo. O ESP32 mantém a tecla até o painel a ler 4 vezes (~0,26 s por toque).
+- **Falar com o telemóvel:** por BLE, com os mesmos bytes que usa no CAN (0x6E1 para o estado, 0x6E2 para as teclas). O protocolo está em [`docs/protocolo-ble.md`](docs/protocolo-ble.md).
+- **A app** (Flutter, pasta [`app/`](app/)) mostra o que o painel mostra e persegue os valores pedidos, toque a toque. O design está em [`docs/superpowers/specs/2026-12-07-app-flutter-design.md`](docs/superpowers/specs/2026-12-07-app-flutter-design.md).
+
+![ESP32 com 5 divisores de resistências na leitura, alimentado pelo C6 com díodo, e 8 PC817 nos pontos 46 a 53](docs/img/final_geral.png)
+
+As capturas acima são desenhadas pelo Flutter (`cd app && flutter test test_capturas/capturas_test.dart`, que as escreve em `app/build/capturas/`).
+
+---
+
+# Documentação do hardware
+
+Engenharia inversa do painel do ar condicionado para o ler e comandar a partir do telemóvel, com um ESP32 ligado ao flat entre as duas placas do módulo. Esta parte junta tudo o que foi medido, descodificado e desenhado, incluindo a montagem de teste e as opções que ficaram pelo caminho. A versão interativa, com tabelas para preencher, é o `RELATORIO.html`: abre-o no browser depois de clonares o repositório.
 
 ---
 

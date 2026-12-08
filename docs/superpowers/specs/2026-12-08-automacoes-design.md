@@ -49,7 +49,7 @@ Ainda no mesmo serviço `ed530001-…`:
 | B2 | água do motor em °C + 40; 255 = sem dados |
 | B3 | velocidade em km/h (até 254); 255 = sem dados |
 | B4 | bancos tal como no 0x3E3 B3 (bits 0–2 condutor, 3–5 passageiro); 255 = sem dados |
-| B5 | bits: 0 motor a trabalhar, 1 alguma porta aberta, 2 algum vidro aberto, 3 há CAN (tramas no último segundo) |
+| B5 | bits: 0 motor a trabalhar, 1 alguma porta aberta, 2 algum vidro aberto, 3 há CAN (tramas no último segundo), 4 porta do condutor trancada (0x381 B0 bit 1; 0 sem dados) |
 | B6 | automações a correr: 0 arranque, 1 aquecimento à espera do motor, 2 desembaciador automático, 3 compressor pausado por porta/vidro, 4 a arejar |
 | B7 | contador |
 
@@ -57,7 +57,7 @@ Ainda no mesmo serviço `ed530001-…`:
 
 | Byte | Conteúdo | Por omissão |
 |---|---|---|
-| B0 | ligadas, por bit: 0 aquecimento à espera do motor, 1 desembaciador automático, 2 pausar o compressor com porta/vidro aberto, 3 favorito pela temperatura, 4 arejar | 0 (todas desligadas) |
+| B0 | ligadas, por bit: 0 aquecimento à espera do motor, 1 desembaciador automático, 2 pausar o compressor com porta/vidro aberto, 3 favorito pela temperatura, 4 arejar, 5 permitir trancar e destrancar pela app e pelo CAN (não é uma automação; ver abaixo) | 0 (todas desligadas) |
 | B1 | aquecimento: água a partir da qual liberta, em °C | 60 |
 | B2 | desembaciador: exterior abaixo disto, em °C + 50 | 55 (5 °C) |
 | B3 | desembaciador: duração, em min (1–30) | 10 |
@@ -65,6 +65,10 @@ Ainda no mesmo serviço `ed530001-…`:
 | B5 | temperatura: interior abaixo disto usa o favorito "frio", em °C + 50 | 62 (12 °C) |
 | B6 | temperatura: interior acima disto usa o favorito "quente", em °C + 50 | 78 (28 °C) |
 | B7 | arejar: interior acima disto, em °C + 50 | 85 (35 °C) |
+
+**Segunda revisão (2026-12-08), acordado com o dono:**
+- **B0 bit 5 das automações:** "permitir trancar e destrancar pela app e pelo CAN", desligado por omissão. Com ele a 0, o ESP32 ignora `[0, 3]` / `[0, 4]` e escreve na série `# FECHO recusado: desligado nas definições`. A normalização passa de `& 0x1F` a `& 0x3F`.
+- **B5 bit 4 do "carro":** porta do condutor trancada, do 0x381 B0 bit 1 ("Porta do condutor trancada", confirmado em `sinais-2026-11-06.json`). Sem dados do 0x381, 0; o bit 3 ("há CAN") diz se se pode confiar. A app confirma o trancar e o destrancar por aqui.
 
 **`ed530007` "arranque frio"** e **`ed530008` "arranque quente"** (ler e escrever, 8 bytes cada): o mesmo formato do arranque (`ed530004`), que passa a ser o "normal".
 
@@ -75,7 +79,7 @@ Ainda no mesmo serviço `ed530001-…`:
 Tudo corre num gestor único, sem Arduino (`automacoes.h`), testado no PC como o `arranque.h`. Regras comuns:
 - **Ordem ao ligar o motor:** primeiro o arranque, depois as outras automações.
 - **Quem conduz manda:** uma tecla carregada à mão, ou um comando da app ou da CAN, pára todas as automações até o motor ser desligado e ligado outra vez.
-- **Ventilação:** nunca Vent. − no nível 1 (a mesma guarda do arranque). Um Vent. − por mostrar esquece-se com o motor parado 3 s ou com o visor 10 s sem mudar.
+- **Ventilação:** nunca Vent. − no nível 1 (a mesma guarda do arranque). Um Vent. − por mostrar esquece-se com o motor parado 3 s ou com um visor (blocos 0x42) escrito 10 s depois do último Vent. − e ainda parado; os LEDs não contam (segunda revisão).
 - **Sem dados:** sem dados recentes do sinal de que precisa (por exemplo, a água), a automação não começa. A meio, acaba o que estiver a fazer.
 
 As automações:
@@ -98,6 +102,13 @@ As automações:
    - **o ECON que ela acendeu é dela até o ver apagado:** também volta a carregar sem dados de uma porta há 5 s, ao fim de 15 min de pausa (e não pausa mais nesse arranque) e com o motor parado; se o toque falhar, tenta outra vez (até 3 vezes, 5 s entre elas);
    - **tecla à mão:** se não for o ECON, a automação pára, mas antes repõe o ECON uma vez;
    - **sem energia:** guarda em NVS que o ECON ficou aceso por ela e, no arranque do motor seguinte, se continuar aceso, repõe-no antes do resto.
+
+   Segunda revisão (2026-12-08):
+   - só pausa com as rotações de agora ≥ 400 rpm e o ECON conhecido (painel acordado, Climatronic ligado, LEDs acesos) e apagado;
+   - uma pausa interrompida fica com a marca, por precaução;
+   - "ECON apagado" só com os LEDs de depois do último toque no ECON;
+   - a pausa e a reposição nunca carregam em "ligar": com o Climatronic desligado, a reposição desiste (a marca fica);
+   - a marca só se dá por gravada na NVS com sucesso.
 
 Série: `# AUTO …` com o que faz e porque pára; o comando `u` mostra a configuração e os sinais.
 

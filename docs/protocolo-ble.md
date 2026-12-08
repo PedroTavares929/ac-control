@@ -53,8 +53,8 @@ Exemplo: `2B FE 05 05 03 07 00 00` = condutor 21,5 °C, passageiro HI, ventilaç
 | 0 | toque: o ESP32 mantém a tecla até o painel a ler 4 vezes (80–120 ms) e espera 200 ms antes da seguinte |
 | 1 | manter: tecla carregada até chegar uma ação 2, no máximo 5 s |
 | 2 | largar: larga o "manter" pedido antes (o KD é ignorado) |
-| 3 | com KD = 0: **trancar** as portas (fecho central, firmware v12) |
-| 4 | com KD = 0: **destrancar** as portas (fecho central, firmware v12) |
+| 3 | com KD = 0: **trancar** as portas (fecho central, firmware v12; só com o bit 5 das automações ligado) |
+| 4 | com KD = 0: **destrancar** as portas (fecho central, firmware v12; só com o bit 5 das automações ligado) |
 
 | KD | Tecla | KD | Tecla |
 |---|---|---|---|
@@ -70,11 +70,14 @@ Exemplo: `2B FE 05 05 03 07 00 00` = condutor 21,5 °C, passageiro HI, ventilaç
 - **Ritmo:** ~0,3 s por toque (medido no carro por BLE: 17 toques em 4,9 s). A fila tem 16 toques e os que chegam com ela cheia são ignorados. A app não precisa de esperar entre escritas.
 - **Manter AUTO ~3 s** iguala os dois lados.
 - **Ligação a cair:** se cair a meio de um "manter", o ESP32 larga a tecla logo.
-- **Comandos inválidos:** uma ação fora de 0–4, um KD fora da tabela, ou as ações 3 e 4 com um KD que não seja 0, são ignorados.
+- **Comandos inválidos:** uma ação fora de 0–4, um KD fora da tabela (nas ações 0 e 1), ou as ações 3 e 4 com um KD que não seja 0, são ignorados: não carregam em nada e não param o arranque nem as automações (série: `# comando ignorado (invalido): …`). Na ação 2 o KD não conta.
 
 ### Fecho central: `[0, 3]` trancar, `[0, 4]` destrancar (firmware v12)
 
 O mesmo pelo CAN 0x6E2 (`00 03` e `00 04`). O ESP32 manda a ordem do módulo de conforto às portas, na trama **0x291** (DLC 4): `00 55 04 00` tranca e `00 AA 08 00` destranca (testadas no carro).
+
+- **Desligado por omissão:** só funciona com o **bit 5 do B0 das automações** (`ed530006`, CAN 0x6E5) a 1, "permitir trancar e destrancar pela app e pelo CAN". Com ele a 0, o ESP32 ignora o pedido e escreve na série `# FECHO recusado: desligado nas definições`. A escrita BLE do comando resulta na mesma, por isso a app confirma pelo estado (`ed530005` B5 bit 4) e não pela escrita.
+- **Confirmar:** o B5 bit 4 do "carro" diz se a porta do condutor está trancada (0x381 B0 bit 1), quando o bit 3 ("há CAN") está a 1. Depois de trancar, a ligação pode cair antes do aviso (o ESP32 fica sem energia).
 
 - **Alarme:** trancar assim **arma o alarme**. Destrancar assim **não o desarma**: abrir uma porta depois dispara-o. Para entrar com o alarme armado, usa a chave ou o comando.
 - **Só com o ESP32 ligado,** ou seja, com o carro aberto (o ESP32 vive dos 5 V do painel). Depois de trancar, o ESP32 pode ficar sem energia e a app perde a ligação: **não contes com a app para voltar a destrancar.**
@@ -82,6 +85,7 @@ O mesmo pelo CAN 0x6E2 (`00 03` e `00 04`). O ESP32 manda a ordem do módulo de 
 - **Um pedido de cada vez:** se chegar outro durante a rajada, o novo substitui o anterior e começa do princípio.
 - **Não é uma tecla do painel:** não cancela o arranque nem as automações.
 - **Série:** `# FECHO trancar: 20 tramas enviadas` (e os erros, se os houver).
+- **Bus-off:** se a rede recusar as tramas e o controlador CAN do ESP32 entrar em bus-off, o ESP32 desinstala o driver e volta a instalá-lo no modo em que estava (sem reiniciar). Se falhar, tenta outra vez a cada 3 s. Série: `# CAN BUS-OFF: a reinstalar o driver` e `# CAN … (antes: BUS-OFF)`; o `cs` mostra os bus-offs e as reinstalações.
 
 ## Arranque: configuração ao ligar o motor (firmware v11)
 
@@ -131,12 +135,13 @@ Avisa quando B0–B6 mudam, no máximo 2 vezes por segundo, e a cada 5 s mesmo s
 | B2 | água do motor em °C + 40 (0x353 B3 × 0,75 − 48, **escala a confirmar**); 255 = sem dados |
 | B3 | velocidade em km/h, até 254 (0x351 bits 9–23 × 0,01); 255 = sem dados |
 | B4 | bancos aquecidos, como no 0x3E3 B3 (bits 0–2 condutor, 3–5 passageiro); 255 = sem dados |
-| B5 | bits: 0 motor a trabalhar, 1 alguma porta aberta, 2 algum vidro aberto, 3 há CAN (tramas no último segundo) |
+| B5 | bits: 0 motor a trabalhar, 1 alguma porta aberta, 2 algum vidro aberto, 3 há CAN (tramas no último segundo), 4 porta do condutor trancada |
 | B6 | a correr: 0 arranque, 1 aquecimento à espera do motor, 2 desembaciador automático, 3 compressor pausado por porta/vidro, 4 a arejar |
 | B7 | contador: soma 1 a cada aviso |
 
 - **Sem dados:** sem trama há 1 s (o 0x3E3, que vem a ~800 ms, há 3 s).
 - **Portas:** B0 bit 0 do 0x381 (condutor), 0x3B5 (pendura), 0x4B9 (trás esquerda) e 0x4BD (trás direita).
+- **Trancado** (B5 bit 4, firmware v12): B0 bit 1 do 0x381, "Porta do condutor trancada" (`AUDI-A4-B6-DASHBOARD/viewer/src/panels/signals/sinais-2026-11-06.json`, confirmado). Sem trama do 0x381 há 1 s, fica a 0: só vale com o bit 3 ("há CAN") a 1. As outras portas não contam (a de trás esquerda pode ficar trancada depois de destrancar pela app, `CARRO.md`).
 - **Vidros:** o B2 dessas tramas é a abertura × 0,5 %. Com histerese: aberto com B2 acima de 10 (5 %), fechado com B2 de 2 ou menos (1 %); entre os dois fica como estava. **A confirmar no carro**, com o comando `u` (mostra o B2 em bruto).
 
 ### Automações: `ed530006` (ler e escrever)
@@ -145,7 +150,7 @@ Guardadas na memória, normalizadas e gravadas como o arranque: o que se lê é 
 
 | Byte | Conteúdo | Por omissão | Normalização |
 |---|---|---|---|
-| B0 | ligadas, por bit: 0 aquecimento à espera do motor, 1 desembaciador automático, 2 pausar o compressor com porta/vidro aberto, 3 favorito pela temperatura, 4 arejar | 0 | bits 5–7 a 0 |
+| B0 | ligadas, por bit: 0 aquecimento à espera do motor, 1 desembaciador automático, 2 pausar o compressor com porta/vidro aberto, 3 favorito pela temperatura, 4 arejar, 5 permitir trancar e destrancar pela app e pelo CAN (ver "Fecho central") | 0 | bits 6–7 a 0 |
 | B1 | aquecimento: água a partir da qual liberta, em °C | 60 | 20–110 |
 | B2 | desembaciador: exterior abaixo disto, em °C + 50 | 55 (5 °C) | 0–100 |
 | B3 | desembaciador: duração em minutos | 10 | 1–30 |
@@ -160,9 +165,9 @@ Guardadas na memória, normalizadas e gravadas como o arranque: o que se lê é 
 ### O que o ESP32 faz
 
 - **Ordem ao ligar o motor:** primeiro arejar (se for o caso), depois o arranque, depois as outras.
-- **Quem conduz manda:** uma tecla à mão, ou um comando de tecla (BLE 0x0003, CAN 0x6E2 ou os comandos série `p` e `h`), pára o arranque e todas as automações até o motor estar parado 3 s e voltar a ligar. O trancar e o destrancar não contam.
+- **Quem conduz manda:** uma tecla à mão, ou um comando de tecla (BLE 0x0003, CAN 0x6E2 ou os comandos série `p` e `h`), pára o arranque e todas as automações até o motor estar parado 3 s e voltar a ligar. O trancar, o destrancar e os comandos inválidos não contam.
 - **Sem CAN:** nada começa. O que está a meio acaba (por exemplo, o desembaciador desliga-se no fim do tempo).
-- **Ventilação:** a mesma guarda do arranque, partilhada: nunca Vent. − no nível 1. Um Vent. − que o visor ainda não mostrou esquece-se com o motor parado 3 s ou com o visor 10 s sem mudar (não passa para a viagem seguinte).
+- **Ventilação:** a mesma guarda do arranque, partilhada: nunca Vent. − no nível 1. Um Vent. − que o visor ainda não mostrou esquece-se com o motor parado 3 s, ou quando chega um visor (os blocos 0x42) escrito 10 s ou mais depois do último Vent. − e da última mudança, ainda com a mesma ventilação (não passa para a viagem seguinte). Os LEDs não contam: com o visor calado, não esquece.
 
 1. **Favorito pela temperatura** (bit 3): no disparo do arranque, com o interior < B5 usa o frio, com o interior > B6 usa o quente, senão o normal. Sem temperatura interior, usa o normal. Se o escolhido estiver em "não fazer nada", não faz nada.
 2. **Arejar** (bit 4): ao ligar o motor, com o interior > B7, põe a ventilação no 12 manual, a recirculação desligada e o ECON apagado. O arranque fica à espera até passarem 90 s, ou até a velocidade passar de 20 km/h com os quatro vidros fechados.
@@ -176,6 +181,13 @@ Guardadas na memória, normalizadas e gravadas como o arranque: o que se lê é 
    - se o toque falhar, tenta outra vez, no máximo 3 vezes, com 5 s entre elas.
 
    Quem conduz manda: se carregar no ECON, a automação deixa-o como está. Se carregar noutra tecla, a automação pára, mas antes repõe o ECON uma vez. Se o ESP32 perder a energia com o ECON aceso por ela, guarda isso na memória e repõe-no no arranque do motor seguinte, antes do arranque e das outras automações.
+
+   Segunda revisão (2026-12-08):
+   - só pausa com as rotações **de agora** acima de 400 rpm (não nos 3 s em que o motor ainda conta como ligado) e com o ECON **conhecido** e apagado: painel acordado, Climatronic ligado e algum LED aceso (com a ignição desligada o painel apaga os LEDs todos);
+   - uma pausa interrompida (tecla à mão, motor parado) fica com a marca, por precaução: o LED decide depois se é preciso repor;
+   - "ECON apagado" só vale com os LEDs de depois do último toque no ECON (2,5 s depois dele): um LED velho não larga a marca;
+   - a pausa e a reposição **nunca ligam o Climatronic**: se quem conduz o desligou, a reposição desiste e a marca fica para o arranque seguinte;
+   - a marca só se dá por gravada na memória com sucesso; com erro, o ESP32 tenta outra vez 5 s depois.
 
 ### CAN
 

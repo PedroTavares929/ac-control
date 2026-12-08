@@ -141,7 +141,7 @@ class EstadoPainel {
   /// Campos que ainda não tiveram nenhuma leitura certa nesta ligação (o ecrã mostra "—").
   final Set<Campo> semLeitura;
 
-  /// O ESP32 está a aplicar a configuração ao destrancar (ou à espera de a aplicar).
+  /// O ESP32 está a aplicar a configuração ao ligar o motor (ou à espera de a aplicar).
   final bool arranque;
 
   /// Sem bancos aquecidos (o ESP32 ainda não tem esse hardware): o mapa vem vazio.

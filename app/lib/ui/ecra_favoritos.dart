@@ -48,15 +48,15 @@ class EcraFavoritos extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 30),
-        _QuandoDestrancas(c: c),
+        _AoLigarMotor(c: c),
       ],
     );
   }
 }
 
-/// O que o ESP32 faz sozinho quando o carro destranca: nada, ou aplicar um favorito.
-class _QuandoDestrancas extends StatelessWidget {
-  const _QuandoDestrancas({required this.c});
+/// O que o ESP32 faz sozinho quando o motor arranca: nada, ou aplicar um favorito.
+class _AoLigarMotor extends StatelessWidget {
+  const _AoLigarMotor({required this.c});
 
   final Controlador c;
 
@@ -64,7 +64,7 @@ class _QuandoDestrancas extends StatelessWidget {
   Widget build(BuildContext context) {
     final nada = c.arranqueId == null;
     final (estado, corEstado) = !c.arranqueSuportado && c.ligado
-        ? ('O ESP32 ligado ainda não tem esta função: precisa do firmware v10.', Cor.brasa)
+        ? ('O ESP32 ligado ainda não tem esta função: precisa do firmware v11.', Cor.brasa)
         : c.arranquePorEnviar
             ? ('Vai para o carro na próxima vez que a app ligar.', Cor.nevoa)
             : c.arranqueNoCarro != null
@@ -73,10 +73,11 @@ class _QuandoDestrancas extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Quando destrancas o carro', style: archivo(17, largura: 100, peso: 650)),
+        Text('Quando ligas o motor', style: archivo(17, largura: 100, peso: 650)),
         const SizedBox(height: 4),
-        Text('O próprio carro aplica isto sozinho, mesmo sem o telemóvel: espera uns segundos depois de o painel '
-            'acordar. Mexer num botão cancela.', style: archivo(14.5, largura: 95, cor: Cor.nevoa, altura: 1.35)),
+        Text('O próprio carro aplica isto sozinho, mesmo sem o telemóvel, uns segundos depois de o motor arrancar. '
+            'Sabe que o motor arrancou pela rede CAN; sem ela, não faz nada. Mexer num botão cancela.',
+            style: archivo(14.5, largura: 95, cor: Cor.nevoa, altura: 1.35)),
         const SizedBox(height: 8),
         RadioGroup<String?>(
           groupValue: c.arranqueId,
@@ -91,7 +92,7 @@ class _QuandoDestrancas extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        Text('Esperar depois de o painel acordar', style: archivo(14, largura: 90, peso: 500, cor: Cor.nevoa)),
+        Text('Esperar depois de o motor arrancar', style: archivo(14, largura: 90, peso: 500, cor: Cor.nevoa)),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -162,7 +163,7 @@ class _Cartao extends StatelessWidget {
                             Flexible(child: Text(f.nome, style: archivo(17, peso: 650))),
                             if (aoLigar) ...[
                               const SizedBox(width: 8),
-                              Text('ao destrancar', style: archivo(12.5, largura: 90, cor: Cor.gelo)),
+                              Text('ao ligar o motor', style: archivo(12.5, largura: 90, cor: Cor.gelo)),
                             ],
                           ],
                         ),

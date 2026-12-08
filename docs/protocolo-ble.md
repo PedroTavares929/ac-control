@@ -16,7 +16,7 @@ Firmware: `work/esp32/ccb_sniffer/` (v9). Teste a partir do PC: `work/esp32/ble_
 | Serviço | `ed530001-f1ff-4df1-8bca-b6c42a874431` | |
 | Estado | `ed530002-f1ff-4df1-8bca-b6c42a874431` | ler, avisar (notify) |
 | Comando | `ed530003-f1ff-4df1-8bca-b6c42a874431` | escrever, com ou sem resposta |
-| Arranque | `ed530004-f1ff-4df1-8bca-b6c42a874431` | ler, escrever (8 bytes; firmware v10) |
+| Arranque | `ed530004-f1ff-4df1-8bca-b6c42a874431` | ler, escrever (8 bytes; firmware v10, motor na v11) |
 
 Depois de ligar, lê o estado uma vez e ativa os avisos. O MTU por omissão chega, porque nada passa de 8 bytes.
 
@@ -66,9 +66,14 @@ Exemplo: `2B FE 05 05 03 07 00 00` = condutor 21,5 °C, passageiro HI, ventilaç
 - **Ligação a cair:** se cair a meio de um "manter", o ESP32 larga a tecla logo.
 - **Comandos inválidos:** uma ação fora de 0–2 ou um KD fora da tabela são ignorados.
 
-## Arranque: configuração ao destrancar (firmware v10)
+## Arranque: configuração ao ligar o motor (firmware v11)
 
-O ESP32 guarda 8 bytes na memória (não se perdem sem energia). Quando o visor acorda (o ESP32 arranca com o carro destrancado, ou o visor sai do repouso) e as duas temperaturas se leem, espera B7 segundos e carrega nas teclas até o painel ficar assim.
+O ESP32 guarda 8 bytes na memória (não se perdem sem energia). Quando o **motor arranca** e as duas temperaturas se leem no visor, espera B7 segundos e carrega nas teclas até o painel ficar assim.
+
+- **Motor ligado:** rotações acima de 400 rpm durante 2 s seguidos. As rotações vêm da CAN de conforto: 0x353, B1–B2 little-endian × 0,25 rpm (`AUDI-A4-B6-DASHBOARD/docs/CARRO.md`).
+- **Volta a estar pronto:** com o motor abaixo de 100 rpm 3 s seguidos. É uma vez por arranque do motor.
+- **Sem CAN** (nenhum 0x353 no último segundo): o arranque não dispara. Se a CAN se perder a meio, o que estiver a correr acaba na mesma. Nada no resto do ESP32 depende da CAN.
+- **Firmware v10:** disparava com o visor a acordar. A v11 já não o faz, porque o painel pode ter 5 V só por destrancar.
 
 | Byte | Conteúdo |
 |---|---|
@@ -78,7 +83,7 @@ O ESP32 guarda 8 bytes na memória (não se perdem sem energia). Quando o visor 
 | B4 | LEDs a mexer, com os bits do B3 do estado (1 desemb. trás, 2 pés, 3 cara, 4 para-brisas, 5 desemb. frente, 6 recirc. automática, 7 ECON; o bit 0 não se usa) |
 | B5 | valor desses LEDs (1 = aceso) |
 | B6 | bit 0: mexer na recirculação; bit 1: valor |
-| B7 | espera em segundos (5–60; 0 vale 10) |
+| B7 | espera em segundos depois de o motor arrancar (5–60; 0 vale 10) |
 
 - **Ordem:**
   1. ligar o Climatronic (AUTO se B3 = 0, senão Vent. +);
@@ -87,7 +92,8 @@ O ESP32 guarda 8 bytes na memória (não se perdem sem energia). Quando o visor 
   4. sair do AUTO, se a ventilação for manual;
   5. temperaturas e ventilação, um toque de cada vez à espera do visor.
 - **Ventilação:** nunca Vent. − no nível 1. Só carrega no Vent. − se, mesmo com todos os Vent. − ainda por aparecer no visor, o painel estiver no 2 ou acima.
-- **Desiste:** com uma tecla carregada à mão, com um comando (BLE 0x0003 ou CAN 0x6E2), com o visor a apagar, ou ao fim de 40 s a aplicar.
+- **Desiste:** com uma tecla carregada à mão, com um comando (BLE 0x0003 ou CAN 0x6E2), com o motor parado 3 s, com o visor a apagar, ou ao fim de 40 s a aplicar.
+- **A série:** mostra `# ARRANQUE …` e, no comando `a`, se o motor está "a trabalhar", "parado" ou "sem CAN".
 - **Ver:** a série mostra `# ARRANQUE …`; o comando `a` mostra a configuração.
 - **CAN:**
   - **0x6E3:** com DLC 8, grava os mesmos 8 bytes; com DLC 0, é só um pedido.

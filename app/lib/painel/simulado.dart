@@ -174,7 +174,7 @@ class PainelSimulado implements PainelLink {
     final fim = clock.now().add(const Duration(seconds: 40));
     final tent = <String, int>{};
     bool tenta(String k) => (tent[k] = (tent[k] ?? 0) + 1) <= 2;
-    while (id == _arranqueId && !_trancado && clock.now().isBefore(fim)) {
+    while (id == _arranqueId && !_trancado && _motor && clock.now().isBefore(fim)) {
       final kd = _proximaArranque(a, tenta);
       if (kd == 0) break;
       await Future<void>.delayed(Duration(milliseconds: 80 + _rnd.nextInt(41)));
@@ -226,17 +226,29 @@ class PainelSimulado implements PainelLink {
   void trancar() {
     _trancado = true;
     _cancelarArranque();
+    _motor = false;
     if (_ligadoApp) {
       _cair();
       _ligacao.add(Ligacao.perdida);
     }
   }
 
-  /// O carro destranca: o painel e o ESP32 acordam, e o ESP32 aplica a configuração ao destrancar.
-  void destrancar() {
-    if (!_trancado) return;
-    _trancado = false;
+  void destrancar() => _trancado = false;
+
+  // Motor (no carro, o ESP32 lê as rotações na CAN 0x353): ligar aplica a configuração de arranque.
+  bool _motor = true;
+  bool get motor => _motor;
+
+  void ligarMotor() {
+    if (_motor || _trancado) return;
+    _motor = true;
     unawaited(_correrArranque());
+  }
+
+  void desligarMotor() {
+    if (!_motor) return;
+    _motor = false;
+    _cancelarArranque();
   }
 
   /// Alguém carrega num botão do painel com a mão (cancela o arranque, como no ESP32).

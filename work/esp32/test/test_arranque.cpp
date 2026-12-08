@@ -1,4 +1,4 @@
-// Teste em PC da configuração ao destrancar (arranque.h), contra um painel de mentira.
+// Teste em PC da configuração ao ligar o motor (arranque.h), contra um painel de mentira.
 // Compilar (em work/esp32): g++ -std=c++17 -Wall -I ccb_sniffer -o <pasta temporária>/t test/test_arranque.cpp
 #include <cstdio>
 #include <cstring>
@@ -25,6 +25,7 @@ static const uint16_t AUTO = P(1) | P(4), DIST = P(6) | P(7) | P(8);
 struct Painel {
   ClimaEstado c;
   bool lerToques = true;
+  int rpm = 800;                                  // rotações na CAN; −1 = sem CAN
   uint32_t atrasoVent = 0;
   uint16_t ledsReais = 0;
   int ventReal = 0; uint32_t ventMudaEm = 0;
@@ -84,7 +85,7 @@ static std::vector<std::pair<uint32_t, int>> correr(MaquinaArranque &m, Painel &
   std::vector<std::pair<uint32_t, int>> teclas;
   for (uint32_t fim = ms + dur; ms < fim; ms += 20) {
     p.tick(ms);
-    int kd = m.passo(p.c, ms, p.filaVazia(ms));
+    int kd = m.passo(p.c, ms, p.filaVazia(ms), p.rpm);
     if (kd) { p.fila.push_back(kd); teclas.push_back({ms, kd}); }
   }
   return teclas;
@@ -123,7 +124,8 @@ static void espera_curta() {
   auto m = nova(cfg(12, 255, 255, 0, 0, 0, 5));
   Painel p; uint32_t ms = 1000;
   auto t = correr(m, p, ms, 20000);
-  VER(!t.empty() && t.front().first >= 6000 && t.front().first < 7000, "espera de 5 s (primeira tecla aos %u ms)",
+  // 2 s para dar o motor como ligado + 5 s de espera.
+  VER(!t.empty() && t.front().first >= 8000 && t.front().first < 9000, "espera de 5 s (primeira tecla aos %u ms)",
       t.empty() ? 0 : t.front().first);
 }
 
@@ -199,16 +201,79 @@ static void leitura_255_nao_rearma() {
   VER(t.empty() && !m.emCurso(), "um 255 a meio não volta a aplicar");
 }
 
-static void repouso_rearma() {
+static void motor_parado_rearma() {
   auto m = nova(cfg(12, 255, 255));
   Painel p; uint32_t ms = 1000;
   correr(m, p, ms, 30000);
   p.c.esq = 3;
-  p.c.repouso = true;                              // carro trancado
-  correr(m, p, ms, 2000);
-  p.c.repouso = false;                             // destrancado
+  p.rpm = 0;                                       // motor desligado, ignição ligada
+  correr(m, p, ms, 4000);
+  VER(p.c.esq == 3, "com o motor parado não aplica");
+  p.rpm = 800;                                     // volta a ligar
   correr(m, p, ms, 30000);
-  VER(p.c.esq == 12, "voltou a aplicar depois do repouso (está %d)", p.c.esq);
+  VER(p.c.esq == 12, "voltou a aplicar no arranque seguinte (está %d)", p.c.esq);
+}
+
+static void motor_parado_pouco_tempo_nao_rearma() {
+  auto m = nova(cfg(12, 255, 255));
+  Painel p; uint32_t ms = 1000;
+  correr(m, p, ms, 30000);
+  p.c.esq = 3;
+  p.rpm = 0;
+  correr(m, p, ms, 2000);                          // menos de 3 s parado (ex.: o motor foi abaixo e voltou logo)
+  p.rpm = 800;
+  correr(m, p, ms, 30000);
+  VER(p.c.esq == 3, "não volta a aplicar (está %d)", p.c.esq);
+}
+
+static void sem_can_nao_faz_nada() {
+  auto m = nova(cfg(20, 20, 0));
+  Painel p; p.rpm = -1;
+  uint32_t ms = 1000;
+  auto t = correr(m, p, ms, 60000);
+  VER(t.empty() && !m.emCurso(), "sem CAN não aplica (%zu teclas)", t.size());
+}
+
+static void ignicao_sem_motor_nao_aplica() {
+  auto m = nova(cfg(20, 20, 0));
+  Painel p; p.rpm = 0;
+  uint32_t ms = 1000;
+  auto t = correr(m, p, ms, 60000);
+  VER(t.empty(), "só com a ignição não aplica");
+}
+
+static void arranque_do_motor() {
+  auto m = nova(cfg(20, 255, 255));
+  Painel p; p.rpm = 0;
+  uint32_t ms = 1000;
+  correr(m, p, ms, 5000);                          // ignição ligada
+  p.rpm = 250;                                     // motor de arranque
+  auto t = correr(m, p, ms, 1000);
+  VER(t.empty(), "o motor de arranque não conta");
+  p.rpm = 780;                                     // a trabalhar (aos 7000 ms)
+  t = correr(m, p, ms, 30000);
+  VER(!t.empty() && t.front().first >= 7000 + 2000 + 10000, "2 s + 10 s depois de ligar (foi aos %u ms)",
+      t.empty() ? 0 : t.front().first);
+  VER(p.c.esq == 20, "aplicado (%d)", p.c.esq);
+}
+
+static void motor_desliga_a_meio_cancela() {
+  auto m = nova(cfg(20, 20, 255));
+  Painel p; uint32_t ms = 1000;
+  correr(m, p, ms, 13500);                         // a aplicar
+  VER(m.emCurso(), "está a aplicar");
+  p.rpm = 0;
+  correr(m, p, ms, 4000);
+  VER(!m.emCurso() && noRegisto("motor desligado"), "cancelado com o motor desligado");
+}
+
+static void can_some_a_meio_continua() {
+  auto m = nova(cfg(20, 20, 255));
+  Painel p; uint32_t ms = 1000;
+  correr(m, p, ms, 13500);
+  p.rpm = -1;                                      // a CAN deixa de chegar: não bloqueia nem cancela
+  correr(m, p, ms, 40000);
+  VER(p.c.esq == 20 && p.c.dir == 20, "acabou sem a CAN (%d/%d)", p.c.esq, p.c.dir);
 }
 
 static void repouso_a_meio_cancela() {
@@ -239,12 +304,16 @@ static void espera_limites() {
 int main() {
   const char *nomes[] = {"aplica_tudo", "espera_curta", "desligado_liga_primeiro", "distribuicao_primeiro_acende",
                          "vent_manual_a_partir_do_auto", "vent_ate_1_nunca_desliga", "comando_cancela",
-                         "toques_ignorados_desiste", "leitura_255_nao_rearma", "repouso_rearma",
+                         "toques_ignorados_desiste", "leitura_255_nao_rearma", "motor_parado_rearma",
+                         "motor_parado_pouco_tempo_nao_rearma", "sem_can_nao_faz_nada", "ignicao_sem_motor_nao_aplica",
+                         "arranque_do_motor", "motor_desliga_a_meio_cancela", "can_some_a_meio_continua",
                          "repouso_a_meio_cancela", "inativo_nao_faz_nada", "espera_limites"};
   void (*testes[])() = {aplica_tudo, espera_curta, desligado_liga_primeiro, distribuicao_primeiro_acende,
                         vent_manual_a_partir_do_auto, vent_ate_1_nunca_desliga, comando_cancela,
-                        toques_ignorados_desiste, leitura_255_nao_rearma, repouso_rearma, repouso_a_meio_cancela,
-                        inativo_nao_faz_nada, espera_limites};
+                        toques_ignorados_desiste, leitura_255_nao_rearma, motor_parado_rearma,
+                        motor_parado_pouco_tempo_nao_rearma, sem_can_nao_faz_nada, ignicao_sem_motor_nao_aplica,
+                        arranque_do_motor, motor_desliga_a_meio_cancela, can_some_a_meio_continua,
+                        repouso_a_meio_cancela, inativo_nao_faz_nada, espera_limites};
   for (size_t i = 0; i < sizeof testes / sizeof *testes; i++) {
     testes[i]();
     printf("%s\n", nomes[i]);

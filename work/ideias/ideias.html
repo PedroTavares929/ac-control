@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climatronic A4: ideias (TL;DR)</title>
+<style>
+  :root {
+    --cabine: #18202B; --consola: #222C3A; --alta: #2B3747;
+    --gelo: #5AB8FF; --morno: #E9E4DA; --brasa: #FF7A3D;
+    --tinta: #F2F4F7; --nevoa: #8C99AB; --linha: rgba(242,244,247,.12);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cabine); color: var(--tinta);
+         font: 16px/1.45 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 40px 22px 60px; }
+  h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: -.01em; }
+  .sub { color: var(--nevoa); margin: 0 0 28px; max-width: 70ch; }
+  .tldr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 36px; }
+  .tldr div { background: var(--alta); border-radius: 18px; padding: 16px 18px; }
+  .tldr b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .tldr span { color: var(--nevoa); font-size: 14.5px; }
+  h2 { font-size: 21px; margin: 34px 0 6px; }
+  h2 + p { color: var(--nevoa); margin: 0 0 14px; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; color: var(--nevoa); font-weight: 500; font-size: 13.5px; padding: 6px 10px; border-bottom: 1px solid var(--linha); }
+  td { padding: 11px 10px; border-bottom: 1px solid var(--linha); vertical-align: top; font-size: 15px; }
+  td:first-child { width: 30%; font-weight: 600; }
+  tr.top td:first-child::before { content: "★ "; color: var(--brasa); }
+  .esf { white-space: nowrap; font-size: 13px; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--linha); }
+  .p { color: var(--gelo); } .m { color: var(--morno); } .g { color: var(--brasa); }
+  .tag { display: inline-block; font-size: 12.5px; color: var(--nevoa); margin-left: 6px; }
+  .nao li { margin: 6px 0; color: var(--tinta); }
+  .nao li span { color: var(--nevoa); }
+  footer { margin-top: 40px; color: var(--nevoa); font-size: 13.5px; }
+  @media (max-width: 720px) { .tldr { grid-template-columns: 1fr; } td:first-child { width: 40%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ideias para o Climatronic A4</h1>
+  <p class="sub">Resumo das ideias dos dois agentes (8 de dezembro de 2026). ★ marca as que eles fariam primeiro. Esforço: <span class="p">pequeno</span>, <span class="m">médio</span>, <span class="g">grande</span>.</p>
+
+  <div class="tldr">
+    <div><b>1. Favorito pela temperatura</b><span>Ao ligar o motor, o ESP32 escolhe "calor", "neutro" ou "frio" pela temperatura interior (CAN 0x3E3). Usa o arranque que já existe.</span></div>
+    <div><b>2. Mosaicos e notificação</b><span>Botões nas definições rápidas e uma notificação fixa com −/+ e Desembaciar, sem abrir a app.</span></div>
+    <div><b>3. Android Auto</b><span>Ecrã de botões grandes no rádio: o mais seguro para mexer no clima a conduzir.</span></div>
+  </div>
+
+  <h2>Com a rede CAN</h2>
+  <p>A CAN já está decifrada (<code>AUDI-A4-B6-DASHBOARD/docs/CARRO.md</code>). Sem CAN, o ESP32 continua a funcionar normalmente; só estas funções ficam paradas.</p>
+  <table>
+    <tr><th>Ideia</th><th>O que faz</th><th>Esforço</th></tr>
+    <tr class="top"><td>Favorito pela temperatura</td><td>Interior quente, neutro ou frio → favorito escolhido sozinho ao ligar o motor. <span class="tag">0x3E3, 0x3E1</span></td><td><span class="esf p">pequeno</span></td></tr>
+    <tr class="top"><td>Aquecimento à espera do motor</td><td>Com a água fria: ventilação baixa e ar aos pés; passa a AUTO quando a água chega aos ~60 °C. <span class="tag">0x353, escala por confirmar</span></td><td><span class="esf p">pequeno</span></td></tr>
+    <tr class="top"><td>Desembaciador automático</td><td>Com frio lá fora e o motor quente, liga o da frente e o de trás; o de trás desliga ao fim de N min. <span class="tag">0x3E1, 0x353</span></td><td><span class="esf p">pequeno</span></td></tr>
+    <tr><td>Recirculação pela velocidade</td><td>Em fila ou portagem liga a recirculação; acima de 50 km/h volta ao ar de fora. <span class="tag">0x351</span></td><td><span class="esf p">pequeno</span></td></tr>
+    <tr><td>Marcha-atrás</td><td>Recirculação (fumo na garagem) e desembaciador de trás com frio; repõe ao sair. <span class="tag">0x351</span></td><td><span class="esf p">pequeno</span></td></tr>
+    <tr><td>Arejar o carro quente</td><td>Acima de 35 °C dentro: abrir os vidros 30 s com a ventilação no 12, depois favorito frio. <span class="tag">0x3E3, portas e vidros</span></td><td><span class="esf m">médio</span></td></tr>
+    <tr><td>Porta ou vidro aberto</td><td>Desliga o compressor (ECON) ou baixa a ventilação; repõe quando fecha. <span class="tag">portas e vidros</span></td><td><span class="esf p">pequeno</span></td></tr>
+    <tr><td>Bancos pela temperatura</td><td>Nível 4 com frio; baixa quando a água aquece. <span class="tag">precisa do hardware dos bancos</span></td><td><span class="esf p">pequeno</span></td></tr>
+    <tr><td>Diário térmico</td><td>Gráfico do exterior, interior, água, velocidade e compressor por viagem.</td><td><span class="esf m">médio</span></td></tr>
+    <tr><td>Vigia do AC e do motor</td><td>Avisa: compressor pedido com pressão baixa (gás?), água acima de 105 °C. <span class="tag">0x3E1, 0x353</span></td><td><span class="esf p">pequeno</span></td></tr>
+    <tr><td>Perfil autoestrada</td><td>Acima de 100 km/h: ECON e ventilação mais baixa. O AUTO já faz parte disto.</td><td><span class="esf p">pequeno</span></td></tr>
+  </table>
+
+  <h2>App e dia a dia</h2>
+  <p>As 1, 2, 4 e 9 partilham o mesmo serviço Bluetooth em segundo plano: depois de feito uma vez, as outras são rápidas.</p>
+  <table>
+    <tr><th>Ideia</th><th>O que faz</th><th>Esforço</th></tr>
+    <tr class="top"><td>Mosaicos e atalhos</td><td>"Desembaciar", "Calor máx." e favoritos nas definições rápidas e ao premir o ícone.</td><td><span class="esf m">médio</span></td></tr>
+    <tr class="top"><td>Notificação fixa</td><td>"21,5 / 22,0 · vent. 5 · AUTO" com botões −/+ e Desembaciar, no ecrã bloqueado.</td><td><span class="esf m">médio</span></td></tr>
+    <tr class="top"><td>Android Auto</td><td>Ecrã simples no rádio, com temperaturas, favoritos e desligar.</td><td><span class="esf g">médio/grande</span></td></tr>
+    <tr><td>Voz pelo Assistente</td><td>"Ok Google, desembaciar no Climatronic" (frases fixas, pelos atalhos).</td><td><span class="esf p">pequeno</span></td></tr>
+    <tr><td>Sugestão pela temperatura exterior</td><td>"Manhã fria?" com um botão. <span class="tag">precisa da CAN no Bluetooth</span></td><td><span class="esf p">pequeno</span></td></tr>
+    <tr><td>Regras por hora e local</td><td>Perto de casa desliga os bancos; favorito da ida para o trabalho. <span class="tag">GPS do telemóvel</span></td><td><span class="esf m">médio</span></td></tr>
+    <tr><td>Modo a conduzir</td><td>Acima de 10 km/h, só botões grandes e favoritos. <span class="tag">dá já com o GPS</span></td><td><span class="esf p">pequeno</span></td></tr>
+    <tr><td>Widget</td><td>Último estado e 3 a 4 botões no ecrã inicial.</td><td><span class="esf m">médio</span></td></tr>
+    <tr><td>Histórico e estatísticas</td><td>Quanto tempo o carro leva a aquecer, uso do ECON; dá material para o drive2.</td><td><span class="esf m">médio</span></td></tr>
+    <tr><td>Partilhar com outro condutor</td><td>Favoritos por QR, ou perfis.</td><td><span class="esf p">pequeno</span></td></tr>
+    <tr><td>Aviso ao sair</td><td>Ao desligar a ignição com os bancos ou o desembaciador de trás ligados.</td><td><span class="esf p">pequeno</span></td></tr>
+  </table>
+
+  <h2>Não fazer</h2>
+  <ul class="nao">
+    <li>Pré-climatizar antes de entrar <span>— sem energia no ESP32 com o carro trancado, e o Climatronic não climatiza sem o motor.</span></li>
+    <li>Fingir tramas que outros módulos já mandam (compressor, ventilador) <span>— conflitos e falhas na rede.</span></li>
+    <li>Abrir ou fechar vidros por CAN <span>— risco de entalar e de deixar o carro aberto.</span></li>
+    <li>Manter a rede acordada com o carro trancado <span>— gasta a bateria e baralha o anel da rede.</span></li>
+    <li>Voz com frases livres, app para o relógio <span>— muito trabalho para pouco ganho.</span></li>
+  </ul>
+
+  <footer>Recomendação: a ★ "Favorito pela temperatura", porque usa o arranque que acabou de ser feito. Do lado da app, os mosaicos e a notificação fixa.</footer>
+</main>
+</body>
+</html>

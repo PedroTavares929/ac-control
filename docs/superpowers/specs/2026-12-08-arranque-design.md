@@ -1,6 +1,6 @@
-# Configuração ao destrancar o carro ("arranque"): design
+# Configuração ao ligar o motor ("arranque"): design
 
-Data: 2026-12-08. Estado: proposta, por aprovar.
+Data: 2026-12-08. Estado: aprovado ("Siga"); disparo mudado para o motor a pedido do dono no mesmo dia.
 
 ## Intenção
 
@@ -45,9 +45,12 @@ Os mesmos 8 bytes, como o BLE leva os mesmos bytes que o CAN:
 
 ## ESP32
 
-- **Quando:** sempre que o visor passa de apagado (ou ainda sem leitura) a legível, com as duas temperaturas lidas. É o que acontece ao destrancar, porque o ESP32 arranca com o painel. Também funciona com o ESP32 sempre ligado por USB.
-- **Espera:** B7 segundos depois disso. Se o painel não ficar legível em 60 s, não faz nada.
-- **Desiste se:** alguém carregar numa tecla do painel, chegar um comando da app, ou passarem 40 s.
+- **Quando (alterado a 2026-12-08, firmware v11):** quando o **motor arranca**, e não ao destrancar. O dono não tem a certeza de que o painel só recebe os 5 V com a ignição, e só quer que alguma coisa aconteça quando o carro liga mesmo.
+  - **Motor ligado:** mais de 400 rpm durante 2 s, lidos na CAN de conforto (0x353, B1–B2 × 0,25). É preciso também o visor legível.
+  - **Pronto para o próximo arranque:** com o motor abaixo de 100 rpm durante 3 s.
+  - **Sem CAN, não faz nada:** a CAN nunca bloqueia o resto do ESP32 (pedido do dono).
+- **Espera:** B7 segundos depois de o motor arrancar.
+- **Desiste se:** alguém carregar numa tecla do painel, chegar um comando da app, o motor parar 3 s, ou passarem 40 s. Se a CAN desaparecer a meio, acaba na mesma.
 - **Ordem** (a mesma da app):
   1. ligar o Climatronic, se estiver desligado e houver alguma coisa a mudar (AUTO se a ventilação for AUTO, senão Vent. +);
   2. AUTO;
@@ -59,15 +62,15 @@ Os mesmos 8 bytes, como o BLE leva os mesmos bytes que o CAN:
 
 ## App
 
-- **Favoritos:** a secção "Ao ligar ao carro" passa a "Quando destrancas o carro". Tem "Não fazer nada" e a lista de favoritos, e por baixo a espera (5, 10, 20 ou 30 s; 10 por omissão).
+- **Favoritos:** a secção "Ao ligar ao carro" passa a "Quando ligas o motor". Tem "Não fazer nada" e a lista de favoritos, e por baixo a espera (5, 10, 20 ou 30 s; 10 por omissão).
 - **Escolher envia logo para o ESP32.** Ao ligar, a app lê o que está guardado e mostra qual é. Se não corresponder a nenhum favorito, mostra "outra configuração".
 - **Sem ligação ao carro:** a escolha fica a aguardar e é enviada na próxima ligação.
 - Enquanto o ESP32 aplica, o ecrã do clima mostra "O carro está a aplicar «nome»".
 - Os bancos de um favorito são ignorados no arranque, e a app avisa.
-- O simulador faz o mesmo quando o carro "destranca", para se experimentar sem o carro.
+- O simulador tem "Ligar/Desligar o motor" e faz o mesmo, para se experimentar sem o carro.
 
 ## Verificação
 
 - **Testes no PC do firmware:** codificação da configuração e a máquina de estados do arranque (com um painel de mentira).
-- **Testes Flutter:** codificar e descodificar os 8 bytes, o simulador ao destrancar, a escolha guardada e enviada.
-- **No carro:** destrancar com "Dia de calor" escolhido e ver o painel chegar lá sozinho.
+- **Testes Flutter:** codificar e descodificar os 8 bytes, o simulador ao ligar o motor, a escolha guardada e enviada.
+- **No carro:** ligar o motor com "Dia de calor" escolhido e ver o painel chegar lá sozinho; destrancar sem ligar o motor não deve fazer nada.

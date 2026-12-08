@@ -45,6 +45,12 @@ static void arranqueTeclaFisica(int kd);
 static MaquinaArranque arranque;
 static SemaphoreHandle_t arrMx;
 static Preferences prefs;
+// Rotações do motor na CAN de conforto: 0x353 (cópia do gateway), B1–B2 little-endian × 0,25 rpm
+// (AUDI-A4-B6-DASHBOARD/docs/CARRO.md). Só servem para o arranque saber que o motor ligou.
+static const uint32_t CAN_ID_MOTOR = 0x353;
+static volatile int rpmCan = 0;
+static volatile uint32_t rpmMs = 0;
+static volatile bool rpmVisto = false;
 
 static const int PIN_DATA = 25, PIN_CLK = 26, PIN_CE = 27, PIN_DO = 32, PIN_STR = 33;
 static const int PIN_CAN_TX = 13, PIN_CAN_RX = 34;   // MCP2562: TXD (pino 1) e RXD (pino 4)
@@ -313,8 +319,10 @@ static void arranqueTeclaFisica(int) { arranqueCancelar("tecla carregada no pain
 static void arranqueMostrar() {
   uint8_t b[8];
   arranqueLer(b);
-  Serial.printf("# ARRANQUE %s: %02X %02X %02X %02X %02X %02X %02X %02X, %s\n", b[0] == 1 ? "aplicar" : "nada", b[0], b[1], b[2],
-                b[3], b[4], b[5], b[6], b[7], arranque.emCurso() ? "em curso" : "parado");
+  uint32_t idade = millis() - rpmMs;
+  Serial.printf("# ARRANQUE %s: %02X %02X %02X %02X %02X %02X %02X %02X, %s, motor %s\n", b[0] == 1 ? "aplicar" : "nada", b[0], b[1],
+                b[2], b[3], b[4], b[5], b[6], b[7], arranque.emCurso() ? "em curso" : "parado",
+                !rpmVisto || idade > 1000 ? "sem CAN" : rpmCan >= MaquinaArranque::RPM_LIGADO ? "a trabalhar" : "parado");
 }
 
 static char cmd[32];
@@ -398,6 +406,11 @@ static void canTask(void *) {
         int kd = f.data[0], act = f.data_length_code >= 2 ? f.data[1] : 0;
         Serial.printf("# CAN comando 6E2: KD%d acao %d\n", kd, act);
         comandoTecla(kd, act);
+      }
+      if (f.identifier == CAN_ID_MOTOR && f.data_length_code >= 3 && !f.rtr) {
+        rpmCan = (f.data[1] | (f.data[2] << 8)) / 4;
+        rpmMs = millis();
+        rpmVisto = true;
       }
       if (f.identifier == CAN_ID_ARRANQUE && !f.rtr) {
         if (f.data_length_code == 8) arranqueGuardar(f.data, "CAN 6E3");
@@ -549,7 +562,7 @@ static void decoderTask(void *) {
   Serial.begin(921600);
   vTaskDelay(pdMS_TO_TICKS(300));
   Serial.println();
-  Serial.println("# ccb_sniffer v10 - escuta do painel, estado do clima, teclas pelos PC817, CAN (MCP2562) e arranque");
+  Serial.println("# ccb_sniffer v11 - escuta do painel, estado do clima, teclas pelos PC817, CAN (MCP2562) e arranque ao ligar o motor");
   Serial.println("# DATA=25 CLK=26 CE=27 DO=32 STR=33 CAN TX=13 RX=34 | 'r' RAW, 's' contadores, 'e' estado, 'a' arranque, 'p11' tecla KD11, 'h11' mantem, 'h0' larga, 'cs' CAN estado, 'cn' CAN envia, 'cl' CAN so ouve, 'ct6E1,..' envia trama");
   uint8_t s0 = sample();
   Serial.printf("# estado agora: DATA=%d CLK=%d CE=%d DO=%d STR=%d\n", s0 & 1, (s0 >> 1) & 1, (s0 >> 2) & 1, (s0 >> 3) & 1, (s0 >> 4) & 1);
@@ -572,7 +585,9 @@ static void decoderTask(void *) {
       if (cmdLen < (int)sizeof cmd - 1) cmd[cmdLen++] = (char)c;
     }
     xSemaphoreTake(arrMx, portMAX_DELAY);
-    int kdArr = arranque.passo(clima, millis(), !teclasACaminho());
+    uint32_t agora = millis();
+    int rpm = rpmVisto && agora - rpmMs < 1000 ? rpmCan : -1;   // sem CAN recente: −1 (o arranque não dispara)
+    int kdArr = arranque.passo(clima, agora, !teclasACaminho(), rpm);
     xSemaphoreGive(arrMx);
     if (kdArr) queuePress(kdArr, 0, false);
     atualizarEstado();                       // também sem blocos: o bit "teclas a caminho" muda sem o bus mexer

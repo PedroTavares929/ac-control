@@ -1,5 +1,6 @@
-// Configuração ao destrancar o carro ("arranque"): o ESP32 guarda 8 bytes e, quando o visor acorda, espera uns
-// segundos e carrega nas teclas até o painel ficar assim. Sem Arduino: corre no ESP32 e no teste em PC
+// Configuração ao ligar o motor ("arranque"): o ESP32 guarda 8 bytes e, quando o motor arranca (rotações na CAN de
+// conforto, 0x353), espera uns segundos e carrega nas teclas até o painel ficar assim. Sem dados da CAN não faz
+// nada (e o resto do ESP32 continua igual): o arranque só precisa da CAN para saber que o motor ligou. Sem Arduino: corre no ESP32 e no teste em PC
 // (work/esp32/test/test_arranque.cpp). Design: docs/superpowers/specs/2026-12-08-arranque-design.md.
 //
 // Bytes (iguais no BLE ed530004 e no CAN 0x6E3/0x6E4):
@@ -9,7 +10,7 @@
 //   B4 LEDs a mexer, com os bits do B3 do estado (1 desemb. trás, 2 pés, 3 cara, 4 para-brisas, 5 desemb. frente,
 //      6 recirc. automática, 7 ECON; o bit 0 não se usa); B5 o valor desses LEDs
 //   B6 bit 0 mexer na recirculação, bit 1 o valor
-//   B7 espera em segundos depois de o visor acordar (5–60; 0 vale 10)
+//   B7 espera em segundos depois de o motor arrancar (5–60; 0 vale 10)
 #pragma once
 #include <stdarg.h>
 #include <stdint.h>
@@ -35,6 +36,10 @@ struct MaquinaArranque {
   static constexpr uint32_t ESPERA_PASSO_MS = 1200;   // temperatura e ventilação
   static constexpr uint32_t VENT_UM_MS = 1500;     // o Vent. − que leva ao 1 só 1,5 s depois do anterior
   static constexpr int TENTATIVAS = 2;             // por ligar, AUTO, cada LED e sair do AUTO
+  static constexpr int RPM_LIGADO = 400;           // motor a trabalhar (ralenti ~750–800; o motor de arranque ~200–300)
+  static constexpr int RPM_PARADO = 100;
+  static constexpr uint32_t MOTOR_LIGADO_MS = 2000;   // rotações acima de RPM_LIGADO este tempo seguido
+  static constexpr uint32_t MOTOR_PARADO_MS = 3000;   // parado este tempo: o próximo arranque volta a aplicar
 
   // Índice i: 1–7 = bit i do B4/B5; 8 = recirculação (B6). Posição do LED (1–12) e tecla.
   static constexpr uint8_t LED_POS[9] = {0, 5, 6, 7, 8, 9, 10, 11, 12};
@@ -42,7 +47,9 @@ struct MaquinaArranque {
 
   ConfigArranque cfg;
   Fase fase = PARADA;
-  bool armavel = true;     // ESP32 acabado de ligar, ou visor em repouso: o próximo visor legível dispara
+  bool armavel = true;     // ESP32 acabado de ligar, ou motor parado há 3 s: o próximo arranque do motor dispara
+  uint32_t acimaDesde = 0, abaixoDesde = 0;   // desde quando as rotações estão acima de RPM_LIGADO / abaixo de RPM_PARADO
+  bool acima = false, abaixo = false;
   uint32_t t0 = 0;         // início da espera ou da aplicação
   int pendKd = 0;          // tecla carregada à espera de efeito
   uint32_t pendMs = 0, pendLim = 0;
@@ -65,22 +72,32 @@ struct MaquinaArranque {
     escrever("cancelado: %s", porque);
   }
 
-  // Chamada sempre que o estado muda (e a cada ~200 ms). Devolve a tecla a carregar, ou 0.
-  int passo(const ClimaEstado &c, uint32_t ms, bool filaVazia) {
-    if (c.repouso) {                              // carro trancado ou painel a arrancar
-      cancelar("visor apagado");
+  // Chamada sempre que o estado muda (e a cada ~200 ms). rpm = rotações do motor lidas na CAN, ou −1 sem dados
+  // recentes. Devolve a tecla a carregar, ou 0.
+  int passo(const ClimaEstado &c, uint32_t ms, bool filaVazia, int rpm) {
+    // Motor: ligado com as rotações acima de RPM_LIGADO 2 s seguidos; parado abaixo de RPM_PARADO 3 s seguidos.
+    // Sem CAN (rpm < 0) não se sabe: nada arma nem dispara, e o que estiver a correr continua.
+    if (rpm >= RPM_LIGADO) { if (!acima) { acima = true; acimaDesde = ms; } } else acima = false;
+    if (rpm >= 0 && rpm < RPM_PARADO) { if (!abaixo) { abaixo = true; abaixoDesde = ms; } } else abaixo = false;
+    bool motorLigado = acima && ms - acimaDesde >= MOTOR_LIGADO_MS;
+    bool motorParado = abaixo && ms - abaixoDesde >= MOTOR_PARADO_MS;
+    if (motorParado) {
+      cancelar("motor desligado");
       armavel = true;
+    }
+    if (c.repouso) {                              // carro trancado ou painel sem 5 V
+      cancelar("visor apagado");
       return 0;
     }
     bool legivel = c.esq != ClimaEstado::SEM_LEITURA && c.dir != ClimaEstado::SEM_LEITURA;
     switch (fase) {
       case PARADA:
-        // Um 255 a meio (o visor a mudar) não conta: só depois de arrancar ou de ter estado em repouso.
-        if (armavel && legivel) {
+        // Só uma vez por arranque do motor (e com o visor legível, para se poder acertar o painel).
+        if (armavel && motorLigado && legivel) {
           armavel = false;
           if (cfg.ativo()) {
             fase = A_ESPERAR; t0 = ms;
-            escrever("visor acordado: aplica daqui a %lu s", (unsigned long)(cfg.esperaMs() / 1000));
+            escrever("motor ligado: aplica daqui a %lu s", (unsigned long)(cfg.esperaMs() / 1000));
           }
         }
         return 0;

@@ -1,7 +1,7 @@
 import '../painel/modelo.dart';
 import 'favoritos.dart';
 
-/// Configuração ao destrancar: os 8 bytes que o ESP32 guarda (docs/protocolo-ble.md, "Arranque").
+/// Configuração ao ligar o motor: os 8 bytes que o ESP32 guarda (docs/protocolo-ble.md, "Arranque").
 /// Só os valores, sem nome: a app reconhece o favorito comparando os valores.
 class Arranque {
   const Arranque({

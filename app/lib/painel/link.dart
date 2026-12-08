@@ -22,7 +22,7 @@ abstract class PainelLink {
 
   Future<void> banco(Lado lado, int nivel);
 
-  /// A configuração ao destrancar guardada no ESP32. null = sem ligação ou ESP32 sem esta função (firmware < v10).
+  /// A configuração ao ligar o motor guardada no ESP32. null = sem ligação ou ESP32 sem esta função (firmware < v10).
   Future<Arranque?> lerArranque();
 
   /// Guarda a configuração no ESP32. true se ficou guardada.

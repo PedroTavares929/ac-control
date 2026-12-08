@@ -68,6 +68,12 @@ class _SimuladorState extends State<_Simulador> {
             ),
           ],
         ),
+        const SizedBox(height: 8),
+        _Botao(
+          texto: sim.motor ? 'Desligar o motor' : 'Ligar o motor',
+          icone: Icons.power_settings_new,
+          aoTocar: sim.trancado ? null : () => setState(() => sim.motor ? sim.desligarMotor() : sim.ligarMotor()),
+        ),
         titulo('Toques que o painel não lê: ${(sim.probFalha * 100).round()} %'),
         Slider(
           value: sim.probFalha,

@@ -229,9 +229,9 @@ void main() {
     });
   });
 
-  // ------------------------------------------------------------------ arranque (configuração ao destrancar)
+  // ------------------------------------------------------------------ arranque (configuração ao ligar o motor)
 
-  test('escolher o arranque grava no carro; ao destrancar, o carro aplica sozinho depois da espera', () {
+  test('escolher o arranque grava no carro; ao ligar o motor, o carro aplica sozinho depois da espera', () {
     fakeAsync((a) {
       final (c, s) = montar(a);
       c.escolherArranque('dia-de-calor');
@@ -239,13 +239,12 @@ void main() {
       a.elapse(const Duration(seconds: 1));
       expect(s.arranqueGuardado, Arranque.deFavorito(Favorito.exemplos[2], esperaS: 5));
       expect(c.arranquePorEnviar, isFalse);
-      s.trancar();
+      s.desligarMotor();
       a.elapse(const Duration(seconds: 2));
-      s.destrancar();
+      s.ligarMotor();
       a.elapse(const Duration(seconds: 3));
       expect(s.ultimo?.esq ?? 10, isNot(5)); // ainda à espera
       a.elapse(const Duration(seconds: 30));
-      expect(c.ligacao, EstadoLigacao.ligado);
       expect(c.painel!.esq, 5);
       expect(c.painel!.dir, 5);
       expect(c.painel!.ventilacao, 8);
@@ -254,16 +253,16 @@ void main() {
     });
   });
 
-  test('não fazer nada: ao destrancar nada muda', () {
+  test('não fazer nada: ao ligar o motor nada muda', () {
     fakeAsync((a) {
       final (c, s) = montar(a);
       c.escolherArranque(null);
       a.elapse(const Duration(seconds: 1));
       expect(s.arranqueGuardado.ativo, isFalse);
       final antes = c.painel!.esq;
-      s.trancar();
+      s.desligarMotor();
       a.elapse(const Duration(seconds: 2));
-      s.destrancar();
+      s.ligarMotor();
       a.elapse(const Duration(seconds: 40));
       expect(c.painel!.esq, antes);
     });
@@ -274,13 +273,45 @@ void main() {
       final (c, s) = montar(a);
       c.escolherArranque('dia-de-calor');
       a.elapse(const Duration(seconds: 1));
-      s.trancar();
+      s.desligarMotor();
       a.elapse(const Duration(seconds: 2));
-      s.destrancar();
+      s.ligarMotor();
       a.elapse(const Duration(seconds: 2));
       s.carregarFisico(Kd.esqMais); // 10 → 11
       a.elapse(const Duration(seconds: 40));
       expect(c.painel!.esq, 11);
+    });
+  });
+
+  test('destrancar não aplica o arranque: só o motor', () {
+    fakeAsync((a) {
+      final (c, s) = montar(a);
+      c.escolherArranque('dia-de-calor');
+      a.elapse(const Duration(seconds: 1));
+      s.trancar();
+      a.elapse(const Duration(seconds: 2));
+      s.destrancar();
+      a.elapse(const Duration(seconds: 40));
+      expect(c.ligacao, EstadoLigacao.ligado);
+      expect(c.painel!.esq, isNot(5));
+      s.ligarMotor();
+      a.elapse(const Duration(seconds: 30));
+      expect(c.painel!.esq, 5);
+    });
+  });
+
+  test('desligar o motor a meio cancela o arranque', () {
+    fakeAsync((a) {
+      final (c, s) = montar(a);
+      c.escolherArranque('dia-de-calor');
+      a.elapse(const Duration(seconds: 1));
+      s.desligarMotor();
+      s.ligarMotor();
+      a.elapse(const Duration(seconds: 11)); // começou a aplicar
+      s.desligarMotor();
+      a.elapse(const Duration(seconds: 30));
+      expect(c.painel!.arranque, isFalse);
+      expect(c.painel!.esq, isNot(5));
     });
   });
 

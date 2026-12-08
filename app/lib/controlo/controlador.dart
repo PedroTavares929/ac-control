@@ -103,7 +103,7 @@ class Controlador extends ChangeNotifier {
   final Map<Lado, DateTime> fimTemporizador = {};
   late List<Favorito> favoritos;
 
-  // Configuração ao destrancar (guardada no ESP32).
+  // Configuração ao ligar o motor (guardada no ESP32).
   /// O favorito escolhido; null = não fazer nada; [arranqueOutro] = o carro tem outra coisa.
   String? arranqueId;
   int arranqueEspera = Arranque.esperaPadrao;
@@ -117,7 +117,7 @@ class Controlador extends ChangeNotifier {
   /// false = o ESP32 ligado não tem esta função (firmware anterior à v10).
   bool arranqueSuportado = true;
 
-  /// O nome do que o carro aplica ao destrancar, para o ecrã.
+  /// O nome do que o carro aplica ao ligar o motor, para o ecrã.
   String? get nomeArranque {
     final a = arranqueNoCarro;
     if (a != null && !a.ativo) return null;
@@ -347,7 +347,7 @@ class Controlador extends ChangeNotifier {
     fimTemporizador.clear();
   }
 
-  // ------------------------------------------------------------------ arranque (configuração ao destrancar)
+  // ------------------------------------------------------------------ arranque (configuração ao ligar o motor)
 
   /// Ao ligar: envia a escolha que ficou por enviar, ou lê o que o carro tem.
   Future<void> _sincronizarArranque() async {
@@ -368,7 +368,7 @@ class Controlador extends ChangeNotifier {
     _notificar();
   }
 
-  /// O que fazer quando o carro destranca: null = nada, ou o id de um favorito.
+  /// O que fazer quando o motor arranca: null = nada, ou o id de um favorito.
   Future<void> escolherArranque(String? id) async {
     arranqueId = id;
     final f = favoritos.where((f) => f.id == id).firstOrNull;
@@ -410,7 +410,7 @@ class Controlador extends ChangeNotifier {
     if (!ok) {
       final lido = await link.lerArranque();
       arranqueSuportado = lido != null;
-      if (!arranqueSuportado) _avisar('O ESP32 ainda não tem esta função: precisa do firmware v10.');
+      if (!arranqueSuportado) _avisar('O ESP32 ainda não tem esta função: precisa do firmware v11.');
       _notificar();
       return;
     }
@@ -418,7 +418,7 @@ class Controlador extends ChangeNotifier {
     arranqueNoCarro = a;
     arranquePorEnviar = false;
     await _guardarArranqueLocal();
-    _log(TipoRegisto.app, a.ativo ? 'Ao destrancar: ${nomeArranque ?? 'configuração'}, ${a.esperaS} s depois' : 'Ao destrancar: não fazer nada');
+    _log(TipoRegisto.app, a.ativo ? 'Ao ligar o motor: ${nomeArranque ?? 'configuração'}, ${a.esperaS} s depois' : 'Ao ligar o motor: não fazer nada');
     _notificar();
   }
 
@@ -431,7 +431,7 @@ class Controlador extends ChangeNotifier {
     _confirmarLeds();
     _bancosMexidos(antes, novo);
     if (antes != null && antes.arranque != novo.arranque) {
-      _log(TipoRegisto.painel, novo.arranque ? 'O carro vai aplicar ${nomeArranque ?? 'a configuração ao destrancar'}' : 'O carro acabou o arranque');
+      _log(TipoRegisto.painel, novo.arranque ? 'O carro vai aplicar ${nomeArranque ?? 'a configuração ao ligar o motor'}' : 'O carro acabou o arranque');
     }
     if (alvos.isNotEmpty) unawaited(_perseguir());
     _notificar();

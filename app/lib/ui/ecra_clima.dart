@@ -166,7 +166,7 @@ class _AvisoTrancado extends StatelessWidget {
       );
 }
 
-/// O ESP32 está a aplicar a configuração ao destrancar (ou à espera de o fazer).
+/// O ESP32 está a aplicar a configuração ao ligar o motor (ou à espera de o fazer).
 class _AvisoArranque extends StatelessWidget {
   const _AvisoArranque({required this.nome});
 
@@ -182,7 +182,7 @@ class _AvisoArranque extends StatelessWidget {
             const PontoACaminho(cor: Cor.gelo, tamanho: 9),
             const SizedBox(width: 14),
             Expanded(
-              child: Text('O carro está a aplicar «${nome ?? 'a configuração ao destrancar'}». Mexer num botão cancela.',
+              child: Text('O carro está a aplicar «${nome ?? 'a configuração ao ligar o motor'}». Mexer num botão cancela.',
                   style: archivo(15, largura: 95, altura: 1.3)),
             ),
           ],

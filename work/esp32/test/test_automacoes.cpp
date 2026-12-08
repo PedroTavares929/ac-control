@@ -113,7 +113,7 @@ static void normalizar_config() {
       z.b[5], z.b[6], z.b[7]);
   uint8_t altos[8] = {0xFF, 200, 200, 99, 99, 90, 80, 255};
   ConfigAutomacoes a = ConfigAutomacoes::normalizar(altos);
-  uint8_t ea[8] = {0x1F, 110, 100, 30, 60, 90, 90, 100};
+  uint8_t ea[8] = {0x3F, 110, 100, 30, 60, 90, 90, 100};   // bit 5: o fecho pela app e pelo CAN
   VER(!memcmp(a.b, ea, 8), "altos: %02X %02X %02X %02X %02X %02X %02X %02X", a.b[0], a.b[1], a.b[2], a.b[3], a.b[4],
       a.b[5], a.b[6], a.b[7]);
 }
@@ -139,7 +139,7 @@ static void sinais_e_carro() {
   VER(s.abertas(1500, true) == 0, "vidros fechados");
   uint8_t o[8];
   codificarCarro(o, s, 1500, true, 0x12, 7);
-  uint8_t esp[8] = {120, 140, 121, 50, 0x0B, 0x09, 0x12, 7};
+  uint8_t esp[8] = {120, 140, 121, 50, 0x0B, 0x19, 0x12, 7};   // 0x381 B0 = 02: condutor trancado (B5 bit 4)
   VER(!memcmp(o, esp, 8), "carro: %02X %02X %02X %02X %02X %02X %02X %02X", o[0], o[1], o[2], o[3], o[4], o[5], o[6], o[7]);
   uint8_t aberta[5] = {0x01, 0, 0, 0x04, 0}, vidro4[5] = {0, 0, 4, 0, 0}, vidro11[5] = {0, 0, 11, 0, 0};
   s.trama(0x3B5, aberta, 5, 1600);
@@ -149,7 +149,7 @@ static void sinais_e_carro() {
   s.trama(0x3B5, vidro11, 5, 1800);
   VER(s.abertas(1800, true) == 1, "vidro a 5,5 %% aberto");
   codificarCarro(o, s, 1800, false, 0, 8);
-  VER(o[5] == 0x0C, "B5 vidro aberto e CAN (%02X)", o[5]);
+  VER(o[5] == 0x1C, "B5 vidro aberto, CAN e trancado (%02X)", o[5]);
   // Sem tramas: tudo 255, sem CAN, e as portas passam a "não se sabe".
   codificarCarro(o, s, 5000, false, 0, 9);
   uint8_t nada[8] = {255, 255, 255, 255, 255, 0, 0, 9};
@@ -398,6 +398,7 @@ static void compressor_porta_aberta() {
   VER(b.quantas(12) == 1, "fechada há 4,5 s: ainda não");
   b.correr(2500);
   VER(b.quantas(12) == 2 && !(b.p.c.leds12 & P(11)), "fechada há 5 s: ECON apagado outra vez");
+  b.correr(2500);                                              // "apagado" só com os LEDs de 2,5 s depois do toque
   VER(!(b.g.aCorrer() & GestorAutomacoes::B_COMPRESSOR), "B6 bit 3 a 0");
 }
 
@@ -664,20 +665,209 @@ static void c5_aquecimento_sem_agua_auto() {
 static void c6_guarda_esquece_ao_fim_de_10_s() {
   GuardaVent g;
   ClimaEstado c;
+  auto ver = [&](uint32_t ms) { c.visorMs = ms; g.ver(c, ms); };   // o visor chega em cada passo
   c.fan = 3;
-  g.ver(c, 1000);
+  ver(1000);
   g.carregou(5000);
-  g.ver(c, 14900);
+  ver(14900);
   VER(g.porConfirmar == 1, "9,9 s depois do Vent. −: ainda por confirmar");
-  g.ver(c, 15000);
+  ver(15000);
   VER(g.porConfirmar == 0, "10 s sem o visor mudar: esquecido");
   g.carregou(20000);
-  c.fan = 4; g.ver(c, 28000);                                  // o visor subiu (outra tecla): conta como mudança
+  c.fan = 4; ver(28000);                                       // o visor subiu (outra tecla): conta como mudança
   g.carregou(28000);
-  c.fan = 4; g.ver(c, 37900);
+  c.fan = 4; ver(37900);
   VER(g.porConfirmar == 1, "a contar desde o último Vent. − e a última mudança");
-  g.ver(c, 38000);
+  ver(38000);
   VER(g.porConfirmar == 0, "e esquece 10 s depois");
+}
+
+// ------------------------------------------------------------------ segunda revisão (2026-12-08)
+
+// Corre até a automação pedir o ECON (a pausa). Devolve true se pediu.
+static bool ateEcon(Banco &b, uint32_t lim) {
+  for (uint32_t fim = b.ms + lim; b.ms < fim; b.ms += 20) {
+    b.p.tick(b.ms); b.car.tick(b.s, b.ms);
+    int kd = b.g.passo(b.p.c, b.ms, b.p.filaVazia(b.ms), b.s);
+    if (kd) { b.p.fila.push_back(kd); if (kd == 12) return true; }
+  }
+  return false;
+}
+
+// R2-C1: uma tecla à mão logo depois do toque da pausa, antes de os LEDs serem reescritos. O LED velho (apagado) não
+// quer dizer "ECON apagado": a pausa interrompida fica com a marca e a reposição apaga o ECON que ela acendeu.
+static void r2_c1_tecla_logo_depois_do_toque_da_pausa() {
+  for (uint32_t fase : {0u, 200u, 500u, 800u}) {
+    Banco b; b.p.faseLeds = fase;
+    b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR, 60, 10, 10);
+    b.correr(10000);
+    b.car.porta[1] = true;
+    VER(ateEcon(b, 20000), "fase %u: pausa pedida", fase);
+    for (uint32_t fim = b.ms + 300; b.ms < fim; b.ms += 20) { b.p.tick(b.ms); b.car.tick(b.s, b.ms); }
+    b.g.cancelar("tecla carregada no painel", 21);
+    VER(b.g.marca, "fase %u: pausa interrompida: marca por precaução", fase);
+    b.car.porta[1] = false;
+    b.correr(60000);
+    VER(!econ(b) && !b.g.marca && b.quantas(12) == 2, "fase %u: ECON reposto (real %d, marca %d, %d toques)", fase, econ(b),
+        b.g.marca, b.quantas(12));
+  }
+}
+
+// R2-C1: com o motor desligado (rotações de agora abaixo de 400), mesmo nos 3 s em que o motor ainda conta como ligado,
+// não se começa uma pausa.
+static void r2_c1_motor_desligado_nao_pausa() {
+  for (uint32_t fase : {0u, 200u, 500u, 800u}) {
+    Banco b; b.p.faseLeds = fase;
+    b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR, 60, 10, 10);
+    b.correr(10000);
+    b.car.porta[1] = true;
+    b.correr(7500);
+    b.car.rpm = 0;
+    VER(!ateEcon(b, 3500), "fase %u: motor a parar: não pausa", fase);
+    b.correr(60000);
+    VER(!econ(b) && !b.g.marca && b.quantas(12) == 0, "fase %u: ECON apagado e sem marca (%d toques)", fase, b.quantas(12));
+  }
+}
+
+// R2-C1: ignição desligada com uma porta aberta: o painel apaga os LEDs todos (visor aceso). Não se pausa às cegas.
+static void r2_c1_leds_apagados_nao_pausam() {
+  for (uint32_t antes : {7100u, 8000u, 9500u}) {
+    Banco b;
+    b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR, 60, 10, 10);
+    b.correr(10000);
+    b.car.porta[1] = true;
+    b.correr(antes);
+    b.car.rpm = 0; b.p.ledsApagados = true;
+    b.correr(30000);
+    VER(b.quantas(12) == 0 && !econ(b), "porta %u ms antes: nenhum ECON com os LEDs apagados (%d)", antes, b.quantas(12));
+  }
+}
+
+// R2-C1: com o motor a trabalhar mas o ECON desconhecido (LEDs todos apagados com o Climatronic ligado), também não.
+static void r2_c1_econ_desconhecido_nao_pausa() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR, 60, 10, 3);
+  b.correr(10000);
+  b.p.ledsApagados = true;
+  b.car.porta[0] = true;
+  b.correr(20000);
+  VER(b.quantas(12) == 0 && !econ(b), "ECON desconhecido: não pausa (%d)", b.quantas(12));
+  b.p.ledsApagados = false;
+  b.correr(10000);
+  VER(b.quantas(12) == 1 && econ(b) && b.g.marca, "LEDs de volta: pausa (%d)", b.quantas(12));
+}
+
+// R2-C1: o efeito do 1.º toque da reposição aparece atrasado, já depois de a máquina pedir o 2.º. O LED apagado que se
+// vê é o do 1.º toque e o 2.º ainda vai acender o ECON: não se larga a marca com esse LED (só com os LEDs de 2,5 s
+// depois do último toque). Nunca fica o ECON aceso sem dono nem marca.
+static void r2_c1_reposicao_com_o_led_atrasado() {
+  for (uint32_t fase = 0; fase < 1000; fase += 100) {
+    Banco b; b.p.faseLeds = fase;
+    pausar(b);
+    b.car.porta[0] = false;
+    VER(ateEcon(b, 10000), "fase %u: 1.º toque da reposição", fase);
+    b.p.ledsCongelados = true;
+    VER(ateEcon(b, 4000), "fase %u: 2.º toque (sem efeito à vista)", fase);
+    b.p.ledsCongelados = false;
+    b.p.c.leds12 = b.p.ledsReais;                              // o efeito do 1.º toque aparece agora
+    for (int i = 0; i < 300; i++) {
+      b.correr(200);
+      VER(!econ(b) || b.g.marca || b.g.pausouEu, "fase %u: ECON aceso sem dono nem marca aos %u ms", fase, b.ms);
+      if (econ(b) && !b.g.marca && !b.g.pausouEu) break;
+    }
+    VER(!econ(b) && !b.g.marca, "fase %u: no fim, ECON apagado (%d toques)", fase, b.quantas(12));
+  }
+}
+
+// R2-C2: a reposição final do ECON (depois de uma tecla à mão) nunca liga o Climatronic que o condutor desligou; desiste
+// e a marca fica para o arranque seguinte.
+static void r2_c2_reposicao_nao_liga_o_climatronic() {
+  for (uint32_t depois : {1000u, 1700u, 2200u, 3000u}) {
+    Banco b;
+    b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR, 60, 10, 10);
+    b.p.c.fan = 1; b.p.ventReal = 1;
+    b.correr(10000);
+    b.car.porta[1] = true; b.correr(14000); b.car.porta[1] = false; b.correr(1000);
+    b.p.aplicar(21); b.g.cancelar("tecla carregada no painel", 21);
+    b.correr(depois);
+    size_t h0 = b.p.historico.size();
+    b.p.aplicar(23); b.g.cancelar("tecla carregada no painel", 23);   // Vent. − no 1: desliga o Climatronic
+    b.correr(20000);
+    int ligar = 0;
+    for (size_t i = h0 + 1; i < b.p.historico.size(); i++) {
+      int kd = b.p.historico[i].first;
+      ligar += kd == 28 || kd == 24 || kd == 29;
+    }
+    VER(ligar == 0 && b.p.c.ligado == 0, "%u ms: não liga o Climatronic (%d toques de ligar, ligado %d)", depois, ligar,
+        b.p.c.ligado);
+    VER(!econ(b) || b.g.marca, "%u ms: ECON aceso fica com a marca", depois);
+  }
+  {
+    Banco b;                                                   // marca do arranque anterior, Climatronic desligado
+    b.p.c.ligado = 0; b.p.ledsReais = AUTO | P(11);
+    b.g.marcaGravada();
+    b.correr(40000);
+    VER(b.p.historico.empty() && b.p.c.ligado == 0 && b.g.marca, "arranque com o Climatronic desligado: não mexe (%zu)",
+        b.p.historico.size());
+    VER(noRegisto("Climatronic desligado, não o liga"), "desiste logo, a dizer porquê");
+  }
+}
+
+// R2-S1: a guarda do Vent. − só esquece com o visor a chegar (blocos 0x42) e parado 10 s; os LEDs não contam.
+static void r2_s1_guarda_com_o_visor_calado() {
+  GuardaVent g;
+  ClimaEstado c;
+  auto visor = [&](uint8_t fan, uint32_t ms) { c.fan = fan; c.visorMs = ms; g.ver(c, ms); };
+  visor(3, 1000);
+  g.carregou(5000);
+  visor(3, 5000);
+  g.ver(c, 16000);                                             // só os LEDs: o visor é o de há 11 s
+  g.ver(c, 30000);
+  VER(g.porConfirmar == 1, "visor calado: não esquece (%d)", g.porConfirmar);
+  visor(2, 31000);                                             // o visor volta e mostra o Vent. −
+  VER(g.porConfirmar == 0, "o visor mostrou-o: confirmado");
+  g.carregou(32000);
+  visor(2, 33000);
+  g.ver(c, 50000);
+  VER(g.porConfirmar == 1, "outra vez calado: não esquece");
+  visor(2, 50500);                                             // reescrito 10 s depois, parado: perdeu-se
+  VER(g.porConfirmar == 0, "visor fresco e parado 10 s: esquece");
+}
+
+// R2-C6: a marca do ECON só se dá por gravada com sucesso na NVS; com erro, volta a tentar uns segundos depois.
+static void r2_c6_marca_so_gravada_com_sucesso() {
+  MarcaNvs m;
+  VER(!m.porGravar(false, 1000), "igual ao que está gravado: nada");
+  VER(m.porGravar(true, 1000), "marca nova: grava");
+  m.resultado(true, false, 1000);
+  VER(!m.gravada, "erro: fica o que estava");
+  VER(!m.porGravar(true, 2000), "não martela a memória");
+  VER(m.porGravar(true, 1000 + MarcaNvs::REPETIR_MS), "volta a tentar");
+  m.resultado(true, true, 6000);
+  VER(m.gravada && !m.porGravar(true, 7000), "gravada");
+  VER(m.porGravar(false, 7000), "apagar: grava logo");
+}
+
+// Fecho: o bit 5 das automações (permitir trancar e destrancar) e o trancado do condutor (0x381 B0 bit 1, B5 bit 4).
+static void fecho_bit_e_trancado() {
+  VER(!ConfigAutomacoes().liga(ConfigAutomacoes::FECHO), "o fecho vem desligado por omissão");
+  uint8_t b[8] = {0x20, 60, 55, 10, 10, 62, 78, 85};
+  VER(ConfigAutomacoes::normalizar(b).liga(ConfigAutomacoes::FECHO), "bit 5 fica");
+  SinaisCarro s;
+  uint8_t o[8];
+  uint8_t trancada[5] = {0x02, 0, 0, 0, 0}, aberta[5] = {0x00, 0, 0, 0, 0};
+  s.trama(0x3B5, trancada, 5, 1000);                           // o pendura trancado não conta
+  codificarCarro(o, s, 1100, false, 0, 0);
+  VER(!(o[5] & 0x10), "sem o 0x381: 0 (%02X)", o[5]);
+  s.trama(0x381, trancada, 5, 1200);
+  codificarCarro(o, s, 1300, false, 0, 0);
+  VER(o[5] == 0x18, "condutor trancado, com CAN (%02X)", o[5]);
+  s.trama(0x381, aberta, 5, 1400);
+  codificarCarro(o, s, 1500, false, 0, 0);
+  VER(o[5] == 0x08, "destrancado (%02X)", o[5]);
+  s.trama(0x381, trancada, 5, 1600);
+  codificarCarro(o, s, 2700, false, 0, 0);
+  VER(o[5] == 0x00, "0x381 velho: sem dados, 0 (%02X)", o[5]);
 }
 
 // ------------------------------------------------------------------ quem conduz manda
@@ -835,6 +1025,15 @@ int main() {
       {"tecla_a_mao_no_arranque_para_as_outras", tecla_a_mao_no_arranque_para_as_outras},
       {"nunca_vent_menos_no_nivel_1", nunca_vent_menos_no_nivel_1},
       {"geracao_por_alvo", geracao_por_alvo},
+      {"r2_c1_tecla_logo_depois_do_toque_da_pausa", r2_c1_tecla_logo_depois_do_toque_da_pausa},
+      {"r2_c1_motor_desligado_nao_pausa", r2_c1_motor_desligado_nao_pausa},
+      {"r2_c1_leds_apagados_nao_pausam", r2_c1_leds_apagados_nao_pausam},
+      {"r2_c1_econ_desconhecido_nao_pausa", r2_c1_econ_desconhecido_nao_pausa},
+      {"r2_c1_reposicao_com_o_led_atrasado", r2_c1_reposicao_com_o_led_atrasado},
+      {"r2_c2_reposicao_nao_liga_o_climatronic", r2_c2_reposicao_nao_liga_o_climatronic},
+      {"r2_s1_guarda_com_o_visor_calado", r2_s1_guarda_com_o_visor_calado},
+      {"r2_c6_marca_so_gravada_com_sucesso", r2_c6_marca_so_gravada_com_sucesso},
+      {"fecho_bit_e_trancado", fecho_bit_e_trancado},
   };
   for (auto &t : testes) {
     t.f();

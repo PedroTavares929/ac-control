@@ -114,11 +114,14 @@ class PainelSimulado implements PainelLink {
   @override
   bool get temPortas => true;
 
-  /// Como no carro: trancar pela app arma o alarme e corta a energia ao painel e ao ESP32.
+  /// Como no carro: trancar pela app arma o alarme e corta a energia ao painel e ao ESP32. Como no firmware, só
+  /// com "permitir trancar e destrancar" (B0 bit 5 das automações): desligado, a escrita resulta mas nada muda.
   @override
   Future<bool> trancarPortas() async {
     if (!_ligadoApp) return false;
+    if (!_automacoes.fechoApp) return true;
     _portasTrancadas = true;
+    _emitirCarro(); // o 0x381 muda logo; só depois o ESP32 fica sem energia
     trancar();
     return true;
   }
@@ -127,7 +130,9 @@ class PainelSimulado implements PainelLink {
   @override
   Future<bool> destrancarPortas() async {
     if (!_ligadoApp) return false;
+    if (!_automacoes.fechoApp) return true;
     _portasTrancadas = false;
+    _emitirCarro();
     return true;
   }
 

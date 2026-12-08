@@ -47,8 +47,14 @@ void main() {
       expect(DadosCarro.deBytes(const []), isNull);
     });
 
+    test('B5 bit 4: porta do condutor trancada', () {
+      expect(DadosCarro.deBytes([255, 255, 255, 255, 255, 8 | 16, 0, 0])!.trancado, isTrue);
+      expect(DadosCarro.deBytes([255, 255, 255, 255, 255, 8, 0, 0])!.trancado, isFalse);
+      expect(const DadosCarro(temCan: true, trancado: true).bytes()[5], 8 | 16);
+    });
+
     test('bytes → DadosCarro → bytes dá o mesmo', () {
-      const b = [117, 142, 102, 37, 11, 13, 17, 200];
+      const b = [117, 142, 102, 37, 11, 13 | 16, 17, 200];
       expect(DadosCarro.deBytes(b)!.bytes(), b);
       const sem = [255, 255, 255, 255, 255, 0, 0, 0];
       expect(DadosCarro.deBytes(sem)!.bytes(), sem);
@@ -64,6 +70,19 @@ void main() {
       final a = const Automacoes().copyWith(ligadas: {Automacao.aquecimento, Automacao.favoritoTemp, Automacao.arejar});
       expect(a.bytes()[0], 1 | 8 | 16);
       expect(Automacoes.deBytes(a.bytes()), a);
+    });
+
+    test('B0 bit 5: permitir trancar e destrancar, desligado por omissão e fora das automações', () {
+      expect(const Automacoes().fechoApp, isFalse);
+      final a = const Automacoes().copyWith(fechoApp: true);
+      expect(a.bytes()[0], 1 << 5);
+      expect(a.ligadas, isEmpty);
+      final de = Automacoes.deBytes(a.bytes())!;
+      expect(de.fechoApp, isTrue);
+      expect(de, a);
+      expect(de, isNot(const Automacoes()));
+      expect(Automacoes.deBytes([0x20 | 4, 60, 55, 10, 10, 62, 78, 85])!.ligadas, {Automacao.compressor});
+      expect(Automacoes.deBytes([0xC0, 60, 55, 10, 10, 62, 78, 85])!.bytes()[0], 0); // bits 6 e 7 fora
     });
 
     test('valores com °C + 50', () {
@@ -83,7 +102,8 @@ void main() {
     test('normaliza como o firmware: bits desconhecidos fora e cada byte nos seus limites', () {
       final a = Automacoes.deBytes([0xFF, 0, 255, 0, 255, 0, 255, 0])!;
       expect(a.ligadas, Automacao.values.toSet());
-      expect(a.bytes(), [31, 20, 100, 1, 60, 0, 100, 0]);
+      expect(a.fechoApp, isTrue);
+      expect(a.bytes(), [0x3F, 20, 100, 1, 60, 0, 100, 0]);
       final b = Automacoes.deBytes([0, 200, 250, 99, 1, 120, 51, 60])!;
       expect(b.aguaLiberta, 110);
       expect(b.desembAbaixo, 50);

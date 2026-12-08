@@ -181,6 +181,10 @@ void main() {
         await tester.tap(find.text(t.maisCarro));
         await passar();
         expect(find.text(t.portasNota), findsOneWidget);
+        expect(find.text(t.portasDesligado), findsOneWidget);
+        expect(cortados(tester, m), isEmpty);
+        await tester.tap(find.text(t.portasPermitir));       // desligado por omissão
+        await passar();
         expect(cortados(tester, m), isEmpty);
         await tester.tap(find.text(t.portasDestrancar));
         await passar();

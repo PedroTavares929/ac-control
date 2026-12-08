@@ -218,13 +218,29 @@ void main() {
     await tester.tap(find.text(t.maisCarro));
     await passar(tester);
 
+    // Por omissão não se pode: os botões ficam desligados, com a frase a explicar; o estado vem do "carro".
+    InkWell botao(String texto) =>
+        tester.widget<InkWell>(find.ancestor(of: find.text(texto), matching: find.byType(InkWell)).first);
+    expect(c.auto.config.fechoApp, isFalse);
+    expect(find.text(t.portasDesligado), findsOneWidget);
+    expect(botao(t.portasTrancar).onTap, isNull);
+    expect(botao(t.portasDestrancar).onTap, isNull);
+    expect(find.text(t.portasDestrancadas), findsOneWidget); // o estado (B5 bit 4 a 0, com CAN)
+
+    // Ligar o interruptor grava no ESP32 pelas automações.
+    await tester.tap(find.text(t.portasPermitir));
+    await passar(tester);
+    expect(sim.automacoesGuardadas.fechoApp, isTrue);
+    expect(find.text(t.portasDesligado), findsNothing);
+    expect(botao(t.portasTrancar).onTap, isNotNull);
+
     // Destrancar, com confirmação.
     await tester.tap(find.text(t.portasDestrancar));
     await passar(tester);
     expect(find.text(t.portasConfirmarDestrancar), findsOneWidget);
     await tester.tap(find.text(t.portasDestrancar).last);
     await passar(tester);
-    expect(find.text(t.portasDestrancadas), findsOneWidget);
+    expect(find.text(t.portasDestrancadas), findsOneWidget); // confirmado pelo estado (não se repete)
     expect(c.ligado, isTrue);
 
     // Trancar: cancelar não faz nada.
@@ -255,7 +271,9 @@ void main() {
     fakeAsync((a) {
       final s = PainelSimulado(random: Random(1), probFalha: 0);
       final ligacoes = <Ligacao>[];
+      final carros = <DadosCarro>[];
       s.ligacao.listen(ligacoes.add);
+      s.carro.listen(carros.add);
       bool? ok;
       s.destrancarPortas().then((v) => ok = v);
       a.flushMicrotasks();
@@ -263,11 +281,20 @@ void main() {
       s.ligar(PainelSimulado.id);
       a.elapse(const Duration(seconds: 2));
       expect(s.temPortas, isTrue);
+      // Como no firmware: sem o bit 5 das automações, a escrita resulta mas o carro não tranca.
+      s.trancarPortas().then((v) => ok = v);
+      a.flushMicrotasks();
+      expect(ok, isTrue);
+      expect(s.portasTrancadas, isFalse);
+      expect(ligacoes.last, Ligacao.ligado);
+      s.guardarAutomacoes(const Automacoes(fechoApp: true));
+      a.elapse(const Duration(milliseconds: 100));
       s.trancarPortas().then((v) => ok = v);
       a.flushMicrotasks();
       expect(ok, isTrue);
       expect(s.portasTrancadas, isTrue);
       expect(s.trancado, isTrue);
+      expect(carros.last.trancado, isTrue); // o "carro" diz trancado antes de a ligação cair
       expect(ligacoes.last, Ligacao.perdida);
       s.destrancarPortas().then((v) => ok = v);
       a.flushMicrotasks();

@@ -35,7 +35,11 @@ class Automacoes {
     this.frioAbaixo = 12,
     this.quenteAcima = 28,
     this.arejarAcima = 35,
+    this.fechoApp = false,
   });
+
+  /// B0 bit 5: permitir trancar e destrancar pela app e pelo CAN (não é uma automação; desligado por omissão).
+  static const bitFecho = 5;
 
   static const fAgua = Faixa(40, 80, 60); // B1: °C
   static const fDesembAbaixo = Faixa(-10, 15, 5); // B2: °C (+ 50 no byte)
@@ -46,13 +50,13 @@ class Automacoes {
   static const fArejar = Faixa(25, 50, 35); // B7: °C (+ 50)
 
   /// A forma canónica, igual ao `ConfigAutomacoes::normalizar` do firmware (automacoes.h, v12): bits
-  /// desconhecidos fora; água 20–110 °C; temperaturas em bruto 0–100 (−50 a +50 °C); B3 1–30; B4 3–60;
+  /// desconhecidos fora (B0 bits 0–5); água 20–110 °C; temperaturas em bruto 0–100 (−50 a +50 °C); B3 1–30; B4 3–60;
   /// o "quente" nunca abaixo do "frio".
   static List<int> normalizarBytes(List<int> b) {
     int lim(int v, int a, int z) => v < a ? a : (v > z ? z : v);
     final frio = lim(b[5], 0, 100);
     return [
-      b[0] & 0x1F,
+      b[0] & 0x3F,
       lim(b[1], 20, 110),
       lim(b[2], 0, 100),
       lim(b[3], 1, 30),
@@ -82,11 +86,14 @@ class Automacoes {
   /// Arejar: interior acima disto (°C).
   final int arejarAcima;
 
+  /// Permitir trancar e destrancar pela app e pelo CAN (B0 bit 5). Desligado, o ESP32 ignora `[0, 3]` / `[0, 4]`.
+  final bool fechoApp;
+
   bool ligada(Automacao a) => ligadas.contains(a);
 
   /// Os 8 bytes, já na forma canónica (o que o ESP32 guarda e devolve).
   List<int> bytes() => normalizarBytes([
-        ligadas.fold(0, (v, a) => v | (1 << a.bit)),
+        ligadas.fold(fechoApp ? 1 << bitFecho : 0, (v, a) => v | (1 << a.bit)),
         aguaLiberta.clamp(0, 255),
         (desembAbaixo + 50).clamp(0, 255),
         desembMin.clamp(0, 255),
@@ -109,6 +116,7 @@ class Automacoes {
       frioAbaixo: b[5] - 50,
       quenteAcima: b[6] - 50,
       arejarAcima: b[7] - 50,
+      fechoApp: b[0] & (1 << bitFecho) != 0,
     );
   }
 
@@ -124,6 +132,7 @@ class Automacoes {
     int? frioAbaixo,
     int? quenteAcima,
     int? arejarAcima,
+    bool? fechoApp,
   }) =>
       Automacoes(
         ligadas: ligadas ?? this.ligadas,
@@ -134,6 +143,7 @@ class Automacoes {
         frioAbaixo: frioAbaixo ?? this.frioAbaixo,
         quenteAcima: quenteAcima ?? this.quenteAcima,
         arejarAcima: arejarAcima ?? this.arejarAcima,
+        fechoApp: fechoApp ?? this.fechoApp,
       );
 
   Automacoes com(Automacao a, bool ligada) =>

@@ -21,12 +21,13 @@ struct ClimaEstado {
   uint8_t blocosVistos = 0;                       // bit b = bloco b já chegou
   int teclaKd = 0, teclaN = 0; uint32_t teclaMs = 0;
   uint32_t ultimoMs = 0;                          // último visor ou LEDs recebidos (0 = nunca): o painel está a falar?
+  uint32_t visorMs = 0;                           // último bloco do visor (0x42) recebido (0 = nunca); os LEDs não contam
   bool desligarPendente = false; uint32_t desligarMs = 0;
 
   // Um bloco da escrita 0x42 no visor: bits 0/1 pela ordem do bus. Bloco 0 = D1–D44; bloco b = D(44+40(b−1)+1)…
   void visor(int bloco, const uint8_t *bits, int n, uint32_t ms) {
     if (bloco < 0 || bloco > 3) return;
-    ultimoMs = ms ? ms : 1;
+    ultimoMs = visorMs = ms ? ms : 1;
     int nb = bloco == 0 ? 44 : 40, base = bloco == 0 ? 0 : 44 + 40 * (bloco - 1);
     if (n < nb) return;
     for (int i = 0; i < nb; i++) D[base + i + 1] = bits[i] ? 1 : 0;

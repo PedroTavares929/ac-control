@@ -2167,6 +2167,24 @@ abstract class AppLocalizations {
   /// **'Trancar pela app arma o alarme. Destrancar pela app não o desarma: com o alarme armado, abrir uma porta dispara-o. Com o carro trancado o ESP32 não tem energia, por isso só funciona com o carro aberto.'**
   String get portasNota;
 
+  /// No description provided for @portasPermitir.
+  ///
+  /// In pt, this message translates to:
+  /// **'Permitir trancar e destrancar pela app'**
+  String get portasPermitir;
+
+  /// No description provided for @portasDesligado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para trancar ou destrancar daqui, liga primeiro «Permitir trancar e destrancar pela app». Fica guardado no carro.'**
+  String get portasDesligado;
+
+  /// No description provided for @portasSemConfirmacao.
+  ///
+  /// In pt, this message translates to:
+  /// **'A ordem foi enviada, mas o carro não confirmou o estado das portas.'**
+  String get portasSemConfirmacao;
+
   /// No description provided for @regPortasTrancar.
   ///
   /// In pt, this message translates to:

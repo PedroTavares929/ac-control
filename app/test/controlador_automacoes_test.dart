@@ -20,7 +20,64 @@ import 'package:flutter_test/flutter_test.dart';
   return (c, s);
 }
 
+/// Um carro que aceita a ordem das portas mas não muda nada (por exemplo, sem resposta do módulo de conforto).
+class _SimPortasMudas extends PainelSimulado {
+  _SimPortasMudas() : super(random: Random(1), probFalha: 0);
+
+  @override
+  Future<bool> trancarPortas() async => true;
+}
+
 void main() {
+  group('portas: o interruptor e a confirmação pelo estado', () {
+    test('desligado por omissão: não envia nada', () {
+      fakeAsync((a) {
+        final (c, s) = montar(a);
+        ResultadoPortas? r;
+        c.portas(trancar: true).then((v) => r = v);
+        a.flushMicrotasks();
+        expect(r, ResultadoPortas.naoEnviado);
+        expect(s.portasTrancadas, isFalse);
+        expect(c.ligado, isTrue);
+      });
+    });
+
+    test('ligado: grava o bit 5 no carro; trancar confirma-se (estado ou ligação a cair)', () {
+      fakeAsync((a) {
+        final (c, s) = montar(a);
+        c.permitirPortas(true);
+        a.elapse(const Duration(seconds: 1));
+        expect(s.automacoesGuardadas.fechoApp, isTrue);
+        expect(c.auto.porEnviar, isFalse);
+        ResultadoPortas? r;
+        c.portas(trancar: false).then((v) => r = v);
+        a.elapse(const Duration(milliseconds: 100));
+        expect(r, ResultadoPortas.confirmado); // já estavam destrancadas (B5 bit 4 a 0, com CAN)
+        r = null;
+        c.portas(trancar: true).then((v) => r = v);
+        a.elapse(const Duration(milliseconds: 100));
+        expect(r, ResultadoPortas.confirmado);
+        expect(s.portasTrancadas, isTrue);
+      });
+    });
+
+    test('a ordem foi escrita mas o estado não mudou: sem confirmação ao fim do tempo', () {
+      fakeAsync((a) {
+        final (c, s) = montar(a, sim: _SimPortasMudas());
+        c.permitirPortas(true);
+        a.elapse(const Duration(seconds: 1));
+        ResultadoPortas? r;
+        c.portas(trancar: true).then((v) => r = v);
+        a.elapse(Controlador.confirmacaoPortas - const Duration(milliseconds: 100));
+        expect(r, isNull);
+        a.elapse(const Duration(milliseconds: 200));
+        expect(r, ResultadoPortas.semConfirmacao);
+        expect(c.ligado, isTrue);
+        s.fechar();
+      });
+    });
+  });
+
   test('ligar uma automação grava-a no carro e confirma lendo de volta', () {
     fakeAsync((a) {
       final (c, s) = montar(a);

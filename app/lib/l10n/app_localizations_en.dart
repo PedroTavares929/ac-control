@@ -1327,6 +1327,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Locking from the app arms the alarm. Unlocking from the app doesn\'t disarm it: with the alarm armed, opening a door sets it off. With the car locked the ESP32 has no power, so this only works with the car unlocked.';
 
   @override
+  String get portasPermitir => 'Allow locking and unlocking from the app';
+
+  @override
+  String get portasDesligado =>
+      'To lock or unlock from here, first turn on “Allow locking and unlocking from the app”. It\'s saved in the car.';
+
+  @override
+  String get portasSemConfirmacao =>
+      'The command was sent, but the car didn\'t confirm the state of the doors.';
+
+  @override
   String get regPortasTrancar => 'Lock the doors';
 
   @override

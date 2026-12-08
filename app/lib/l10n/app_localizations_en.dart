@@ -442,6 +442,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arTitulo => 'Air distribution';
 
   @override
+  String get arSaidaVidro => 'Windscreen';
+
+  @override
+  String get arSaidaCara => 'Face';
+
+  @override
+  String get arSaidaPes => 'Feet';
+
+  @override
+  String get arEtiquetaAuto => 'auto';
+
+  @override
+  String get arNotaDesembaciar => 'defrosting';
+
+  @override
+  String get arNotaAuto => 'chosen by AUTO';
+
+  @override
+  String get arUltimaSaida => 'One vent always stays open';
+
+  @override
+  String get arEntrada => 'Air intake';
+
+  @override
+  String get arEntradaFora => 'outside air';
+
+  @override
+  String get arEntradaAuto => 'auto';
+
+  @override
+  String get arEntradaRecircular => 'recirculate';
+
+  @override
+  String get arAC => 'A/C';
+
+  @override
+  String get arACLigado => 'on';
+
+  @override
+  String get arACDesligado => 'off (ECON)';
+
+  @override
+  String get arDesembFrente => 'Front';
+
+  @override
+  String get arDesembFrenteNota => 'defrost';
+
+  @override
+  String get arDesembTras => 'Rear';
+
+  @override
+  String get arDesembTrasNota => 'window';
+
+  @override
   String get botaoParaBrisas => 'Windscreen';
 
   @override

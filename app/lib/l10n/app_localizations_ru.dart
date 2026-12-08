@@ -444,6 +444,60 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arTitulo => 'Распределение воздуха';
 
   @override
+  String get arSaidaVidro => 'Стекло';
+
+  @override
+  String get arSaidaCara => 'Лицо';
+
+  @override
+  String get arSaidaPes => 'Ноги';
+
+  @override
+  String get arEtiquetaAuto => 'авто';
+
+  @override
+  String get arNotaDesembaciar => 'обдув стекла';
+
+  @override
+  String get arNotaAuto => 'выбирает AUTO';
+
+  @override
+  String get arUltimaSaida => 'Хотя бы одна зона всегда открыта';
+
+  @override
+  String get arEntrada => 'Забор воздуха';
+
+  @override
+  String get arEntradaFora => 'снаружи';
+
+  @override
+  String get arEntradaAuto => 'авто';
+
+  @override
+  String get arEntradaRecircular => 'по кругу';
+
+  @override
+  String get arAC => 'A/C';
+
+  @override
+  String get arACLigado => 'включён';
+
+  @override
+  String get arACDesligado => 'выкл. (ECON)';
+
+  @override
+  String get arDesembFrente => 'Лобовое';
+
+  @override
+  String get arDesembFrenteNota => 'обдув';
+
+  @override
+  String get arDesembTras => 'Заднее';
+
+  @override
+  String get arDesembTrasNota => 'обогрев';
+
+  @override
   String get botaoParaBrisas => 'На стекло';
 
   @override

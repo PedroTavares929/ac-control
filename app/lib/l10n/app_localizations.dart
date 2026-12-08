@@ -823,6 +823,114 @@ abstract class AppLocalizations {
   /// **'Para onde vai o ar'**
   String get arTitulo;
 
+  /// No description provided for @arSaidaVidro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vidro'**
+  String get arSaidaVidro;
+
+  /// No description provided for @arSaidaCara.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cara'**
+  String get arSaidaCara;
+
+  /// No description provided for @arSaidaPes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pés'**
+  String get arSaidaPes;
+
+  /// No description provided for @arEtiquetaAuto.
+  ///
+  /// In pt, this message translates to:
+  /// **'auto'**
+  String get arEtiquetaAuto;
+
+  /// No description provided for @arNotaDesembaciar.
+  ///
+  /// In pt, this message translates to:
+  /// **'a desembaciar'**
+  String get arNotaDesembaciar;
+
+  /// No description provided for @arNotaAuto.
+  ///
+  /// In pt, this message translates to:
+  /// **'escolhido pelo AUTO'**
+  String get arNotaAuto;
+
+  /// No description provided for @arUltimaSaida.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fica sempre uma saída aberta'**
+  String get arUltimaSaida;
+
+  /// No description provided for @arEntrada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrada de ar'**
+  String get arEntrada;
+
+  /// No description provided for @arEntradaFora.
+  ///
+  /// In pt, this message translates to:
+  /// **'ar de fora'**
+  String get arEntradaFora;
+
+  /// No description provided for @arEntradaAuto.
+  ///
+  /// In pt, this message translates to:
+  /// **'auto'**
+  String get arEntradaAuto;
+
+  /// No description provided for @arEntradaRecircular.
+  ///
+  /// In pt, this message translates to:
+  /// **'recircular'**
+  String get arEntradaRecircular;
+
+  /// No description provided for @arAC.
+  ///
+  /// In pt, this message translates to:
+  /// **'A/C'**
+  String get arAC;
+
+  /// No description provided for @arACLigado.
+  ///
+  /// In pt, this message translates to:
+  /// **'ligado'**
+  String get arACLigado;
+
+  /// No description provided for @arACDesligado.
+  ///
+  /// In pt, this message translates to:
+  /// **'desligado (ECON)'**
+  String get arACDesligado;
+
+  /// No description provided for @arDesembFrente.
+  ///
+  /// In pt, this message translates to:
+  /// **'Frente'**
+  String get arDesembFrente;
+
+  /// No description provided for @arDesembFrenteNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'desembaciar'**
+  String get arDesembFrenteNota;
+
+  /// No description provided for @arDesembTras.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trás'**
+  String get arDesembTras;
+
+  /// No description provided for @arDesembTrasNota.
+  ///
+  /// In pt, this message translates to:
+  /// **'óculo'**
+  String get arDesembTrasNota;
+
   /// No description provided for @botaoParaBrisas.
   ///
   /// In pt, this message translates to:

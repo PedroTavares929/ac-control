@@ -8,7 +8,7 @@ import '../painel/modelo.dart';
 import 'animacao/entrada_nova.dart';
 import 'animacao/progresso_ficha.dart';
 import 'cabine.dart';
-import 'distribuicao.dart';
+import 'ar/zona_ar.dart';
 import 'folha_banco.dart';
 import 'linha_carro.dart';
 import 'tema.dart';
@@ -44,9 +44,8 @@ class EcraClima extends StatelessWidget {
                 Cabine(c: c, aoTocarBanco: (l) => mostrarFolhaBanco(context, c, l)),
                 const SizedBox(height: 12),
                 FaixaVentilacao(c: c),
-                const SizedBox(height: 12),
-                const SizedBox(height: 10),
-                ControlosAr(c: c),
+                const SizedBox(height: 22),
+                ZonaAr(c: c),
                 const SizedBox(height: 22),
                 _Favoritos(c: c, editar: editarFavorito),
                 const SizedBox(height: 22),

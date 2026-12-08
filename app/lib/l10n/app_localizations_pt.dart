@@ -443,6 +443,60 @@ class AppLocalizationsPt extends AppLocalizations {
   String get arTitulo => 'Para onde vai o ar';
 
   @override
+  String get arSaidaVidro => 'Vidro';
+
+  @override
+  String get arSaidaCara => 'Cara';
+
+  @override
+  String get arSaidaPes => 'Pés';
+
+  @override
+  String get arEtiquetaAuto => 'auto';
+
+  @override
+  String get arNotaDesembaciar => 'a desembaciar';
+
+  @override
+  String get arNotaAuto => 'escolhido pelo AUTO';
+
+  @override
+  String get arUltimaSaida => 'Fica sempre uma saída aberta';
+
+  @override
+  String get arEntrada => 'Entrada de ar';
+
+  @override
+  String get arEntradaFora => 'ar de fora';
+
+  @override
+  String get arEntradaAuto => 'auto';
+
+  @override
+  String get arEntradaRecircular => 'recircular';
+
+  @override
+  String get arAC => 'A/C';
+
+  @override
+  String get arACLigado => 'ligado';
+
+  @override
+  String get arACDesligado => 'desligado (ECON)';
+
+  @override
+  String get arDesembFrente => 'Frente';
+
+  @override
+  String get arDesembFrenteNota => 'desembaciar';
+
+  @override
+  String get arDesembTras => 'Trás';
+
+  @override
+  String get arDesembTrasNota => 'óculo';
+
+  @override
   String get botaoParaBrisas => 'Para-brisas';
 
   @override

@@ -12,7 +12,6 @@ import 'package:climatronic/l10n/textos.dart';
 import 'package:climatronic/main.dart';
 import 'package:climatronic/painel/modelo.dart';
 import 'package:climatronic/painel/simulado.dart';
-import 'package:climatronic/ui/ecra_clima.dart';
 import 'package:climatronic/ui/ecra_favoritos.dart';
 import 'package:climatronic/ui/ecra_ligar.dart';
 import 'package:climatronic/ui/folha_banco.dart';

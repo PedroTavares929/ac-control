@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:climatronic/controlo/automacoes.dart';
 import 'package:climatronic/controlo/controlador.dart';
 import 'package:climatronic/controlo/favoritos.dart';
 import 'package:climatronic/l10n/textos.dart';
@@ -14,6 +15,7 @@ import 'package:climatronic/painel/modelo.dart';
 import 'package:climatronic/painel/simulado.dart';
 import 'package:climatronic/ui/ecra_favoritos.dart';
 import 'package:climatronic/ui/ecra_ligar.dart';
+import 'package:climatronic/ui/ecra_registo.dart';
 import 'package:climatronic/ui/folha_banco.dart';
 import 'package:climatronic/ui/folha_simulador.dart';
 import 'package:climatronic/ui/tema.dart';
@@ -52,13 +54,13 @@ class _ComVizinho extends PainelSimulado {
   }
 }
 
-Future<void> _guardar(WidgetTester tester, String nome) async {
+Future<void> _guardar(WidgetTester tester, String nome, {String pasta = 'build/capturas'}) async {
   await tester.pump();
   await tester.runAsync(() async {
     final b = _raiz.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final img = await b.toImage(pixelRatio: _escala);
     final png = await img.toByteData(format: ui.ImageByteFormat.png);
-    final f = File('build/capturas/$nome.png')..createSync(recursive: true);
+    final f = File('$pasta/$nome.png')..createSync(recursive: true);
     f.writeAsBytesSync(png!.buffer.asUint8List());
   });
 }
@@ -168,9 +170,13 @@ void main() {
 
     c.aplicar(c.favoritos[2]);
     await _esperar(tester, const Duration(seconds: 20));
+    await tester.tap(find.text('Mais').last);
+    await _esperar(tester, const Duration(seconds: 1));
     await tester.tap(find.text('Registo').last);
     await _esperar(tester, const Duration(seconds: 1));
     await _guardar(tester, '07_registo');
+    Navigator.pop(tester.element(find.byType(EcraRegisto)));
+    await _esperar(tester, const Duration(seconds: 1));
 
     await tester.tap(find.text('Clima').last);
     await _esperar(tester, const Duration(seconds: 1));
@@ -193,4 +199,67 @@ void main() {
       await _fechar(tester, c, sim);
     }, timeout: limite);
   }
+
+  // A navegação em 4 separadores, nas três línguas: guardadas em ../work/app_capturas/navegacao/.
+  for (final lingua in ['pt', 'en', 'ru']) {
+    testWidgets('navegação ($lingua)', (tester) async {
+      const pasta = '../work/app_capturas/navegacao';
+      final (c, sim) = await _preparar(tester, lingua);
+      final t = lookupAppLocalizations(Locale(lingua));
+      await _guardar(tester, 'clima_$lingua', pasta: pasta);
+      await tester.tap(find.text(t.navAutomacoes).last);
+      await _esperar(tester, const Duration(seconds: 1));
+      await _guardar(tester, 'automacoes_$lingua', pasta: pasta);
+      await tester.tap(find.text(t.navMais).last);
+      await _esperar(tester, const Duration(seconds: 1));
+      await _guardar(tester, 'mais_$lingua', pasta: pasta);
+      await tester.tap(find.text(t.maisCarro));
+      await _esperar(tester, const Duration(seconds: 1));
+      await _guardar(tester, 'carro_$lingua', pasta: pasta);
+      await tester.tap(find.byIcon(Icons.arrow_back));
+      await _esperar(tester, const Duration(seconds: 1));
+      await tester.tap(find.text(t.maisSobre));
+      await _esperar(tester, const Duration(seconds: 1));
+      await _guardar(tester, 'sobre_$lingua', pasta: pasta);
+      await tester.tap(find.byIcon(Icons.arrow_back));
+      await _esperar(tester, const Duration(seconds: 1));
+      await _fechar(tester, c, sim);
+    }, timeout: limite);
+  }
+
+  testWidgets('navegação: ligação e firmware antigo', (tester) async {
+    const pasta = '../work/app_capturas/navegacao';
+    tester.view.physicalSize = _tamanho * _escala;
+    tester.view.devicePixelRatio = _escala;
+    addTearDown(tester.view.reset);
+    final sim0 = _ComVizinho();
+    final c0 = Controlador(link: sim0, arquivo: ArquivoMemoria());
+    await tester.pumpWidget(_app(c0, sim0, 'pt'));
+    c0.procurar();
+    await _esperar(tester, const Duration(seconds: 3));
+    await _guardar(tester, 'ligar_pt', pasta: pasta);
+    await _fechar(tester, c0, sim0);
+
+    final sim = _Antigo();
+    final c = Controlador(link: sim, arquivo: ArquivoMemoria());
+    await tester.pumpWidget(_app(c, sim, 'pt'));
+    c.procurar();
+    await _esperar(tester, const Duration(seconds: 2));
+    c.ligar(c.dispositivos.first);
+    await _esperar(tester, const Duration(seconds: 3));
+    await tester.tap(find.text('Automações').last);
+    await _esperar(tester, const Duration(seconds: 1));
+    await _guardar(tester, 'automacoes_firmware_antigo_pt', pasta: pasta);
+    await _fechar(tester, c, sim);
+  }, timeout: limite);
+}
+
+/// Um ESP32 com firmware antigo (sem automações nem portas).
+class _Antigo extends PainelSimulado {
+  _Antigo() : super(random: Random(3), probFalha: 0);
+
+  @override
+  Future<Automacoes?> lerAutomacoes() async => null;
+  @override
+  bool get temPortas => false;
 }

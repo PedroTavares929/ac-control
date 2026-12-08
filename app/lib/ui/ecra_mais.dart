@@ -306,7 +306,7 @@ class _PortasState extends State<_Portas> {
           children: [
             Expanded(
               child: _BotaoPorta(
-                icone: Icons.lock_outline,
+                icone: Icons.lock,
                 texto: t.portasTrancar,
                 aoTocar: pode ? () => _pedir(true) : null,
               ),
@@ -314,7 +314,7 @@ class _PortasState extends State<_Portas> {
             const SizedBox(width: 10),
             Expanded(
               child: _BotaoPorta(
-                icone: Icons.lock_open_outlined,
+                icone: Icons.lock_open,
                 texto: t.portasDestrancar,
                 aoTocar: pode ? () => _pedir(false) : null,
               ),

@@ -6,8 +6,6 @@ import 'package:climatronic/controlo/controlador.dart';
 import 'package:climatronic/controlo/estatisticas.dart';
 import 'package:climatronic/controlo/favoritos.dart';
 import 'package:climatronic/painel/carro.dart';
-import 'package:climatronic/painel/link.dart';
-import 'package:climatronic/painel/modelo.dart';
 import 'package:climatronic/painel/simulado.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';

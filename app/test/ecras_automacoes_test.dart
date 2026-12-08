@@ -21,7 +21,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// Com CAPTURAS=1 no ambiente grava PNG em ../work/app_capturas/ (sem o Pixel).
 final capturas = Platform.environment['CAPTURAS'] == '1';
-const iconesSdk = '/home/server/develop/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
+/// A letra dos ícones vem do SDK do Flutter (sem ela, os ícones saem em quadrados nas capturas).
+final iconesSdk = '${Platform.environment['FLUTTER_ROOT'] ?? ''}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
 
 Future<void> carregarLetras() async {
   final archivo = FontLoader('Archivo')..addFont(rootBundle.load('assets/fonts/Archivo.ttf'));

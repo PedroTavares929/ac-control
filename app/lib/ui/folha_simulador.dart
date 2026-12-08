@@ -4,6 +4,7 @@ import '../controlo/controlador.dart';
 import '../l10n/textos.dart';
 import '../painel/modelo.dart';
 import '../painel/simulado.dart';
+import 'simulador_carro.dart';
 import 'tema.dart';
 
 /// Só nesta versão: fingir o que acontece no carro, para ver a app reagir.
@@ -76,6 +77,7 @@ class _SimuladorState extends State<_Simulador> {
           icone: Icons.power_settings_new,
           aoTocar: sim.trancado ? null : () => setState(() => sim.motor ? sim.desligarMotor() : sim.ligarMotor()),
         ),
+        SimuladorSinais(c: widget.c, sim: sim),
         titulo(t.simFalhas((sim.probFalha * 100).round())),
         Slider(
           value: sim.probFalha,

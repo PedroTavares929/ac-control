@@ -60,3 +60,15 @@ mixin SemCarro {
   Future<Arranque?> lerArranqueTemp(ArranqueTemp t) async => null;
   Future<bool> guardarArranqueTemp(ArranqueTemp t, Arranque a) async => false;
 }
+
+enum TipoErroBluetooth { semBluetooth, procura, autorizacao, desligado, naoEsp32 }
+
+/// Um erro de Bluetooth; o ecrã mostra-o na língua da app.
+class ErroBluetooth implements Exception {
+  const ErroBluetooth(this.tipo, [this.detalhe]);
+  final TipoErroBluetooth tipo;
+  final String? detalhe;
+
+  @override
+  String toString() => detalhe == null ? tipo.name : '${tipo.name}: $detalhe';
+}

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../controlo/automacoes.dart';
 import '../controlo/controlador.dart';
+import '../l10n/textos.dart';
 import '../painel/carro.dart';
 import '../textos/automacoes.dart';
 import 'tema.dart';
@@ -43,17 +44,17 @@ class EcraAutomacoes extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(TxAuto.titulo, style: archivo(28, largura: 115, peso: 700)),
+                        Text(AppLocalizations.of(context).autoTitulo, style: archivo(28, largura: 115, peso: 700)),
                         const SizedBox(height: 6),
-                        Text(TxAuto.intro, style: archivo(15, largura: 95, cor: Cor.nevoa, altura: 1.35)),
+                        Text(AppLocalizations.of(context).autoIntro, style: archivo(15, largura: 95, cor: Cor.nevoa, altura: 1.35)),
                         const SizedBox(height: 10),
                         _Estado(c: c),
                         if (!semFirmware) ...[
                           const SizedBox(height: 22),
-                          _Seccao(TxAuto.seccaoAoLigar),
+                          _Seccao(AppLocalizations.of(context).autoSeccaoAoLigar),
                           for (final (i, a) in aoLigar.indexed) _Cartao(c: c, a: a, passo: i + 1),
                           const SizedBox(height: 14),
-                          _Seccao(TxAuto.seccaoSempre),
+                          _Seccao(AppLocalizations.of(context).autoSeccaoSempre),
                           _Cartao(c: c, a: Automacao.compressor),
                         ],
                       ],
@@ -75,12 +76,12 @@ class _Estado extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (texto, cor) = c.ligado && c.auto.suportadas == false
-        ? (TxAuto.semFirmware, Cor.brasa)
+        ? (AppLocalizations.of(context).autoSemFirmware, Cor.brasa)
         : c.auto.porEnviar
-            ? (TxAuto.porEnviar, Cor.nevoa)
+            ? (AppLocalizations.of(context).autoPorEnviar, Cor.nevoa)
             : c.auto.noCarro
-                ? (TxAuto.guardadas, Cor.gelo)
-                : (TxAuto.semLigacao, Cor.nevoa);
+                ? (AppLocalizations.of(context).autoGuardadas, Cor.gelo)
+                : (AppLocalizations.of(context).autoSemLigacao, Cor.nevoa);
     return Text(texto, style: archivo(13.5, largura: 92, cor: cor, altura: 1.35));
   }
 }
@@ -151,7 +152,7 @@ class _Cartao extends StatelessWidget {
                             Text('$passo', style: archivo(15, largura: 120, peso: 700, cor: ligada ? _marca(a) : Cor.nevoa)),
                             const SizedBox(width: 10),
                           ],
-                          Expanded(child: Text(TxAuto.nome(a), style: archivo(17, peso: 650))),
+                          Expanded(child: Text(AppLocalizations.of(context).nomeAutomacao(a), style: archivo(17, peso: 650))),
                           if (aCorrer) ...[const PontoACaminho(cor: Cor.gelo, tamanho: 8), const SizedBox(width: 6)],
                           Switch(
                             value: ligada,
@@ -166,7 +167,7 @@ class _Cartao extends StatelessWidget {
                       ),
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
-                        child: Text(TxAuto.frase(a, cfg),
+                        child: Text(AppLocalizations.of(context).fraseAutomacao(a, cfg),
                             style: archivo(14, largura: 94, cor: ligada ? Cor.tinta.withValues(alpha: 0.82) : Cor.nevoa, altura: 1.38)),
                       ),
                       AnimatedSize(
@@ -199,34 +200,34 @@ class _Valores extends StatelessWidget {
     void mudar(Automacoes n) => c.auto.mudar(n);
     final filhos = switch (a) {
       Automacao.arejar => [
-          _Valor(rotulo: TxAuto.vArejar, valor: cfg.arejarAcima, unidade: TxAuto.graus, faixa: Automacoes.fArejar,
+          _Valor(rotulo: AppLocalizations.of(context).autoValArejar, valor: cfg.arejarAcima, unidade: '°C', faixa: Automacoes.fArejar,
               aoMudar: (v) => mudar(cfg.copyWith(arejarAcima: v))),
         ],
       Automacao.favoritoTemp => [
           _Termometro(frio: cfg.frioAbaixo, quente: cfg.quenteAcima),
-          _Valor(rotulo: TxAuto.vFrio, valor: cfg.frioAbaixo, unidade: TxAuto.graus, faixa: Automacoes.fFrio,
+          _Valor(rotulo: AppLocalizations.of(context).autoValFrio, valor: cfg.frioAbaixo, unidade: '°C', faixa: Automacoes.fFrio,
               teto: cfg.quenteAcima - 1, aoMudar: (v) => mudar(cfg.copyWith(frioAbaixo: v))),
-          _Valor(rotulo: TxAuto.vQuente, valor: cfg.quenteAcima, unidade: TxAuto.graus, faixa: Automacoes.fQuente,
+          _Valor(rotulo: AppLocalizations.of(context).autoValQuente, valor: cfg.quenteAcima, unidade: '°C', faixa: Automacoes.fQuente,
               chao: cfg.frioAbaixo + 1, aoMudar: (v) => mudar(cfg.copyWith(quenteAcima: v))),
           const SizedBox(height: 6),
           for (final t in ArranqueTemp.values) _EscolhaTemp(c: c, t: t),
           Padding(
             padding: const EdgeInsets.only(top: 6, right: 8),
-            child: Text(TxAuto.entreOsDois(c.nomeArranque), style: archivo(13, largura: 92, cor: Cor.nevoa, altura: 1.35)),
+            child: Text(AppLocalizations.of(context).autoEntreOsDois(c.nomeArranque ?? AppLocalizations.of(context).autoNada), style: archivo(13, largura: 92, cor: Cor.nevoa, altura: 1.35)),
           ),
         ],
       Automacao.aquecimento => [
-          _Valor(rotulo: TxAuto.vAgua, valor: cfg.aguaLiberta, unidade: TxAuto.graus, faixa: Automacoes.fAgua, passo: 5,
+          _Valor(rotulo: AppLocalizations.of(context).autoValAgua, valor: cfg.aguaLiberta, unidade: '°C', faixa: Automacoes.fAgua, passo: 5,
               aoMudar: (v) => mudar(cfg.copyWith(aguaLiberta: v))),
         ],
       Automacao.desembaciador => [
-          _Valor(rotulo: TxAuto.vDesembAbaixo, valor: cfg.desembAbaixo, unidade: TxAuto.graus, faixa: Automacoes.fDesembAbaixo,
+          _Valor(rotulo: AppLocalizations.of(context).autoValDesembAbaixo, valor: cfg.desembAbaixo, unidade: '°C', faixa: Automacoes.fDesembAbaixo,
               aoMudar: (v) => mudar(cfg.copyWith(desembAbaixo: v))),
-          _Valor(rotulo: TxAuto.vDesembMin, valor: cfg.desembMin, unidade: TxAuto.minutos, faixa: Automacoes.fDesembMin,
+          _Valor(rotulo: AppLocalizations.of(context).autoValDesembMin, valor: cfg.desembMin, unidade: AppLocalizations.of(context).unidadeMin, faixa: Automacoes.fDesembMin,
               aoMudar: (v) => mudar(cfg.copyWith(desembMin: v))),
         ],
       Automacao.compressor => [
-          _Valor(rotulo: TxAuto.vPortaSeg, valor: cfg.portaSeg, unidade: TxAuto.segundos, faixa: Automacoes.fPortaSeg,
+          _Valor(rotulo: AppLocalizations.of(context).autoValPortaSeg, valor: cfg.portaSeg, unidade: AppLocalizations.of(context).unidadeSeg, faixa: Automacoes.fPortaSeg,
               aoMudar: (v) => mudar(cfg.copyWith(portaSeg: v))),
         ],
     };
@@ -283,12 +284,12 @@ class _Valor extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(rotulo, style: archivo(14.5, largura: 92, cor: Cor.nevoa))),
-          botao(Icons.remove, TxAuto.menos(rotulo), valor - passo >= lo ? valor - passo : (valor > lo ? lo : null)),
+          botao(Icons.remove, AppLocalizations.of(context).autoBaixar(rotulo), valor - passo >= lo ? valor - passo : (valor > lo ? lo : null)),
           SizedBox(
             width: 70,
             child: Text(texto, textAlign: TextAlign.center, style: archivo(17, largura: 105, peso: 650)),
           ),
-          botao(Icons.add, TxAuto.mais(rotulo), valor + passo <= hi ? valor + passo : (valor < hi ? hi : null)),
+          botao(Icons.add, AppLocalizations.of(context).autoSubir(rotulo), valor + passo <= hi ? valor + passo : (valor < hi ? hi : null)),
         ],
       ),
     );
@@ -336,18 +337,18 @@ class _Termometro extends StatelessWidget {
                 Positioned(
                   top: 22,
                   left: 0,
-                  child: Text(TxAuto.zonaFrio, style: archivo(12, largura: 85, cor: Cor.gelo)),
+                  child: Text(AppLocalizations.of(context).autoZonaFrio, style: archivo(12, largura: 85, cor: Cor.gelo)),
                 ),
                 Positioned(
                   top: 22,
                   left: (x(frio) + x(quente)) / 2 - 30,
                   width: 60,
-                  child: Text(TxAuto.zonaNormal, textAlign: TextAlign.center, style: archivo(12, largura: 85, cor: Cor.nevoa)),
+                  child: Text(AppLocalizations.of(context).autoZonaNormal, textAlign: TextAlign.center, style: archivo(12, largura: 85, cor: Cor.nevoa)),
                 ),
                 Positioned(
                   top: 22,
                   right: 0,
-                  child: Text(TxAuto.zonaQuente, style: archivo(12, largura: 85, cor: Cor.brasa)),
+                  child: Text(AppLocalizations.of(context).autoZonaQuente, style: archivo(12, largura: 85, cor: Cor.brasa)),
                 ),
               ],
             ),
@@ -375,11 +376,11 @@ class _EscolhaTemp extends StatelessWidget {
   Widget build(BuildContext context) {
     final atual = c.auto.temp(t);
     final opcoes = <(String?, String)>[
-      (null, TxAuto.naoFazerNada),
+      (null, AppLocalizations.of(context).motorNada),
       for (final f in c.favoritos) (f.id, f.nome),
-      if (atual == Controlador.arranqueOutro) (Controlador.arranqueOutro, TxAuto.outraConfig),
+      if (atual == Controlador.arranqueOutro) (Controlador.arranqueOutro, AppLocalizations.of(context).motorOutra),
     ];
-    final nome = opcoes.where((o) => o.$1 == atual).firstOrNull?.$2 ?? TxAuto.naoFazerNada;
+    final nome = opcoes.where((o) => o.$1 == atual).firstOrNull?.$2 ?? AppLocalizations.of(context).motorNada;
     final cor = t == ArranqueTemp.frio ? Cor.gelo : Cor.brasa;
     return SizedBox(
       height: 50,
@@ -387,12 +388,12 @@ class _EscolhaTemp extends StatelessWidget {
         children: [
           Container(width: 8, height: 8, decoration: BoxDecoration(color: cor, shape: BoxShape.circle)),
           const SizedBox(width: 10),
-          Text(TxAuto.usaTemp(t), style: archivo(14.5, largura: 92, cor: Cor.nevoa)),
+          Text(AppLocalizations.of(context).favTemp(t), style: archivo(14.5, largura: 92, cor: Cor.nevoa)),
           const SizedBox(width: 8),
           Expanded(
             child: PopupMenuButton<String>(
               color: Cor.consolaAlta,
-              tooltip: TxAuto.usaTemp(t),
+              tooltip: AppLocalizations.of(context).favTemp(t),
               onSelected: (v) => c.auto.escolherTemp(t, v.isEmpty ? null : v),
               itemBuilder: (_) => [
                 for (final (id, n) in opcoes) PopupMenuItem(value: id ?? '', child: Text(n, style: archivo(15))),

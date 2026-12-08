@@ -85,7 +85,7 @@ class PainelBle implements PainelLink {
   }
 
   Future<List<Dispositivo>> _procurar(void Function(List<Dispositivo>)? aoEncontrar) async {
-    if (!await FlutterBluePlus.isSupported) throw const ErroBluetooth('Este telemóvel não tem Bluetooth.');
+    if (!await FlutterBluePlus.isSupported) throw const ErroBluetooth(TipoErroBluetooth.semBluetooth);
     await _bluetoothLigado();
     final achados = <String, Dispositivo>{};
     final primeiro = Completer<void>();
@@ -120,14 +120,14 @@ class PainelBle implements PainelLink {
     } on ErroBluetooth {
       rethrow;
     } catch (e) {
-      throw ErroBluetooth('Não consegui procurar o carro: $e');
+      throw ErroBluetooth(TipoErroBluetooth.procura, '$e');
     } finally {
       try {
         await FlutterBluePlus.stopScan();
       } catch (_) {}
       await sub.cancel();
     }
-    if (erro != null && achados.isEmpty) throw ErroBluetooth('Não consegui procurar o carro: $erro');
+    if (erro != null && achados.isEmpty) throw ErroBluetooth(TipoErroBluetooth.procura, '$erro');
     return achados.values.toList();
   }
 
@@ -140,13 +140,13 @@ class PainelBle implements PainelLink {
     }
     if (s == BluetoothAdapterState.on) return;
     if (s == BluetoothAdapterState.unauthorized) {
-      throw const ErroBluetooth('A app precisa da autorização "Dispositivos próximos" para encontrar o carro.');
+      throw const ErroBluetooth(TipoErroBluetooth.autorizacao);
     }
     try {
       await FlutterBluePlus.turnOn();
       await FlutterBluePlus.adapterState.firstWhere((a) => a == BluetoothAdapterState.on).timeout(const Duration(seconds: 8));
     } catch (_) {
-      throw const ErroBluetooth('Liga o Bluetooth do telemóvel para encontrar o carro.');
+      throw const ErroBluetooth(TipoErroBluetooth.desligado);
     }
   }
 
@@ -180,7 +180,7 @@ class PainelBle implements PainelLink {
       if (est == null || cmd == null) {
         await dev.disconnect();
         _ligacao.add(Ligacao.desligado);
-        throw const ErroBluetooth('Este dispositivo não é o ESP32 do Climatronic.');
+        throw const ErroBluetooth(TipoErroBluetooth.naoEsp32);
       }
       _dev = dev;
       _cmd = cmd;
@@ -441,12 +441,4 @@ class PainelBle implements PainelLink {
     _ligacao.close();
     _carro.close();
   }
-}
-
-class ErroBluetooth implements Exception {
-  const ErroBluetooth(this.mensagem);
-  final String mensagem;
-
-  @override
-  String toString() => mensagem;
 }

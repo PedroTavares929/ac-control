@@ -30,9 +30,11 @@ abstract final class Cor {
 }
 
 /// Archivo variável: larga e pesada nos números, estreita nas etiquetas.
+/// A Archivo não tem cirílico: o russo sai na Roboto (a do Android).
 TextStyle archivo(double tamanho, {double largura = 100, double peso = 400, Color cor = Cor.tinta, double? altura}) =>
     TextStyle(
       fontFamily: 'Archivo',
+      fontFamilyFallback: const ['Roboto'],
       fontSize: tamanho,
       height: altura,
       color: cor,

@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../controlo/controlador.dart';
+import '../l10n/textos.dart';
 import '../painel/modelo.dart';
 import 'cabine.dart';
 import 'tema.dart';
@@ -22,7 +23,7 @@ class _FolhaBanco extends StatelessWidget {
   Widget build(BuildContext context) {
     final banco = c.painel?.bancos[lado] ?? const Banco(0, Dono.comando);
     final fim = c.fimTemporizador[lado];
-    final nome = lado == Lado.esq ? 'condutor' : 'passageiro';
+    final t = AppLocalizations.of(context);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
@@ -30,12 +31,10 @@ class _FolhaBanco extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Banco do $nome', style: archivo(22, largura: 105, peso: 650)),
+            Text(t.bancoTitulo(lado.name), style: archivo(22, largura: 105, peso: 650)),
             const SizedBox(height: 4),
             Text(
-              banco.dono == Dono.comando
-                  ? 'Agora manda o comando do banco. Escolher aqui passa a mandar a app, até alguém rodar o comando.'
-                  : 'Manda a app. Rodar o comando no carro devolve-lhe o controlo.',
+              banco.dono == Dono.comando ? t.bancoMandaComando : t.bancoMandaApp,
               style: archivo(14, largura: 95, cor: Cor.nevoa, altura: 1.35),
             ),
             const SizedBox(height: 18),
@@ -50,16 +49,16 @@ class _FolhaBanco extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 22),
-            Text('Desligar sozinho', style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
+            Text(t.bancoDesligarSozinho, style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                _Opcao(texto: 'Nunca', escolhida: fim == null, aoTocar: () => c.temporizador(lado, null)),
+                _Opcao(texto: t.bancoNunca, escolhida: fim == null, aoTocar: () => c.temporizador(lado, null)),
                 for (final m in const [5, 10, 15, 20])
                   _Opcao(
-                    texto: '$m min',
+                    texto: t.minutos(m),
                     escolhida: false,
                     aoTocar: banco.nivel == 0 ? null : () => c.temporizador(lado, m),
                   ),
@@ -67,8 +66,7 @@ class _FolhaBanco extends StatelessWidget {
             ),
             if (fim != null) ...[
               const SizedBox(height: 12),
-              Text('Desliga às ${fim.hour.toString().padLeft(2, '0')}:${fim.minute.toString().padLeft(2, '0')}. '
-                  'Só conta com a app ligada ao carro.', style: archivo(14, largura: 95, cor: Cor.nevoa)),
+              Text(t.bancoDesligaAs('${fim.hour.toString().padLeft(2, '0')}:${fim.minute.toString().padLeft(2, '0')}'), style: archivo(14, largura: 95, cor: Cor.nevoa)),
             ],
           ],
         ),
@@ -85,10 +83,12 @@ class _Nivel extends StatelessWidget {
   final VoidCallback aoTocar;
 
   @override
-  Widget build(BuildContext context) => Semantics(
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    return Semantics(
         button: true,
         selected: escolhido,
-        label: n == 0 ? 'Desligado' : 'Nível $n',
+        label: n == 0 ? t.bancoDesligado : t.bancoNivel(n),
         child: Material(
           color: escolhido ? (n == 0 ? Cor.consolaAlta : Color.lerp(Cor.consola, Cor.brasa, 0.25 + n * 0.1)) : Cor.cabine,
           borderRadius: BorderRadius.circular(14),
@@ -100,11 +100,12 @@ class _Nivel extends StatelessWidget {
             },
             child: SizedBox(
               height: 52,
-              child: Center(child: Text(n == 0 ? 'Off' : '$n', style: archivo(17, largura: 110, peso: escolhido ? 700 : 500))),
+              child: Center(child: Text(n == 0 ? t.bancoOff : '$n', style: archivo(17, largura: 110, peso: escolhido ? 700 : 500))),
             ),
           ),
         ),
       );
+  }
 }
 
 class _Opcao extends StatelessWidget {

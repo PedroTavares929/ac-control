@@ -2,8 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../controlo/controlador.dart';
+import '../l10n/textos.dart';
 import '../painel/modelo.dart';
-import '../textos/automacoes.dart';
 import 'tema.dart';
 
 /// A cabine vista de cima: condutor à esquerda, passageiro à direita, cada metade com a cor da sua temperatura.
@@ -18,6 +18,7 @@ class Cabine extends StatelessWidget {
     final p = c.painel!;
     final esq = c.valor(Campo.esq);
     final iguais = esq == c.valor(Campo.dir);
+    final t = AppLocalizations.of(context);
     return Column(
       children: [
         ClipRRect(
@@ -42,8 +43,7 @@ class Cabine extends StatelessWidget {
               : Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: _Igualar(
-                    texto: 'Igualar o passageiro ao condutor (${rotuloTemp(esq, p.unidade)}'
-                        '${esq == Escala.lo || esq == Escala.hi ? '' : ' ${simboloUnidade(p.unidade)}'})',
+                    texto: t.igualar(t.tempUnidade(esq, p.unidade)),
                     aoCarregar: c.igualar,
                   ),
                 ),
@@ -99,6 +99,7 @@ class _MetadeState extends State<_Metade> {
     final forca = ligado ? 0.3 + 0.45 * Cor.afastamento(i) : 0.22;
     final limite = i == Escala.lo || i == Escala.hi;
     final semLeitura = p.semLeitura.contains(_campo) && !aCaminho;
+    final t = AppLocalizations.of(context);
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -118,7 +119,7 @@ class _MetadeState extends State<_Metade> {
         child: Column(
           children: [
             const SizedBox(height: 22),
-            Text(widget.lado == Lado.esq ? 'Condutor' : 'Passageiro',
+            Text(widget.lado == Lado.esq ? t.condutor : t.passageiro,
                 style: archivo(15, largura: 85, peso: 500, cor: Cor.tinta.withValues(alpha: 0.78))),
             const SizedBox(height: 4),
             SizedBox(
@@ -130,7 +131,7 @@ class _MetadeState extends State<_Metade> {
                     AnimatedOpacity(
                       duration: const Duration(milliseconds: 200),
                       opacity: aCaminho ? 0.62 : 1,
-                      child: Text(semLeitura ? '—' : rotuloTemp(i, p.unidade),
+                      child: Text(semLeitura ? '—' : t.temp(i, p.unidade),
                           style: archivo(62, largura: 125, peso: 640, altura: 1.1)),
                     ),
                     if (!limite && !semLeitura)
@@ -150,19 +151,19 @@ class _MetadeState extends State<_Metade> {
                       children: [
                         const PontoACaminho(tamanho: 7),
                         const SizedBox(width: 7),
-                        Text('painel em ${rotuloTemp(p.temp(widget.lado), p.unidade)}',
+                        Text(t.painelEm(t.temp(p.temp(widget.lado), p.unidade)),
                             style: archivo(13, largura: 90, cor: Cor.tinta.withValues(alpha: 0.8))),
                       ],
                     )
-                  : Text(ligado ? '' : 'desligado', style: archivo(13, largura: 90, cor: Cor.tinta.withValues(alpha: 0.7))),
+                  : Text(ligado ? '' : t.desligadoCabine, style: archivo(13, largura: 90, cor: Cor.tinta.withValues(alpha: 0.7))),
             ),
             const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _BotaoRedondo(icone: Icons.remove, rotulo: 'Baixar', aoCarregar: () => _passo(-1)),
+                _BotaoRedondo(icone: Icons.remove, rotulo: t.baixar, aoCarregar: () => _passo(-1)),
                 const SizedBox(width: 16),
-                _BotaoRedondo(icone: Icons.add, rotulo: 'Subir', aoCarregar: () => _passo(1)),
+                _BotaoRedondo(icone: Icons.add, rotulo: t.subir, aoCarregar: () => _passo(1)),
               ],
             ),
             const Spacer(),
@@ -188,10 +189,10 @@ class _BancoCompacto extends StatelessWidget {
   Widget build(BuildContext context) {
     final banco = c.painel?.bancos[lado] ?? const Banco(0, Dono.comando);
     final fim = c.fimTemporizador[lado];
+    final t = AppLocalizations.of(context);
     return Semantics(
       button: true,
-      label: 'Banco aquecido ${lado == Lado.esq ? 'do condutor' : 'do passageiro'}, '
-          '${banco.nivel == 0 ? 'desligado' : 'nível ${banco.nivel}'}',
+      label: t.bancoAquecido(lado.name, banco.nivel == 0 ? t.desligadoMinusculo : t.nivelMinusculo(banco.nivel)),
       child: Material(
         color: Colors.black.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(16),
@@ -224,7 +225,7 @@ class _BancoCompacto extends StatelessWidget {
                     const SizedBox(width: 3),
                     Text(_contagem(fim), style: archivo(13.5, largura: 90, peso: 600)),
                   ] else
-                    Text(banco.nivel == 0 ? 'off' : '${banco.nivel}', style: archivo(14, largura: 100, peso: 650)),
+                    Text(banco.nivel == 0 ? t.bancoOffCurto : '${banco.nivel}', style: archivo(14, largura: 100, peso: 650)),
                 ],
               ),
             ),
@@ -250,7 +251,7 @@ class BancoDoCarro extends StatelessWidget {
   Widget build(BuildContext context) {
     final n = nivel.clamp(0, Escala.bancoMax);
     return Semantics(
-      label: '${TxAuto.bancoDoCarro}: $n',
+      label: AppLocalizations.of(context).bancoDoCarro('$n'),
       excludeSemantics: true,
       child: Container(
         height: 48,
@@ -280,7 +281,7 @@ class BancoDoCarro extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(n == 0 ? 'off' : '$n', style: archivo(14, largura: 100, peso: 650, altura: 1.05)),
-                Text(TxAuto.bancoDoCarroCurto, style: archivo(10.5, largura: 85, cor: Cor.tinta.withValues(alpha: 0.6), altura: 1.05)),
+                Text(AppLocalizations.of(context).bancoDoCarroCurto, style: archivo(10.5, largura: 85, cor: Cor.tinta.withValues(alpha: 0.6), altura: 1.05)),
               ],
             ),
           ],

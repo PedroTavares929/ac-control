@@ -132,8 +132,8 @@ class Automatismos {
       },
       bytes: (a) => a.bytes(),
       deBytes: Automacoes.deBytes,
-      aoFalhar: (s) => _c._avisar(s ? TxAuto.naoConfirmouAutomacoes : TxAuto.naoTemAutomacoes),
-      aoConfirmar: (a) => _c._log(TipoRegisto.app, TxAuto.registoAutomacoes(a.ligadas.length)),
+      aoFalhar: (s) => _c._avisar(s ? _c.textos.autoNaoConfirmou : _c.textos.autoNaoTem),
+      aoConfirmar: (a) => _c._log(TipoRegisto.app, _c.textos.regAutomacoes(a.ligadas.length)),
     );
     for (final t in ArranqueTemp.values) {
       _sTemp[t] = _Sinc<Arranque>(
@@ -146,9 +146,9 @@ class Automatismos {
         bytes: (a) => a.bytes(),
         deBytes: Arranque.deBytes,
         aoFalhar: (s) {
-          if (s) _c._avisar(TxAuto.naoConfirmouTemp); // sem a característica, o aviso das automações chega
+          if (s) _c._avisar(_c.textos.autoNaoConfirmouTemp); // sem a característica, o aviso das automações chega
         },
-        aoConfirmar: (a) => _c._log(TipoRegisto.app, TxAuto.registoTemp(t, a.ativo ? nomeTemp(t) : null)),
+        aoConfirmar: (a) => _c._log(TipoRegisto.app, _c.textos.regAutoTemp(t, a.ativo ? nomeTemp(t) : null)),
       );
     }
     _recuperarViagem();
@@ -196,8 +196,9 @@ class Automatismos {
 
   String? nomeTemp(ArranqueTemp t) {
     final id = _temp[t];
-    if (id == Controlador.arranqueOutro) return TxAuto.outraConfig;
-    return _c.favoritos.where((f) => f.id == id).firstOrNull?.nome;
+    if (id == Controlador.arranqueOutro) return _c.textos.motorOutra;
+    final f = _c.favoritos.where((f) => f.id == id).firstOrNull;
+    return f == null ? null : _c.textos.favorito(f);
   }
 
   Future<void> escolherTemp(ArranqueTemp t, String? id) async {
@@ -269,7 +270,7 @@ class Automatismos {
     carro = d;
     for (final a in ACorrer.values) {
       if (a == ACorrer.arranque || antes.contains(a) == d.aCorrer.contains(a)) continue; // o arranque já vai no registo
-      _c._log(TipoRegisto.painel, TxAuto.registoACorrer(a, d.aCorrer.contains(a)));
+      _c._log(TipoRegisto.painel, _c.textos.regACorrer(a, d.aCorrer.contains(a)));
     }
     _viagem?.amostra(clock.now(), carro: d);
     _c._notificar();

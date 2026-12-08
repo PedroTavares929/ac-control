@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'controlo/controlador.dart';
 import 'controlo/favoritos.dart';
+import 'l10n/textos.dart';
 import 'painel/ble.dart';
 import 'painel/misto.dart';
 import 'painel/simulado.dart';
@@ -66,17 +67,28 @@ class _AppState extends State<App> {
   }
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        title: 'Climatronic A4',
-        debugShowCheckedModeBanner: false,
-        theme: temaApp(),
-        home: ListenableBuilder(
-          listenable: _c,
-          builder: (context, _) => _c.painel == null
-              ? EcraLigar(c: _c)
-              : Casa(c: _c, sim: _link.usaSimulado ? _link.simulado : null),
-        ),
-      );
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: _c.idioma,
+    builder: (context, idioma, _) => MaterialApp(
+      title: 'Climatronic A4',
+      debugShowCheckedModeBanner: false,
+      theme: temaApp(),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: idioma == null ? null : Locale(idioma),
+      localeListResolutionCallback: (doTelemovel, _) => resolverIdioma(doTelemovel),
+      // O controlador escreve o registo e os avisos na língua da app.
+      builder: (context, child) {
+        _c.textos = AppLocalizations.of(context);
+        return child!;
+      },
+      home: ListenableBuilder(
+        listenable: _c,
+        builder: (context, _) =>
+            _c.painel == null ? EcraLigar(c: _c) : Casa(c: _c, sim: _link.usaSimulado ? _link.simulado : null),
+      ),
+    ),
+  );
 }
 
 class Casa extends StatefulWidget {
@@ -117,6 +129,7 @@ class _CasaState extends State<Casa> {
   @override
   Widget build(BuildContext context) {
     final c = widget.c;
+    final t = AppLocalizations.of(context);
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -136,10 +149,22 @@ class _CasaState extends State<Casa> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _separador,
         onDestinationSelected: (i) => setState(() => _separador = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.thermostat_outlined), selectedIcon: Icon(Icons.thermostat), label: 'Clima'),
-          NavigationDestination(icon: Icon(Icons.star_outline), selectedIcon: Icon(Icons.star), label: 'Favoritos'),
-          NavigationDestination(icon: Icon(Icons.receipt_long_outlined), selectedIcon: Icon(Icons.receipt_long), label: 'Registo'),
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.thermostat_outlined),
+            selectedIcon: const Icon(Icons.thermostat),
+            label: t.navClima,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.star_outline),
+            selectedIcon: const Icon(Icons.star),
+            label: t.navFavoritos,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.receipt_long_outlined),
+            selectedIcon: const Icon(Icons.receipt_long),
+            label: t.navRegisto,
+          ),
         ],
       ),
     );

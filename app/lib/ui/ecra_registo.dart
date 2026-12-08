@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../controlo/controlador.dart';
+import '../l10n/textos.dart';
 import 'tema.dart';
 
 /// O que a app pediu e o que o painel fez, do mais recente para o mais antigo.
@@ -12,6 +13,7 @@ class EcraRegisto extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = c.registo;
+    final t = AppLocalizations.of(context);
     return CustomScrollView(
       slivers: [
         SliverPadding(
@@ -20,9 +22,9 @@ class EcraRegisto extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Registo', style: archivo(28, largura: 115, peso: 700)),
+                Text(t.registoTitulo, style: archivo(28, largura: 115, peso: 700)),
                 const SizedBox(height: 6),
-                Text('O que pediste à app e o que mudou no painel. Útil para afinar o ESP32 verdadeiro.',
+                Text(t.registoIntro,
                     style: archivo(15, largura: 95, cor: Cor.nevoa, altura: 1.35)),
               ],
             ),
@@ -31,7 +33,7 @@ class EcraRegisto extends StatelessWidget {
         if (r.isEmpty)
           SliverFillRemaining(
             hasScrollBody: false,
-            child: Center(child: Text('Ainda não há nada. Mexe num botão.', style: archivo(15, cor: Cor.nevoa))),
+            child: Center(child: Text(t.registoVazio, style: archivo(15, cor: Cor.nevoa))),
           )
         else
           SliverList.builder(
@@ -51,11 +53,12 @@ class _Linha extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final (cor, quem) = switch (e.tipo) {
-      TipoRegisto.app => (Cor.tinta, 'app'),
-      TipoRegisto.painel => (Cor.gelo, 'painel'),
-      TipoRegisto.aviso => (Cor.brasa, 'aviso'),
-      TipoRegisto.ligacao => (Cor.nevoa, 'ligação'),
+      TipoRegisto.app => (Cor.tinta, t.registoApp),
+      TipoRegisto.painel => (Cor.gelo, t.registoPainel),
+      TipoRegisto.aviso => (Cor.brasa, t.registoAviso),
+      TipoRegisto.ligacao => (Cor.nevoa, t.registoLigacao),
     };
     final h = e.hora;
     final hora = '${h.hour.toString().padLeft(2, '0')}:${h.minute.toString().padLeft(2, '0')}:${h.second.toString().padLeft(2, '0')}';

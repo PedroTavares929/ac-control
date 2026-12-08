@@ -29,24 +29,11 @@ abstract final class Kd {
   static const ventMais = 28;
   static const autoDir = 29;
 
-  static const nomes = {
-    recirc: 'Recirculação',
-    econ: 'ECON',
-    recircAuto: 'Recirculação automática',
-    desembFrente: 'Desembaciador da frente',
-    paraBrisas: 'Ar ao para-brisas',
-    face: 'Ar à cara',
-    pes: 'Ar aos pés',
-    desembTras: 'Desembaciador de trás',
-    esqMais: 'Condutor +',
-    esqMenos: 'Condutor −',
-    ventMenos: 'Ventilação −',
-    autoEsq: 'AUTO (condutor)',
-    dirMais: 'Passageiro +',
-    dirMenos: 'Passageiro −',
-    ventMais: 'Ventilação +',
-    autoDir: 'AUTO (passageiro)',
-  };
+  /// Pela ordem do simulador (os nomes estão em l10n/textos.dart).
+  static const todas = [
+    recirc, econ, recircAuto, desembFrente, paraBrisas, face, pes, desembTras,
+    esqMais, esqMenos, ventMenos, autoEsq, dirMais, dirMenos, ventMais, autoDir,
+  ];
 }
 
 /// LEDs do painel (HEF4894BT). AUTO acende as posições 1 e 4; aqui é um só.

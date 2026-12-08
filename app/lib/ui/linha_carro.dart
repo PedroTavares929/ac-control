@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../controlo/controlador.dart';
 import '../painel/carro.dart';
+import '../l10n/textos.dart';
 import '../painel/modelo.dart';
 import '../textos/automacoes.dart';
 import 'tema.dart';
@@ -24,12 +25,12 @@ class LinhaCarro extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(6, 0, 6, 10),
       child: Row(
         children: [
-          if (d.exterior case final e?) Expanded(child: _Medida(rotulo: TxAuto.lado, valor: TxAuto.temp(e), cor: corDeGraus(e))),
-          if (d.interior case final i?) Expanded(child: _Medida(rotulo: TxAuto.dentro, valor: TxAuto.temp(i), cor: corDeGraus(i))),
+          if (d.exterior case final e?) Expanded(child: _Medida(rotulo: AppLocalizations.of(context).carroLaFora, valor: AppLocalizations.of(context).grausCurto(e), cor: corDeGraus(e))),
+          if (d.interior case final i?) Expanded(child: _Medida(rotulo: AppLocalizations.of(context).carroDentro, valor: AppLocalizations.of(context).grausCurto(i), cor: corDeGraus(i))),
           if (agua != null)
             Expanded(
               child: _Medida(
-                rotulo: TxAuto.agua,
+                rotulo: AppLocalizations.of(context).carroAgua,
                 valor: '$agua°',
                 // Fria até aos 60 °C (o motor ainda não aquece o carro), depois morna.
                 cor: agua < 60 ? Color.lerp(Cor.gelo, Cor.morno, (agua.clamp(0, 60)) / 60)! : Cor.morno,
@@ -92,7 +93,7 @@ class AvisosAutomacoes extends StatelessWidget {
               children: [
                 const Icon(Icons.air, color: Cor.brasa),
                 const SizedBox(width: 14),
-                Expanded(child: Text(TxAuto.abreVidros, style: archivo(15, largura: 95, peso: 550, altura: 1.3))),
+                Expanded(child: Text(AppLocalizations.of(context).avisoAbreVidros, style: archivo(15, largura: 95, peso: 550, altura: 1.3))),
               ],
             ),
           ),
@@ -103,7 +104,7 @@ class AvisosAutomacoes extends StatelessWidget {
               children: [
                 const PontoACaminho(cor: Cor.gelo, tamanho: 7),
                 const SizedBox(width: 10),
-                Expanded(child: Text(TxAuto.aCorrer(x), style: archivo(13.5, largura: 92, cor: Cor.nevoa, altura: 1.3))),
+                Expanded(child: Text(AppLocalizations.of(context).avisoACorrer(x)!, style: archivo(13.5, largura: 92, cor: Cor.nevoa, altura: 1.3))),
               ],
             ),
           ),

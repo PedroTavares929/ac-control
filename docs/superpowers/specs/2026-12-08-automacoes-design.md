@@ -75,7 +75,7 @@ Ainda no mesmo serviço `ed530001-…`:
 Tudo corre num gestor único, sem Arduino (`automacoes.h`), testado no PC como o `arranque.h`. Regras comuns:
 - **Ordem ao ligar o motor:** primeiro o arranque, depois as outras automações.
 - **Quem conduz manda:** uma tecla carregada à mão, ou um comando da app ou da CAN, pára todas as automações até o motor ser desligado e ligado outra vez.
-- **Ventilação:** nunca Vent. − no nível 1 (a mesma guarda do arranque).
+- **Ventilação:** nunca Vent. − no nível 1 (a mesma guarda do arranque). Um Vent. − por mostrar esquece-se com o motor parado 3 s ou com o visor 10 s sem mudar.
 - **Sem dados:** sem dados recentes do sinal de que precisa (por exemplo, a água), a automação não começa. A meio, acaba o que estiver a fazer.
 
 As automações:
@@ -86,11 +86,18 @@ As automações:
    - depois segue para o arranque (normalmente o favorito quente);
    - a app mostra "Abre os vidros um minuto para sair o ar quente".
 3. **Aquecimento à espera do motor** (bit 0): ao ligar o motor com a água abaixo de B1 e o exterior abaixo de 15 °C:
-   - ventilação no 2 manual e ar aos pés;
+   - ventilação no 2 manual, ar aos pés e ao para-brisas (contra o embaciamento), recirculação desligada;
    - quando a água chega a B1, carrega no AUTO;
-   - desiste ao fim de 20 min.
+   - desiste ao fim de 20 min, e carrega no AUTO;
+   - sem dados da água mais de 10 s a meio, carrega no AUTO.
+
+   (Revisão de 2026-12-08: antes ficava a ventilação no 2 e o ar só aos pés ao desistir ou sem CAN.)
 4. **Desembaciador automático** (bit 1): ao ligar o motor com o exterior abaixo de B2, liga o desembaciador de trás e, ao fim de B3 minutos, desliga-o (se ainda estiver ligado e tiver sido ele a ligá-lo). Não liga o da frente, que põe a ventilação no 12.
-5. **Pausar o compressor** (bit 2): com o motor a trabalhar e o compressor ligado (ECON apagado), se uma porta ou um vidro estiver aberto mais de B4 s, carrega no ECON. Quando tudo estiver fechado há 5 s, volta a carregar, mas só se tiver sido ela a pausar. Se alguém carregar no ECON, deixa de mexer.
+5. **Pausar o compressor** (bit 2): com o motor a trabalhar e o compressor ligado (ECON apagado), se uma porta ou um vidro estiver aberto mais de B4 s, carrega no ECON (no máximo 3 vezes por arranque do motor). Quando tudo estiver fechado há 5 s, volta a carregar, mas só se tiver sido ela a pausar. Se alguém carregar no ECON, deixa de mexer. Depois da revisão de 2026-12-08:
+   - **vidros com histerese:** aberto com B2 > 10 (5 %), fechado com B2 ≤ 2; entre os dois, fica como estava;
+   - **o ECON que ela acendeu é dela até o ver apagado:** também volta a carregar sem dados de uma porta há 5 s, ao fim de 15 min de pausa (e não pausa mais nesse arranque) e com o motor parado; se o toque falhar, tenta outra vez (até 3 vezes, 5 s entre elas);
+   - **tecla à mão:** se não for o ECON, a automação pára, mas antes repõe o ECON uma vez;
+   - **sem energia:** guarda em NVS que o ECON ficou aceso por ela e, no arranque do motor seguinte, se continuar aceso, repõe-no antes do resto.
 
 Série: `# AUTO …` com o que faz e porque pára; o comando `u` mostra a configuração e os sinais.
 

@@ -22,7 +22,7 @@ Também em inglês: [clima](docs/img/app/clima_en.png), [favoritos](docs/img/app
 - **Quando ligas o motor:** o ESP32 aplica um favorito sozinho, uns segundos depois de o motor arrancar, mesmo sem o telemóvel. Sabe que o motor arrancou pelas rotações na rede CAN; sem CAN, não faz nada. Mexer num botão cancela.
 - **Registo:** o que a app pediu e o que mudou no painel, para afinar o ESP32.
 - **Modo simulado:** um painel falso que se porta como o verdadeiro, para experimentar sem o carro.
-- **Línguas:** português, inglês e russo. Segue a do telemóvel (outra qualquer dá inglês) ou escolhe-se no menu ⋮ → Idioma.
+- **Línguas:** português, inglês e russo. Segue a do telemóvel (outra qualquer dá inglês) ou escolhe-se na engrenagem (ecrã de ligação e ecrã do clima) ou no menu ⋮ → Idioma.
 - **Bancos aquecidos:** o desenho está pronto (secção 1), mas o ESP32 ainda não os comanda. Na app só funcionam no modo simulado.
 
 ## Índice

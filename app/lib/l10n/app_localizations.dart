@@ -841,6 +841,12 @@ abstract class AppLocalizations {
   /// **'Pés'**
   String get arSaidaPes;
 
+  /// No description provided for @arADica.
+  ///
+  /// In pt, this message translates to:
+  /// **'toca numa zona'**
+  String get arADica;
+
   /// No description provided for @arEtiquetaAuto.
   ///
   /// In pt, this message translates to:

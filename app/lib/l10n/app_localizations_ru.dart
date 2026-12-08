@@ -453,6 +453,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arSaidaPes => 'Ноги';
 
   @override
+  String get arADica => 'нажми на зону';
+
+  @override
   String get arEtiquetaAuto => 'авто';
 
   @override

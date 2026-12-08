@@ -451,6 +451,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arSaidaPes => 'Feet';
 
   @override
+  String get arADica => 'tap a zone';
+
+  @override
   String get arEtiquetaAuto => 'auto';
 
   @override

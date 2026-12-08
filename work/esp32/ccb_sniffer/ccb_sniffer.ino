@@ -264,7 +264,7 @@ static void pedirFecho(bool trancar);
 
 static void comandoTecla(int kd, int acao) {
   if (kd == 0 && (acao == 3 || acao == 4)) { pedirFecho(acao == 3); return; }
-  arranqueCancelar("comando da app ou do CAN", acao == 2 ? 0 : kd);
+  arranqueCancelar("comando da app ou do CAN", acao == 0 || acao == 1 ? kd : 0);
   if (acao == 2) releaseSeq++;
   else if (acao == 0 || acao == 1) queuePress(kd, acao == 1 ? 5000 : 0, acao == 1);
 }
@@ -861,7 +861,7 @@ static void decoderTask(void *) {
   bleInicio();
   canStart(false);                               // começa só a ouvir
   xTaskCreatePinnedToCore(canTask, "can", 4096, nullptr, 1, nullptr, 0);
-  xTaskCreatePinnedToCore(fechoTask, "fecho", 3072, nullptr, 2, nullptr, 0);
+  xTaskCreatePinnedToCore(fechoTask, "fecho", 4096, nullptr, 2, nullptr, 0);
   xTaskCreatePinnedToCore(samplerTask, "smp", 4096, nullptr, configMAX_PRIORITIES - 1, nullptr, 1);
   for (;;) {
     while (Serial.available()) {

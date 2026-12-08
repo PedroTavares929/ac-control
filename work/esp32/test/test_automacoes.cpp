@@ -523,6 +523,29 @@ static void c1_marca_no_arranque_seguinte() {
   }
 }
 
+// C1: com a ignição desligada o painel pode apagar os LEDs todos com o visor aceso: isso não é "ECON apagado". A marca
+// fica e o ECON repõe-se no arranque seguinte, antes do arranque.
+static void c1_leds_apagados_nao_apagam_a_marca() {
+  Banco b;
+  b.arr.configurar(cfgArr(1, 20, 255, 5));
+  pausar(b, 1);
+  b.car.rpm = 0; b.p.lerToques = false;
+  b.correr(4000);                                              // motor parado: a reposição começa
+  uint16_t antes = b.p.ledsReais;
+  b.p.ledsReais = 0;                                           // ignição desligada: LEDs apagados, visor aceso
+  b.correr(60000);
+  VER(b.g.marca, "LEDs apagados: a marca fica");
+  VER(!noRegisto("o ECON está apagado") && !noRegisto("ECON apagado, compressor ligado"), "não se dá o ECON por apagado");
+  b.p.ledsReais = antes; b.p.lerToques = true; b.car.porta[1] = false;
+  b.car.rpm = 800;
+  size_t n = b.p.historico.size();
+  b.correr(40000);
+  VER(!econ(b) && !b.g.marca, "arranque seguinte: ECON reposto e marca apagada (LEDs %03X)", b.p.ledsReais);
+  VER(b.p.historico.size() > n && b.p.historico[n].first == 12, "o ECON antes do arranque (KD%d)",
+      b.p.historico.size() > n ? b.p.historico[n].first : 0);
+  VER(b.p.c.esq == 20, "e depois o arranque (esq. %d)", b.p.c.esq);
+}
+
 // C2: as tramas de uma porta deixam de chegar com a pausa: ao fim de 5 s repõe (na dúvida, o compressor fica ligado).
 static void c2_sem_dados_das_portas_repoe() {
   Banco b;
@@ -798,6 +821,7 @@ int main() {
       {"c1_motor_desligado_repoe_o_econ", c1_motor_desligado_repoe_o_econ},
       {"c1_marca_da_pausa", c1_marca_da_pausa},
       {"c1_marca_no_arranque_seguinte", c1_marca_no_arranque_seguinte},
+      {"c1_leds_apagados_nao_apagam_a_marca", c1_leds_apagados_nao_apagam_a_marca},
       {"c2_sem_dados_das_portas_repoe", c2_sem_dados_das_portas_repoe},
       {"c2_pausa_no_maximo_15_min", c2_pausa_no_maximo_15_min},
       {"c3_retoma_falhada_tenta_outra_vez", c3_retoma_falhada_tenta_outra_vez},

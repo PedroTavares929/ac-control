@@ -269,9 +269,10 @@ struct GestorAutomacoes {
  private:
   static bool led(const ClimaEstado &c, int pos) { return (c.leds12 >> (pos - 1)) & 1; }
 
-  // O que se sabe do ECON: só com o painel acordado há ACORDADO_MS e o Climatronic ligado.
+  // O que se sabe do ECON: só com o painel acordado há ACORDADO_MS, o Climatronic ligado e algum LED aceso (com a
+  // ignição desligada o painel pode apagar os LEDs todos com o visor aceso: isso não quer dizer "ECON apagado").
   bool econConhecido(const ClimaEstado &c, uint32_t ms) const {
-    return acordado && ms - acordadoDesde >= ACORDADO_MS && c.ligado != 0;
+    return acordado && ms - acordadoDesde >= ACORDADO_MS && c.ligado != 0 && c.leds12 != 0;
   }
 
   void limpar() {
@@ -302,9 +303,11 @@ struct GestorAutomacoes {
     }
     if (!retomar) return;
     if (!acordado || ms - acordadoDesde < ACORDADO_MS) return;   // painel apagado ou calado: espera
-    if (c.ligado == 0) {
-      escrever("compressor: Climatronic desligado, não repõe o ECON agora");
-      largar();
+    if (c.ligado == 0 || c.leds12 == 0) {         // não se vê o ECON: não se espera para sempre (segura o arranque)
+      if (ms - tRetoma >= RETOMA_ESPERA_MS) {
+        escrever("compressor: LEDs apagados ou Climatronic desligado, repõe o ECON no próximo arranque");
+        largar();                                 // a marca fica
+      }
       return;
     }
     if (ms - tRetoma < esperaRetoma) return;

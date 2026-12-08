@@ -44,25 +44,33 @@ struct ConfigArranque {
 };
 
 // Ventilação: Vent. − carregados que o visor ainda não mostrou. O painel real pode estar esse número abaixo do visor,
-// por isso só se carrega no Vent. − se, mesmo assim, ficar no 2 ou acima. Nunca se esquecem por tempo. É partilhada
-// pelo arranque e pelas automações (automacoes.h): um Vent. − por mostrar de uma conta para a outra.
+// por isso só se carrega no Vent. − se, mesmo assim, ficar no 2 ou acima. É partilhada pelo arranque e pelas automações
+// (automacoes.h): um Vent. − por mostrar passa de uma conta para a outra no mesmo arranque do motor. Esquece-se com o
+// motor parado 3 s (esquecer(), na MaquinaArranque) ou com o visor 10 s sem mudar depois do último Vent. −: um toque
+// perdido não passa para a viagem seguinte.
 struct GuardaVent {
+  static constexpr uint32_t ESQUECER_MS = 10000;
   int porConfirmar = 0; uint8_t visto = 0;
   uint32_t ultimoMenos = 0; bool houveMenos = false;
+  uint32_t mudouMs = 0;                           // a última vez que o visor mudou de ventilação
 
   // A cada passo, com o visor a falar: conta os Vent. − que o visor já mostrou.
-  void ver(const ClimaEstado &c) {
-    if (c.fan == visto) return;
+  void ver(const ClimaEstado &c, uint32_t ms) {
+    if (c.fan == visto) {
+      if (porConfirmar > 0 && ms - mudouMs >= ESQUECER_MS && ms - ultimoMenos >= ESQUECER_MS) porConfirmar = 0;
+      return;
+    }
     if (c.fan < visto) {
       int d = visto - c.fan;
       porConfirmar = porConfirmar > d ? porConfirmar - d : 0;
     } else {
       porConfirmar = 0;                           // subiu: já não há Vent. − por mostrar
     }
-    visto = c.fan;
+    visto = c.fan; mudouMs = ms;
   }
 
   void carregou(uint32_t ms) { ultimoMenos = ms; houveMenos = true; porConfirmar++; }
+  void esquecer() { porConfirmar = 0; }
 };
 
 struct MaquinaArranque {
@@ -143,15 +151,17 @@ struct MaquinaArranque {
     bool motorLigado = acima && ms - acimaDesde >= MOTOR_LIGADO_MS;
     bool motorParado = abaixo && ms - abaixoDesde >= MOTOR_PARADO_MS;
     if (motorParado) {
-      parar("motor desligado");
+      // As automações (soAplicar) não param com o motor: o gestor decide (o ECON tem de ser reposto com o motor parado).
+      if (!soAplicar) parar("motor desligado");
       armavel = true;
+      guarda().esquecer();                        // antes do visor: o painel pode já estar apagado
     }
     bool fresco = c.ultimoMs != 0 && ms - c.ultimoMs < PAINEL_CALADO_MS;
     if (c.repouso || !fresco) {                   // carro trancado, painel sem 5 V ou sem dados há 3 s
       parar(c.repouso ? "visor apagado" : "painel sem dados");
       return 0;
     }
-    guarda().ver(c);
+    guarda().ver(c, ms);
     bool legivel = c.esq != ClimaEstado::SEM_LEITURA && c.dir != ClimaEstado::SEM_LEITURA;
     switch (fase) {
       case PARADA:

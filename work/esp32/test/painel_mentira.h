@@ -22,7 +22,7 @@ struct Painel {
   std::vector<int> fila; uint32_t ocupadoAte = 0, largaEm = 0; int aCarregar = 0;
   std::vector<std::pair<int, int>> historico;   // (KD, ventilação real antes)
 
-  Painel() { c.esq = 10; c.dir = 11; c.fan = 4; ventReal = 4; c.ligado = 1; ledsReais = AUTO; c.leds12 = AUTO; }
+  Painel() { c.blocosVistos = 0x0F; c.esq = 10; c.dir = 11; c.fan = 4; ventReal = 4; c.ligado = 1; ledsReais = AUTO; c.leds12 = AUTO; }
 
   bool filaVazia(uint32_t ms) const { return fila.empty() && aCarregar == 0 && ms >= largaEm; }
 

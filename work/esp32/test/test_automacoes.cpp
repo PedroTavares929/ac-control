@@ -141,13 +141,13 @@ static void sinais_e_carro() {
   codificarCarro(o, s, 1500, true, 0x12, 7);
   uint8_t esp[8] = {120, 140, 121, 50, 0x0B, 0x09, 0x12, 7};
   VER(!memcmp(o, esp, 8), "carro: %02X %02X %02X %02X %02X %02X %02X %02X", o[0], o[1], o[2], o[3], o[4], o[5], o[6], o[7]);
-  uint8_t aberta[5] = {0x01, 0, 0, 0x04, 0}, vidro4[5] = {0, 0, 4, 0, 0}, vidro5[5] = {0, 0, 5, 0, 0};
+  uint8_t aberta[5] = {0x01, 0, 0, 0x04, 0}, vidro4[5] = {0, 0, 4, 0, 0}, vidro11[5] = {0, 0, 11, 0, 0};
   s.trama(0x3B5, aberta, 5, 1600);
   VER(s.abertas(1700, false) == 1, "porta do pendura aberta");
   s.trama(0x3B5, vidro4, 5, 1700);
   VER(s.abertas(1700, true) == 0 && s.abertas(1700, false) == 0, "vidro a 2 %% conta como fechado");
-  s.trama(0x3B5, vidro5, 5, 1800);
-  VER(s.abertas(1800, true) == 1, "vidro a 2,5 %% aberto");
+  s.trama(0x3B5, vidro11, 5, 1800);
+  VER(s.abertas(1800, true) == 1, "vidro a 5,5 %% aberto");
   codificarCarro(o, s, 1800, false, 0, 8);
   VER(o[5] == 0x0C, "B5 vidro aberto e CAN (%02X)", o[5]);
   // Sem tramas: tudo 255, sem CAN, e as portas passam a "não se sabe".
@@ -279,9 +279,11 @@ static void aquecimento_caminho_normal() {
   Banco b;
   b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60);
   b.car.agua = 30; b.car.ext = 5;
+  b.p.ledsReais = b.p.c.leds12 = AUTO | P(12);                 // com a recirculação ligada
   b.correr(30000);
-  VER(b.p.c.fan == 2 && (b.p.c.leds12 & P(6)) && !(b.p.c.leds12 & (P(7) | P(8) | AUTO)),
-      "ventilação 2 e pés (vent. %d, LEDs %03X)", b.p.c.fan, b.p.c.leds12);
+  VER(b.p.c.fan == 2 && (b.p.c.leds12 & P(6)) && (b.p.c.leds12 & P(8)) && !(b.p.c.leds12 & (P(7) | AUTO)),
+      "ventilação 2, pés e para-brisas (vent. %d, LEDs %03X)", b.p.c.fan, b.p.c.leds12);
+  VER(!(b.p.c.leds12 & P(12)), "recirculação desligada (LEDs %03X)", b.p.c.leds12);
   VER(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO, "B6 bit 1");
   b.correr(60000);
   VER(!(b.p.c.leds12 & P(1)), "ainda sem AUTO com a água fria");
@@ -307,11 +309,14 @@ static void aquecimento_desiste_aos_20_min() {
   b.car.agua = 30; b.car.ext = 5;
   b.correr(19 * 60000);
   VER(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO, "aos 19 min ainda espera");
+  VER(!(b.p.c.leds12 & P(1)), "aos 19 min ainda sem AUTO");
   b.correr(2 * 60000);
   VER(!(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO) && noRegisto("desiste"), "aos 21 min desistiu");
+  VER((b.p.c.leds12 & P(1)) && b.quantas(24) == 1, "ao desistir carrega no AUTO (%d, LEDs %03X)", b.quantas(24),
+      b.p.c.leds12);
   b.car.agua = 80;
   b.correr(20000);
-  VER(!(b.p.c.leds12 & P(1)), "não carrega no AUTO depois de desistir");
+  VER(b.quantas(24) == 1, "e não carrega mais");
 }
 
 static void aquecimento_nao_desfaz_o_desembaciar() {
@@ -446,6 +451,212 @@ static void compressor_nao_pausa_a_arejar() {
   VER(b.quantas(12) == 0 && (b.g.aCorrer() & GestorAutomacoes::B_AREJAR), "a arejar não pausa o compressor");
 }
 
+// ------------------------------------------------------------------ compressor: o ECON aceso por nós tem dono até ser reposto
+
+static bool econ(const Banco &b) { return b.p.ledsReais & P(11); }
+
+// Motor ligado, compressor pausado por uma porta aberta (ECON aceso por nós).
+static void pausar(Banco &b, int porta = 0, uint8_t portaS = 10) {
+  b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR, 60, 10, portaS);
+  b.correr(10000);
+  b.car.porta[porta] = true;
+  b.correr((portaS + 5) * 1000u);
+  VER(econ(b) && b.quantas(12) == 1 && (b.g.aCorrer() & GestorAutomacoes::B_COMPRESSOR), "pausado");
+}
+
+// C1: motor desligado com a pausa, e a porta ainda aberta: repõe já o ECON (o painel tem energia com a ignição).
+static void c1_motor_desligado_repoe_o_econ() {
+  Banco b;
+  pausar(b, 1);
+  b.car.rpm = 0;
+  b.correr(10000);
+  VER(!econ(b) && b.quantas(12) == 2, "motor parado: ECON apagado (%d toques)", b.quantas(12));
+  VER(!(b.g.aCorrer() & GestorAutomacoes::B_COMPRESSOR), "já não é dono");
+  b.car.porta[1] = false; b.car.rpm = 800;
+  b.correr(5 * 60000);
+  VER(!econ(b) && b.quantas(12) == 2, "viagem seguinte com o compressor ligado (%d)", b.quantas(12));
+}
+
+// C1: a marca em NVS. Acende com a pausa, apaga-se com o ECON reposto; e não se apaga se o toque não chegar ao painel.
+static void c1_marca_da_pausa() {
+  {
+    Banco b;
+    pausar(b);
+    VER(b.g.marca, "pausado: marca ligada");
+    b.car.porta[0] = false;
+    b.correr(10000);
+    VER(!econ(b) && !b.g.marca, "reposto: marca apagada");
+  }
+  {
+    Banco b;
+    pausar(b, 1);
+    b.p.lerToques = false;                                     // ignição desligada: o painel já não lê as teclas
+    b.car.rpm = 0;
+    b.correr(60000);
+    VER(econ(b) && b.g.marca, "o ECON continua aceso: a marca fica");
+    VER(noRegisto("desiste até ao próximo arranque"), "registo diz que desiste");
+  }
+}
+
+// C1: no arranque seguinte (o ESP32 voltou a ligar com a marca), repõe o ECON antes do arranque e só depois apaga a marca.
+static void c1_marca_no_arranque_seguinte() {
+  {
+    Banco b;
+    b.arr.configurar(cfgArr(1, 20, 255, 5));
+    b.p.ledsReais = b.p.c.leds12 = AUTO | P(11);
+    b.g.marcaGravada();
+    b.car.rpm = 0;
+    b.correr(20000);
+    VER(b.quantas(12) == 0 && b.g.marca, "motor parado: ainda não mexe");
+    b.car.rpm = 800;
+    b.correr(40000);
+    VER(!econ(b) && b.quantas(12) == 1 && !b.g.marca, "ECON reposto e marca apagada (%d)", b.quantas(12));
+    VER(!b.p.historico.empty() && b.p.historico.front().first == 12, "o ECON é a primeira tecla (KD%d)",
+        b.p.historico.empty() ? 0 : b.p.historico.front().first);
+    VER(b.p.c.esq == 20, "e depois o arranque (esq. %d)", b.p.c.esq);
+  }
+  {
+    Banco b;                                                   // o ECON já está apagado: não mexe e apaga a marca
+    b.g.marcaGravada();
+    b.correr(30000);
+    VER(b.quantas(12) == 0 && !b.g.marca, "ECON apagado: nada a repor (%d)", b.quantas(12));
+  }
+}
+
+// C2: as tramas de uma porta deixam de chegar com a pausa: ao fim de 5 s repõe (na dúvida, o compressor fica ligado).
+static void c2_sem_dados_das_portas_repoe() {
+  Banco b;
+  pausar(b);
+  b.car.semPorta[3] = true; b.car.porta[0] = false;
+  b.correr(4000);
+  VER(econ(b), "4 s sem a porta: ainda pausado");
+  b.correr(6000);
+  VER(!econ(b) && b.quantas(12) == 2, "5 s sem a porta: ECON apagado (%d)", b.quantas(12));
+  VER(noRegisto("sem dados das portas"), "registo");
+}
+
+// C2: uma pausa nunca passa dos 15 min (e não volta a pausar neste arranque).
+static void c2_pausa_no_maximo_15_min() {
+  Banco b;
+  pausar(b);
+  b.correr(14 * 60000);
+  VER(econ(b), "aos 14 min ainda pausado");
+  b.correr(2 * 60000);
+  VER(!econ(b) && b.quantas(12) == 2, "aos 16 min ECON apagado (%d)", b.quantas(12));
+  b.correr(10 * 60000);
+  VER(b.quantas(12) == 2, "com a porta ainda aberta não volta a pausar (%d)", b.quantas(12));
+}
+
+// C3: o toque da reposição perde-se: o ECON continua aceso, continua a ser dele e tenta outra vez.
+static void c3_retoma_falhada_tenta_outra_vez() {
+  Banco b;
+  pausar(b);
+  b.car.porta[0] = false; b.p.lerToques = false;
+  b.correr(12000);
+  b.p.lerToques = true;
+  b.correr(60000);
+  VER(!econ(b), "ECON apagado à segunda tentativa (%d toques)", b.quantas(12));
+  VER(!(b.g.aCorrer() & GestorAutomacoes::B_COMPRESSOR), "acabou");
+}
+
+// C3: tecla à mão (não o ECON) com a pausa: a automação pára, mas antes repõe o ECON uma vez; uma segunda tecla não
+// interrompe essa reposição.
+static void c3_tecla_a_mao_repoe_uma_vez() {
+  Banco b;
+  pausar(b);
+  b.g.cancelar("tecla carregada no painel");
+  b.correr(1000);
+  VER(!b.g.apl.emCurso(), "espera 1,5 s antes de repor (LEDs de agora)");
+  for (int i = 0; i < 100 && !b.g.apl.emCurso(); i++) b.correr(20);
+  b.g.cancelar("tecla carregada no painel", 17);              // outra tecla com a reposição a correr
+  VER(b.g.apl.emCurso() && b.g.geracaoViva() != 0, "a reposição continua (e os seus toques valem)");
+  b.car.porta[0] = false;
+  b.correr(10000);
+  VER(!econ(b) && b.quantas(12) == 2, "ECON reposto uma vez (%d)", b.quantas(12));
+  b.car.porta[0] = true;
+  b.correr(3 * 60000);
+  VER(b.quantas(12) == 2 && noRegisto("repõe o ECON uma vez"), "e depois não mexe (%d)", b.quantas(12));
+}
+
+// C3: quem conduz carrega no próprio ECON: não se mexe mais nele.
+static void c3_econ_a_mao_nao_mexe() {
+  Banco b;
+  pausar(b);
+  b.g.cancelar("tecla carregada no painel", 12);
+  b.car.porta[0] = false;
+  b.correr(3 * 60000);
+  VER(econ(b) && b.quantas(12) == 1 && !b.g.marca, "ECON de quem conduz: fica (%d)", b.quantas(12));
+  VER(noRegisto("ECON carregado à mão"), "registo");
+}
+
+// C4: histerese nos vidros (aberto com B2 > 10, fechado com B2 ≤ 2, entre os dois fica como estava).
+static void c4_vidros_com_histerese() {
+  SinaisCarro s;
+  uint32_t t = 1000;
+  auto vidro = [&](uint8_t b2) {
+    uint8_t d[5] = {0, 0, b2, 0, 0};
+    t += 100;
+    for (uint32_t id : SinaisCarro::ID_PORTA) s.trama(id, d, 5, t);
+    return s.abertas(t, true);
+  };
+  VER(vidro(5) == 0, "B2 = 5 a partir de fechado: fechado");
+  VER(vidro(10) == 0, "B2 = 10: ainda fechado");
+  VER(vidro(11) == 1, "B2 = 11: aberto");
+  VER(vidro(5) == 1, "B2 = 5 a partir de aberto: aberto");
+  VER(vidro(3) == 1, "B2 = 3: ainda aberto");
+  VER(vidro(2) == 0, "B2 = 2: fechado");
+}
+
+// C4: um vidro a abrir e fechar não liga e desliga o compressor sem fim: no máximo 3 pausas por arranque do motor.
+static void c4_no_maximo_3_pausas() {
+  Banco b;
+  b.g.cfg = cfgAuto(ConfigAutomacoes::COMPRESSOR, 60, 10, 3);
+  b.correr(10000);
+  for (int i = 0; i < 40; i++) { b.car.vidro[2] = 20; b.correr(8000); b.car.vidro[2] = 0; b.correr(7000); }
+  VER(b.quantas(12) == 6 && !econ(b), "10 min a oscilar: 3 pausas e 3 retomas (%d toques)", b.quantas(12));
+  VER(noRegisto("não pausa mais"), "registo");
+  b.car.rpm = 0; b.correr(5000); b.car.rpm = 800; b.correr(10000);   // arranque seguinte: volta a poder pausar
+  b.car.vidro[2] = 20; b.correr(8000);
+  VER(b.quantas(12) == 7, "no arranque seguinte pausa outra vez (%d)", b.quantas(12));
+}
+
+// C5: o aquecimento fica sem dados da água mais de 10 s a meio (ou sem CAN): AUTO.
+static void c5_aquecimento_sem_agua_auto() {
+  for (int semCan = 0; semCan < 2; semCan++) {
+    Banco b;
+    b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60);
+    b.car.agua = 30; b.car.ext = 5;
+    b.correr(60000);
+    VER(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO, "caso %d: a aquecer", semCan);
+    if (semCan) b.car.can = false; else b.car.semAgua = true;
+    b.correr(9000);
+    VER(!(b.p.c.leds12 & P(1)), "caso %d: 9 s sem água, ainda à espera", semCan);
+    b.correr(8000);
+    VER((b.p.c.leds12 & P(1)) && b.quantas(24) == 1, "caso %d: sem água há 10 s, AUTO (LEDs %03X)", semCan, b.p.c.leds12);
+    VER(!(b.g.aCorrer() & GestorAutomacoes::B_AQUECIMENTO), "caso %d: acabou", semCan);
+  }
+}
+
+// C6: a guarda do Vent. − esquece um toque que o visor não mostrou ao fim de 10 s sem mudar.
+static void c6_guarda_esquece_ao_fim_de_10_s() {
+  GuardaVent g;
+  ClimaEstado c;
+  c.fan = 3;
+  g.ver(c, 1000);
+  g.carregou(5000);
+  g.ver(c, 14900);
+  VER(g.porConfirmar == 1, "9,9 s depois do Vent. −: ainda por confirmar");
+  g.ver(c, 15000);
+  VER(g.porConfirmar == 0, "10 s sem o visor mudar: esquecido");
+  g.carregou(20000);
+  c.fan = 4; g.ver(c, 28000);                                  // o visor subiu (outra tecla): conta como mudança
+  g.carregou(28000);
+  c.fan = 4; g.ver(c, 37900);
+  VER(g.porConfirmar == 1, "a contar desde o último Vent. − e a última mudança");
+  g.ver(c, 38000);
+  VER(g.porConfirmar == 0, "e esquece 10 s depois");
+}
+
 // ------------------------------------------------------------------ quem conduz manda
 
 static void tecla_a_mao_para_tudo() {
@@ -533,9 +744,9 @@ static void nunca_vent_menos_no_nivel_1() {
     b.arr.configurar(cfgArr(1, 255, 1));
     b.g.cfg = cfgAuto(ConfigAutomacoes::AQUECIMENTO, 60);
     b.car.agua = 30; b.car.ext = 0;
-    // Já só com os pés: o aquecimento vai direto à ventilação (outra tecla faria o painel de mentira mostrar logo a
+    // Já com os pés e o para-brisas: o aquecimento vai direto à ventilação (outra tecla faria o painel de mentira mostrar logo a
     // ventilação real).
-    b.p.ventReal = b.p.c.fan = 3; b.p.ledsReais = b.p.c.leds12 = P(6); b.p.atrasoVent = atraso;
+    b.p.ventReal = b.p.c.fan = 3; b.p.ledsReais = b.p.c.leds12 = P(6) | P(8); b.p.atrasoVent = atraso;
     b.correr(90000);
     snprintf(caso, sizeof caso, "arranque 1 + aquecimento, visor %u ms atrasado", atraso);
     b.verVent(caso);
@@ -584,6 +795,18 @@ int main() {
       {"compressor_porta_sem_dados", compressor_porta_sem_dados},
       {"compressor_sem_rotacoes_nao_pausa", compressor_sem_rotacoes_nao_pausa},
       {"compressor_nao_pausa_a_arejar", compressor_nao_pausa_a_arejar},
+      {"c1_motor_desligado_repoe_o_econ", c1_motor_desligado_repoe_o_econ},
+      {"c1_marca_da_pausa", c1_marca_da_pausa},
+      {"c1_marca_no_arranque_seguinte", c1_marca_no_arranque_seguinte},
+      {"c2_sem_dados_das_portas_repoe", c2_sem_dados_das_portas_repoe},
+      {"c2_pausa_no_maximo_15_min", c2_pausa_no_maximo_15_min},
+      {"c3_retoma_falhada_tenta_outra_vez", c3_retoma_falhada_tenta_outra_vez},
+      {"c3_tecla_a_mao_repoe_uma_vez", c3_tecla_a_mao_repoe_uma_vez},
+      {"c3_econ_a_mao_nao_mexe", c3_econ_a_mao_nao_mexe},
+      {"c4_vidros_com_histerese", c4_vidros_com_histerese},
+      {"c4_no_maximo_3_pausas", c4_no_maximo_3_pausas},
+      {"c5_aquecimento_sem_agua_auto", c5_aquecimento_sem_agua_auto},
+      {"c6_guarda_esquece_ao_fim_de_10_s", c6_guarda_esquece_ao_fim_de_10_s},
       {"tecla_a_mao_para_tudo", tecla_a_mao_para_tudo},
       {"tecla_a_mao_no_arranque_para_as_outras", tecla_a_mao_no_arranque_para_as_outras},
       {"nunca_vent_menos_no_nivel_1", nunca_vent_menos_no_nivel_1},

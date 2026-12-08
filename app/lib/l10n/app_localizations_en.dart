@@ -499,6 +499,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arDesembTrasNota => 'window';
 
   @override
+  String get arBDica => 'tap a strip';
+
+  @override
+  String get arBAberta => 'open';
+
+  @override
+  String get arBFechada => 'closed';
+
+  @override
+  String get arBAuto => 'opened by AUTO';
+
+  @override
   String get botaoParaBrisas => 'Windscreen';
 
   @override

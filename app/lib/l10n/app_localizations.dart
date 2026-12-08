@@ -937,6 +937,30 @@ abstract class AppLocalizations {
   /// **'óculo'**
   String get arDesembTrasNota;
 
+  /// No description provided for @arBDica.
+  ///
+  /// In pt, this message translates to:
+  /// **'toca numa faixa'**
+  String get arBDica;
+
+  /// No description provided for @arBAberta.
+  ///
+  /// In pt, this message translates to:
+  /// **'aberto'**
+  String get arBAberta;
+
+  /// No description provided for @arBFechada.
+  ///
+  /// In pt, this message translates to:
+  /// **'fechado'**
+  String get arBFechada;
+
+  /// No description provided for @arBAuto.
+  ///
+  /// In pt, this message translates to:
+  /// **'aberto pelo AUTO'**
+  String get arBAuto;
+
   /// No description provided for @botaoParaBrisas.
   ///
   /// In pt, this message translates to:

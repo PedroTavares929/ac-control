@@ -500,6 +500,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get arDesembTrasNota => 'óculo';
 
   @override
+  String get arBDica => 'toca numa faixa';
+
+  @override
+  String get arBAberta => 'aberto';
+
+  @override
+  String get arBFechada => 'fechado';
+
+  @override
+  String get arBAuto => 'aberto pelo AUTO';
+
+  @override
   String get botaoParaBrisas => 'Para-brisas';
 
   @override

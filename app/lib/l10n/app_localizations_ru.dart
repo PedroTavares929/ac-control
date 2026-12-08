@@ -501,6 +501,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arDesembTrasNota => 'обогрев';
 
   @override
+  String get arBDica => 'нажми на полосу';
+
+  @override
+  String get arBAberta => 'открыто';
+
+  @override
+  String get arBFechada => 'закрыто';
+
+  @override
+  String get arBAuto => 'открыто AUTO';
+
+  @override
   String get botaoParaBrisas => 'На стекло';
 
   @override

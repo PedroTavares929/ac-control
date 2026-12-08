@@ -1,34 +1,34 @@
-# Climatronic do Audi A4 B7 (J255) → ESP32 por Bluetooth
+# Audi A4 Climatronic (J255) → ESP32 over Bluetooth
 
-Um ESP32 ligado por dentro ao painel do ar condicionado lê o visor e carrega nos botões. Uma app Android comanda-o por Bluetooth.
+An ESP32 wired inside the climate control panel reads the display and presses the buttons. An Android app controls it over Bluetooth.
 
-Capturas tiradas no Pixel, em inglês e com o carro simulado.
+Screenshots taken on a Pixel, with the simulated car.
 
 | | | |
 |:---:|:---:|:---:|
-| ![Ecrã do clima: condutor a 23,5 °C em tons quentes, passageiro a 18,0 °C em tons frios, banco do condutor no 3 com temporizador, ventilação 4 de 12 e recirculação ligada](docs/img/app/clima.png) | ![Um valor a caminho: o ecrã já mostra 22,0 °C esbatido e, por baixo, "panel at 24.5"](docs/img/app/a_caminho.png) | ![Favoritos com o botão Aplicar](docs/img/app/favoritos.png) |
-| Clima: cada lado com a cor da sua temperatura | Um valor a caminho: o ecrã mostra o pedido, o painel vai atrás | Favoritos |
-| ![Quando ligas o motor: não fazer nada ou um favorito, e a espera em segundos](docs/img/app/ao_ligar_motor.png) | ![Editor de favorito: nome e os grupos a guardar](docs/img/app/editor.png) | ![Folha do banco do condutor: níveis 0 a 6 e desligar sozinho](docs/img/app/banco.png) |
-| O que o carro faz quando o motor arranca | Editor de favorito | Banco aquecido (só no modo simulado, por agora) |
-| ![Registo: o que a app pediu e o que mudou no painel, com a hora](docs/img/app/registo.png) | ![Ecrã de ligação com o carro simulado e o ESP32 do painel](docs/img/app/ligar.png) | ![Simulador: trancar o carro, ligar o motor, falhas de leitura e botões à mão](docs/img/app/simulador.png) |
-| Registo | Ligação: o simulado e o ESP32 verdadeiro | Simulador (modo simulado) |
+| ![Climate screen: driver at 23.5 °C in warm tones, passenger at 18.0 °C in cool tones, driver's seat on 3 with a timer, fan 4 of 12 and recirculation on](docs/img/app/clima.png) | ![A value on its way: the screen already shows 22.0 °C faded, with "panel at 24.5" underneath](docs/img/app/a_caminho.png) | ![Favourites with the Apply button](docs/img/app/favoritos.png) |
+| Climate: each side takes the colour of its temperature | A value on its way: the screen shows the request, the panel follows | Favourites |
+| ![When you start the engine: do nothing or a favourite, and the delay in seconds](docs/img/app/ao_ligar_motor.png) | ![Favourite editor: name and the groups to save](docs/img/app/editor.png) | ![Driver's seat sheet: levels 0 to 6 and switch off by itself](docs/img/app/banco.png) |
+| What the car does when the engine starts | Favourite editor | Heated seat (simulated mode only, for now) |
+| ![Log: what the app asked for and what changed on the panel, with the time](docs/img/app/registo.png) | ![Connect screen with the simulated car and the panel's ESP32](docs/img/app/ligar.png) | ![Simulator: lock the car, start the engine, missed presses and buttons by hand](docs/img/app/simulador.png) |
+| Log | Connect: the simulated car and the real ESP32 | Simulator (simulated mode) |
 
-## O que faz
-- **Temperatura e ventilação:** − / + ou arrastar. O ecrã mostra logo o valor pedido e o ESP32 carrega no painel até o visor chegar lá.
-- **Todos os botões com luz:** distribuição do ar, recirculação, recirculação automática, ECON e desembaciadores, com os LEDs do próprio painel.
-- **AUTO:** um toque é um toque; manter ~3 s iguala os dois lados, como no carro.
-- **Atalhos:** calor máximo, frio máximo, igualar o passageiro ao condutor, ligar e desligar o Climatronic.
-- **Favoritos:** guardam só os grupos marcados (temperaturas, ventilação, ar e luzes, bancos) e aplicam-se com um toque.
-- **Quando ligas o motor:** o ESP32 aplica um favorito sozinho, uns segundos depois de o motor arrancar, mesmo sem o telemóvel. Sabe que o motor arrancou pelas rotações na rede CAN; sem CAN, não faz nada. Mexer num botão cancela.
-- **Registo:** o que a app pediu e o que mudou no painel, para afinar o ESP32.
-- **Modo simulado:** um painel falso que se porta como o verdadeiro, para experimentar sem o carro.
-- **Línguas:** português, inglês e russo. Segue a do telemóvel (outra qualquer dá inglês) ou escolhe-se na engrenagem (ecrã de ligação e ecrã do clima) ou no menu ⋮ → Idioma.
-- **Bancos aquecidos:** o desenho está pronto (secção 1), mas o ESP32 ainda não os comanda. Na app só funcionam no modo simulado.
+## What it does
+- **Temperature and fan:** − / + or drag. The screen shows the requested value at once, and the ESP32 presses the panel until its display gets there.
+- **Every button with a light:** air distribution, recirculation, automatic recirculation, ECON and the defrosters, showing the panel's own LEDs.
+- **AUTO:** a tap is a tap; holding it ~3 s makes both sides equal, as in the car.
+- **Shortcuts:** maximum heat, maximum cooling, match the passenger to the driver, switch the Climatronic on and off.
+- **Favourites:** they save only the groups you tick (temperatures, fan, air and lights, seats) and apply with one tap.
+- **When you start the engine:** the ESP32 applies a favourite by itself, a few seconds after the engine starts, even without the phone. It knows the engine started from the engine speed on the CAN bus; without CAN it does nothing. Touching a button cancels it.
+- **Log:** what the app asked for and what changed on the panel, to tune the ESP32.
+- **Simulated mode:** a fake panel that behaves like the real one, to try the app without the car.
+- **Languages:** the app is in English, Portuguese and Russian. It follows the phone's language (any other gives English), or you pick one with the gear (connect and climate screens) or in the ⋮ menu → Language.
+- **Heated seats:** the hardware design is ready (section 1), but the ESP32 does not drive them yet. In the app they only work in simulated mode.
 
-## Índice
-- [Instalar](#instalar)
-- [Como funciona](#como-funciona)
-- Documentação do hardware:
+## Contents
+- [Install](#install)
+- [How it works](#how-it-works)
+- Hardware documentation (in Portuguese):
   1. [Montagem final](#1-montagem-final)
   2. [Botões: como estão ligados e onde soldar](#2-botões-como-estão-ligados-e-onde-soldar)
   3. [LEDs de estado e visor](#3-leds-de-estado-e-visor)
@@ -42,8 +42,8 @@ Capturas tiradas no Pixel, em inglês e com o carro simulado.
   11. [CAN (rede de conforto)](#11-can-rede-de-conforto)
   12. [Bluetooth (BLE)](#12-bluetooth-ble)
 
-## Instalar
-**App (Android):** com o Flutter instalado e o telemóvel ligado por USB, com a depuração USB ativa:
+## Install
+**App (Android):** with Flutter installed and the phone connected over USB, with USB debugging on:
 
 ```sh
 cd app
@@ -51,31 +51,31 @@ flutter build apk --release
 adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Na primeira vez, a app pede a autorização "Dispositivos próximos" (para o Bluetooth). Sem o carro, escolhe o "Climatronic A4 (simulado)".
+The first time, the app asks for the "Nearby devices" permission (for Bluetooth). Without the car, pick "Climatronic A4 (simulated)".
 
-**Firmware do ESP32:** com o `arduino-cli` e o core `esp32:esp32`, e o ESP32 ligado por USB (aparece como `/dev/ttyUSB*`):
+**ESP32 firmware:** with `arduino-cli` and the `esp32:esp32` core, and the ESP32 connected over USB (it shows up as `/dev/ttyUSB*`):
 
 ```sh
 bash work/esp32/gravar_esp32.sh
 ```
 
-A função "Quando ligas o motor" precisa do firmware v11 e da ligação à rede CAN (secção 11).
+"When you start the engine" needs firmware v11 and the connection to the CAN bus (section 11).
 
-## Como funciona
+## How it works
 ```
-painel do Climatronic  ←flat→  ESP32  ←BLE→  app no telemóvel
-                                  ↕
-                          rede CAN de conforto
+Climatronic panel  ←ribbon→  ESP32  ←BLE→  phone app
+                               ↕
+                        comfort CAN bus
 ```
 
-- **Ler:** 5 divisores de resistências levam ao ESP32 os sinais do bus entre as duas placas do painel. O ESP32 decifra o visor (LC75854) e os LEDs (HEF4894BT) e monta o estado em 8 bytes.
-- **Carregar nos botões:** 8 PC817 fecham a matriz dos botões, como um dedo. O ESP32 mantém a tecla até o painel a ler 4 vezes (~0,26 s por toque).
-- **Falar com o telemóvel:** por BLE, com os mesmos bytes que usa no CAN (0x6E1 para o estado, 0x6E2 para as teclas). O protocolo está em [`docs/protocolo-ble.md`](docs/protocolo-ble.md).
-- **A app** (Flutter, pasta [`app/`](app/)) mostra o que o painel mostra e persegue os valores pedidos, toque a toque. O design está em [`docs/superpowers/specs/2026-12-07-app-flutter-design.md`](docs/superpowers/specs/2026-12-07-app-flutter-design.md).
+- **Reading:** 5 resistor dividers bring the bus signals between the panel's two boards to the ESP32. The ESP32 decodes the display (LC75854) and the LEDs (HEF4894BT) and builds the state in 8 bytes.
+- **Pressing buttons:** 8 PC817 optocouplers close the button matrix, like a finger. The ESP32 holds a key until the panel has read it 4 times (~0.29 s per press).
+- **Talking to the phone:** over BLE, with the same bytes it uses on CAN (0x6E1 for the state, 0x6E2 for the keys). The protocol is in [`docs/protocolo-ble.md`](docs/protocolo-ble.md) (in Portuguese).
+- **The app** (Flutter, folder [`app/`](app/)) shows what the panel shows and chases the requested values, press by press. The design is in [`docs/superpowers/specs/2026-12-07-app-flutter-design.md`](docs/superpowers/specs/2026-12-07-app-flutter-design.md).
 
-![ESP32 com 5 divisores de resistências na leitura, alimentado pelo C6 com díodo, e 8 PC817 nos pontos 46 a 53](docs/img/final_geral.png)
+![ESP32 with 5 resistor dividers for reading, powered from C6 through a diode, and 8 PC817s on points 46 to 53](docs/img/final_geral.png)
 
-As capturas acima são desenhadas pelo Flutter (`cd app && flutter test test_capturas/capturas_test.dart`, que as escreve em `app/build/capturas/`).
+The screenshots were taken on the phone with [`work/app_capturas/pixel.py`](work/app_capturas/pixel.py) (it taps the app by element name over `adb`).
 
 ---
 

@@ -34,3 +34,15 @@ abstract class PainelLink {
 
   void fechar();
 }
+
+enum TipoErroBluetooth { semBluetooth, procura, autorizacao, desligado, naoEsp32 }
+
+/// Um erro de Bluetooth; o ecrã mostra-o na língua da app.
+class ErroBluetooth implements Exception {
+  const ErroBluetooth(this.tipo, [this.detalhe]);
+  final TipoErroBluetooth tipo;
+  final String? detalhe;
+
+  @override
+  String toString() => detalhe == null ? tipo.name : '${tipo.name}: $detalhe';
+}

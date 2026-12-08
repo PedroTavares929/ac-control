@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../controlo/controlador.dart';
+import '../l10n/textos.dart';
 import '../painel/modelo.dart';
 import 'tema.dart';
 import 'ventilacao.dart';
@@ -14,7 +15,8 @@ class ControlosAr extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nota = c.led(Led.desembFrente) ? 'tudo para o vidro' : (c.led(Led.auto) ? 'o AUTO escolhe' : '');
+    final t = AppLocalizations.of(context);
+    final nota = c.led(Led.desembFrente) ? t.arTudoVidro : (c.led(Led.auto) ? t.arAutoEscolhe : '');
     Widget b(Led l, String nome, Widget icone) => Expanded(child: _Interruptor(c: c, led: l, nome: nome, icone: icone));
     const g = SizedBox(width: 8);
     return Column(
@@ -24,32 +26,35 @@ class ControlosAr extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
           child: Row(
             children: [
-              Text('Para onde vai o ar', style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
-              const Spacer(),
+              Expanded(
+                child: Text(t.arTitulo,
+                    maxLines: 1, overflow: TextOverflow.ellipsis, style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
+              ),
+              const SizedBox(width: 8),
               Text(nota, style: archivo(13, largura: 90, cor: Cor.nevoa)),
             ],
           ),
         ),
         Row(children: [
-          b(Led.paraBrisas, 'Para-brisas', const Pictograma(Saida.paraBrisas)),
+          b(Led.paraBrisas, t.botaoParaBrisas, const Pictograma(Saida.paraBrisas)),
           g,
-          b(Led.face, 'Cara', const Pictograma(Saida.face)),
+          b(Led.face, t.botaoCara, const Pictograma(Saida.face)),
           g,
-          b(Led.pes, 'Pés', const Pictograma(Saida.pes)),
+          b(Led.pes, t.botaoPes, const Pictograma(Saida.pes)),
         ]),
         const SizedBox(height: 8),
         Row(children: [
-          b(Led.recirc, 'Recirculação', const Icon(Icons.sync, size: 24)),
+          b(Led.recirc, t.botaoRecirc, const Icon(Icons.sync, size: 24)),
           g,
-          b(Led.recircAuto, 'Recirc. auto', const Icon(Icons.autorenew, size: 24)),
+          b(Led.recircAuto, t.botaoRecircAuto, const Icon(Icons.autorenew, size: 24)),
           g,
           b(Led.econ, 'ECON', const Icon(Icons.eco_outlined, size: 24)),
         ]),
         const SizedBox(height: 8),
         Row(children: [
-          b(Led.desembFrente, 'Desembaciar frente', const IconeDesemb(frente: true)),
+          b(Led.desembFrente, t.botaoDesembFrente, const IconeDesemb(frente: true)),
           g,
-          b(Led.desembTras, 'Desembaciar trás', const IconeDesemb(frente: false)),
+          b(Led.desembTras, t.botaoDesembTras, const IconeDesemb(frente: false)),
         ]),
       ],
     );

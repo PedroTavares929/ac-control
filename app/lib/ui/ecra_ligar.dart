@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../controlo/controlador.dart';
+import '../l10n/textos.dart';
 import '../painel/modelo.dart';
 import '../painel/simulado.dart';
 import 'ecra_clima.dart';
@@ -18,6 +19,7 @@ class EcraLigar extends StatelessWidget {
     final aLigar = c.ligacao == EstadoLigacao.aLigar;
     final aEsperar = c.ligacao == EstadoLigacao.trancado;
     final procurouSemNada = c.ligacao == EstadoLigacao.semCarro && c.dispositivos.isEmpty && c.procurou;
+    final t = AppLocalizations.of(context);
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -25,15 +27,21 @@ class EcraLigar extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Align(
+                alignment: Alignment.topRight,
+                child: IconButton(
+                  tooltip: t.definicoes,
+                  onPressed: () => mostrarIdioma(context, c),
+                  icon: const Icon(Icons.settings_outlined, color: Cor.nevoa),
+                ),
+              ),
               const Spacer(),
               Center(child: CustomPaint(size: const Size(150, 260), painter: CarroPainter())),
               const SizedBox(height: 36),
-              Text('Climatronic', style: archivo(34, largura: 120, peso: 700)),
+              Text(t.ligarTitulo, style: archivo(34, largura: 120, peso: 700)),
               const SizedBox(height: 8),
               Text(
-                aEsperar
-                    ? 'À procura do Climatronic A4. Destranca o carro para o ESP32 ligar.'
-                    : 'Escolhe o carro. O simulado serve para experimentar sem o carro; o verdadeiro aparece com o carro destrancado.',
+                aEsperar ? t.ligarIntroEspera : t.ligarIntro,
                 style: archivo(16, largura: 95, cor: Cor.nevoa, altura: 1.4),
               ),
               const SizedBox(height: 24),
@@ -48,7 +56,7 @@ class EcraLigar extends StatelessWidget {
               else if (procurouSemNada)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: Text('Não encontrei o carro. Destranca-o, fica perto e procura outra vez.',
+                  child: Text(t.ligarNaoEncontrei,
                       style: archivo(15, cor: Cor.brasa, altura: 1.35)),
                 ),
               const Spacer(),
@@ -66,7 +74,7 @@ class EcraLigar extends StatelessWidget {
                     onPressed: aProcurar || aLigar
                         ? null
                         : c.procurar,
-                    child: Text(aProcurar ? 'A procurar o carro…' : (aLigar ? 'A ligar…' : 'Procurar outra vez')),
+                    child: Text(aProcurar ? t.ligarAProcurarCarro : (aLigar ? t.ligarALigar : t.ligarProcurarOutraVez)),
                   ),
                 )
               else
@@ -74,9 +82,8 @@ class EcraLigar extends StatelessWidget {
                   children: [
                     const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Cor.nevoa)),
                     const SizedBox(width: 14),
-                    Text('A procurar…', style: archivo(15, cor: Cor.nevoa)),
-                    const Spacer(),
-                    TextButton(onPressed: c.esquecer, child: Text('Esquecer o carro', style: archivo(15, peso: 600))),
+                    Expanded(child: Text(t.ligarAProcurar, style: archivo(15, cor: Cor.nevoa))),
+                    TextButton(onPressed: c.esquecer, child: Text(t.ligarEsquecer, style: archivo(15, peso: 600))),
                   ],
                 ),
 
@@ -97,7 +104,9 @@ class _Achado extends StatelessWidget {
   final VoidCallback aoTocar;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    return Padding(
         padding: const EdgeInsets.only(bottom: 10),
         child: Material(
           color: Cor.consola,
@@ -109,25 +118,27 @@ class _Achado extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
               child: Row(
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(d.nome, style: archivo(17, peso: 650)),
-                      Text(simulado ? 'simulado' : 'ESP32 do painel', style: archivo(13, largura: 90, cor: Cor.nevoa)),
-                    ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(simulado ? t.carroSimulado : d.nome, style: archivo(17, peso: 650)),
+                        Text(simulado ? t.ligarSimulado : t.ligarEsp32, style: archivo(13, largura: 90, cor: Cor.nevoa)),
+                      ],
+                    ),
                   ),
-                  const Spacer(),
                   Sinal(rssi: d.rssi),
                   const SizedBox(width: 16),
                   aLigar
                       ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Cor.tinta))
-                      : Text('Ligar', style: archivo(15, peso: 650)),
+                      : Text(t.ligarBotao, style: archivo(15, peso: 650)),
                 ],
               ),
             ),
           ),
         ),
       );
+  }
 }
 
 /// O carro visto de cima, com os dois bancos da frente nas cores da app.

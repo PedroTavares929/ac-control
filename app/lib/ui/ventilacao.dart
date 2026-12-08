@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../controlo/controlador.dart';
+import '../l10n/textos.dart';
 import '../painel/modelo.dart';
 import 'tema.dart';
 
@@ -17,7 +18,8 @@ class FaixaVentilacao extends StatelessWidget {
     final v = c.valor(Campo.ventilacao);
     final aCaminho = c.aCaminho(Campo.ventilacao);
     final auto = c.led(Led.auto);
-    final texto = !p.ligado && !aCaminho ? 'desligada' : (auto ? 'automática, $v' : '$v de 12');
+    final t = AppLocalizations.of(context);
+    final texto = !p.ligado && !aCaminho ? t.ventDesligada : (auto ? t.ventAuto(v) : t.ventDe12(v));
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 14, 14),
       decoration: BoxDecoration(color: Cor.consola, borderRadius: BorderRadius.circular(26)),
@@ -25,7 +27,7 @@ class FaixaVentilacao extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text('Ventilação', style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
+              Text(t.ventTitulo, style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
               const SizedBox(width: 10),
               if (aCaminho) const PontoACaminho(tamanho: 6),
               const Spacer(),
@@ -35,7 +37,7 @@ class FaixaVentilacao extends StatelessWidget {
           const SizedBox(height: 12),
           Row(
             children: [
-              _BotaoPequeno(icone: Icons.remove, rotulo: 'Menos ventilação', aoCarregar: () => c.mudar(Campo.ventilacao, -1)),
+              _BotaoPequeno(icone: Icons.remove, rotulo: t.ventMenos, aoCarregar: () => c.mudar(Campo.ventilacao, -1)),
               const SizedBox(width: 6),
               Expanded(
                 child: _Barras(
@@ -47,7 +49,7 @@ class FaixaVentilacao extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              _BotaoPequeno(icone: Icons.add, rotulo: 'Mais ventilação', aoCarregar: () => c.mudar(Campo.ventilacao, 1)),
+              _BotaoPequeno(icone: Icons.add, rotulo: t.ventMais, aoCarregar: () => c.mudar(Campo.ventilacao, 1)),
               const SizedBox(width: 10),
               BotaoAuto(c: c),
             ],
@@ -93,7 +95,7 @@ class _BarrasState extends State<_Barras> {
           onHorizontalDragStart: (d) => _ultimo = null,
           onHorizontalDragUpdate: (d) => _em(d.localPosition.dx, box.maxWidth),
           child: Semantics(
-            label: 'Ventilação ${widget.nivel} de 12',
+            label: AppLocalizations.of(context).ventNivel(widget.nivel),
             child: SizedBox(
               height: 48,
               child: CustomPaint(painter: _BarrasPainter(widget.nivel, widget.doPainel, widget.ativo, widget.aCaminho)),
@@ -173,7 +175,7 @@ class BotaoAuto extends StatelessWidget {
           HapticFeedback.mediumImpact();
           c.manter(Kd.autoEsq);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('AUTO carregado. Ao fim de 3 s os dois lados ficam iguais.'), duration: Duration(seconds: 3)),
+            SnackBar(content: Text(AppLocalizations.of(context).autoCarregado), duration: const Duration(seconds: 3)),
           );
         },
         onLongPressEnd: (_) => c.largar(),

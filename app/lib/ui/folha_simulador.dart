@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../controlo/controlador.dart';
+import '../l10n/textos.dart';
 import '../painel/modelo.dart';
 import '../painel/simulado.dart';
 import 'tema.dart';
@@ -36,24 +37,25 @@ class _SimuladorState extends State<_Simulador> {
   Widget build(BuildContext context) {
     final sim = widget.sim;
     final p = widget.c.painel;
-    Widget titulo(String t) => Padding(
+    final t = AppLocalizations.of(context);
+    Widget titulo(String texto) => Padding(
           padding: const EdgeInsets.only(top: 22, bottom: 10),
-          child: Text(t, style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
+          child: Text(texto, style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
         );
     return ListView(
       controller: widget.scroll,
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
       children: [
-        Text('Simulador', style: archivo(24, largura: 110, peso: 700)),
+        Text(t.simTitulo, style: archivo(24, largura: 110, peso: 700)),
         const SizedBox(height: 4),
-        Text('Finge o que acontece no carro. Desaparece quando a app falar com o ESP32 verdadeiro.',
+        Text(t.simIntro,
             style: archivo(14, largura: 95, cor: Cor.nevoa, altura: 1.35)),
-        titulo('Carro'),
+        titulo(t.simCarro),
         Row(
           children: [
             Expanded(
               child: _Botao(
-                texto: sim.trancado ? 'Destrancar o carro' : 'Trancar o carro',
+                texto: sim.trancado ? t.simDestrancar : t.simTrancar,
                 icone: sim.trancado ? Icons.lock_open : Icons.lock_outline,
                 aoTocar: () => setState(() => sim.trancado ? sim.destrancar() : sim.trancar()),
               ),
@@ -61,7 +63,7 @@ class _SimuladorState extends State<_Simulador> {
             const SizedBox(width: 8),
             Expanded(
               child: _Botao(
-                texto: p?.unidade == Unidade.f ? 'Passar a °C' : 'Passar a °F',
+                texto: p?.unidade == Unidade.f ? t.simPassarC : t.simPassarF,
                 icone: Icons.thermostat,
                 aoTocar: sim.trancado ? null : sim.mudarUnidade,
               ),
@@ -70,11 +72,11 @@ class _SimuladorState extends State<_Simulador> {
         ),
         const SizedBox(height: 8),
         _Botao(
-          texto: sim.motor ? 'Desligar o motor' : 'Ligar o motor',
+          texto: sim.motor ? t.simDesligarMotor : t.simLigarMotor,
           icone: Icons.power_settings_new,
           aoTocar: sim.trancado ? null : () => setState(() => sim.motor ? sim.desligarMotor() : sim.ligarMotor()),
         ),
-        titulo('Toques que o painel não lê: ${(sim.probFalha * 100).round()} %'),
+        titulo(t.simFalhas((sim.probFalha * 100).round())),
         Slider(
           value: sim.probFalha,
           max: 0.5,
@@ -83,23 +85,23 @@ class _SimuladorState extends State<_Simulador> {
           inactiveColor: Cor.tinta.withValues(alpha: 0.15),
           onChanged: (v) => setState(() => sim.probFalha = v),
         ),
-        titulo('Carregar num botão do painel, à mão'),
+        titulo(t.simBotaoMao),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final e in Kd.nomes.entries)
+            for (final kd in Kd.todas)
               ActionChip(
-                label: Text(e.value, style: archivo(13.5, largura: 92)),
+                label: Text(t.tecla(kd), style: archivo(13.5, largura: 92)),
                 backgroundColor: Cor.cabine,
                 side: const BorderSide(color: Cor.linha),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                onPressed: sim.trancado ? null : () => sim.carregarFisico(e.key),
+                onPressed: sim.trancado ? null : () => sim.carregarFisico(kd),
               ),
           ],
         ),
         for (final l in Lado.values) ...[
-          titulo('Rodar o comando do banco ${l == Lado.esq ? 'do condutor' : 'do passageiro'}'),
+          titulo(t.simComandoBanco(l.name)),
           Row(
             children: [
               for (var n = 0; n <= Escala.bancoMax; n++) ...[

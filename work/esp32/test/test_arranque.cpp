@@ -26,6 +26,8 @@ struct Painel {
   ClimaEstado c;
   bool lerToques = true;
   int rpm = 800;                                  // rotações na CAN; −1 = sem CAN
+  bool calado = false;                            // o painel deixou de mandar visor e LEDs
+  uint32_t faseLeds = 0;                          // em que altura do segundo os LEDs são reescritos
   uint32_t atrasoVent = 0;
   uint16_t ledsReais = 0;
   int ventReal = 0; uint32_t ventMudaEm = 0;
@@ -76,7 +78,9 @@ struct Painel {
     }
     if (!aCarregar && !fila.empty() && ms >= largaEm) { aCarregar = fila.front(); fila.erase(fila.begin()); ocupadoAte = ms + 100; }
     if (ms >= ventMudaEm) c.fan = c.ligado == 0 ? c.fan : ventReal;
-    if (ms % 1000 == 0) c.leds12 = c.ligado == 0 ? 0 : ledsReais;   // LEDs reescritos a cada 1 s
+    if (calado) return;
+    c.ultimoMs = ms;
+    if ((ms + faseLeds) % 1000 == 0) c.leds12 = c.ligado == 0 ? 0 : ledsReais;   // LEDs reescritos a cada 1 s
   }
 };
 
@@ -93,10 +97,8 @@ static std::vector<std::pair<uint32_t, int>> correr(MaquinaArranque &m, Painel &
 
 static ConfigArranque cfg(uint8_t esq, uint8_t dir, uint8_t vent, uint8_t mask = 0, uint8_t valor = 0, uint8_t b6 = 0,
                           uint8_t espera = 10) {
-  ConfigArranque c;
   uint8_t b[8] = {1, esq, dir, vent, mask, valor, b6, espera};
-  memcpy(c.b, b, 8);
-  return c;
+  return ConfigArranque::normalizar(b);
 }
 
 static MaquinaArranque nova(const ConfigArranque &c) {
@@ -158,13 +160,13 @@ static void vent_manual_a_partir_do_auto() {
 }
 
 static void vent_ate_1_nunca_desliga() {
-  for (uint32_t atraso : {0u, 700u, 1300u}) {
+  for (uint32_t atraso : {0u, 700u, 1300u, 2500u, 4000u}) {
     auto m = nova(cfg(255, 255, 1));
     Painel p; p.ventReal = 6; p.c.fan = 6; p.ledsReais = P(7); p.c.leds12 = P(7); p.atrasoVent = atraso;
     uint32_t ms = 1000;
     correr(m, p, ms, 60000);
     VER(p.c.ligado == 1, "atraso %u: continua ligado", atraso);
-    VER(p.c.fan == 1, "atraso %u: ventilação 1 (está %d)", atraso, p.c.fan);
+    if (atraso <= 1300) VER(p.c.fan == 1, "atraso %u: ventilação 1 (está %d)", atraso, p.c.fan);
     for (auto &h : p.historico) VER(!(h.first == 23 && h.second <= 1), "atraso %u: Vent. − carregado no nível 1", atraso);
   }
 }
@@ -286,20 +288,129 @@ static void repouso_a_meio_cancela() {
 }
 
 static void inativo_nao_faz_nada() {
-  ConfigArranque c = cfg(20, 20, 0);
-  c.b[0] = 0;
-  auto m = nova(c);
+  uint8_t b[8] = {0, 20, 20, 0, 0, 0, 0, 10};
+  auto m = nova(ConfigArranque::normalizar(b));
   Painel p; uint32_t ms = 1000;
   auto t = correr(m, p, ms, 30000);
   VER(t.empty() && !m.emCurso(), "não fazer nada");
 }
 
 static void espera_limites() {
-  ConfigArranque c;
-  c.b[7] = 0; VER(c.esperaMs() == 10000, "0 vale 10 s");
-  c.b[7] = 2; VER(c.esperaMs() == 5000, "mínimo 5 s");
-  c.b[7] = 200; VER(c.esperaMs() == 60000, "máximo 60 s");
+  uint8_t b[8] = {1, 255, 255, 255, 0, 0, 0, 0};
+  VER(ConfigArranque::normalizar(b).esperaMs() == 10000, "0 vale 10 s");
+  b[7] = 2; VER(ConfigArranque::normalizar(b).esperaMs() == 5000, "mínimo 5 s");
+  b[7] = 200; VER(ConfigArranque::normalizar(b).esperaMs() == 60000, "máximo 60 s");
 }
+
+static void vent_2_para_1_com_visor_muito_atrasado() {
+  // O caso da revisão: do 2 para o 1 com o visor 4 s (e 6 s) atrasado. Nunca um segundo Vent. − (desligava).
+  for (uint32_t atraso : {4000u, 6000u}) {
+    auto m = nova(cfg(255, 255, 1));
+    Painel p; p.ventReal = 2; p.c.fan = 2; p.ledsReais = P(7); p.c.leds12 = P(7); p.atrasoVent = atraso;
+    uint32_t ms = 1000;
+    correr(m, p, ms, 60000);
+    int menos = 0;
+    for (auto &h : p.historico) {
+      VER(!(h.first == 23 && h.second <= 1), "atraso %u: Vent. − carregado no nível 1", atraso);
+      menos += h.first == 23;
+    }
+    VER(menos == 1, "atraso %u: um só Vent. − (foram %d)", atraso, menos);
+    VER(p.c.ligado == 1, "atraso %u: continua ligado", atraso);
+  }
+}
+
+static void desembaciar_em_todas_as_fases_dos_leds() {
+  // Os bytes do favorito "Desembaciar" da app: desemb. frente e trás acesos, recirc. auto e recirculação apagadas.
+  for (uint32_t fase : {0u, 200u, 400u, 600u, 800u}) {
+    auto m = nova(cfg(255, 255, 255, (1 << 5) | (1 << 1) | (1 << 6), (1 << 5) | (1 << 1), 1));
+    Painel p; p.faseLeds = fase;
+    uint32_t ms = 1000;
+    correr(m, p, ms, 60000);
+    VER(p.c.leds12 & P(9), "fase %u: desembaciador da frente aceso", fase);
+    VER(p.c.leds12 & P(5), "fase %u: desembaciador de trás aceso", fase);
+    VER(noRegisto("feito"), "fase %u: feito sem falhas", fase);
+  }
+}
+
+static void tecla_antes_do_motor_gasta_o_arranque() {
+  auto m = nova(cfg(20, 255, 255));
+  Painel p; p.rpm = 0;
+  uint32_t ms = 1000;
+  correr(m, p, ms, 2000);
+  m.cancelar("tecla carregada no painel");        // quem conduz mexeu no painel com a ignição ligada
+  p.rpm = 800;
+  auto t = correr(m, p, ms, 30000);
+  VER(t.empty(), "não aplica depois de o condutor mexer");
+}
+
+static void visor_ilegivel_60s_desiste() {
+  auto m = nova(cfg(20, 255, 255));
+  Painel p; p.c.esq = ClimaEstado::SEM_LEITURA;
+  uint32_t ms = 1000;
+  correr(m, p, ms, 65000);
+  p.c.esq = 10;                                   // o visor só se lê 64 s depois de o motor ligar
+  auto t = correr(m, p, ms, 30000);
+  VER(t.empty(), "já não aplica");
+  VER(noRegisto("o visor não se lê"), "registo diz porquê");
+}
+
+static void configuracao_nova_a_meio_cancela() {
+  auto m = nova(cfg(20, 20, 255));
+  Painel p; uint32_t ms = 1000;
+  correr(m, p, ms, 5000);                         // a esperar
+  VER(m.emCurso(), "à espera");
+  uint32_t g = m.geracao;
+  uint8_t nada[8] = {0, 20, 20, 255, 0, 0, 0, 10};
+  m.configurar(ConfigArranque::normalizar(nada));
+  auto t = correr(m, p, ms, 30000);
+  VER(t.empty() && !m.emCurso() && m.geracao != g, "desativar a meio cancela (%zu teclas)", t.size());
+}
+
+static void geracao_muda_ao_cancelar_e_ao_acabar() {
+  auto m = nova(cfg(12, 255, 255));
+  Painel p; uint32_t ms = 1000;
+  uint32_t g0 = m.geracao;
+  correr(m, p, ms, 4000);
+  uint32_t g1 = m.geracao;
+  VER(g1 != g0, "novo arranque, nova geração");
+  correr(m, p, ms, 30000);
+  VER(!m.emCurso() && m.geracao != g1, "ao acabar muda (para os toques que sobrem na fila se deitarem fora)");
+}
+
+static void painel_calado_nao_mexe() {
+  auto m = nova(cfg(20, 20, 255));
+  Painel p; uint32_t ms = 1000;
+  correr(m, p, ms, 13500);                        // a aplicar
+  p.calado = true;                                // o painel deixa de falar (sem 5 V) e os valores ficam velhos
+  correr(m, p, ms, 3500);
+  VER(!m.emCurso() && noRegisto("painel sem dados"), "parou sem dados do painel");
+  auto t = correr(m, p, ms, 10000);
+  VER(t.empty(), "depois disso, nada (%zu)", t.size());
+}
+
+static void falhas_no_fim() {
+  // ECON aceso pedido, mas o painel não liga o ECON (toques lidos, sem efeito): acaba com falhas, sem mentir.
+  auto m = nova(cfg(255, 255, 255, 1 << 7, 1 << 7));
+  Painel p; uint32_t ms = 1000;
+  p.c.ligado = 1;
+  correr(m, p, ms, 2000);
+  p.lerToques = false;
+  correr(m, p, ms, 60000);
+  VER(noRegisto("acabou com falhas (KD12)") || noRegisto("40 s"), "registo diz o que faltou");
+  VER(!noRegisto("feito:"), "não diz feito");
+}
+
+static void normalizar_bytes() {
+  uint8_t a[8] = {7, 40, 26, 13, 0xFF, 0xFF, 6, 0};
+  ConfigArranque c = ConfigArranque::normalizar(a);
+  uint8_t esperado[8] = {0, 255, 26, 255, 0xFE, 0xFE, 0, 10};
+  VER(!memcmp(c.b, esperado, 8), "normalizado: %02X %02X %02X %02X %02X %02X %02X %02X", c.b[0], c.b[1], c.b[2], c.b[3],
+      c.b[4], c.b[5], c.b[6], c.b[7]);
+  uint8_t b[8] = {1, 15, 15, 0, 2, 2, 3, 200};
+  c = ConfigArranque::normalizar(b);
+  VER(c.b[6] == 3 && c.b[7] == 60 && c.ativo(), "recirculação e espera máxima");
+}
+
 
 int main() {
   const char *nomes[] = {"aplica_tudo", "espera_curta", "desligado_liga_primeiro", "distribuicao_primeiro_acende",
@@ -307,13 +418,21 @@ int main() {
                          "toques_ignorados_desiste", "leitura_255_nao_rearma", "motor_parado_rearma",
                          "motor_parado_pouco_tempo_nao_rearma", "sem_can_nao_faz_nada", "ignicao_sem_motor_nao_aplica",
                          "arranque_do_motor", "motor_desliga_a_meio_cancela", "can_some_a_meio_continua",
-                         "repouso_a_meio_cancela", "inativo_nao_faz_nada", "espera_limites"};
+                         "repouso_a_meio_cancela", "inativo_nao_faz_nada", "espera_limites",
+                         "vent_2_para_1_com_visor_muito_atrasado", "desembaciar_em_todas_as_fases_dos_leds",
+                         "tecla_antes_do_motor_gasta_o_arranque", "visor_ilegivel_60s_desiste",
+                         "configuracao_nova_a_meio_cancela", "geracao_muda_ao_cancelar_e_ao_acabar",
+                         "painel_calado_nao_mexe", "falhas_no_fim", "normalizar_bytes"};
   void (*testes[])() = {aplica_tudo, espera_curta, desligado_liga_primeiro, distribuicao_primeiro_acende,
                         vent_manual_a_partir_do_auto, vent_ate_1_nunca_desliga, comando_cancela,
                         toques_ignorados_desiste, leitura_255_nao_rearma, motor_parado_rearma,
                         motor_parado_pouco_tempo_nao_rearma, sem_can_nao_faz_nada, ignicao_sem_motor_nao_aplica,
                         arranque_do_motor, motor_desliga_a_meio_cancela, can_some_a_meio_continua,
-                        repouso_a_meio_cancela, inativo_nao_faz_nada, espera_limites};
+                        repouso_a_meio_cancela, inativo_nao_faz_nada, espera_limites,
+                        vent_2_para_1_com_visor_muito_atrasado, desembaciar_em_todas_as_fases_dos_leds,
+                        tecla_antes_do_motor_gasta_o_arranque, visor_ilegivel_60s_desiste,
+                        configuracao_nova_a_meio_cancela, geracao_muda_ao_cancelar_e_ao_acabar,
+                        painel_calado_nao_mexe, falhas_no_fim, normalizar_bytes};
   for (size_t i = 0; i < sizeof testes / sizeof *testes; i++) {
     testes[i]();
     printf("%s\n", nomes[i]);

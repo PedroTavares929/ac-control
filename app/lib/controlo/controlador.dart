@@ -61,7 +61,10 @@ class Controlador extends ChangeNotifier {
     final a = arquivo.ler(_kArranque);
     arranqueId = a == null || a.isEmpty ? null : a;
     arranqueEspera = int.tryParse(arquivo.ler(_kArranqueEspera) ?? '') ?? Arranque.esperaPadrao;
-    arranquePorEnviar = arquivo.ler(_kArranquePorEnviar) == '1';
+    _porEnviarPara = arquivo.ler(_kArranquePorEnviar);
+    arranquePorEnviar = _porEnviarPara != null;
+    final bytes = arquivo.ler(_kArranqueCarro);
+    if (bytes != null) arranqueNoCarro = Arranque.deBytes([for (final x in bytes.split(',')) int.tryParse(x) ?? 0]);
     unawaited(arquivo.escrever('favorito_ao_ligar', null)); // substituído pelo arranque no ESP32
   }
 
@@ -72,7 +75,8 @@ class Controlador extends ChangeNotifier {
   static const _kFavoritos = 'favoritos';
   static const _kArranque = 'arranque_favorito';
   static const _kArranqueEspera = 'arranque_espera';
-  static const _kArranquePorEnviar = 'arranque_por_enviar';
+  static const _kArranquePorEnviar = 'arranque_por_enviar'; // o id do carro a que se destina (null = nada por enviar)
+  static const _kArranqueCarro = 'arranque_carro';         // os 8 bytes que o carro tem (para "outra configuração")
 
   /// A configuração guardada no carro não é nenhum dos favoritos.
   static const arranqueOutro = '__outro__';
@@ -349,24 +353,45 @@ class Controlador extends ChangeNotifier {
 
   // ------------------------------------------------------------------ arranque (configuração ao ligar o motor)
 
-  /// Ao ligar: envia a escolha que ficou por enviar, ou lê o que o carro tem.
-  Future<void> _sincronizarArranque() async {
-    final sessao = _sessao;
-    if (arranquePorEnviar) {
-      await _enviarArranque();
-      return;
-    }
-    final a = await link.lerArranque();
-    if (sessao != _sessao) return;
-    arranqueSuportado = a != null;
-    if (a != null) {
-      arranqueNoCarro = a;
-      arranqueEspera = a.esperaS;
-      arranqueId = !a.ativo ? null : (favoritos.where(a.corresponde).firstOrNull?.id ?? arranqueOutro);
-      await _guardarArranqueLocal();
-    }
-    _notificar();
+  /// O carro a que se destina a escolha por enviar (só esse a recebe).
+  String? _porEnviarPara;
+
+  /// A escolha por enviar é para o carro ligado (ou foi feita sem carro conhecido: vai para o primeiro que ligar).
+  bool get _paraEste => _porEnviarPara == null || _porEnviarPara!.isEmpty || _porEnviarPara == ultimoId;
+
+  /// Sobe a cada escolha: uma operação que acaba depois de uma escolha mais nova não mexe em nada.
+  int _arranqueRev = 0;
+
+  /// Uma operação de cada vez (ler e escrever não se cruzam).
+  Future<void> _arranqueFila = Future.value();
+
+  Future<void> _naFila(Future<void> Function() f) {
+    final r = _arranqueFila.then((_) => f()).catchError((Object _) {});
+    _arranqueFila = r;
+    return r;
   }
+
+  /// Ao ligar: envia a escolha que ficou por enviar para este carro, ou lê o que o carro tem.
+  Future<void> _sincronizarArranque() => _naFila(() async {
+        final sessao = _sessao, rev = _arranqueRev;
+        if (arranquePorEnviar && _paraEste) return _enviar(sessao);
+        final a = await link.lerArranque();
+        if (sessao != _sessao || rev != _arranqueRev) return; // ligação nova ou escolha nova entretanto
+        arranqueSuportado = a != null;
+        if (a != null) {
+          arranqueNoCarro = a;
+          arranqueEspera = a.esperaS;
+          final atual = favoritos.where((f) => f.id == arranqueId).firstOrNull;
+          // Mantém a escolha se ainda corresponde (dois favoritos podem ter os mesmos valores).
+          arranqueId = !a.ativo
+              ? null
+              : (atual != null && a.corresponde(atual))
+                  ? atual.id
+                  : (favoritos.where(a.corresponde).firstOrNull?.id ?? arranqueOutro);
+          await _guardarArranqueLocal();
+        }
+        _notificar();
+      });
 
   /// O que fazer quando o motor arranca: null = nada, ou o id de um favorito.
   Future<void> escolherArranque(String? id) async {
@@ -382,7 +407,9 @@ class Controlador extends ChangeNotifier {
   }
 
   Future<void> _marcarPorEnviar() async {
+    _arranqueRev++;
     arranquePorEnviar = true;
+    _porEnviarPara = ultimoId;
     await _guardarArranqueLocal();
     _notificar();
     await _enviarArranque();
@@ -391,7 +418,8 @@ class Controlador extends ChangeNotifier {
   Future<void> _guardarArranqueLocal() async {
     await arquivo.escrever(_kArranque, arranqueId ?? '');
     await arquivo.escrever(_kArranqueEspera, '$arranqueEspera');
-    await arquivo.escrever(_kArranquePorEnviar, arranquePorEnviar ? '1' : null);
+    await arquivo.escrever(_kArranquePorEnviar, arranquePorEnviar ? (_porEnviarPara ?? '') : null);
+    await arquivo.escrever(_kArranqueCarro, arranqueNoCarro?.bytes().join(','));
   }
 
   Arranque _arranqueEscolhido() {
@@ -402,24 +430,36 @@ class Controlador extends ChangeNotifier {
     return f == null ? Arranque.nada.comEspera(arranqueEspera) : Arranque.deFavorito(f, esperaS: arranqueEspera);
   }
 
-  Future<void> _enviarArranque() async {
+  Future<void> _enviarArranque() => _naFila(() => _enviar(_sessao));
+
+  /// Escreve a escolha e confirma lendo-a de volta. Só a escolha mais recente pode dar-se como enviada.
+  Future<void> _enviar(int sessao) async {
     // Basta a ligação: o primeiro estado do painel pode ainda não ter chegado.
-    if (ligacao != EstadoLigacao.ligado) return; // fica por enviar
+    if (ligacao != EstadoLigacao.ligado || sessao != _sessao) return; // fica por enviar
+    if (!_paraEste) return; // a escolha era para outro carro
+    final rev = _arranqueRev;
     final a = _arranqueEscolhido();
-    final ok = await link.guardarArranque(a);
+    final escrito = await link.guardarArranque(a);
+    final lido = await link.lerArranque();
+    if (sessao != _sessao) return;
+    arranqueSuportado = lido != null;
+    if (lido != null) arranqueNoCarro = lido;
+    final ok = escrito && lido != null && lido == a;
     if (!ok) {
-      final lido = await link.lerArranque();
-      arranqueSuportado = lido != null;
-      if (!arranqueSuportado) _avisar('O ESP32 ainda não tem esta função: precisa do firmware v11.');
+      if (!arranqueSuportado) {
+        _avisar('O ESP32 ainda não tem esta função: precisa do firmware v11.');
+      } else {
+        _avisar('O carro não confirmou a escolha. Vai outra vez na próxima ligação.');
+      }
+      await _guardarArranqueLocal();
       _notificar();
       return;
     }
-    arranqueSuportado = true;
-    arranqueNoCarro = a;
-    arranquePorEnviar = false;
+    if (rev == _arranqueRev) arranquePorEnviar = false; // uma escolha mais nova continua por enviar
     await _guardarArranqueLocal();
     _log(TipoRegisto.app, a.ativo ? 'Ao ligar o motor: ${nomeArranque ?? 'configuração'}, ${a.esperaS} s depois' : 'Ao ligar o motor: não fazer nada');
     _notificar();
+    if (rev != _arranqueRev) await _enviar(sessao);
   }
 
   // ------------------------------------------------------------------ estado do painel

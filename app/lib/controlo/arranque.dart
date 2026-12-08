@@ -67,7 +67,7 @@ class Arranque {
       mascara,
       valor,
       b6,
-      esperaS.clamp(5, 60),
+      (esperaS == 0 ? esperaPadrao : esperaS).clamp(5, 60),
     ];
   }
 

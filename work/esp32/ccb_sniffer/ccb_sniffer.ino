@@ -29,16 +29,17 @@
 #define DEC_PRINTF Serial.printf
 // Leituras de tecla feitas pelo MCU do painel: um toque só conta com ~4 leituras seguidas da mesma tecla.
 static volatile int curKD = 0, keyReads = 0;
-#define DEC_KEYREAD(d, n, i) do { int kd_ = curKD; if (kd_ > 0 && kd_ < (n) && (d)[kd_] != (i)) keyReads = keyReads + 1; } while (0)
+// Cada leitura 0x43: conta as leituras da tecla que o ESP32 está a carregar e procura teclas carregadas à mão (todas
+// as do quadro, não só a mais baixa: o ESP32 pode estar a carregar outra ao mesmo tempo).
+static void verTeclasAMao(const uint8_t *d, int n, int idle);
+#define DEC_KEYREAD(d, n, i) do { int kd_ = curKD; if (kd_ > 0 && kd_ < (n) && (d)[kd_] != (i)) keyReads = keyReads + 1; verTeclasAMao((d), (n), (i)); } while (0)
 // Estado do clima decifrado no próprio ESP32 (temperaturas, ventilação, LEDs, ligado). Só a decoderTask lhe mexe;
 // as outras tarefas leem os 8 bytes do 0x6E1 em estadoAtual (ver atualizarEstado).
 #include "clima_estado.h"
 static ClimaEstado clima;
 #define DEC_VISOR(dd, bits, n) clima.visor((dd), (bits), (n), ms)
 #define DEC_LEDS(bits12) clima.leds((bits12), ms)
-// Uma tecla contada pelo painel que não é a que o ESP32 está a carregar: alguém carregou à mão.
-static void arranqueTeclaFisica(int kd);
-#define DEC_KEYS(kd) do { int k_ = clima.tecla((kd), ms); if (k_ && k_ != curKD) arranqueTeclaFisica(k_); } while (0)
+#define DEC_KEYS(kd) clima.tecla((kd), ms)
 #include "ccb_decode.h"
 // Configuração ao destrancar: o ESP32 aplica-a sozinho quando o visor acorda (arranque.h).
 #include "arranque.h"
@@ -207,7 +208,10 @@ static const int PIN_KI[5] = {-1, 21, 22, 23, 4};            // índice = KI
 // Toques pelos PC817. O ritmo é imposto aqui e não no PC: a série para o PC atrasa-se 300–400 ms quando o visor muda.
 // Medido a 2026-12-06: o painel só conta um toque com ~4 leituras seguidas (>= ~100 ms carregado) e ignora um toque
 // que chegue menos de ~150 ms depois de largar o anterior.
-struct Press { int kd, ms; bool hold; uint32_t rel; };
+struct Press { int kd, ms; bool hold; uint32_t rel; uint32_t gen; };   // gen: arranque que o pediu (0 = app/CAN/série)
+static volatile uint32_t arrGerViva = 0;   // geração do arranque a correr (0 = nenhum): os toques de outra deitam-se fora
+static volatile int ultimoKdLargado = 0;
+static volatile uint32_t largadoMs = 0;
 static QueueHandle_t qPress;
 static volatile uint32_t releaseSeq = 0;   // 'h0' soma 1: larga o "manter" que estava à espera desse largar
 static volatile int gapMs = 200;           // pausa depois de largar (g<ms> muda)
@@ -219,6 +223,10 @@ static void pressTask(void *) {
   Press p;
   for (;;) {
     xQueueReceive(qPress, &p, portMAX_DELAY);
+    if (p.gen && p.gen != arrGerViva) {          // toque de um arranque já cancelado ou acabado
+      Serial.printf("# ARRANQUE toque KD%d deitado fora (arranque acabado)\n", p.kd);
+      continue;
+    }
     int ks = (p.kd - 1) / 5 + 1, ki = (p.kd - 1) % 5 + 1;
     keyReads = 0; curKD = p.kd;
     digitalWrite(PIN_KS[ks], HIGH); digitalWrite(PIN_KI[ki], HIGH);   // acende os dois LEDs: a tecla fica "carregada"
@@ -231,6 +239,7 @@ static void pressTask(void *) {
     }
     digitalWrite(PIN_KS[ks], LOW); digitalWrite(PIN_KI[ki], LOW);
     int reads = keyReads; curKD = 0;
+    ultimoKdLargado = p.kd; largadoMs = millis();
     Serial.printf("# PC817 KD%d: largado ao fim de %d ms, %d leituras [%lu ms]\n", p.kd, t, reads, (unsigned long)millis());
     vTaskDelay(pdMS_TO_TICKS(gapMs));
   }
@@ -238,10 +247,10 @@ static void pressTask(void *) {
 
 static bool teclasACaminho() { return curKD != 0 || (qPress && uxQueueMessagesWaiting(qPress) > 0); }
 
-static void queuePress(int kd, int ms, bool hold) {
+static void queuePress(int kd, int ms, bool hold, uint32_t gen = 0) {
   int ks = (kd - 1) / 5 + 1, ki = (kd - 1) % 5 + 1;
   if (kd < 1 || ks < 3 || ks > 6 || ki < 1 || ki > 4) { Serial.printf("# PC817 pedido invalido: KD%d\n", kd); return; }
-  Press p = {kd, ms, hold, releaseSeq};
+  Press p = {kd, ms, hold, releaseSeq, gen};
   if (xQueueSend(qPress, &p, 0) != pdTRUE) { Serial.println("# PC817 fila cheia: toque ignorado"); return; }
   Serial.printf("# PC817 KD%d: %s %d ms (KS%d = GPIO%d, KI%d = GPIO%d) [%lu ms]\n", kd, hold ? "manter ate" : "a carregar",
                 ms, ks, PIN_KS[ks], ki, PIN_KI[ki], (unsigned long)millis());
@@ -290,38 +299,66 @@ static BLECharacteristic *bleArranque = nullptr;
 
 static void arranqueLog(const char *s) { Serial.printf("# ARRANQUE %s [%lu ms]\n", s, (unsigned long)millis()); }
 
+static SemaphoreHandle_t guardarMx;         // uma gravação de cada vez (BLE e CAN correm em tarefas diferentes)
+
 static void arranqueLer(uint8_t out[8]) {
   xSemaphoreTake(arrMx, portMAX_DELAY);
   memcpy(out, arranque.cfg.b, 8);
   xSemaphoreGive(arrMx);
 }
 
+// Normaliza, grava na memória e só depois passa a valer (RAM, BLE e CAN mostram sempre o que ficou gravado).
 static void arranqueGuardar(const uint8_t b[8], const char *quem) {
-  ConfigArranque c;
-  memcpy(c.b, b, 8);
-  xSemaphoreTake(arrMx, portMAX_DELAY);
-  arranque.configurar(c);
-  xSemaphoreGive(arrMx);
-  prefs.putBytes("arranque", b, 8);                // fica guardado sem energia
-  if (bleArranque) bleArranque->setValue((uint8_t *)b, 8);
-  Serial.printf("# ARRANQUE guardado (%s): %02X %02X %02X %02X %02X %02X %02X %02X\n", quem, b[0], b[1], b[2], b[3], b[4],
-                b[5], b[6], b[7]);
+  ConfigArranque c = ConfigArranque::normalizar(b);
+  xSemaphoreTake(guardarMx, portMAX_DELAY);
+  uint8_t atual[8];
+  arranqueLer(atual);
+  bool ok = true;
+  if (memcmp(atual, c.b, 8)) ok = prefs.putBytes("arranque", c.b, 8) == 8;   // igual: nem toca na memória
+  if (ok) {
+    xSemaphoreTake(arrMx, portMAX_DELAY);
+    arranque.configurar(c);
+    arrGerViva = arranque.emCurso() ? arranque.geracao : 0;
+    xSemaphoreGive(arrMx);
+  }
+  uint8_t fica[8];
+  arranqueLer(fica);
+  if (bleArranque) bleArranque->setValue(fica, 8);
+  xSemaphoreGive(guardarMx);
+  if (ok) Serial.printf("# ARRANQUE guardado (%s): %02X %02X %02X %02X %02X %02X %02X %02X\n", quem, fica[0], fica[1], fica[2],
+                        fica[3], fica[4], fica[5], fica[6], fica[7]);
+  else Serial.printf("# ARRANQUE ERRO a gravar (%s): fica o que estava\n", quem);
 }
 
 static void arranqueCancelar(const char *porque) {
   xSemaphoreTake(arrMx, portMAX_DELAY);
   arranque.cancelar(porque);
+  arrGerViva = 0;
   xSemaphoreGive(arrMx);
 }
 
-static void arranqueTeclaFisica(int) { arranqueCancelar("tecla carregada no painel"); }
+// Uma tecla do quadro (KD 11–14, 16–19, 21–24, 26–29) que não é a que o ESP32 está a carregar, nem a que acabou de
+// largar (uma leitura atrasada), lida 3 vezes seguidas: alguém carregou à mão.
+static void verTeclasAMao(const uint8_t *d, int n, int idle) {
+  static int seguidas = 0;
+  int kd = curKD, larg = ultimoKdLargado;
+  bool recente = millis() - largadoMs < 300;
+  bool outra = false;
+  for (int i = 11; i <= 29 && i < n && !outra; i++)
+    if (i % 5 && d[i] != idle && i != kd && !(recente && i == larg)) outra = true;
+  seguidas = outra ? seguidas + 1 : 0;
+  if (seguidas == 3) arranqueCancelar("tecla carregada no painel");
+}
 
 static void arranqueMostrar() {
   uint8_t b[8];
-  arranqueLer(b);
+  xSemaphoreTake(arrMx, portMAX_DELAY);
+  memcpy(b, arranque.cfg.b, 8);
+  bool emCurso = arranque.emCurso();
+  xSemaphoreGive(arrMx);
   uint32_t idade = millis() - rpmMs;
   Serial.printf("# ARRANQUE %s: %02X %02X %02X %02X %02X %02X %02X %02X, %s, motor %s\n", b[0] == 1 ? "aplicar" : "nada", b[0], b[1],
-                b[2], b[3], b[4], b[5], b[6], b[7], arranque.emCurso() ? "em curso" : "parado",
+                b[2], b[3], b[4], b[5], b[6], b[7], emCurso ? "em curso" : "parado",
                 !rpmVisto || idade > 1000 ? "sem CAN" : rpmCan >= MaquinaArranque::RPM_LIGADO ? "a trabalhar" : "parado");
 }
 
@@ -509,7 +546,13 @@ class BleComando : public BLECharacteristicCallbacks {
 class BleArranque : public BLECharacteristicCallbacks {
   void onWrite(BLECharacteristic *c) override {
     String v = c->getValue();
-    if (v.length() != 8) { Serial.printf("# BLE arranque: %u bytes ignorados (tem de ter 8)\n", (unsigned)v.length()); return; }
+    if (v.length() != 8) {
+      Serial.printf("# BLE arranque: %u bytes ignorados (tem de ter 8)\n", (unsigned)v.length());
+      uint8_t fica[8];
+      arranqueLer(fica);
+      c->setValue(fica, 8);                        // a biblioteca já pôs os bytes errados: repõe o gravado
+      return;
+    }
     arranqueGuardar((const uint8_t *)v.c_str(), "BLE");
   }
 };
@@ -588,8 +631,9 @@ static void decoderTask(void *) {
     uint32_t agora = millis();
     int rpm = rpmVisto && agora - rpmMs < 1000 ? rpmCan : -1;   // sem CAN recente: −1 (o arranque não dispara)
     int kdArr = arranque.passo(clima, agora, !teclasACaminho(), rpm);
+    arrGerViva = arranque.emCurso() ? arranque.geracao : 0;
+    if (kdArr) queuePress(kdArr, 0, false, arranque.geracao);
     xSemaphoreGive(arrMx);
-    if (kdArr) queuePress(kdArr, 0, false);
     atualizarEstado();                       // também sem blocos: o bit "teclas a caminho" muda sem o bus mexer
     bleAvisaEstado();
     int idx;
@@ -619,13 +663,12 @@ void setup() {
   canMx = xSemaphoreCreateMutex();
   estadoMx = xSemaphoreCreateMutex();
   arrMx = xSemaphoreCreateMutex();
+  guardarMx = xSemaphoreCreateMutex();
   arranque.log = arranqueLog;
   prefs.begin("clima", false);
   uint8_t a[8];
   if (prefs.getBytesLength("arranque") == 8 && prefs.getBytes("arranque", a, 8) == 8) {
-    ConfigArranque c;
-    memcpy(c.b, a, 8);
-    arranque.configurar(c);
+    arranque.configurar(ConfigArranque::normalizar(a));
   }
   disableCore1WDT();
   xTaskCreatePinnedToCore(decoderTask, "dec", 8192, nullptr, 2, nullptr, 0);

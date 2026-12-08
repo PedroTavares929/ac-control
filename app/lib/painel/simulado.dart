@@ -151,6 +151,7 @@ class PainelSimulado implements PainelLink {
     if (!_ligadoApp) return false;
     await Future<void>.delayed(const Duration(milliseconds: 60));
     if (!_ligadoApp) return false;
+    if (_emArranque && a != _arranque) _cancelarArranque(); // como o ESP32: configuração nova cancela o arranque a correr
     _arranque = a;
     return true;
   }

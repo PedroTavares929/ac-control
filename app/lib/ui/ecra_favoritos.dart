@@ -97,7 +97,8 @@ class _AoLigarMotor extends StatelessWidget {
         Wrap(
           spacing: 8,
           children: [
-            for (final s in Arranque.esperas)
+            // As esperas de sempre, mais a que estiver guardada se for outra (por exemplo, gravada pela CAN).
+            for (final s in ({...Arranque.esperas, c.arranqueEspera}.toList()..sort()))
               ChoiceChip(
                 label: Text('$s s', style: archivo(14, peso: 550, cor: nada ? Cor.nevoa : Cor.tinta)),
                 selected: c.arranqueEspera == s,

@@ -9,6 +9,7 @@ import 'package:climatronic/main.dart';
 import 'package:climatronic/painel/modelo.dart';
 import 'package:climatronic/painel/simulado.dart';
 import 'package:climatronic/ui/animacao/ambiente.dart';
+import 'package:climatronic/ui/animacao/numero_rolante.dart';
 import 'package:climatronic/ui/animacao/ventoinha.dart';
 import 'package:climatronic/ui/ecra_clima.dart';
 import 'package:climatronic/ui/ecra_ligar.dart';
@@ -134,7 +135,7 @@ void main() {
     await tester.pump(const Duration(minutes: 11));
   });
 
-  testWidgets('sinal: com o carro conhecido (a app liga sozinha, sem leitura de rssi) não inventa "Sinal bom"', (tester) async {
+  testWidgets('sinal: com o carro conhecido (a app liga sozinha, sem leitura de rssi) não desenha barras (nem "Sinal bom")', (tester) async {
     tester.view.physicalSize = const Size(412, 915);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -147,11 +148,9 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
     await _passar(tester);
     expect(c.ligado, isTrue);
-    // O controlador não guarda o rssi da procura de religação: sem leitura, não há barras.
-    // (Quando o guardar, as barras voltam com o valor visto: -90 dBm, 1 barra.)
-    final sinais = find.byType(Sinal);
-    if (sinais.evaluate().isNotEmpty) expect(tester.widget<Sinal>(sinais).rssi, -90);
-    expect(find.bySemanticsLabel(t.sinal('bom')), findsNothing);
+    // O controlador não guarda o rssi da procura de religação: sem leitura, não há barras (nem "Sinal bom").
+    // Quando o controlador o guardar, isto passa a ser: barras com o valor visto (-90 dBm, 1 barra).
+    expect(find.byType(Sinal), findsNothing);
     await tester.pumpWidget(const SizedBox());
     c.dispose();
     sim.fechar();
@@ -240,6 +239,57 @@ void main() {
     c.dispose();
     sim.fechar();
     await tester.pump(const Duration(minutes: 11));
+  });
+
+  testWidgets('separadores escondidos: o que muda no Clima com ele escondido não se anima atrasado ao voltar', (tester) async {
+    final (c, sim) = await ligarCom(tester);
+    if (!c.painel!.ligado) c.ligarClima();
+    await tester.pump(const Duration(seconds: 3));
+    // Muda a temperatura com o Clima escondido e espera que chegue ao painel.
+    await tester.tap(find.text(t.navMais));
+    await _passar(tester);
+    c.mudar(Campo.esq, 3);
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    await tester.tap(find.text(t.navClima));
+    await tester.pump();
+    // Logo no primeiro frame: o número já está no fim (sem algarismos a rolar).
+    final rolar = find.descendant(of: find.byType(NumeroRolante), matching: find.byType(ClipRect));
+    expect(rolar, findsNothing, reason: 'a rolagem de há 20 s não se pode ver agora');
+    // Desliga o Climatronic com o Clima escondido: o ar desvanece-se lá, não depois de voltar.
+    await tester.tap(find.text(t.navMais));
+    await _passar(tester);
+    c.desligarClima();
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(c.painel!.ligado, isFalse);
+    await tester.tap(find.text(t.navClima));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final ar = tester.stateList<AmbienteMetadeState>(find.byType(AmbienteMetade));
+    expect(ar, isNotEmpty);
+    expect(ar.where((a) => a.animando), isEmpty, reason: 'o ar devia ter acabado de desvanecer enquanto estava escondido');
+    await tester.pumpWidget(const SizedBox());
+    c.dispose();
+    sim.fechar();
+    await tester.pump(const Duration(minutes: 11));
+  });
+
+  test('ar da cabine: depois de limpo (separador escondido), volta já em movimento e não a encher-se aos poucos', () {
+    final a = Ambiente(random: Random(3))
+      ..tamanho = const Size(190, 284)
+      ..alvo = Ambiente.intensidade(Escala.hi)
+      ..ativo = true
+      ..ventilacao = 4;
+    a.passo(1 / 60);
+    final cheio = a.vivasAr;
+    expect(cheio, greaterThan(0));
+    a.limpar();
+    expect(a.vivasAr, 0);
+    a.passo(1 / 60);
+    expect(a.vivasAr, greaterThan(cheio ~/ 2));
   });
 
   testWidgets('reduzir movimento: o contínuo pára (a caminho, LED), mas ligar uma automação rebenta o AnimatedSize de duração zero', (tester) async {

@@ -143,7 +143,7 @@ class _Sinc<T extends Object> {
     final chave = _chaveEste;
     if (chave == null) return; // nada para este carro (um envio anterior já levou a escolha mais recente)
     if (c.ligacao != EstadoLigacao.ligado || sessao != c._sessao) return; // fica por enviar
-    final a = _pend[chave]!;
+    final a = _pend[chave]!, r = rev;
     final escrito = await gravar(a);
     final lido = await _lerDuasVezes(sessao);
     if (sessao != c._sessao) return;
@@ -159,7 +159,8 @@ class _Sinc<T extends Object> {
     final maisNova = atual != null && !_igual(atual, a); // escolhida enquanto esta ia a caminho
     if (!maisNova) {
       _pend.remove(chave);
-      if (chave == '') _pend.remove(c.ultimoId); // a deste carro era mais antiga que a feita sem carro
+      // A deste carro era mais antiga que a feita sem carro; uma feita entretanto (rev mudou) é mais nova: fica.
+      if (chave == '' && r == rev) _pend.remove(c.ultimoId);
     }
     await guardar();
     aoConfirmar(a);

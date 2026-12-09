@@ -79,7 +79,8 @@ class BarraEstado extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final (texto, cor) = estadoLigacao(t, c);
-    final rssi = c.dispositivos.where((d) => d.id == c.ultimoId).firstOrNull?.rssi ?? -60;
+    // Só há leitura quando o carro apareceu numa procura; sem ela não se desenha o sinal.
+    final rssi = c.dispositivos.where((d) => d.id == c.ultimoId).firstOrNull?.rssi;
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
@@ -98,7 +99,7 @@ class BarraEstado extends StatelessWidget {
                 ],
               ),
             ),
-            if (c.ligacao == EstadoLigacao.ligado) Sinal(rssi: rssi),
+            if (c.ligacao == EstadoLigacao.ligado && rssi != null) Sinal(rssi: rssi),
           ],
         ),
       ),

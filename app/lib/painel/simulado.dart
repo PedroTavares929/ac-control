@@ -333,13 +333,13 @@ class PainelSimulado implements PainelLink {
     if (!_motor) return;
     _motor = false;
     _cancelarArranque();
-    _pararAutomacoes();
+    _pararAutomacoes(reporEcon: Duration.zero); // o painel ainda tem energia: repõe-se já o ECON
   }
 
   /// Alguém carrega num botão do painel com a mão (cancela o arranque, como no ESP32).
   void carregarFisico(int kd) {
     _cancelarArranque();
-    _quemConduzManda();
+    _quemConduzManda(kd);
     _aplicar(kd);
     _emitir();
   }
@@ -380,7 +380,7 @@ class PainelSimulado implements PainelLink {
   Future<bool> _pedir(_Pedido p) {
     if (!_ligadoApp || _fila.length >= filaMax) return Future.value(false);
     _cancelarArranque(); // um comando da app cancela o arranque
-    _quemConduzManda(); // e as automações, até o motor voltar a arrancar
+    _quemConduzManda(p.kd); // e as automações, até o motor voltar a arrancar
     _fila.add(p);
     _processar();
     return p.feito.future;

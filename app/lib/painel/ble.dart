@@ -82,17 +82,17 @@ class PainelBle implements PainelLink {
   // ------------------------------------------------------------------ procurar
 
   @override
-  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) {
+  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth = true}) {
     final emCurso = _procura;
     if (emCurso != null) return emCurso;
-    final f = _procurar(aoEncontrar).whenComplete(() => _procura = null);
+    final f = _procurar(aoEncontrar, pedirBluetooth).whenComplete(() => _procura = null);
     _procura = f;
     return f;
   }
 
-  Future<List<Dispositivo>> _procurar(void Function(List<Dispositivo>)? aoEncontrar) async {
+  Future<List<Dispositivo>> _procurar(void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth) async {
     if (!await FlutterBluePlus.isSupported) throw const ErroBluetooth(TipoErroBluetooth.semBluetooth);
-    await _bluetoothLigado();
+    await _bluetoothLigado(pedirBluetooth);
     final achados = <String, Dispositivo>{};
     final primeiro = Completer<void>();
     Object? erro;
@@ -137,7 +137,7 @@ class PainelBle implements PainelLink {
     return achados.values.toList();
   }
 
-  Future<void> _bluetoothLigado() async {
+  Future<void> _bluetoothLigado(bool pedir) async {
     var s = FlutterBluePlus.adapterStateNow;
     if (s == BluetoothAdapterState.unknown) {
       s = await FlutterBluePlus.adapterState
@@ -148,6 +148,7 @@ class PainelBle implements PainelLink {
     if (s == BluetoothAdapterState.unauthorized) {
       throw const ErroBluetooth(TipoErroBluetooth.autorizacao);
     }
+    if (!pedir) throw const ErroBluetooth(TipoErroBluetooth.desligado);
     try {
       await FlutterBluePlus.turnOn();
       await FlutterBluePlus.adapterState.firstWhere((a) => a == BluetoothAdapterState.on).timeout(const Duration(seconds: 8));

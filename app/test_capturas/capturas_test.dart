@@ -47,7 +47,7 @@ class _ComVizinho extends PainelSimulado {
   _ComVizinho() : super(random: Random(3), probFalha: 0);
 
   @override
-  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async {
+  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth = true}) async {
     final r = [...await super.procurar(), const Dispositivo('esp32', 'Climatronic A4', -67)];
     aoEncontrar?.call(r);
     return r;

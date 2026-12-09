@@ -10,7 +10,9 @@ enum Ligacao { desligado, aLigar, ligado, perdida }
 /// "manter" (`h<KD>`) fica carregado até `largar` (`h0`) ou 5 s, e o banco vai ao nível pedido.
 abstract class PainelLink {
   /// Procura e devolve o que encontrou; [aoEncontrar] recebe a lista à medida que cresce.
-  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar});
+  /// [pedirBluetooth]: com o Bluetooth do telemóvel desligado, pode abrir o pedido do sistema para o ligar (só numa
+  /// procura pedida no ecrã; a religação automática não o abre de 3 em 3 s).
+  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth = true});
   Future<void> ligar(String id);
   Future<void> desligar();
 

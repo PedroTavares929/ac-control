@@ -635,7 +635,7 @@ void main() {
 /// Um "Bluetooth" que falha sempre a procurar (para o modo misto).
 class _SemBluetooth with SemCarro implements PainelLink {
   @override
-  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async => throw Exception('sem Bluetooth');
+  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth = true}) async => throw Exception('sem Bluetooth');
   @override
   Future<void> ligar(String id) async {}
   @override
@@ -683,7 +683,7 @@ class _LinkRoteiro with SemCarro implements PainelLink {
   final _ligacao = StreamController<Ligacao>.broadcast();
 
   @override
-  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async => const [];
+  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth = true}) async => const [];
   @override
   Future<void> ligar(String id) async {
     _ligacao.add(Ligacao.ligado);

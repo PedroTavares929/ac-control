@@ -14,7 +14,7 @@ class _Esp32 extends PainelSimulado {
   static const idEsp = 'AA:BB:CC:DD:EE:FF';
 
   @override
-  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async {
+  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth = true}) async {
     await super.procurar();
     final r = [const Dispositivo(idEsp, 'Climatronic A4', -50)];
     aoEncontrar?.call(r);

@@ -210,7 +210,7 @@ class _OutroCarro extends PainelSimulado {
   _OutroCarro() : super(random: Random(2), probFalha: 0);
 
   @override
-  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async {
+  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth = true}) async {
     await Future<void>.delayed(const Duration(milliseconds: 500));
     final r = [const Dispositivo('AA:BB:CC:DD:EE:FF', 'Climatronic A4', -60)];
     aoEncontrar?.call(r);
@@ -240,7 +240,7 @@ class _LinkFila with SemCarro implements PainelLink {
   final _ligacao = StreamController<Ligacao>.broadcast();
 
   @override
-  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async => const [];
+  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth = true}) async => const [];
   @override
   Future<void> ligar(String id) async {
     _ligacao.add(Ligacao.ligado);

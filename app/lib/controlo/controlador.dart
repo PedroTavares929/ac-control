@@ -402,7 +402,8 @@ class Controlador extends ChangeNotifier {
       while (!_fechado && ligacao == EstadoLigacao.trancado && ultimoId != null) {
         var achados = <Dispositivo>[];
         try {
-          achados = await link.procurar(aoEncontrar: (ds) => achados = ds);
+          // Sem abrir o pedido do sistema para ligar o Bluetooth: recusado, voltava de 3 em 3 s.
+          achados = await link.procurar(aoEncontrar: (ds) => achados = ds, pedirBluetooth: false);
           erroProcura = null;
         } catch (e) {
           erroProcura = textos.erro(e); // ficam os que já tinham aparecido (o simulado, por exemplo)

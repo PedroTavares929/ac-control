@@ -137,7 +137,7 @@ class PainelSimulado implements PainelLink {
   }
 
   @override
-  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async {
+  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth = true}) async {
     await Future<void>.delayed(tempoProcura);
     if (_trancado) return const [];
     final r = [Dispositivo(id, 'Climatronic A4', -52 - _rnd.nextInt(14))];

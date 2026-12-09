@@ -46,10 +46,10 @@ class PainelMisto implements PainelLink {
   DadosCarro? get ultimoCarro => _ativo.ultimoCarro;
 
   @override
-  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async {
+  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth = true}) async {
     final sim = simulado.trancado ? const <Dispositivo>[] : [const Dispositivo(PainelSimulado.id, 'Climatronic A4 (simulado)', -50)];
     aoEncontrar?.call(sim);
-    final reais = await real.procurar(aoEncontrar: (r) => aoEncontrar?.call([...sim, ...r]));
+    final reais = await real.procurar(aoEncontrar: (r) => aoEncontrar?.call([...sim, ...r]), pedirBluetooth: pedirBluetooth);
     return [...sim, ...reais];
   }
 

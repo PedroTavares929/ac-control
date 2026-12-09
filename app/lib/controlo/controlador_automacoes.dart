@@ -1,8 +1,11 @@
 part of 'controlador.dart';
 
-/// Uma configuração guardada no ESP32 e escolhida na app, sincronizada com o mesmo cuidado do arranque:
-/// fila única com o arranque, revisão por escolha (uma leitura antiga não apaga uma escolha nova),
-/// confirmação lendo de volta e o pendente preso ao carro a que se destina.
+/// Uma configuração guardada no ESP32 e escolhida na app: fila única com o arranque, revisão por escolha (uma
+/// leitura antiga não apaga uma escolha nova) e confirmação lendo de volta.
+///
+/// Uma escolha que ainda não chegou ao carro fica guardada com os seus valores e o carro a que se destina
+/// (`''` = o primeiro que ligar). Ligar a outro carro (o simulado, por exemplo) mostra o que esse tem e não mexe
+/// na escolha que espera pelo outro; quando ele volta, recebe exatamente o que se escolheu para ele.
 class _Sinc<T extends Object> {
   _Sinc(
     this.c,
@@ -16,21 +19,37 @@ class _Sinc<T extends Object> {
     required this.aoFalhar,
     required this.aoConfirmar,
   }) {
-    para = c.arquivo.ler('${k}_por_enviar');
-    porEnviar = para != null;
     final b = c.arquivo.ler('${k}_carro');
-    if (b != null) noCarro = deBytes([for (final x in b.split(',')) int.tryParse(x) ?? 0]);
+    if (b != null) noCarro = deBytes(_numeros(b));
+    final s = c.arquivo.ler('${k}_pendentes');
+    if (s == null) return;
+    for (final e in s.split(';')) {
+      final i = e.indexOf('=');
+      final v = i < 0 ? null : deBytes(_numeros(e.substring(i + 1)));
+      if (v != null) _pend[e.substring(0, i)] = v;
+    }
   }
+
+  /// Uma escolha por enviar guardada por uma versão anterior da app (só o carro; os valores eram os do ecrã).
+  /// À parte do construtor: [escolhido] pode precisar deste [_Sinc] já criado.
+  void migrar() {
+    final para = c.arquivo.ler('${k}_por_enviar');
+    if (para == null || c.arquivo.ler('${k}_pendentes') != null) return;
+    _pend[para] = escolhido();
+    unawaited(guardar());
+  }
+
+  static List<int> _numeros(String s) => [for (final x in s.split(',')) int.tryParse(x) ?? 0];
 
   final Controlador c;
   final String k;
   final Future<T?> Function() ler;
   final Future<bool> Function(T) gravar;
 
-  /// O que a app quer no carro (já normalizado como o ESP32 o devolve).
+  /// O que o ecrã mostra agora (já normalizado como o ESP32 o devolve): é isto que uma escolha nova guarda.
   final T Function() escolhido;
 
-  /// Ao ligar, sem nada por enviar: a app passa a mostrar o que o carro tem.
+  /// O ecrã passa a mostrar isto: o que o carro ligado tem, ou o que se lhe vai enviar.
   final void Function(T) adotar;
   final List<int> Function(T) bytes;
   final T? Function(List<int>) deBytes;
@@ -38,14 +57,23 @@ class _Sinc<T extends Object> {
   final void Function(T) aoConfirmar;
 
   int rev = 0;
-  bool porEnviar = false;
-  String? para;
   T? noCarro;
+
+  /// As escolhas por enviar, por carro.
+  final Map<String, T> _pend = {};
 
   /// null = ainda não se sabe; false = o ESP32 ligado não tem esta característica.
   bool? suportado;
 
-  bool get _paraEste => para == null || para!.isEmpty || para == c.ultimoId;
+  /// Há uma escolha à espera de chegar a um carro (a este ou a outro).
+  bool get porEnviar => _pend.isNotEmpty;
+
+  /// A escolha que vai para o carro ligado: a feita para ele, ou a feita sem carro conhecido.
+  String? get _chaveEste {
+    final id = c.ultimoId;
+    if (id != null && _pend.containsKey(id)) return id;
+    return _pend.containsKey('') ? '' : null;
+  }
 
   bool _igual(T a, T b) {
     final x = bytes(a), y = bytes(b);
@@ -60,7 +88,12 @@ class _Sinc<T extends Object> {
   Future<void> sincronizar({bool Function()? saltar}) => c._naFila(() async {
         if (saltar?.call() ?? false) return;
         final sessao = c._sessao, r = rev;
-        if (porEnviar && _paraEste) return _enviar(sessao, avisar: false);
+        final chave = _chaveEste;
+        if (chave != null) {
+          adotar(_pend[chave]!); // o ecrã mostra o que se escolheu para este carro, não o do último
+          c._notificar();
+          return _enviar(sessao, avisar: false);
+        }
         final v = await ler();
         if (sessao != c._sessao || r != rev) return; // ligação nova ou escolha nova entretanto
         suportado = v != null;
@@ -75,23 +108,26 @@ class _Sinc<T extends Object> {
   /// Uma escolha nova: fica guardada no telemóvel e vai para o carro (agora ou na próxima ligação).
   Future<void> marcar() async {
     rev++;
-    porEnviar = true;
-    para = c.ultimoId;
+    final id = c.ultimoId;
+    if (id != null) _pend.remove(''); // este é o carro que a escolha sem carro esperava
+    _pend[id ?? ''] = escolhido();
     await guardar();
     c._notificar();
     await c._naFila(() => _enviar(c._sessao, avisar: true));
   }
 
   Future<void> guardar() async {
-    await c.arquivo.escrever('${k}_por_enviar', porEnviar ? (para ?? '') : null);
+    final p = [for (final e in _pend.entries) '${e.key}=${bytes(e.value).join(',')}'];
+    await c.arquivo.escrever('${k}_pendentes', p.isEmpty ? null : p.join(';'));
+    await c.arquivo.escrever('${k}_por_enviar', null); // o formato antigo
     await c.arquivo.escrever('${k}_carro', noCarro == null ? null : bytes(noCarro as T).join(','));
   }
 
   Future<void> _enviar(int sessao, {required bool avisar}) async {
-    if (!porEnviar) return; // um envio anterior já levou a escolha mais recente
-    if (c.ligacao != EstadoLigacao.ligado || sessao != c._sessao || !_paraEste) return; // fica por enviar
-    final r = rev;
-    final a = escolhido();
+    final chave = _chaveEste;
+    if (chave == null) return; // nada para este carro (um envio anterior já levou a escolha mais recente)
+    if (c.ligacao != EstadoLigacao.ligado || sessao != c._sessao) return; // fica por enviar
+    final a = _pend[chave]!;
     final escrito = await gravar(a);
     final lido = await ler();
     if (sessao != c._sessao) return;
@@ -103,11 +139,13 @@ class _Sinc<T extends Object> {
       c._notificar();
       return;
     }
-    if (r == rev) porEnviar = false; // uma escolha mais nova continua por enviar
+    final atual = _pend[chave];
+    final maisNova = atual != null && !_igual(atual, a); // escolhida enquanto esta ia a caminho
+    if (!maisNova) _pend.remove(chave);
     await guardar();
     aoConfirmar(a);
     c._notificar();
-    if (r != rev) await _enviar(sessao, avisar: avisar);
+    if (maisNova) await _enviar(sessao, avisar: avisar);
   }
 }
 
@@ -150,6 +188,10 @@ class Automatismos {
         },
         aoConfirmar: (a) => _c._log(TipoRegisto.app, _c.textos.regAutoTemp(t, a.ativo ? nomeTemp(t) : null)),
       );
+    }
+    _sAuto.migrar();
+    for (final s in _sTemp.values) {
+      s.migrar();
     }
     _recuperarViagem();
   }

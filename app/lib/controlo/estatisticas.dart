@@ -73,7 +73,9 @@ class GravadorViagem {
   DateTime? _frioDesde;
   bool _aguaVista = false;
   double? _minAte60;
-  Duration _comp = Duration.zero, _rec = Duration.zero;
+  /// O tempo da viagem: a soma dos intervalos entre amostras, para um acerto do relógio do telemóvel a meio
+  /// (para trás) não dar uma duração negativa nem frações acima de 100 %.
+  Duration _total = Duration.zero, _comp = Duration.zero, _rec = Duration.zero;
   bool _compAgora = false, _recAgora = false;
 
   /// Uma amostra nova: conta o tempo desde a anterior com o estado que havia e guarda o que mudou.
@@ -107,27 +109,28 @@ class GravadorViagem {
 
   void _contar(DateTime t) {
     final d = t.difference(_ultima);
-    if (d.isNegative) return;
+    _ultima = t;
+    if (d.isNegative) return; // o relógio andou para trás: este intervalo não conta, os seguintes sim
+    _total += d;
     if (_compAgora) _comp += d;
     if (_recAgora) _rec += d;
-    _ultima = t;
   }
 
   Viagem fechar(DateTime t) {
     _contar(t);
-    final total = t.difference(inicio);
-    final s = total.inMilliseconds;
+    final s = _total.inMilliseconds;
+    double parte(Duration d) => s <= 0 ? 0 : (d.inMilliseconds / s).clamp(0.0, 1.0);
     final m = _minAte60;
     return Viagem(
       inicio: inicio,
-      duracao: total,
+      duracao: _total,
       extInicio: _extI,
       extFim: _extF,
       intInicio: _intI,
       intFim: _intF,
       minAte60: m == null || m < 0 ? null : m,
-      compressor: s <= 0 ? 0 : _comp.inMilliseconds / s,
-      recirc: s <= 0 ? 0 : _rec.inMilliseconds / s,
+      compressor: parte(_comp),
+      recirc: parte(_rec),
     );
   }
 }

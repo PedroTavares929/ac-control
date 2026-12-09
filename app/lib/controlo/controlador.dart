@@ -248,6 +248,19 @@ class Controlador extends ChangeNotifier {
   DateTime? _manualAte;
   final Map<Campo, _Seg> _seg = {};
   final Map<Campo, int> _nossos = {};
+
+  /// Toques nossos já mandados que o visor ainda não mostrou, por campo (no sentido de [_sinal]). Enquanto houver,
+  /// não se volta a planear esse campo: o visor pode vir atrasado e um plano feito sobre ele passava do alvo
+  /// (e, na ventilação, um Vent. − a mais no 1 desligava o Climatronic).
+  final Map<Campo, int> _porVer = {};
+
+  /// O último valor certo do visor, por campo (as leituras incertas ficam de fora).
+  final Map<Campo, int> _ultimoCerto = {};
+
+  /// Sem o visor mexer nem toques nossos durante isto, os toques por ver dão-se por perdidos. Os Vent. − esperam
+  /// tanto como no firmware: na dúvida, não se carrega em mais nenhum.
+  static const esquecerToques = Duration(seconds: 2);
+  static const esquecerVentMenos = Duration(seconds: 10);
   final Map<Campo, DateTime> _ultimoNosso = {};
   final Map<Led, DateTime> _ledNosso = {};
   final Map<Lado, Timer> _temporizadores = {};
@@ -414,6 +427,8 @@ class Controlador extends ChangeNotifier {
     alvos.clear();
     _seg.clear();
     _nossos.clear();
+    _porVer.clear();
+    _ultimoCerto.clear();
     _ledsPedidos.clear();
     _sinal.clear();
     _sessao++;
@@ -497,6 +512,7 @@ class Controlador extends ChangeNotifier {
     painel = novo;
     auto._noEstado(novo);
     if (antes != null) _outraMao(antes, novo);
+    _contarVistos(novo);
     _confirmarLeds();
     _bancosMexidos(antes, novo);
     if (antes != null && antes.arranque != novo.arranque) {
@@ -515,7 +531,9 @@ class Controlador extends ChangeNotifier {
       _mudouEm[c] = agora;
       // Com toques nossos a caminho, é nosso se andar para o lado desses toques (mesmo que o alvo já tenha mudado).
       final ultimo = _ultimoNosso[c];
-      final aCaminho = (_nossos[c] ?? 0) > 0 || (ultimo != null && agora.difference(ultimo) < const Duration(milliseconds: 400));
+      final aCaminho = (_nossos[c] ?? 0) > 0 ||
+          (_porVer[c] ?? 0) > 0 ||
+          (ultimo != null && agora.difference(ultimo) < const Duration(milliseconds: 400));
       if (aCaminho && (n - a).sign == (_sinal[c] ?? 0)) continue;
       final u = novo.unidade;
       final txt = c == Campo.ventilacao
@@ -533,6 +551,19 @@ class Controlador extends ChangeNotifier {
       final t = _ledNosso[l];
       if (_ledsPedidos.containsKey(l) || (t != null && agora.difference(t) < const Duration(seconds: 3))) continue;
       _log(TipoRegisto.painel, textos.regLedNoPainel(textos.led(l), n ? 'sim' : 'nao'));
+    }
+  }
+
+  /// O visor mostrou toques nossos: saem dos que estão por ver (contados a partir do último valor certo, para
+  /// uma leitura incerta pelo meio não os esconder).
+  void _contarVistos(EstadoPainel novo) {
+    for (final c in Campo.values) {
+      if (novo.incertos.contains(c)) continue;
+      final v = novo.valor(c), u = _ultimoCerto[c];
+      _ultimoCerto[c] = v;
+      final n = _porVer[c] ?? 0;
+      if (u == null || v == u || n == 0 || (v - u).sign != (_sinal[c] ?? 0)) continue;
+      _porVer[c] = max(0, n - (v - u).abs());
     }
   }
 
@@ -651,6 +682,14 @@ class Controlador extends ChangeNotifier {
         }
         continue;
       }
+      if ((_porVer[c] ?? 0) > 0) {
+        // Toques nossos ainda por aparecer: espera pelo visor. Sem ele mexer, dão-se por perdidos.
+        final quieto = [_ultimoNosso[c], _mudouEm[c], e.desde].whereType<DateTime>().reduce((a, b) => a.isAfter(b) ? a : b);
+        final esquecer = c == Campo.ventilacao && _sinal[c] == -1 ? esquecerVentMenos : esquecerToques;
+        if (agora.difference(quieto) < esquecer) continue;
+        _porVer[c] = 0;
+        e.t = agora; // volta a tentar a partir do que o visor mostra
+      }
       final dist = (t - r).abs();
       if (e.melhor == null || dist < e.melhor!) {
         e
@@ -712,6 +751,8 @@ class Controlador extends ChangeNotifier {
       _sinal[c] = const {Kd.esqMais, Kd.dirMais, Kd.ventMais}.contains(kd) ? 1 : -1;
       for (var i = 0; i < n; i++) {
         _nossos[c] = (_nossos[c] ?? 0) + 1;
+        // Com o Climatronic desligado, o Vent. + só o liga (o número não mexe): não fica nada por ver.
+        if (c != Campo.ventilacao || (painel?.ligado ?? true)) _porVer[c] = (_porVer[c] ?? 0) + 1;
         _seg[c]?.toques++;
         futuros.add(_toque(kd).then((feito) {
           if (!feito) tudoFeito = false;

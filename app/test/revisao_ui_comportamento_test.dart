@@ -53,7 +53,7 @@ class ProcuraLenta extends PainelSimulado {
   ProcuraLenta() : super(random: Random(1), probFalha: 0);
 
   @override
-  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async {
+  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth = true}) async {
     await Future<void>.delayed(const Duration(seconds: 10));
     return const [];
   }
@@ -64,7 +64,7 @@ class SinalFraco extends PainelSimulado {
   SinalFraco() : super(random: Random(1), probFalha: 0);
 
   @override
-  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar}) async {
+  Future<List<Dispositivo>> procurar({void Function(List<Dispositivo>)? aoEncontrar, bool pedirBluetooth = true}) async {
     await Future<void>.delayed(const Duration(milliseconds: 500));
     final r = [const Dispositivo(PainelSimulado.id, 'Climatronic A4', -90)];
     aoEncontrar?.call(r);
@@ -135,7 +135,7 @@ void main() {
     await tester.pump(const Duration(minutes: 11));
   });
 
-  testWidgets('sinal: com o carro conhecido (a app liga sozinha, sem leitura de rssi) não desenha barras (nem "Sinal bom")', (tester) async {
+  testWidgets('sinal: com o carro conhecido (a app liga sozinha) mostra o rssi da procura de religação', (tester) async {
     tester.view.physicalSize = const Size(412, 915);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -148,9 +148,8 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
     await _passar(tester);
     expect(c.ligado, isTrue);
-    // O controlador não guarda o rssi da procura de religação: sem leitura, não há barras (nem "Sinal bom").
-    // Quando o controlador o guardar, isto passa a ser: barras com o valor visto (-90 dBm, 1 barra).
-    expect(find.byType(Sinal), findsNothing);
+    // Antes mostrava sempre 3 barras ("Sinal bom"): o rssi da religação não ficava guardado.
+    expect(tester.widget<Sinal>(find.byType(Sinal)).rssi, -90);
     await tester.pumpWidget(const SizedBox());
     c.dispose();
     sim.fechar();

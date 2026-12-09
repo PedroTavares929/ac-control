@@ -412,6 +412,7 @@ class Controlador extends ChangeNotifier {
         if (_fechado || ligacao != EstadoLigacao.trancado) break;
         final d = achados.where((d) => d.id == ultimoId).firstOrNull;
         if (d != null) {
+          dispositivos = achados; // o sinal visto agora (o ecrã do clima mostra-o), não o de uma procura antiga
           try {
             await link.ligar(d.id);
           } catch (_) {}

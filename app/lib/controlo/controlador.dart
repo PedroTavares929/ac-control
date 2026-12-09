@@ -855,9 +855,12 @@ class Controlador extends ChangeNotifier {
       if (!confirmado.isCompleted) confirmado.complete();
     }
 
+    // Destrancada só conta com o estado das portas provado nesta ligação (a v12 antiga manda sempre 0);
+    // trancada (o bit a 1) já é prova.
+    bool confirma(DadosCarro d) => d.temCan && d.trancado == trancar && (trancar || auto.portasConhecidas);
     final subs = [
       link.carro.listen((d) {
-        if (d.temCan && d.trancado == trancar) confirmar();
+        if (confirma(d)) confirmar();
       }),
       link.ligacao.listen((l) {
         if (trancar && l != Ligacao.ligado && l != Ligacao.aLigar) confirmar();
@@ -867,7 +870,7 @@ class Controlador extends ChangeNotifier {
       final escrito = await (trancar ? link.trancarPortas() : link.destrancarPortas());
       if (!escrito) return confirmado.isCompleted ? ResultadoPortas.confirmado : ResultadoPortas.naoEnviado;
       final d = link.ultimoCarro;
-      if (d != null && d.temCan && d.trancado == trancar) confirmar(); // já estavam assim
+      if (d != null && confirma(d)) confirmar(); // já estavam assim
       return await confirmado.future
           .then((_) => ResultadoPortas.confirmado)
           .timeout(confirmacaoPortas, onTimeout: () => ResultadoPortas.semConfirmacao);

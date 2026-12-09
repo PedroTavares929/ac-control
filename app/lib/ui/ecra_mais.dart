@@ -274,6 +274,9 @@ class _PortasState extends State<_Portas> {
   (String, Color)? _resultado;
   bool _aEnviar = false;
 
+  /// Para largar o resultado de um pedido de uma ligação anterior quando a app volta a ligar.
+  bool _estavaLigado = true;
+
   Future<void> _pedir(bool trancar) async {
     final t = AppLocalizations.of(context);
     final sim = await showDialog<bool>(
@@ -320,8 +323,13 @@ class _PortasState extends State<_Portas> {
     final c = widget.c;
     final permitido = c.auto.config.fechoApp;
     final pode = c.ligado && permitido && !_aEnviar;
+    // Uma ligação nova: o resultado do pedido anterior (por exemplo, "trancadas" antes de destrancar com a chave)
+    // já não diz nada.
+    if (c.ligado && !_estavaLigado && !_aEnviar) _resultado = null;
+    _estavaLigado = c.ligado;
     final d = c.auto.carro;
-    final estado = d != null && d.temCan ? (d.trancado ? t.portasTrancadas : t.portasDestrancadas) : null;
+    // Só com o estado das portas provado nesta ligação: um 0 do firmware antigo não quer dizer destrancadas.
+    final estado = d != null && c.auto.portasConhecidas ? (d.trancado ? t.portasTrancadas : t.portasDestrancadas) : null;
     final resultado = _resultado;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

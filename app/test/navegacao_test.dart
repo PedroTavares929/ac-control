@@ -225,14 +225,16 @@ void main() {
     expect(find.text(t.portasDesligado), findsOneWidget);
     expect(botao(t.portasTrancar).onTap, isNull);
     expect(botao(t.portasDestrancar).onTap, isNull);
-    expect(find.text(t.portasDestrancadas), findsOneWidget); // o estado (B5 bit 4 a 0, com CAN)
+    // Um 0 no B5 bit 4 não prova nada (a v12 antiga manda sempre 0): sem prova, o estado não aparece.
+    expect(find.text(t.portasDestrancadas), findsNothing);
 
-    // Ligar o interruptor grava no ESP32 pelas automações.
+    // Ligar o interruptor grava no ESP32 pelas automações; lido de volta, prova que o firmware dá o estado.
     await tester.tap(find.text(t.portasPermitir));
     await passar(tester);
     expect(sim.automacoesGuardadas.fechoApp, isTrue);
     expect(find.text(t.portasDesligado), findsNothing);
     expect(botao(t.portasTrancar).onTap, isNotNull);
+    expect(find.text(t.portasDestrancadas), findsOneWidget);
 
     // Destrancar, com confirmação.
     await tester.tap(find.text(t.portasDestrancar));

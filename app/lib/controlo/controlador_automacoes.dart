@@ -18,6 +18,7 @@ class _Sinc<T extends Object> {
     required this.deBytes,
     required this.aoFalhar,
     required this.aoConfirmar,
+    this.confere,
   }) {
     final b = c.arquivo.ler('${k}_carro');
     if (b != null) noCarro = deBytes(_numeros(b));
@@ -55,6 +56,9 @@ class _Sinc<T extends Object> {
   final T? Function(List<int>) deBytes;
   final void Function(bool suportado) aoFalhar;
   final void Function(T) aoConfirmar;
+
+  /// O que o carro devolveu confirma o que se escreveu? Por omissão, os mesmos bytes.
+  final bool Function(T escrito, T lido)? confere;
 
   int rev = 0;
   T? noCarro;
@@ -133,7 +137,7 @@ class _Sinc<T extends Object> {
     if (sessao != c._sessao) return;
     suportado = lido != null;
     if (lido != null) noCarro = lido;
-    if (!escrito || lido == null || !_igual(lido, a)) {
+    if (!escrito || lido == null || !(confere?.call(a, lido) ?? _igual(lido, a))) {
       if (avisar || suportado!) aoFalhar(suportado!); // ao ligar, firmware antigo não é motivo de aviso
       await guardar();
       c._notificar();
@@ -161,7 +165,12 @@ class Automatismos {
     _sAuto = _Sinc<Automacoes>(
       _c,
       'automacoes',
-      ler: _c.link.lerAutomacoes,
+      ler: () async {
+        final sessao = _c._sessao;
+        final v = await _c.link.lerAutomacoes();
+        if (v != null && v.fechoApp && sessao == _c._sessao) _fechoProvado = true;
+        return v;
+      },
       gravar: _c.link.guardarAutomacoes,
       escolhido: () => config.normalizada,
       adotar: (a) {
@@ -172,6 +181,10 @@ class Automatismos {
       deBytes: Automacoes.deBytes,
       aoFalhar: (s) => _c._avisar(s ? _c.textos.autoNaoConfirmou : _c.textos.autoNaoTem),
       aoConfirmar: (a) => _c._log(TipoRegisto.app, _c.textos.regAutomacoes(a.ligadas.length)),
+      // A v12 antiga não tem o interruptor do fecho (B0 bit 5): devolve-o a 0 e grava o resto. Não é falha; o
+      // interruptor vale nesta ligação e esse firmware tranca e destranca sem olhar para ele.
+      confere: (escrito, lido) =>
+          _mesmos(escrito, lido) || (escrito.fechoApp && !lido.fechoApp && _mesmos(escrito.copyWith(fechoApp: false), lido)),
     );
     for (final t in ArranqueTemp.values) {
       _sTemp[t] = _Sinc<Arranque>(
@@ -196,6 +209,11 @@ class Automatismos {
     _recuperarViagem();
   }
 
+  static bool _mesmos(Automacoes a, Automacoes b) {
+    final x = a.bytes(), y = b.bytes();
+    return x.length == y.length && [for (var i = 0; i < x.length; i++) x[i] == y[i]].every((v) => v);
+  }
+
   static const _kConfig = 'automacoes';
   static String _kTemp(ArranqueTemp t) => 'arranque_${t.name}_favorito';
   static const _kViagemAtual = 'viagem_atual';
@@ -211,6 +229,14 @@ class Automatismos {
 
   /// Os últimos sinais do carro desta ligação (null = sem dados ou firmware sem eles).
   DadosCarro? carro;
+
+  /// Esta ligação já mostrou que o ESP32 dá o estado das portas (B5 bit 4 do "carro"): leu-se das automações o
+  /// interruptor do fecho ligado (só o firmware que o tem o guarda) ou viu-se "trancada". Um 0 sozinho não prova
+  /// nada: a v12 antiga não tem o bit e manda sempre 0.
+  bool _fechoProvado = false;
+
+  /// O estado das portas pode mostrar-se (null nos sinais = não se sabe).
+  bool get portasConhecidas => _fechoProvado && (carro?.temCan ?? false);
 
   /// false = o ESP32 ligado não tem automações (a app esconde-as); null = ainda não se sabe.
   bool? get suportadas => _sAuto.suportado;
@@ -272,6 +298,7 @@ class Automatismos {
   // ------------------------------------------------------------------ ganchos do controlador
 
   void _aoLigar() {
+    _fechoProvado = false;
     _sAuto.suportado = null; // pode ser outro carro ou firmware novo
     for (final s in _sTemp.values) {
       s.suportado = null;
@@ -284,6 +311,7 @@ class Automatismos {
   }
 
   void _aoCair() {
+    _fechoProvado = false;
     carro = null;
     unawaited(_acabarViagem());
   }
@@ -312,6 +340,7 @@ class Automatismos {
     if (_c.ligacao != EstadoLigacao.ligado) return;
     final antes = carro?.aCorrer ?? const <ACorrer>{};
     carro = d;
+    if (d.temCan && d.trancado) _fechoProvado = true;
     for (final a in ACorrer.values) {
       if (a == ACorrer.arranque || antes.contains(a) == d.aCorrer.contains(a)) continue; // o arranque já vai no registo
       _c._log(TipoRegisto.painel, _c.textos.regACorrer(a, d.aCorrer.contains(a)));

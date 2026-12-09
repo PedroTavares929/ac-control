@@ -227,16 +227,21 @@ class _LinhaViagem extends StatelessWidget {
         children: [
           Expanded(flex: 5, child: Text(quando, maxLines: 1, overflow: TextOverflow.ellipsis, style: archivo(14, largura: 92))),
           Expanded(flex: 3, child: Text(t.duracao(v.duracao), maxLines: 1, style: archivo(14, largura: 92, cor: Cor.nevoa))),
+          // Com letra grande, estas colunas encolhem um pouco em vez de transbordar.
           Expanded(
             flex: 3,
-            child: Row(
-              children: [
-                if (ext != null) ...[
-                  Container(width: 3, height: 14, color: corDeGraus(ext)),
-                  const SizedBox(width: 6),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(
+                children: [
+                  if (ext != null) ...[
+                    Container(width: 3, height: 14, color: corDeGraus(ext)),
+                    const SizedBox(width: 6),
+                  ],
+                  Text(t.grausCurto(ext), style: archivo(14, largura: 92)),
                 ],
-                Text(t.grausCurto(ext), style: archivo(14, largura: 92)),
-              ],
+              ),
             ),
           ),
           // Minutos até a água chegar aos 60 °C.
@@ -247,13 +252,16 @@ class _LinhaViagem extends StatelessWidget {
                 : Semantics(
                     label: t.aquecer(v.minAte60),
                     excludeSemantics: true,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        const Icon(Icons.water_drop_outlined, size: 14, color: Cor.nevoa),
-                        const SizedBox(width: 3),
-                        Text(t.estMinutos(t.num1(v.minAte60!)), maxLines: 1, style: archivo(14, largura: 92, cor: Cor.nevoa)),
-                      ],
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Row(
+                        children: [
+                          const Icon(Icons.water_drop_outlined, size: 14, color: Cor.nevoa),
+                          const SizedBox(width: 3),
+                          Text(t.estMinutos(t.num1(v.minAte60!)), maxLines: 1, style: archivo(14, largura: 92, cor: Cor.nevoa)),
+                        ],
+                      ),
                     ),
                   ),
           ),

@@ -234,11 +234,11 @@ class _Favoritos extends StatelessWidget {
           padding: const EdgeInsets.only(left: 4, bottom: 10),
           child: Text(t.atalhosFavoritos, style: archivo(15, largura: 85, peso: 500, cor: Cor.nevoa)),
         ),
-        SizedBox(
-          height: 66,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            clipBehavior: Clip.none,
+        // A altura vem das fichas (pelo menos 66), para a letra grande não as cortar.
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          child: Row(
             children: [
               _Ficha(nome: t.calorMaximo, resumo: t.calorMaximoResumo, marca: Cor.brasa, aoTocar: c.maxCalor,
                   c: c, cumprido: () => maximoCumprido(c, Escala.hi)),
@@ -282,7 +282,9 @@ class _Ficha extends StatelessWidget {
         child: c == null ? _material() : ProgressoFicha(c: c!, nome: nome, cumprido: cumprido!, child: _material()),
       );
 
-  Widget _material() => Material(
+  Widget _material() => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 66),
+        child: Material(
           color: Cor.consola,
           borderRadius: BorderRadius.circular(18),
           child: InkWell(
@@ -318,6 +320,7 @@ class _Ficha extends StatelessWidget {
               ),
             ),
           ),
+        ),
       );
 }
 
@@ -329,9 +332,8 @@ class _BotaoLigar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ligado = c.painel?.ligado ?? false;
-    return SizedBox(
-      width: double.infinity,
-      height: 56,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minWidth: double.infinity, minHeight: 56), // cresce se o rótulo passar a 2 linhas
       child: OutlinedButton.icon(
         style: OutlinedButton.styleFrom(
           foregroundColor: Cor.tinta,

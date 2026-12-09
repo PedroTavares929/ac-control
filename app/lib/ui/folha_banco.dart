@@ -61,7 +61,7 @@ class _FolhaBanco extends StatelessWidget {
     final fim = c.fimTemporizador[lado];
     final t = AppLocalizations.of(context);
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -143,7 +143,13 @@ class _Nivel extends StatelessWidget {
             },
             child: SizedBox(
               height: 52,
-              child: Center(child: Text(n == 0 ? t.bancoOff : '$n', style: archivo(17, largura: 110, peso: escolhido ? 700 : 500))),
+              // Num ecrã estreito, "Выкл" encolhe um pouco em vez de se partir a meio.
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(n == 0 ? t.bancoOff : '$n', style: archivo(17, largura: 110, peso: escolhido ? 700 : 500)),
+                ),
+              ),
             ),
           ),
         ),

@@ -40,6 +40,9 @@ class _Sinc<T extends Object> {
     unawaited(guardar());
   }
 
+  /// Espera antes de ler outra vez quando a primeira leitura não deu nada.
+  static const releitura = Duration(milliseconds: 500);
+
   static List<int> _numeros(String s) => [for (final x in s.split(',')) int.tryParse(x) ?? 0];
 
   final Controlador c;
@@ -98,7 +101,13 @@ class _Sinc<T extends Object> {
           c._notificar();
           return _enviar(sessao, avisar: false);
         }
-        final v = await ler();
+        var v = await ler();
+        if (v == null && sessao == c._sessao) {
+          // Uma leitura pode falhar uma vez (no Android, o GATT ocupado): só à segunda se dá a característica
+          // por ausente (firmware antigo).
+          await Future<void>.delayed(releitura);
+          if (sessao == c._sessao) v = await ler();
+        }
         if (sessao != c._sessao || r != rev) return; // ligação nova ou escolha nova entretanto
         suportado = v != null;
         if (v != null) {
@@ -135,7 +144,7 @@ class _Sinc<T extends Object> {
     final escrito = await gravar(a);
     final lido = await ler();
     if (sessao != c._sessao) return;
-    suportado = lido != null;
+    suportado = lido != null || escrito; // escreveu-se: a característica existe, só a leitura falhou
     if (lido != null) noCarro = lido;
     if (!escrito || lido == null || !(confere?.call(a, lido) ?? _igual(lido, a))) {
       if (avisar || suportado!) aoFalhar(suportado!); // ao ligar, firmware antigo não é motivo de aviso

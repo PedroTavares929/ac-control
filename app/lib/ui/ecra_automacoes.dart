@@ -329,7 +329,8 @@ class _Valor extends StatelessWidget {
           ),
           ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 70),
-            child: Text(texto, maxLines: 1, textAlign: TextAlign.center, style: archivo(17, largura: 105, peso: 650)),
+            // Largura de 70 (como antes); só cresce quando o valor não cabe.
+            child: IntrinsicWidth(child: Text(texto, textAlign: TextAlign.center, style: archivo(17, largura: 105, peso: 650))),
           ),
           botao(
             Icons.add,

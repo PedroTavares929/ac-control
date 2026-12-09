@@ -138,11 +138,15 @@ class _CasaState extends State<Casa> {
         bottom: false,
         child: IndexedStack(
           index: _separador,
+          // Os separadores escondidos ficam com as animações paradas (o IndexedStack não as pára).
           children: [
-            EcraClima(c: c, simulado: widget.sim != null, editarFavorito: _editar),
-            EcraFavoritos(c: c, editar: _editar),
-            EcraAutomacoes(c: c),
-            EcraMais(c: c, sim: widget.sim),
+            for (final (i, ecra) in [
+              EcraClima(c: c, simulado: widget.sim != null, editarFavorito: _editar),
+              EcraFavoritos(c: c, editar: _editar),
+              EcraAutomacoes(c: c),
+              EcraMais(c: c, sim: widget.sim),
+            ].indexed)
+              TickerMode(enabled: i == _separador, child: ecra),
           ],
         ),
       ),

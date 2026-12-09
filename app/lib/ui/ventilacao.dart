@@ -209,7 +209,8 @@ class BotaoAuto extends StatelessWidget {
                 children: [
                   LuzLed(aceso: aceso, aCaminho: c.ledACaminho(Led.auto)),
                   const SizedBox(height: 7),
-                  Text('AUTO', style: archivo(14, largura: 110, peso: 700)),
+                  // Com letra muito grande, encolhe para caber no botão.
+                  Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text('AUTO', style: archivo(14, largura: 110, peso: 700)))),
                 ],
               ),
             ),

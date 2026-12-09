@@ -37,8 +37,8 @@ class EcraFavoritos extends StatelessWidget {
             editar: () => editar(f),
           ),
         const SizedBox(height: 6),
-        SizedBox(
-          height: 56,
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56), // cresce se o rótulo passar a 2 linhas
           child: OutlinedButton.icon(
             style: OutlinedButton.styleFrom(
               foregroundColor: Cor.tinta,

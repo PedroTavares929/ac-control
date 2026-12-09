@@ -195,7 +195,7 @@ class _Ladrilho extends StatelessWidget {
       excludeSemantics: true,
       child: AnimatedContainer(
         duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 200),
-        height: 76,
+        constraints: const BoxConstraints(minHeight: 76), // cresce com letra muito grande
         decoration: BoxDecoration(
           color: fundo,
           borderRadius: raio,

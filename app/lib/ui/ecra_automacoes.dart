@@ -163,11 +163,15 @@ class _Cartao extends StatelessWidget {
                     style: archivo(14, largura: 94, cor: ligada ? Cor.tinta.withValues(alpha: 0.82) : Cor.nevoa, altura: 1.38),
                   ),
                 ),
-                AnimatedSize(
-                  duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 220),
-                  curve: Curves.easeOutCubic,
-                  child: ligada ? _Valores(c: c, a: a) : const SizedBox(width: double.infinity),
-                ),
+                // Sem animações, nada de AnimatedSize: com duração zero rebentava (como no AvisoAnimado).
+                if (semAnimacoes(context))
+                  ligada ? _Valores(c: c, a: a) : const SizedBox(width: double.infinity)
+                else
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                    child: ligada ? _Valores(c: c, a: a) : const SizedBox(width: double.infinity),
+                  ),
               ],
             ),
           ),
@@ -310,8 +314,9 @@ class _Valor extends StatelessWidget {
               aoMudar(novo);
             },
     );
-    return SizedBox(
-      height: 50,
+    // Altura e largura mínimas: com letra grande crescem, em vez de cortar o rótulo ou partir o valor em duas linhas.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 50),
       child: Row(
         children: [
           Expanded(
@@ -322,9 +327,10 @@ class _Valor extends StatelessWidget {
             AppLocalizations.of(context).autoBaixar(rotulo),
             valor - passo >= lo ? valor - passo : (valor > lo ? lo : null),
           ),
-          SizedBox(
-            width: 70,
-            child: Text(texto, textAlign: TextAlign.center, style: archivo(17, largura: 105, peso: 650)),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 70),
+            // Largura de 70 (como antes); só cresce quando o valor não cabe.
+            child: IntrinsicWidth(child: Text(texto, textAlign: TextAlign.center, style: archivo(17, largura: 105, peso: 650))),
           ),
           botao(
             Icons.add,

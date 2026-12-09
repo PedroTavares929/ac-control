@@ -23,78 +23,86 @@ class EcraLigar extends StatelessWidget {
     final t = AppLocalizations.of(context);
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Align(
-                alignment: Alignment.topRight,
-                child: TextButton.icon(
-                  onPressed: () => mostrarIdioma(context, c),
-                  icon: const Icon(Icons.translate, color: Cor.nevoa, size: 20),
-                  label: Text(t.menuIdioma, style: archivo(14.5, peso: 550, cor: Cor.nevoa)),
-                ),
-              ),
-              const Spacer(),
-              Center(
-                child: OndasProcura(
-                  ativas: aProcurar || aLigar,
-                  child: CustomPaint(size: const Size(150, 260), painter: CarroPainter()),
-                ),
-              ),
-              const SizedBox(height: 36),
-              Text(t.ligarTitulo, style: archivo(34, largura: 120, peso: 700)),
-              const SizedBox(height: 8),
-              Text(
-                aEsperar ? t.ligarIntroEspera : t.ligarIntro,
-                style: archivo(16, largura: 95, cor: Cor.nevoa, altura: 1.4),
-              ),
-              const SizedBox(height: 24),
-              if (c.dispositivos.isNotEmpty && !aEsperar)
-                for (final d in c.dispositivos)
-                  _Achado(d: d, simulado: d.id == PainelSimulado.id, aLigar: aLigar, aoTocar: () => c.ligar(d)),
-              if (c.erroProcura case final erro?)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(erro, style: archivo(15, cor: Cor.brasa, altura: 1.35)),
-                )
-              else if (procurouSemNada)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(t.ligarNaoEncontrei,
-                      style: archivo(15, cor: Cor.brasa, altura: 1.35)),
-                ),
-              const Spacer(),
-              if (!aEsperar)
-                SizedBox(
-                  width: double.infinity,
-                  height: 58,
-                  child: FilledButton(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Cor.tinta,
-                      foregroundColor: Cor.cabine,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                      textStyle: archivo(17, peso: 650),
-                    ),
-                    onPressed: aProcurar || aLigar
-                        ? null
-                        : c.procurar,
-                    child: Text(aProcurar ? t.ligarAProcurarCarro : (aLigar ? t.ligarALigar : t.ligarProcurarOutraVez)),
-                  ),
-                )
-              else
-                Row(
+        // Rola quando não cabe (letra grande); quando cabe, os Spacer repartem o espaço como antes.
+        child: CustomScrollView(
+          slivers: [
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Cor.nevoa)),
-                    const SizedBox(width: 14),
-                    Expanded(child: Text(t.ligarAProcurar, style: archivo(15, cor: Cor.nevoa))),
-                    TextButton(onPressed: c.esquecer, child: Text(t.ligarEsquecer, style: archivo(15, peso: 600))),
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: TextButton.icon(
+                        onPressed: () => mostrarIdioma(context, c),
+                        icon: const Icon(Icons.translate, color: Cor.nevoa, size: 20),
+                        label: Text(t.menuIdioma, style: archivo(14.5, peso: 550, cor: Cor.nevoa)),
+                      ),
+                    ),
+                    const Spacer(),
+                    Center(
+                      child: OndasProcura(
+                        ativas: aProcurar || aLigar,
+                        child: CustomPaint(size: const Size(150, 260), painter: CarroPainter()),
+                      ),
+                    ),
+                    const SizedBox(height: 36),
+                    Text(t.ligarTitulo, style: archivo(34, largura: 120, peso: 700)),
+                    const SizedBox(height: 8),
+                    Text(
+                      aEsperar ? t.ligarIntroEspera : t.ligarIntro,
+                      style: archivo(16, largura: 95, cor: Cor.nevoa, altura: 1.4),
+                    ),
+                    const SizedBox(height: 24),
+                    if (c.dispositivos.isNotEmpty && !aEsperar)
+                      for (final d in c.dispositivos)
+                        _Achado(d: d, simulado: d.id == PainelSimulado.id, aLigar: aLigar, aoTocar: () => c.ligar(d)),
+                    if (c.erroProcura case final erro?)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Text(erro, style: archivo(15, cor: Cor.brasa, altura: 1.35)),
+                      )
+                    else if (procurouSemNada)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Text(t.ligarNaoEncontrei,
+                            style: archivo(15, cor: Cor.brasa, altura: 1.35)),
+                      ),
+                    const Spacer(),
+                    if (!aEsperar)
+                      SizedBox(
+                        width: double.infinity,
+                        height: 58,
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: Cor.tinta,
+                            foregroundColor: Cor.cabine,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                            textStyle: archivo(17, peso: 650),
+                          ),
+                          onPressed: aProcurar || aLigar
+                              ? null
+                              : c.procurar,
+                          child: Text(aProcurar ? t.ligarAProcurarCarro : (aLigar ? t.ligarALigar : t.ligarProcurarOutraVez)),
+                        ),
+                      )
+                    else
+                      Row(
+                        children: [
+                          const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Cor.nevoa)),
+                          const SizedBox(width: 14),
+                          Expanded(child: Text(t.ligarAProcurar, style: archivo(15, cor: Cor.nevoa))),
+                          TextButton(onPressed: c.esquecer, child: Text(t.ligarEsquecer, style: archivo(15, peso: 600))),
+                        ],
+                      ),
+
                   ],
                 ),
-
-            ],
-          ),
+              ),
+            ),
+          ],
         ),
       ),
     );

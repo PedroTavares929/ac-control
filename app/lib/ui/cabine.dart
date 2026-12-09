@@ -27,18 +27,21 @@ class Cabine extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: const BorderRadius.vertical(top: Radius.circular(40), bottom: Radius.circular(26)),
-          child: SizedBox(
-            height: p.temBancos || c.auto.carro?.bancos != null ? 284 : 222,
-            child: AcenderCabine(
-              ligado: p.ligado,
-              child: Row(
-              children: [
-                Expanded(child: _Metade(c: c, lado: Lado.esq, aoTocarBanco: aoTocarBanco)),
-                // A consola do meio, entre os dois bancos.
-                Container(width: 8, color: Cor.cabine),
-                Expanded(child: _Metade(c: c, lado: Lado.dir, aoTocarBanco: aoTocarBanco)),
-              ],
-            ),
+          // Altura fixa, a não ser que a letra grande precise de mais (então cresce o que for preciso).
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: p.temBancos || c.auto.carro?.bancos != null ? 284 : 222),
+            child: IntrinsicHeight(
+              child: AcenderCabine(
+                ligado: p.ligado,
+                child: Row(
+                  children: [
+                    Expanded(child: _Metade(c: c, lado: Lado.esq, aoTocarBanco: aoTocarBanco)),
+                    // A consola do meio, entre os dois bancos.
+                    Container(width: 8, color: Cor.cabine),
+                    Expanded(child: _Metade(c: c, lado: Lado.dir, aoTocarBanco: aoTocarBanco)),
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -165,16 +168,19 @@ class _MetadeState extends State<_Metade> {
                     ),
                   ),
                 ),
-                SizedBox(
-                  height: 22,
+                // Pelo menos 22 (com letra grande cresce, e a cabine com ela).
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 22),
                   child: aCaminho
                       ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             const PontoACaminho(tamanho: 7),
                             const SizedBox(width: 7),
-                            Text(t.painelEm(t.temp(p.temp(widget.lado), p.unidade)),
-                                style: archivo(13, largura: 90, cor: Cor.tinta.withValues(alpha: 0.8))),
+                            Flexible(
+                              child: Text(t.painelEm(t.temp(p.temp(widget.lado), p.unidade)),
+                                  textAlign: TextAlign.center, style: archivo(13, largura: 90, cor: Cor.tinta.withValues(alpha: 0.8))),
+                            ),
                           ],
                         )
                       : Text(ligado ? '' : t.desligadoCabine, style: archivo(13, largura: 90, cor: Cor.tinta.withValues(alpha: 0.7))),
@@ -227,32 +233,39 @@ class _BancoCompacto extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 0, 14, 0),
             child: SizedBox(
               height: 48,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  CustomPaint(size: const Size(15, 20), painter: _MiniBanco(banco.nivel > 0 ? Cor.brasa : Cor.tinta.withValues(alpha: 0.55))),
-                  const SizedBox(width: 9),
-                  // As riscas acendem em brasa uma a uma (e apagam-se pela ordem inversa).
-                  TweenAnimationBuilder<double>(
-                    tween: Tween(end: banco.nivel.toDouble()),
-                    duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 420),
-                    curve: Curves.easeOutCubic,
-                    builder: (_, cheio, _) => Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (var k = 1; k <= Escala.bancoMax; k++)
-                          _Risca(luz: (cheio - (k - 1)).clamp(0.0, 1.0)),
-                      ],
-                    ),
+              // Num ecrã estreito, com o temporizador a contar, a faixa encolhe um pouco em vez de transbordar.
+              child: Align(
+                widthFactor: 1,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      CustomPaint(size: const Size(15, 20), painter: _MiniBanco(banco.nivel > 0 ? Cor.brasa : Cor.tinta.withValues(alpha: 0.55))),
+                      const SizedBox(width: 9),
+                      // As riscas acendem em brasa uma a uma (e apagam-se pela ordem inversa).
+                      TweenAnimationBuilder<double>(
+                        tween: Tween(end: banco.nivel.toDouble()),
+                        duration: semAnimacoes(context) ? Duration.zero : const Duration(milliseconds: 420),
+                        curve: Curves.easeOutCubic,
+                        builder: (_, cheio, _) => Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (var k = 1; k <= Escala.bancoMax; k++)
+                              _Risca(luz: (cheio - (k - 1)).clamp(0.0, 1.0)),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      if (fim != null) ...[
+                        const Icon(Icons.timer_outlined, size: 15, color: Cor.tinta),
+                        const SizedBox(width: 3),
+                        Text(_contagem(fim), style: archivo(13.5, largura: 90, peso: 600)),
+                      ] else
+                        Text(banco.nivel == 0 ? t.bancoOffCurto : '${banco.nivel}', style: archivo(14, largura: 100, peso: 650)),
+                    ],
                   ),
-                  const SizedBox(width: 10),
-                  if (fim != null) ...[
-                    const Icon(Icons.timer_outlined, size: 15, color: Cor.tinta),
-                    const SizedBox(width: 3),
-                    Text(_contagem(fim), style: archivo(13.5, largura: 90, peso: 600)),
-                  ] else
-                    Text(banco.nivel == 0 ? t.bancoOffCurto : '${banco.nivel}', style: archivo(14, largura: 100, peso: 650)),
-                ],
+                ),
               ),
             ),
           ),

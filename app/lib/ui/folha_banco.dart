@@ -10,8 +10,44 @@ import 'tema.dart';
 Future<void> mostrarFolhaBanco(BuildContext context, Controlador c, Lado lado) => showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => ListenableBuilder(listenable: c, builder: (context, _) => _FolhaBanco(c: c, lado: lado)),
+      builder: (_) => _FechaSemLigacao(c: c, child: ListenableBuilder(listenable: c, builder: (context, _) => _FolhaBanco(c: c, lado: lado))),
     );
+
+/// Fecha a folha quando a ligação cai: sem ligação, os toques nos níveis perdiam-se (a cabine também deixa de os aceitar).
+class _FechaSemLigacao extends StatefulWidget {
+  const _FechaSemLigacao({required this.c, required this.child});
+
+  final Controlador c;
+  final Widget child;
+
+  @override
+  State<_FechaSemLigacao> createState() => _FechaSemLigacaoState();
+}
+
+class _FechaSemLigacaoState extends State<_FechaSemLigacao> {
+  @override
+  void initState() {
+    super.initState();
+    widget.c.addListener(_ver);
+  }
+
+  @override
+  void dispose() {
+    widget.c.removeListener(_ver);
+    super.dispose();
+  }
+
+  void _ver() {
+    if (widget.c.ligado) return;
+    widget.c.removeListener(_ver);
+    final rota = ModalRoute.of(context);
+    if (rota == null || !rota.isActive) return;
+    rota.isCurrent ? Navigator.of(context).pop() : Navigator.of(context).removeRoute(rota);
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
 
 class _FolhaBanco extends StatelessWidget {
   const _FolhaBanco({required this.c, required this.lado});
@@ -25,7 +61,7 @@ class _FolhaBanco extends StatelessWidget {
     final fim = c.fimTemporizador[lado];
     final t = AppLocalizations.of(context);
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -107,7 +143,13 @@ class _Nivel extends StatelessWidget {
             },
             child: SizedBox(
               height: 52,
-              child: Center(child: Text(n == 0 ? t.bancoOff : '$n', style: archivo(17, largura: 110, peso: escolhido ? 700 : 500))),
+              // Num ecrã estreito, "Выкл" encolhe um pouco em vez de se partir a meio.
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(n == 0 ? t.bancoOff : '$n', style: archivo(17, largura: 110, peso: escolhido ? 700 : 500)),
+                ),
+              ),
             ),
           ),
         ),

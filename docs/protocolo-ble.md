@@ -78,6 +78,7 @@ O mesmo pelo CAN 0x6E2 (`00 03` e `00 04`). O ESP32 manda a ordem do módulo de 
 
 - **Desligado por omissão:** só funciona com o **bit 5 do B0 das automações** (`ed530006`, CAN 0x6E5) a 1, "permitir trancar e destrancar pela app e pelo CAN". Com ele a 0, o ESP32 ignora o pedido e escreve na série `# FECHO recusado: desligado nas definições`. A escrita BLE do comando resulta na mesma, por isso a app confirma pelo estado (`ed530005` B5 bit 4) e não pela escrita.
 - **Confirmar:** o B5 bit 4 do "carro" diz se a porta do condutor está trancada (0x381 B0 bit 1), quando o bit 3 ("há CAN") está a 1. Depois de trancar, a ligação pode cair antes do aviso (o ESP32 fica sem energia).
+- **Na app, um 0 não prova nada:** a v12 antiga (dbf44cf) não tem o bit 4 e manda sempre 0, e devolve as automações sem o bit 5. Por isso a app só mostra o estado das portas, e só dá destrancar por confirmado, depois de nessa ligação ler o bit 5 a 1 de volta das automações ou ver o bit 4 a 1. Com a v12 antiga, o bit 5 que volta a 0 conta como gravado (o resto grava bem) e o interruptor vale só nessa ligação.
 
 - **Alarme:** trancar assim **arma o alarme**. Destrancar assim **não o desarma**: abrir uma porta depois dispara-o. Para entrar com o alarme armado, usa a chave ou o comando.
 - **Só com o ESP32 ligado,** ou seja, com o carro aberto (o ESP32 vive dos 5 V do painel). Depois de trancar, o ESP32 pode ficar sem energia e a app perde a ligação: **não contes com a app para voltar a destrancar.**

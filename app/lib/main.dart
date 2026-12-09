@@ -133,12 +133,14 @@ class _CasaState extends State<Casa> {
   Widget build(BuildContext context) {
     final c = widget.c;
     final t = AppLocalizations.of(context);
+    final mq = MediaQuery.of(context);
     return Scaffold(
       body: SafeArea(
         bottom: false,
         child: IndexedStack(
           index: _separador,
-          // Os separadores escondidos ficam com as animações paradas (o IndexedStack não as pára).
+          // Os separadores escondidos ficam com as animações paradas (o IndexedStack não as pára) e o que lá
+          // mudar fica logo no fim, como com "reduzir movimento": nada se anima atrasado quando o separador volta.
           children: [
             for (final (i, ecra) in [
               EcraClima(c: c, simulado: widget.sim != null, editarFavorito: _editar),
@@ -146,7 +148,10 @@ class _CasaState extends State<Casa> {
               EcraAutomacoes(c: c),
               EcraMais(c: c, sim: widget.sim),
             ].indexed)
-              TickerMode(enabled: i == _separador, child: ecra),
+              TickerMode(
+                enabled: i == _separador,
+                child: MediaQuery(data: mq.copyWith(disableAnimations: mq.disableAnimations || i != _separador), child: ecra),
+              ),
           ],
         ),
       ),

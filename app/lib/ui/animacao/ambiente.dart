@@ -232,6 +232,7 @@ class Ambiente extends ChangeNotifier {
     _tipo.fillRange(0, _n, _morta);
     _pulso = 0;
     _e = _ativo ? _alvo : 0;
+    _aquecido = false; // ao voltar a animar (separador outra vez à vista), o ar já está em movimento
   }
 
   void passo(double dt) {

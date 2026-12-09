@@ -30,12 +30,20 @@ class _OndasProcuraState extends State<OndasProcura> with SingleTickerProviderSt
     _acertar();
   }
 
+  /// A repetir (e não só a acabar a última onda).
+  bool _aRepetir = false;
+
   void _acertar() {
     if (widget.ativas && !semAnimacoes(context)) {
-      if (!_a.isAnimating) _a.repeat();
-    } else {
+      // Também quando a última onda ainda está a acabar: volta a repetir.
+      if (!_aRepetir) _a.repeat();
+      _aRepetir = true;
+    } else if (_aRepetir) {
+      _aRepetir = false;
       // Acaba a onda que vai a meio, em vez de a cortar.
-      if (_a.isAnimating) _a.animateTo(1, duration: _a.duration! * (1 - _a.value)).whenComplete(() => _a.value = 0);
+      _a.animateTo(1, duration: _a.duration! * (1 - _a.value)).whenComplete(() {
+        if (!_aRepetir) _a.value = 0;
+      });
     }
   }
 

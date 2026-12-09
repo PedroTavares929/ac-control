@@ -365,6 +365,7 @@ class Controlador extends ChangeNotifier {
       case Ligacao.ligado:
         _manualAte = null;
         _sessao++;
+        _primeiroEstado = true;
         ligacao = EstadoLigacao.ligado;
         erroProcura = null;
         // Só fica guardado como "o meu carro" depois de ligar mesmo.
@@ -507,8 +508,13 @@ class Controlador extends ChangeNotifier {
 
   // ------------------------------------------------------------------ estado do painel
 
+  /// O próximo estado é o primeiro desta ligação: não se compara com o da ligação anterior (o que mudou
+  /// entretanto, como o banco a voltar ao comando com o ESP32 sem energia, não foi mão nenhuma).
+  bool _primeiroEstado = true;
+
   void _noEstado(EstadoPainel novo) {
-    final antes = painel;
+    final antes = _primeiroEstado ? null : painel;
+    _primeiroEstado = false;
     painel = novo;
     auto._noEstado(novo);
     if (antes != null) _outraMao(antes, novo);
@@ -606,7 +612,19 @@ class Controlador extends ChangeNotifier {
   static (int, int) _limites(Campo c) =>
       c == Campo.ventilacao ? (Escala.ventMin, Escala.ventMax) : (Escala.lo, Escala.hi);
 
-  void mudar(Campo c, int delta) => definir(c, valor(c) + delta);
+  void mudar(Campo c, int delta) {
+    final p = painel;
+    if (c == Campo.ventilacao && p != null && !p.ligado && !alvos.containsKey(c)) {
+      // Como no painel: desligado, o Vent. − não faz nada e o Vent. + só o liga, no nível que o painel guardou
+      // (o número da app pode ser só um valor de reserva: não se persegue nenhum).
+      if (delta > 0 && ligado) {
+        _log(TipoRegisto.app, textos.regLigar);
+        unawaited(_toque(Kd.ventMais));
+      }
+      return;
+    }
+    definir(c, valor(c) + delta);
+  }
 
   /// Pede um valor: o ecrã mostra-o logo e o controlador carrega no painel até ele lá chegar.
   void definir(Campo c, int indice) {

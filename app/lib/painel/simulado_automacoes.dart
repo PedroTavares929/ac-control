@@ -62,8 +62,12 @@ extension SimuladorAutomacoes on PainelSimulado {
     await _correrArranque(a);
     if (!vivo()) return;
 
-    if (cfg.ligada(Automacao.desembaciador) && _exterior < cfg.desembAbaixo) unawaited(_desembaciar(vivo, cfg.desembMin));
-    if (cfg.ligada(Automacao.aquecimento) && _agua < cfg.aguaLiberta && _exterior < 15) {
+    // Como no decidir() do firmware: com o Climatronic desligado, nem o desembaciador nem o aquecimento começam.
+    final ligado = _ligado;
+    if (cfg.ligada(Automacao.desembaciador) && _exterior < cfg.desembAbaixo && ligado) {
+      unawaited(_desembaciar(vivo, cfg.desembMin));
+    }
+    if (cfg.ligada(Automacao.aquecimento) && _agua < cfg.aguaLiberta && _exterior < 15 && ligado) {
       await _aquecer(vivo, cfg.aguaLiberta);
     }
   }
@@ -102,7 +106,6 @@ extension SimuladorAutomacoes on PainelSimulado {
   /// Ventilação 2 manual e ar aos pés até a água chegar a [agua]; depois AUTO. Desiste aos 20 min.
   Future<void> _aquecer(bool Function() vivo, int agua) async {
     _marcar(ACorrer.aquecimento, true);
-    if (!_ligado) await _carregar(Kd.ventMais, vivo);
     // Sair do AUTO e acertar no 2, sem nunca carregar no Vent. − no nível 1.
     while (vivo() && (_vent != 2 || _leds.contains(Led.auto))) {
       final kd = _vent < 2 || (_vent == 2 && _leds.contains(Led.auto)) ? Kd.ventMais : Kd.ventMenos;
@@ -165,15 +168,23 @@ extension SimuladorAutomacoes on PainelSimulado {
 
   // ------------------------------------------------------------------ parar
 
-  /// Uma tecla à mão ou um comando da app: as automações param até o motor voltar a arrancar.
-  void _quemConduzManda() {
+  /// Uma tecla à mão ou um comando da app ([kd] = a tecla, 0 = outra coisa): as automações param até o motor
+  /// voltar a arrancar. Com o compressor pausado pela automação, se não foi o ECON, repõe-se o ECON uma vez.
+  void _quemConduzManda([int kd = 0]) {
     if (!_motor) return;
     _conduzManda = true;
-    _pararAutomacoes();
+    _pararAutomacoes(reporEcon: kd == Kd.econ ? null : const Duration(milliseconds: 1500));
   }
 
-  void _pararAutomacoes() {
+  /// Pára tudo. Com o compressor pausado pela automação e [reporEcon], carrega no ECON depois dessa espera, só se
+  /// ele continuar aceso e o Climatronic ligado (a reposição nunca liga o Climatronic).
+  void _pararAutomacoes({Duration? reporEcon}) {
     _autoId++;
+    if (_pausouCompressor && reporEcon != null) {
+      Timer(reporEcon, () {
+        if (_ligado && !_trancado && _leds.contains(Led.econ)) _apertarEcon();
+      });
+    }
     _pausouCompressor = false;
     if (_correr.isEmpty) return;
     _correr.clear();

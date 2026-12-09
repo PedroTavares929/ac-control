@@ -75,11 +75,12 @@ class _Sinc<T extends Object> {
   /// Há uma escolha à espera de chegar a um carro (a este ou a outro).
   bool get porEnviar => _pend.isNotEmpty;
 
-  /// A escolha que vai para o carro ligado: a feita para ele, ou a feita sem carro conhecido.
+  /// A escolha que vai para o carro ligado: a feita sem carro conhecido (se houver, é a mais recente: uma escolha
+  /// com carro apaga-a) ou a feita para ele.
   String? get _chaveEste {
+    if (_pend.containsKey('')) return '';
     final id = c.ultimoId;
-    if (id != null && _pend.containsKey(id)) return id;
-    return _pend.containsKey('') ? '' : null;
+    return id != null && _pend.containsKey(id) ? id : null;
   }
 
   bool _igual(T a, T b) {
@@ -89,6 +90,14 @@ class _Sinc<T extends Object> {
       if (x[i] != y[i]) return false;
     }
     return true;
+  }
+
+  /// Lê; se não der nada, lê outra vez (no Android, o GATT ocupado faz falhar uma leitura de vez em quando).
+  Future<T?> _lerDuasVezes(int sessao) async {
+    final v = await ler();
+    if (v != null || sessao != c._sessao) return v;
+    await Future<void>.delayed(releitura);
+    return sessao == c._sessao ? ler() : null;
   }
 
   /// Ao ligar: envia o que ficou por enviar para este carro, ou lê o que o carro tem.
@@ -101,13 +110,7 @@ class _Sinc<T extends Object> {
           c._notificar();
           return _enviar(sessao, avisar: false);
         }
-        var v = await ler();
-        if (v == null && sessao == c._sessao) {
-          // Uma leitura pode falhar uma vez (no Android, o GATT ocupado): só à segunda se dá a característica
-          // por ausente (firmware antigo).
-          await Future<void>.delayed(releitura);
-          if (sessao == c._sessao) v = await ler();
-        }
+        final v = await _lerDuasVezes(sessao); // só à segunda se dá a característica por ausente
         if (sessao != c._sessao || r != rev) return; // ligação nova ou escolha nova entretanto
         suportado = v != null;
         if (v != null) {
@@ -142,7 +145,7 @@ class _Sinc<T extends Object> {
     if (c.ligacao != EstadoLigacao.ligado || sessao != c._sessao) return; // fica por enviar
     final a = _pend[chave]!;
     final escrito = await gravar(a);
-    final lido = await ler();
+    final lido = await _lerDuasVezes(sessao);
     if (sessao != c._sessao) return;
     suportado = lido != null || escrito; // escreveu-se: a característica existe, só a leitura falhou
     if (lido != null) noCarro = lido;
@@ -154,7 +157,10 @@ class _Sinc<T extends Object> {
     }
     final atual = _pend[chave];
     final maisNova = atual != null && !_igual(atual, a); // escolhida enquanto esta ia a caminho
-    if (!maisNova) _pend.remove(chave);
+    if (!maisNova) {
+      _pend.remove(chave);
+      if (chave == '') _pend.remove(c.ultimoId); // a deste carro era mais antiga que a feita sem carro
+    }
     await guardar();
     aoConfirmar(a);
     c._notificar();

@@ -365,7 +365,6 @@ class Controlador extends ChangeNotifier {
       case Ligacao.ligado:
         _manualAte = null;
         _sessao++;
-        _primeiroEstado = true;
         ligacao = EstadoLigacao.ligado;
         erroProcura = null;
         // Só fica guardado como "o meu carro" depois de ligar mesmo.
@@ -427,6 +426,7 @@ class Controlador extends ChangeNotifier {
   }
 
   void _limpar() {
+    _primeiroEstado = true; // o próximo estado (mesmo antes do «ligado») não se compara com o desta ligação
     alvos.clear();
     _seg.clear();
     _nossos.clear();
@@ -491,8 +491,9 @@ class Controlador extends ChangeNotifier {
   }
 
   Future<void> _marcarPorEnviar() async {
+    final envio = _sArr.marcar(); // a revisão sobe já: uma leitura a meio não apaga esta escolha
     await _guardarArranqueLocal();
-    await _sArr.marcar();
+    await envio;
   }
 
   Future<void> _guardarArranqueLocal() async {
@@ -537,6 +538,9 @@ class Controlador extends ChangeNotifier {
       final a = antes.valor(c), n = novo.valor(c);
       if (a == n || novo.incertos.contains(c) || antes.incertos.contains(c)) continue;
       _mudouEm[c] = agora;
+      // Ao ligar, o número salta do valor de reserva para o nível guardado no painel: não é mão nenhuma na ventilação
+      // (quem ligou fica no registo como "Climatronic ligado").
+      if (c == Campo.ventilacao && antes.ligado != novo.ligado) continue;
       // Com toques nossos a caminho, é nosso se andar para o lado desses toques (mesmo que o alvo já tenha mudado).
       final ultimo = _ultimoNosso[c];
       final aCaminho = (_nossos[c] ?? 0) > 0 ||
@@ -692,6 +696,15 @@ class Controlador extends ChangeNotifier {
       }
       final r = p.valor(c);
       final foraDeLigado = c == Campo.ventilacao && !p.ligado;
+      if ((_porVer[c] ?? 0) > 0) {
+        // Toques nossos ainda por aparecer: espera pelo visor (um valor de passagem igual ao alvo não é chegar).
+        // Sem ele mexer, dão-se por perdidos.
+        final quieto = [_ultimoNosso[c], _mudouEm[c], e.desde].whereType<DateTime>().reduce((a, b) => a.isAfter(b) ? a : b);
+        final esquecer = c == Campo.ventilacao && _sinal[c] == -1 ? esquecerVentMenos : esquecerToques;
+        if (agora.difference(quieto) < esquecer) continue;
+        _porVer[c] = 0;
+        e.t = agora; // volta a tentar a partir do que o visor mostra
+      }
       if (r == t && !foraDeLigado) {
         alvos.remove(c);
         _seg.remove(c);
@@ -701,14 +714,6 @@ class Controlador extends ChangeNotifier {
               textos.regAlvo(c.name, _rotulo(c, e.inicio, p.unidade), _rotulo(c, t, p.unidade), e.toques, textos.dec(s)));
         }
         continue;
-      }
-      if ((_porVer[c] ?? 0) > 0) {
-        // Toques nossos ainda por aparecer: espera pelo visor. Sem ele mexer, dão-se por perdidos.
-        final quieto = [_ultimoNosso[c], _mudouEm[c], e.desde].whereType<DateTime>().reduce((a, b) => a.isAfter(b) ? a : b);
-        final esquecer = c == Campo.ventilacao && _sinal[c] == -1 ? esquecerVentMenos : esquecerToques;
-        if (agora.difference(quieto) < esquecer) continue;
-        _porVer[c] = 0;
-        e.t = agora; // volta a tentar a partir do que o visor mostra
       }
       final dist = (t - r).abs();
       if (e.melhor == null || dist < e.melhor!) {
@@ -734,21 +739,17 @@ class Controlador extends ChangeNotifier {
       }
       final s = t > r ? 1 : -1;
       var n = min(dist, lote);
-      if (c == Campo.ventilacao && s < 0 && r - n <= 1) {
-        // O toque que leva a ventilação ao 1 vai sozinho e só com o visor assente em 2: um − a mais no 1 desligava.
-        if (r > 2) {
-          n = r - 2;
-        } else {
-          // Só com nada a caminho, o visor parado há 0,6 s e 1,5 s depois do último Vent. − (um toque contado
-          // com o visor atrasado não pode passar por perdido).
-          final mudou = _mudouEm[c], menos = _ultimoVentMenos;
-          if ((_nossos[c] ?? 0) > 0 ||
-              (mudou != null && agora.difference(mudou) < const Duration(milliseconds: 600)) ||
-              (menos != null && agora.difference(menos) < const Duration(milliseconds: 1500))) {
-            continue;
-          }
-          n = 1;
+      if (c == Campo.ventilacao && s < 0) {
+        // Os Vent. − só se planeiam com nada a caminho, o visor parado há 0,6 s e 1,5 s depois do último Vent. −: um
+        // toque à mão a meio conta como nosso no visor atrasado, e um plano feito antes de ele assentar passava do 1.
+        final mudou = _mudouEm[c], menos = _ultimoVentMenos;
+        if ((_nossos[c] ?? 0) > 0 ||
+            (mudou != null && agora.difference(mudou) < const Duration(milliseconds: 600)) ||
+            (menos != null && agora.difference(menos) < const Duration(milliseconds: 1500))) {
+          continue;
         }
+        // O toque que leva a ventilação ao 1 vai sozinho e só com o visor em 2: um − a mais no 1 desligava.
+        if (r - n <= 1) n = r > 2 ? r - 2 : 1;
       }
       e.voltas += 1;
       plano.add((c, _tecla(c, s), n));

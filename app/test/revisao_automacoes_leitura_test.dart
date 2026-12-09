@@ -22,21 +22,22 @@ class _LeituraFalhaUmaVez extends PainelSimulado {
   }
 }
 
-/// Grava bem, mas a leitura logo a seguir à escrita falha uma vez.
+/// Grava bem, mas as [falhas] leituras logo a seguir à escrita falham.
 class _LeituraFalhaDepoisDeGravar extends PainelSimulado {
-  _LeituraFalhaDepoisDeGravar() : super(random: Random(1), probFalha: 0);
-  var _gravou = false;
+  _LeituraFalhaDepoisDeGravar(this.falhas) : super(random: Random(1), probFalha: 0);
+  final int falhas;
+  var _porFalhar = 0;
 
   @override
   Future<bool> guardarAutomacoes(Automacoes a) async {
-    _gravou = true;
+    _porFalhar = falhas;
     return super.guardarAutomacoes(a);
   }
 
   @override
   Future<Automacoes?> lerAutomacoes() async {
-    if (_gravou) {
-      _gravou = false;
+    if (_porFalhar > 0) {
+      _porFalhar--;
       return null;
     }
     return super.lerAutomacoes();
@@ -44,9 +45,26 @@ class _LeituraFalhaDepoisDeGravar extends PainelSimulado {
 }
 
 void main() {
-  test('escreveu-se mas a leitura de volta falhou: "não confirmou", e as automações continuam lá', () {
+  test('escreveu-se e a leitura de volta falhou uma vez: lê outra vez e confirma, sem aviso', () {
     fakeAsync((a) {
-      final s = _LeituraFalhaDepoisDeGravar();
+      final s = _LeituraFalhaDepoisDeGravar(1);
+      final c = Controlador(link: s, arquivo: ArquivoMemoria());
+      final avisos = <String>[];
+      c.avisos.listen(avisos.add);
+      c.procurar();
+      a.elapse(const Duration(seconds: 2));
+      c.ligar(c.dispositivos.first);
+      a.elapse(const Duration(seconds: 2));
+      c.auto.ligar(Automacao.arejar, true);
+      a.elapse(const Duration(seconds: 2));
+      expect(avisos, isEmpty);
+      expect(c.auto.porEnviar, isFalse);
+    });
+  });
+
+  test('escreveu-se mas a leitura de volta falhou duas vezes: "não confirmou", e as automações continuam lá', () {
+    fakeAsync((a) {
+      final s = _LeituraFalhaDepoisDeGravar(2);
       final c = Controlador(link: s, arquivo: ArquivoMemoria());
       final avisos = <String>[];
       c.avisos.listen(avisos.add);

@@ -171,6 +171,11 @@ extension SimuladorAutomacoes on PainelSimulado {
   /// Uma tecla à mão ou um comando da app ([kd] = a tecla, 0 = outra coisa): as automações param até o motor
   /// voltar a arrancar. Com o compressor pausado pela automação, se não foi o ECON, repõe-se o ECON uma vez.
   void _quemConduzManda([int kd = 0]) {
+    if (kd == Kd.econ) {
+      // Quem conduz tomou conta do ECON: a reposição marcada por uma tecla anterior já não se faz.
+      _reporEcon?.cancel();
+      _reporEcon = null;
+    }
     if (!_motor) return;
     _conduzManda = true;
     _pararAutomacoes(reporEcon: kd == Kd.econ ? null : const Duration(milliseconds: 1500));
@@ -181,7 +186,9 @@ extension SimuladorAutomacoes on PainelSimulado {
   void _pararAutomacoes({Duration? reporEcon}) {
     _autoId++;
     if (_pausouCompressor && reporEcon != null) {
-      Timer(reporEcon, () {
+      _reporEcon?.cancel();
+      _reporEcon = Timer(reporEcon, () {
+        _reporEcon = null;
         if (_ligado && !_trancado && _leds.contains(Led.econ)) _apertarEcon();
       });
     }

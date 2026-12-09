@@ -86,6 +86,10 @@ class PainelSimulado implements PainelLink {
   int _autoId = 0;
   bool _conduzManda = false;
   bool _pausouCompressor = false;
+
+  /// A reposição do ECON marcada ao parar as automações (o ECON carregado entretanto, à mão ou pela app, cancela-a,
+  /// como o largar() do firmware).
+  Timer? _reporEcon;
   DateTime? _abertoDesde;
   DateTime? _fechadoDesde;
 
@@ -294,6 +298,7 @@ class PainelSimulado implements PainelLink {
   @override
   void fechar() {
     _arranqueId++;
+    _reporEcon?.cancel();
     _cair();
     _estado.close();
     _ligacao.close();
